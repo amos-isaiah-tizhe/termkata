@@ -1,9 +1,9 @@
 {
   "metadata": {
-    "title": "OneXp Mobile Devs Command Toolkit — Complete Termux Operations Reference",
+    "title": "TermKata — Complete Termux Operations Reference",
     "description": "Every Termux command you need for web and app development on Android.",
     "author": "Amos Isaiah Tizhe — OneXportal",
-    "commandCount": 200,
+    "commandCount": 77,
     "lastUpdated": "2024-2025"
   },
   "categories": [
@@ -20,7 +20,14 @@
           "description": "Updates the package list and upgrades everything to the latest version. Run this first on any fresh Termux install.",
           "howToUse": "Run immediately after installing Termux. Press Enter to keep defaults when prompted.",
           "whenToUse": "Very first command on a new install, and periodically to keep tools updated and secure.",
-          "tip": "💡 If asked about config file changes during upgrade, press Enter to keep the installed version."
+          "tip": "💡 If asked about config file changes during upgrade, press Enter to keep the installed version.",
+          "platforms": {
+            "termux": "pkg update && pkg upgrade -y",
+            "linux": "sudo apt update && sudo apt upgrade -y",
+            "macos": "brew update && brew upgrade",
+            "windows": "winget upgrade --all"
+          },
+          "level": "beginner"
         },
         {
           "id": "setup-storage",
@@ -28,35 +35,194 @@
           "code": "termux-setup-storage",
           "description": "Requests access to Android's internal storage. Creates ~/storage/ with shortcuts to Downloads, DCIM, Music, etc.",
           "howToUse": "Run once → tap \"Allow\" in the popup. Access files at ~/storage/shared/ or ~/storage/downloads/",
-          "whenToUse": "Once after fresh install. Required to share files between Termux, Acode, and your file manager."
+          "whenToUse": "Once after fresh install. Required to share files between Termux, Acode, and your file manager.",
+          "platforms": {
+            "termux": "termux-setup-storage"
+          },
+          "level": "beginner"
         },
         {
           "id": "install-toolkit",
           "title": "Install the full dev toolkit",
           "code": "pkg install git nodejs python openssh curl wget nano zip unzip -y",
           "description": "Installs Git, Node.js/npm, Python, SSH, curl, wget, nano, zip, and unzip in one shot. Your complete baseline stack.",
-          "whenToUse": "One-time setup on a fresh Termux. After this you can do web dev, scripting, and version control immediately."
+          "whenToUse": "One-time setup on a fresh Termux. After this you can do web dev, scripting, and version control immediately.",
+          "platforms": {
+            "termux": "pkg install git nodejs python openssh curl wget nano zip unzip -y",
+            "linux": "sudo apt install git nodejs python3 openssh-client curl wget nano zip unzip -y",
+            "macos": "brew install git node python curl wget nano zip unzip",
+            "windows": "winget install Git.Git OpenJS.NodeJS Python.Python.3.12 cURL.cURL"
+          },
+          "level": "beginner",
+          "howToUse": "Run it once on a fresh Termux and answer y if asked. It installs Git, Node.js, Python, OpenSSH, curl, wget, nano, zip and unzip together. Check it worked with git --version and node -v."
         },
         {
           "id": "create-workspace",
           "title": "Create your dev workspace",
           "code": "mkdir -p ~/dev/projects && cd ~/dev/projects",
           "description": "Creates an organized workspace and navigates into it. All your projects should live here for consistency.",
-          "whenToUse": "After initial Termux setup. Every new project and git clone should land under ~/dev/projects/"
+          "whenToUse": "After initial Termux setup. Every new project and git clone should land under ~/dev/projects/",
+          "platforms": {
+            "termux": "mkdir -p ~/dev/projects && cd ~/dev/projects",
+            "linux": "mkdir -p ~/dev/projects && cd ~/dev/projects",
+            "macos": "mkdir -p ~/dev/projects && cd ~/dev/projects",
+            "windows": "mkdir ~\\dev\\projects -Force; cd ~\\dev\\projects"
+          },
+          "level": "beginner",
+          "howToUse": "Paste it once. It creates ~/dev/projects (with any missing parent folders) and moves you into it. Keep every project under this folder so it is easy to find and back up."
         },
         {
           "id": "termux-info",
           "title": "Show Termux environment info",
           "code": "termux-info",
           "description": "Displays Termux version, Android version, CPU architecture, and installed package count.",
-          "whenToUse": "Troubleshooting, reporting bugs, or verifying your environment before starting a project."
+          "whenToUse": "Troubleshooting, reporting bugs, or verifying your environment before starting a project.",
+          "platforms": {
+            "termux": "termux-info"
+          },
+          "level": "beginner",
+          "howToUse": "Run it and copy the output when you ask for help or report a bug. It lists your Termux version, Android version, CPU architecture and package sources."
         },
         {
           "id": "list-installed",
           "title": "List all installed packages",
           "code": "pkg list-installed",
           "description": "Lists every package currently installed in your Termux environment with its installed version.",
-          "whenToUse": "Auditing your environment or checking if a specific tool is already installed before reinstalling."
+          "whenToUse": "Auditing your environment or checking if a specific tool is already installed before reinstalling.",
+          "platforms": {
+            "termux": "pkg list-installed",
+            "linux": "apt list --installed",
+            "macos": "brew list",
+            "windows": "winget list"
+          },
+          "level": "beginner",
+          "howToUse": "Run it to see every installed package. To check one, add a filter: pkg list-installed | grep node. No match means it is not installed."
+        },
+        {
+          "id": "install-termux",
+          "title": "Install Termux",
+          "code": "# Download Termux from F-Droid (NOT Google Play)",
+          "description": "Termux is an Android terminal emulator and Linux environment. The Google Play version is outdated and not recommended, so installation should be done from trusted sources like F-Droid or GitHub releases.",
+          "howToUse": "Open your browser, go to f-droid.org, search for 'Termux', download and install the app, then launch it to automatically initialize the environment setup.",
+          "whenToUse": "Use this as the very first step before any development setup, Git usage, or package installation on Android.",
+          "tip": "💡 Always prefer F-Droid or official GitHub releases to ensure you get the latest secure version of Termux with full package support.",
+          "isDanger": false,
+          "platforms": {
+            "termux": "# Download Termux from F-Droid (NOT Google Play)"
+          },
+          "level": "beginner"
+        },
+        {
+          "id": "install-acode-editor",
+          "title": "Install Acode Editor",
+          "code": "# Download Acode from Google Play Store",
+          "description": "Acode is a powerful Android code editor with syntax highlighting, file management, and extensions support. It acts as a lightweight VS Code alternative for mobile development.",
+          "howToUse": "Open Google Play Store, search for 'Acode - code editor', install it, launch the app, and grant storage permissions when prompted.",
+          "whenToUse": "Use when setting up your Android development environment alongside Termux for writing and editing code with a proper GUI editor.",
+          "tip": "💡 Use Acode for editing files and Termux for running commands — this combo gives you a full mobile development workflow.",
+          "platforms": {
+            "termux": "# Download Acode from Google Play Store"
+          },
+          "level": "beginner"
+        },
+        {
+          "id": "install-git-in-termux",
+          "title": "Install Git in Termux",
+          "code": "pkg install git -y",
+          "description": "Installs Git version control system, enabling repository cloning, commits, and GitHub integration inside Termux.",
+          "howToUse": "Run the command in Termux and wait for Git installation to complete.",
+          "whenToUse": "Use after updating Termux packages when setting up a new development environment.",
+          "tip": "💡 Git is the backbone of modern development workflows — install it early in every setup.",
+          "isDanger": false,
+          "platforms": {
+            "termux": "pkg install git -y",
+            "linux": "sudo apt install git -y",
+            "macos": "brew install git",
+            "windows": "winget install Git.Git"
+          },
+          "level": "beginner"
+        },
+        {
+          "id": "install-essential-tools",
+          "title": "Install essential tools",
+          "code": "pkg install openssh curl wget nano -y",
+          "description": "Installs essential command-line tools including SSH for authentication, curl and wget for downloads, and nano for simple file editing.",
+          "howToUse": "Run the command in Termux to install all tools in one step.",
+          "whenToUse": "Use after installing Git to complete your basic development toolkit.",
+          "tip": "💡 These tools are required for most GitHub workflows, API testing, and remote server access.",
+          "isDanger": false,
+          "platforms": {
+            "termux": "pkg install openssh curl wget nano -y",
+            "linux": "sudo apt install openssh-client curl wget nano -y",
+            "macos": "brew install curl wget nano",
+            "windows": "winget install cURL.cURL"
+          },
+          "level": "beginner"
+        },
+        {
+          "id": "install-node-js-optional",
+          "title": "Install Node.js (optional)",
+          "code": "pkg install nodejs -y",
+          "description": "Installs Node.js and npm for JavaScript backend development and tooling.",
+          "howToUse": "Run the command in Termux to install Node.js and npm.",
+          "whenToUse": "Use when building JavaScript projects such as React apps, APIs, or CLI tools.",
+          "tip": "💡 Node.js enables full-stack JavaScript development directly on your phone.",
+          "isDanger": false,
+          "platforms": {
+            "termux": "pkg install nodejs -y",
+            "linux": "sudo apt install nodejs -y",
+            "macos": "brew install node",
+            "windows": "winget install OpenJS.NodeJS.LTS"
+          },
+          "level": "beginner"
+        },
+        {
+          "id": "install-python-optional",
+          "title": "Install Python (optional)",
+          "code": "pkg install python -y",
+          "description": "Installs Python 3 for scripting, automation, and backend development tasks.",
+          "howToUse": "Run the command in Termux to install Python.",
+          "whenToUse": "Use when working on automation scripts, data processing, or Python-based projects.",
+          "tip": "💡 Python is great for quick automation scripts and backend prototyping.",
+          "isDanger": false,
+          "platforms": {
+            "termux": "pkg install python -y",
+            "linux": "sudo apt install python3 -y",
+            "macos": "brew install python",
+            "windows": "winget install Python.Python.3.12"
+          },
+          "level": "beginner"
+        },
+        {
+          "id": "create-a-projects-folder",
+          "title": "Create a projects folder",
+          "code": "mkdir -p ~/storage/shared/projects && cd ~/storage/shared/projects",
+          "description": "Creates a shared projects directory accessible from both Termux and Acode for unified file management.",
+          "howToUse": "Run the command to create and enter the projects directory automatically.",
+          "whenToUse": "Use after granting storage access to organize all your development projects in one location.",
+          "tip": "💡 Keeping all projects in one shared folder improves workflow consistency across tools.",
+          "isDanger": false,
+          "platforms": {
+            "termux": "mkdir -p ~/storage/shared/projects && cd ~/storage/shared/projects",
+            "linux": "mkdir -p ~/projects && cd ~/projects",
+            "macos": "mkdir -p ~/projects && cd ~/projects",
+            "windows": "mkdir ~\\projects -Force; cd ~\\projects"
+          },
+          "level": "beginner"
+        },
+        {
+          "id": "set-termux-as-acode-terminal",
+          "title": "Set Termux as Acode terminal",
+          "code": "# In Acode: Settings → App → Terminal → Choose Termux",
+          "description": "Connects Acode to Termux so you can run terminal commands directly from the editor.",
+          "howToUse": "Open Acode, go to Settings, find Terminal settings, and select Termux as the default terminal app.",
+          "whenToUse": "Use after installing both Acode and Termux to streamline development workflow.",
+          "tip": "💡 This integration makes mobile development feel closer to a desktop VS Code setup.",
+          "isDanger": false,
+          "platforms": {
+            "termux": "# In Acode: Settings → App → Terminal → Choose Termux"
+          },
+          "level": "beginner"
         }
       ]
     },
@@ -72,14 +238,29 @@
           "code": "pkg install package-name -y",
           "description": "Installs any available package. -y auto-confirms all prompts without interaction.",
           "howToUse": "Replace package-name: git, nodejs, python, vim, ffmpeg, mariadb, php, etc.",
-          "whenToUse": "Every time you need a new tool, language runtime, or CLI in Termux."
+          "whenToUse": "Every time you need a new tool, language runtime, or CLI in Termux.",
+          "platforms": {
+            "termux": "pkg install package-name -y",
+            "linux": "sudo apt install package-name -y",
+            "macos": "brew install package-name",
+            "windows": "winget install package-name"
+          },
+          "level": "beginner"
         },
         {
           "id": "pkg-uninstall",
           "title": "Remove a package",
           "code": "pkg uninstall package-name",
           "description": "Removes an installed package from Termux, freeing storage space on your device.",
-          "whenToUse": "When you no longer need a tool — especially useful on phones with limited storage."
+          "whenToUse": "When you no longer need a tool — especially useful on phones with limited storage.",
+          "platforms": {
+            "termux": "pkg uninstall package-name",
+            "linux": "sudo apt remove package-name",
+            "macos": "brew uninstall package-name",
+            "windows": "winget uninstall package-name"
+          },
+          "level": "beginner",
+          "howToUse": "Replace package-name with the real name (find it with pkg list-installed), run it and answer y. Your own files in the home folder are not deleted."
         },
         {
           "id": "pkg-search",
@@ -87,7 +268,14 @@
           "code": "pkg search keyword",
           "description": "Searches the available package repo for matching names or keywords. Partial names work fine.",
           "howToUse": "Try: pkg search java  |  pkg search http  |  pkg search image",
-          "whenToUse": "When you don't know the exact package name or want to discover available tools."
+          "whenToUse": "When you don't know the exact package name or want to discover available tools.",
+          "platforms": {
+            "termux": "pkg search keyword",
+            "linux": "apt search keyword",
+            "macos": "brew search keyword",
+            "windows": "winget search keyword"
+          },
+          "level": "beginner"
         }
       ]
     },
@@ -102,7 +290,15 @@
           "title": "Go to home directory",
           "code": "cd ~",
           "description": "Returns to Termux home (/data/data/com.termux/files/home). The ~ always refers to home.",
-          "whenToUse": "When lost deep in directories and need to return to your base. Plain \"cd\" works too."
+          "whenToUse": "When lost deep in directories and need to return to your base. Plain \"cd\" works too.",
+          "platforms": {
+            "termux": "cd ~",
+            "linux": "cd ~",
+            "macos": "cd ~",
+            "windows": "cd ~"
+          },
+          "level": "beginner",
+          "howToUse": "Type it anywhere to jump back to your home folder. Typing cd on its own does the same thing."
         },
         {
           "id": "ls-detailed",
@@ -110,21 +306,44 @@
           "code": "ls -lah",
           "description": "Lists all files including hidden ones, with permissions, human-readable sizes, and timestamps. The most informative listing format.",
           "howToUse": "ls = simple. ls -la = detailed + hidden. ls -lah = detailed + human sizes. ls -lt = sorted by time.",
-          "whenToUse": "Before any operation on a folder — always check what's actually there first."
+          "whenToUse": "Before any operation on a folder — always check what's actually there first.",
+          "platforms": {
+            "termux": "ls -lah",
+            "linux": "ls -lah",
+            "macos": "ls -lah",
+            "windows": "Get-ChildItem -Force"
+          },
+          "level": "beginner"
         },
         {
           "id": "pwd",
           "title": "Print current directory path",
           "code": "pwd",
           "description": "Prints the full absolute path of your current location. Removes all ambiguity about where you are.",
-          "whenToUse": "Before running any destructive command. Also useful for copying the current path."
+          "whenToUse": "Before running any destructive command. Also useful for copying the current path.",
+          "platforms": {
+            "termux": "pwd",
+            "linux": "pwd",
+            "macos": "pwd",
+            "windows": "pwd"
+          },
+          "level": "beginner",
+          "howToUse": "Run it to print the full path of the folder you are in. Check it before deleting or moving anything so you know where you are."
         },
         {
           "id": "mkdir-nested",
           "title": "Create nested project structure",
           "code": "mkdir -p ~/dev/projects/my-app/{src,public,config,tests,scripts}",
           "description": "Creates a project folder with multiple subdirectories using brace expansion. One command, full structure.",
-          "whenToUse": "Scaffolding a new project without a framework CLI — create the entire directory tree instantly."
+          "whenToUse": "Scaffolding a new project without a framework CLI — create the entire directory tree instantly.",
+          "platforms": {
+            "termux": "mkdir -p ~/dev/projects/my-app/{src,public,config,tests,scripts}",
+            "linux": "mkdir -p ~/dev/projects/my-app/{src,public,config,tests,scripts}",
+            "macos": "mkdir -p ~/dev/projects/my-app/{src,public,config,tests,scripts}",
+            "windows": "New-Item -ItemType Directory -Force my-app\\src,my-app\\public,my-app\\config,my-app\\tests,my-app\\scripts"
+          },
+          "level": "beginner",
+          "howToUse": "Run it from anywhere. The braces create every listed subfolder inside my-app in one step. Replace my-app with your project name first, then cd into it."
         },
         {
           "id": "rm-rf",
@@ -134,7 +353,14 @@
           "howToUse": "Always confirm with pwd and ls first. Never run rm -rf ~ or rm -rf /",
           "whenToUse": "Deleting node_modules, old build dirs, or entire project folders you no longer need.",
           "tip": "⚠️ Double-check the name before pressing Enter. This permanently deletes everything inside.",
-          "isDanger": true
+          "isDanger": true,
+          "platforms": {
+            "termux": "rm -rf folder-name",
+            "linux": "rm -rf folder-name",
+            "macos": "rm -rf folder-name",
+            "windows": "Remove-Item -Recurse -Force folder-name"
+          },
+          "level": "beginner"
         }
       ]
     },
@@ -149,7 +375,15 @@
           "title": "Create empty files",
           "code": "touch index.html style.css app.js",
           "description": "Creates one or more empty files at once. If a file already exists, updates its timestamp without changing content.",
-          "whenToUse": "Starting any new component, config file, or script you'll edit in Acode right after."
+          "whenToUse": "Starting any new component, config file, or script you'll edit in Acode right after.",
+          "platforms": {
+            "termux": "touch index.html style.css app.js",
+            "linux": "touch index.html style.css app.js",
+            "macos": "touch index.html style.css app.js",
+            "windows": "New-Item index.html, style.css, app.js"
+          },
+          "level": "beginner",
+          "howToUse": "List the file names after the command, separated by spaces. Missing files are created empty; existing files are left alone. Open one afterwards with nano index.html."
         },
         {
           "id": "echo-create",
@@ -157,7 +391,14 @@
           "code": "echo \"console.log('Hello World')\" > app.js",
           "description": "Creates a file and writes text into it. > overwrites. >> appends to an existing file without overwriting.",
           "howToUse": "echo \"text\" > file — create/overwrite.\necho \"text\" >> file — append a line.",
-          "whenToUse": "Seeding config files, adding lines to .env, or writing a quick script stub from the terminal."
+          "whenToUse": "Seeding config files, adding lines to .env, or writing a quick script stub from the terminal.",
+          "platforms": {
+            "termux": "echo \"console.log('Hello World')\" > app.js",
+            "linux": "echo \"console.log('Hello World')\" > app.js",
+            "macos": "echo \"console.log('Hello World')\" > app.js",
+            "windows": "Set-Content app.js \"console.log('Hello World')\""
+          },
+          "level": "intermediate"
         },
         {
           "id": "cp",
@@ -165,14 +406,29 @@
           "code": "cp source.js destination.js\ncp -r src/ src-backup/",
           "description": "Copies files or entire directories. -r is required for directories.",
           "howToUse": "cp .env.example .env — copy a template to create your local config file.",
-          "whenToUse": "Creating backups, duplicating files, or copying templates before editing."
+          "whenToUse": "Creating backups, duplicating files, or copying templates before editing.",
+          "platforms": {
+            "termux": "cp source.js destination.js\ncp -r src/ src-backup/",
+            "linux": "cp source.js destination.js\ncp -r src/ src-backup/",
+            "macos": "cp source.js destination.js\ncp -r src/ src-backup/",
+            "windows": "Copy-Item source.js destination.js"
+          },
+          "level": "intermediate"
         },
         {
           "id": "mv",
           "title": "Move or rename a file",
           "code": "mv old-name.js new-name.js\nmv component.jsx src/components/",
           "description": "Moves a file to a new path or renames it. Works for both files and directories.",
-          "whenToUse": "Refactoring project structure, renaming components, or reorganizing files during development."
+          "whenToUse": "Refactoring project structure, renaming components, or reorganizing files during development.",
+          "platforms": {
+            "termux": "mv old-name.js new-name.js\nmv component.jsx src/components/",
+            "linux": "mv old-name.js new-name.js\nmv component.jsx src/components/",
+            "macos": "mv old-name.js new-name.js\nmv component.jsx src/components/",
+            "windows": "Move-Item old-name.js new-name.js"
+          },
+          "level": "intermediate",
+          "howToUse": "The first name is the existing file and the second is the new name or folder. mv app.js src/app.js moves it into src. It replaces a file of the same name without asking, so add -i to be asked first."
         },
         {
           "id": "rm",
@@ -180,7 +436,15 @@
           "code": "rm filename.js\nrm -i filename.js   # with confirmation prompt",
           "description": "Permanently deletes a file. Cannot be undone — Termux has no recycle bin. Use -i for a confirmation prompt.",
           "whenToUse": "Removing old files, generated artifacts, or temporary files no longer needed in your project.",
-          "isDanger": true
+          "isDanger": true,
+          "platforms": {
+            "termux": "rm filename.js\nrm -i filename.js   # with confirmation prompt",
+            "linux": "rm filename.js\nrm -i filename.js   # with confirmation prompt",
+            "macos": "rm filename.js\nrm -i filename.js   # with confirmation prompt",
+            "windows": "Remove-Item filename.js"
+          },
+          "level": "intermediate",
+          "howToUse": "Replace filename.js with the file to delete. There is no recycle bin, so check the name with ls first. Add -i to confirm each file."
         }
       ]
     },
@@ -195,217 +459,723 @@
           "title": "Print full file contents",
           "code": "cat filename.js",
           "description": "Outputs a file's entire contents to the terminal. Best for short files — configs, .env, package.json, .gitignore.",
-          "whenToUse": "Quick checks on small files. For large files use head, tail, or less instead to avoid flooding the terminal."
+          "whenToUse": "Quick checks on small files. For large files use head, tail, or less instead to avoid flooding the terminal.",
+          "platforms": {
+            "termux": "cat filename.js",
+            "linux": "cat filename.js",
+            "macos": "cat filename.js",
+            "windows": "Get-Content filename.js"
+          },
+          "level": "beginner",
+          "howToUse": "Prints the whole file in the terminal. Use it for short files; for long ones use head, tail or less so the text does not scroll past."
         },
         {
           "id": "head",
           "title": "View first N lines",
           "code": "head -20 server.js",
           "description": "Shows only the first N lines. Default is 10. Ideal for previewing large files or log headers without loading everything.",
-          "whenToUse": "Checking file structure, import headers, or the first entries of a large log file."
+          "whenToUse": "Checking file structure, import headers, or the first entries of a large log file.",
+          "platforms": {
+            "termux": "head -20 server.js",
+            "linux": "head -20 server.js",
+            "macos": "head -20 server.js",
+            "windows": "Get-Content server.js -TotalCount 20"
+          },
+          "level": "beginner",
+          "howToUse": "Shows the first 20 lines of server.js. Change the number after the dash to see more or fewer lines, and swap in your file name."
         },
         {
           "id": "tail",
           "title": "View last N lines + follow mode",
           "code": "tail -50 app.log\n# Live follow — shows new lines as written:\ntail -f app.log",
           "description": "Shows the last N lines. -f follows the file in real-time — essential for monitoring live server logs. Press Ctrl+C to stop.",
-          "whenToUse": "Monitoring a running server, reading error logs, or watching a build process output live."
+          "whenToUse": "Monitoring a running server, reading error logs, or watching a build process output live.",
+          "platforms": {
+            "termux": "tail -50 app.log\n# Live follow — shows new lines as written:\ntail -f app.log",
+            "linux": "tail -50 app.log\n# Live follow — shows new lines as written:\ntail -f app.log",
+            "macos": "tail -50 app.log\n# Live follow — shows new lines as written:\ntail -f app.log",
+            "windows": "Get-Content app.log -Tail 50"
+          },
+          "level": "beginner",
+          "howToUse": "Shows the last 50 lines of app.log. Add -f (tail -f app.log) to keep watching new lines as they arrive, and press Ctrl+C to stop."
         },
         {
           "id": "grep",
           "title": "Search text inside files (grep)",
           "code": "grep -rn \"TODO\" ./src\ngrep -ri \"console.log\" .          # case-insensitive\ngrep -rl \"import React\" .         # filenames only",
           "description": "Recursively searches all files for a string. -r = recursive, -n = line numbers, -i = case-insensitive, -l = filenames only.",
-          "whenToUse": "Finding all TODOs, tracking function usage, auditing console.logs before a production push."
+          "whenToUse": "Finding all TODOs, tracking function usage, auditing console.logs before a production push.",
+          "platforms": {
+            "termux": "grep -rn \"TODO\" ./src\ngrep -ri \"console.log\" .          # case-insensitive\ngrep -rl \"import React\" .         # filenames only",
+            "linux": "grep -rn \"TODO\" ./src\ngrep -ri \"console.log\" .          # case-insensitive\ngrep -rl \"import React\" .         # filenames only",
+            "macos": "grep -rn \"TODO\" ./src\ngrep -ri \"console.log\" .          # case-insensitive\ngrep -rl \"import React\" .         # filenames only",
+            "windows": "Select-String -Path .\\src -Pattern TODO -Recurse"
+          },
+          "level": "intermediate",
+          "howToUse": "Searches every file under ./src for the text TODO and prints the file, line number and line. Change TODO and ./src to what you need, and add -i to ignore upper and lower case."
         },
         {
-  "id": "df-storage",
-  "title": "Show storage usage",
-  "code": "df -h",
-  "description": "Displays disk usage for all mounted storage devices in human-readable format.",
-  "whenToUse": "When checking available storage space before installing packages, cloning repositories, or downloading large files."
-},
-{
-  "id": "du-folder-size",
-  "title": "Show folder size",
-  "code": "du -sh folder-name",
-  "description": "Calculates the total size of a directory and all its contents.",
-  "howToUse": "Replace folder-name with the directory you want to inspect.",
-  "whenToUse": "Finding large project folders, caches, node_modules directories, or storage hogs."
-},
-{
-  "id": "find-file",
-  "title": "Find files by name",
-  "code": "find . -name \"*.js\"",
-  "description": "Searches recursively for files matching a pattern.",
-  "howToUse": "Replace *.js with any filename or extension pattern.",
-  "whenToUse": "Locating configuration files, scripts, logs, or assets inside large projects."
-},
-{
-  "id": "which-command",
-  "title": "Locate installed command",
-  "code": "which node",
-  "description": "Shows the full path of an installed command or executable.",
-  "whenToUse": "Verifying installations or determining which executable is being used."
-},
-{
-  "id": "ps-processes",
-  "title": "Show running processes",
-  "code": "ps aux",
-  "description": "Lists all currently running processes with CPU and memory usage.",
-  "whenToUse": "Troubleshooting performance issues or finding background processes."
-},
-{
-  "id": "kill-process",
-  "title": "Stop a running process",
-  "code": "kill PID",
-  "description": "Terminates a running process using its process ID.",
-  "howToUse": "Replace PID with the process number from ps aux.",
-  "whenToUse": "Stopping frozen servers, scripts, or runaway applications.",
-  "isDanger": true
-},
-{
-  "id": "kill-process-force",
-  "title": "Force stop a process",
-  "code": "kill -9 PID",
-  "description": "Immediately terminates a process that refuses to stop normally.",
-  "howToUse": "Replace PID with the process number.",
-  "whenToUse": "Last resort when a process becomes unresponsive.",
-  "tip": "⚠️ Use only when normal kill fails.",
-  "isDanger": true
-},
-{
-  "id": "top",
-  "title": "Monitor system resources",
-  "code": "top",
-  "description": "Displays real-time CPU, memory, and process activity.",
-  "whenToUse": "Diagnosing performance issues or identifying resource-heavy processes."
-},
-{
-  "id": "ping",
-  "title": "Test internet connection",
-  "code": "ping -c 4 google.com",
-  "description": "Sends network requests to verify internet connectivity and response times.",
-  "whenToUse": "Troubleshooting network issues or verifying connectivity."
-},
-{
-  "id": "curl-head",
-  "title": "Check website headers",
-  "code": "curl -I https://example.com",
-  "description": "Retrieves HTTP response headers without downloading the page content.",
-  "whenToUse": "Checking redirects, server status, caching headers, and SSL responses."
-},
-{
-  "id": "download-file",
-  "title": "Download a file",
-  "code": "wget https://example.com/file.zip",
-  "description": "Downloads a file directly from a URL into the current directory.",
-  "whenToUse": "Downloading releases, backups, datasets, or software packages."
-},
-{
-  "id": "download-custom-name",
-  "title": "Download and rename file",
-  "code": "wget -O backup.zip https://example.com/file.zip",
-  "description": "Downloads a file and saves it using a custom filename.",
-  "whenToUse": "When the original filename is long, unclear, or needs standardisation."
-},
-{
-  "id": "zip-folder",
-  "title": "Compress a folder",
-  "code": "zip -r backup.zip project-folder",
-  "description": "Creates a ZIP archive containing a folder and all its contents.",
-  "whenToUse": "Creating backups, sharing projects, or reducing storage usage."
-},
-{
-  "id": "unzip-file",
-  "title": "Extract a ZIP archive",
-  "code": "unzip backup.zip",
-  "description": "Extracts all files from a ZIP archive into the current directory.",
-  "whenToUse": "Opening downloaded archives, backups, or project bundles."
-},
-{
-  "id": "tar-create",
-  "title": "Create tar.gz archive",
-  "code": "tar -czvf backup.tar.gz project-folder",
-  "description": "Creates a compressed tar.gz archive containing a folder and its contents.",
-  "whenToUse": "Creating efficient Linux-compatible backups."
-},
-{
-  "id": "tar-extract",
-  "title": "Extract tar.gz archive",
-  "code": "tar -xzvf backup.tar.gz",
-  "description": "Extracts files from a tar.gz archive.",
-  "whenToUse": "Opening downloaded Linux archives or restoring backups."
-},
-{
-  "id": "show-environment-vars",
-  "title": "Show environment variables",
-  "code": "env",
-  "description": "Lists all active environment variables for the current shell session.",
-  "whenToUse": "Debugging development environments or checking configuration values."
-},
-{
-  "id": "edit-bashrc",
-  "title": "Edit shell startup file",
-  "code": "nano ~/.bashrc",
-  "description": "Opens your shell configuration file for editing aliases, environment variables, and startup commands.",
-  "whenToUse": "Customising your Termux environment."
-},
-{
-  "id": "reload-bashrc",
-  "title": "Reload shell configuration",
-  "code": "source ~/.bashrc",
-  "description": "Applies changes made to your shell configuration without reopening Termux.",
-  "whenToUse": "After editing .bashrc or adding aliases."
-},
-{
-  "id": "create-alias",
-  "title": "Create a command alias",
-  "code": "echo \"alias ll='ls -lah'\" >> ~/.bashrc",
-  "description": "Creates a shortcut command for frequently used terminal commands.",
-  "whenToUse": "Speeding up repetitive workflows."
-},
-{
-  "id": "termux-open",
-  "title": "Open file with Android app",
-  "code": "termux-open filename.pdf",
-  "description": "Opens a file using Android's default application for that file type.",
-  "whenToUse": "Viewing PDFs, images, videos, or documents from Termux."
-}, 
-{
-  "id": "termux-share",
-  "title": "Share file using Android",
-  "code": "termux-share report.pdf",
-  "description": "Opens Android's share sheet for sending files to apps, email, or cloud storage.",
-  "whenToUse": "Sharing exported reports, backups, or project files."
-},
-{
-  "id": "termux-battery",
-  "title": "Show battery information",
-  "code": "termux-battery-status",
-  "description": "Displays battery percentage, charging status, temperature, and health information.",
-  "whenToUse": "Monitoring battery status during long development sessions."
-},
-{
-  "id": "termux-clipboard-get",
-  "title": "Read Android clipboard",
-  "code": "termux-clipboard-get",
-  "description": "Prints the current contents of the Android clipboard.",
-  "whenToUse": "Quickly pasting copied text into scripts or terminal commands."
-},
-{
-  "id": "termux-clipboard-set",
-  "title": "Copy text to Android clipboard",
-  "code": "echo \"Hello World\" | termux-clipboard-set",
-  "description": "Sends text from the terminal directly to the Android clipboard.",
-  "whenToUse": "Copying URLs, SSH keys, API keys, or command output."
-},
+          "id": "df-storage",
+          "title": "Show storage usage",
+          "code": "df -h",
+          "description": "Displays disk usage for all mounted storage devices in human-readable format.",
+          "whenToUse": "When checking available storage space before installing packages, cloning repositories, or downloading large files.",
+          "platforms": {
+            "termux": "df -h",
+            "linux": "df -h",
+            "macos": "df -h",
+            "windows": "Get-PSDrive -PSProvider FileSystem"
+          },
+          "level": "intermediate",
+          "howToUse": "Run it to see how full your storage is. The Use% column shows how much is taken, and -h makes the sizes readable (MB, GB)."
+        },
+        {
+          "id": "du-folder-size",
+          "title": "Show folder size",
+          "code": "du -sh folder-name",
+          "description": "Calculates the total size of a directory and all its contents.",
+          "howToUse": "Replace folder-name with the directory you want to inspect.",
+          "whenToUse": "Finding large project folders, caches, node_modules directories, or storage hogs.",
+          "platforms": {
+            "termux": "du -sh folder-name",
+            "linux": "du -sh folder-name",
+            "macos": "du -sh folder-name",
+            "windows": "\"{0:N1} MB\" -f ((Get-ChildItem folder-name -Recurse -File | Measure-Object Length -Sum).Sum/1MB)"
+          },
+          "level": "intermediate"
+        },
+        {
+          "id": "find-file",
+          "title": "Find files by name",
+          "code": "find . -name \"*.js\"",
+          "description": "Searches recursively for files matching a pattern.",
+          "howToUse": "Replace *.js with any filename or extension pattern.",
+          "whenToUse": "Locating configuration files, scripts, logs, or assets inside large projects.",
+          "platforms": {
+            "termux": "find . -name \"*.js\"",
+            "linux": "find . -name \"*.js\"",
+            "macos": "find . -name \"*.js\"",
+            "windows": "Get-ChildItem -Recurse -Filter *.js"
+          },
+          "level": "intermediate"
+        },
+        {
+          "id": "which-command",
+          "title": "Locate installed command",
+          "code": "which node",
+          "description": "Shows the full path of an installed command or executable.",
+          "whenToUse": "Verifying installations or determining which executable is being used.",
+          "platforms": {
+            "termux": "which node",
+            "linux": "which node",
+            "macos": "which node",
+            "windows": "Get-Command node"
+          },
+          "level": "beginner",
+          "howToUse": "Prints the full path of the program that runs when you type node. No output means it is not installed or not on your PATH. Swap node for any command."
+        },
+        {
+          "id": "ps-processes",
+          "title": "Show running processes",
+          "code": "ps aux",
+          "description": "Lists all currently running processes with CPU and memory usage.",
+          "whenToUse": "Troubleshooting performance issues or finding background processes.",
+          "platforms": {
+            "termux": "ps aux",
+            "linux": "ps aux",
+            "macos": "ps aux",
+            "windows": "Get-Process"
+          },
+          "level": "intermediate",
+          "howToUse": "Lists running processes; the PID is in the second column. Narrow it with ps aux | grep node, then stop one with kill followed by its PID."
+        },
+        {
+          "id": "kill-process",
+          "title": "Stop a running process",
+          "code": "kill PID",
+          "description": "Terminates a running process using its process ID.",
+          "howToUse": "Replace PID with the process number from ps aux.",
+          "whenToUse": "Stopping frozen servers, scripts, or runaway applications.",
+          "isDanger": true,
+          "platforms": {
+            "termux": "kill PID",
+            "linux": "kill PID",
+            "macos": "kill PID",
+            "windows": "Stop-Process -Id PID"
+          },
+          "level": "intermediate"
+        },
+        {
+          "id": "kill-process-force",
+          "title": "Force stop a process",
+          "code": "kill -9 PID",
+          "description": "Immediately terminates a process that refuses to stop normally.",
+          "howToUse": "Replace PID with the process number.",
+          "whenToUse": "Last resort when a process becomes unresponsive.",
+          "tip": "⚠️ Use only when normal kill fails.",
+          "isDanger": true,
+          "platforms": {
+            "termux": "kill -9 PID",
+            "linux": "kill -9 PID",
+            "macos": "kill -9 PID",
+            "windows": "Stop-Process -Id PID -Force"
+          },
+          "level": "intermediate"
+        },
+        {
+          "id": "top",
+          "title": "Monitor system resources",
+          "code": "top",
+          "description": "Displays real-time CPU, memory, and process activity.",
+          "whenToUse": "Diagnosing performance issues or identifying resource-heavy processes.",
+          "platforms": {
+            "termux": "top",
+            "linux": "top",
+            "macos": "top",
+            "windows": "Get-Process | Sort-Object CPU -Descending | Select-Object -First 15"
+          },
+          "level": "intermediate",
+          "howToUse": "Opens a live list of processes sorted by CPU use. Press q to quit. Use it to find an app that is slowing the phone down."
+        },
+        {
+          "id": "ping",
+          "title": "Test internet connection",
+          "code": "ping -c 4 google.com",
+          "description": "Sends network requests to verify internet connectivity and response times.",
+          "whenToUse": "Troubleshooting network issues or verifying connectivity.",
+          "platforms": {
+            "termux": "ping -c 4 google.com",
+            "linux": "ping -c 4 google.com",
+            "macos": "ping -c 4 google.com",
+            "windows": "ping -n 4 google.com"
+          },
+          "level": "intermediate",
+          "howToUse": "Sends 4 test packets to google.com and shows how long each took. Replies mean you are online. Without -c 4 it runs until you press Ctrl+C."
+        },
+        {
+          "id": "curl-head",
+          "title": "Check website headers",
+          "code": "curl -I https://example.com",
+          "description": "Retrieves HTTP response headers without downloading the page content.",
+          "whenToUse": "Checking redirects, server status, caching headers, and SSL responses.",
+          "platforms": {
+            "termux": "curl -I https://example.com",
+            "linux": "curl -I https://example.com",
+            "macos": "curl -I https://example.com",
+            "windows": "curl.exe -I https://example.com"
+          },
+          "level": "intermediate",
+          "howToUse": "Fetches only the response headers of the address, such as status code, server and content type. Replace https://example.com with your own URL."
+        },
+        {
+          "id": "download-file",
+          "title": "Download a file",
+          "code": "wget https://example.com/file.zip",
+          "description": "Downloads a file directly from a URL into the current directory.",
+          "whenToUse": "Downloading releases, backups, datasets, or software packages.",
+          "platforms": {
+            "termux": "wget https://example.com/file.zip",
+            "linux": "wget https://example.com/file.zip",
+            "macos": "curl -O https://example.com/file.zip",
+            "windows": "Invoke-WebRequest https://example.com/file.zip -OutFile file.zip"
+          },
+          "level": "intermediate",
+          "howToUse": "Replace the URL with a direct link to the file. It is saved in the current folder under the same name. Check with ls when it finishes."
+        },
+        {
+          "id": "download-custom-name",
+          "title": "Download and rename file",
+          "code": "wget -O backup.zip https://example.com/file.zip",
+          "description": "Downloads a file and saves it using a custom filename.",
+          "whenToUse": "When the original filename is long, unclear, or needs standardisation.",
+          "platforms": {
+            "termux": "wget -O backup.zip https://example.com/file.zip",
+            "linux": "wget -O backup.zip https://example.com/file.zip",
+            "macos": "curl -o backup.zip https://example.com/file.zip",
+            "windows": "Invoke-WebRequest https://example.com/file.zip -OutFile backup.zip"
+          },
+          "level": "intermediate",
+          "howToUse": "The -O option sets the file name you want (backup.zip) instead of the name in the link. Change both the name and the URL."
+        },
+        {
+          "id": "zip-folder",
+          "title": "Compress a folder",
+          "code": "zip -r backup.zip project-folder",
+          "description": "Creates a ZIP archive containing a folder and all its contents.",
+          "whenToUse": "Creating backups, sharing projects, or reducing storage usage.",
+          "platforms": {
+            "termux": "zip -r backup.zip project-folder",
+            "linux": "zip -r backup.zip project-folder",
+            "macos": "zip -r backup.zip project-folder",
+            "windows": "Compress-Archive project-folder backup.zip"
+          },
+          "level": "intermediate",
+          "howToUse": "Replace project-folder with your folder name. -r includes everything inside it. backup.zip appears in the current folder."
+        },
+        {
+          "id": "unzip-file",
+          "title": "Extract a ZIP archive",
+          "code": "unzip backup.zip",
+          "description": "Extracts all files from a ZIP archive into the current directory.",
+          "whenToUse": "Opening downloaded archives, backups, or project bundles.",
+          "platforms": {
+            "termux": "unzip backup.zip",
+            "linux": "unzip backup.zip",
+            "macos": "unzip backup.zip",
+            "windows": "Expand-Archive backup.zip"
+          },
+          "level": "intermediate",
+          "howToUse": "Run it in the folder that contains backup.zip. Files are extracted into the current folder. Add -d folder-name to extract somewhere else."
+        },
+        {
+          "id": "tar-create",
+          "title": "Create tar.gz archive",
+          "code": "tar -czvf backup.tar.gz project-folder",
+          "description": "Creates a compressed tar.gz archive containing a folder and its contents.",
+          "whenToUse": "Creating efficient Linux-compatible backups.",
+          "platforms": {
+            "termux": "tar -czvf backup.tar.gz project-folder",
+            "linux": "tar -czvf backup.tar.gz project-folder",
+            "macos": "tar -czvf backup.tar.gz project-folder",
+            "windows": "tar -czvf backup.tar.gz project-folder"
+          },
+          "level": "intermediate",
+          "howToUse": "Packs and compresses project-folder into backup.tar.gz. The flags mean c create, z gzip, v list files, f file name. Change both names for your own."
+        },
+        {
+          "id": "tar-extract",
+          "title": "Extract tar.gz archive",
+          "code": "tar -xzvf backup.tar.gz",
+          "description": "Extracts files from a tar.gz archive.",
+          "whenToUse": "Opening downloaded Linux archives or restoring backups.",
+          "platforms": {
+            "termux": "tar -xzvf backup.tar.gz",
+            "linux": "tar -xzvf backup.tar.gz",
+            "macos": "tar -xzvf backup.tar.gz",
+            "windows": "tar -xzvf backup.tar.gz"
+          },
+          "level": "intermediate",
+          "howToUse": "Unpacks backup.tar.gz into the current folder (x means extract). Add -C /some/folder to unpack somewhere else."
+        },
+        {
+          "id": "show-environment-vars",
+          "title": "Show environment variables",
+          "code": "env",
+          "description": "Lists all active environment variables for the current shell session.",
+          "whenToUse": "Debugging development environments or checking configuration values.",
+          "platforms": {
+            "termux": "env",
+            "linux": "env",
+            "macos": "env",
+            "windows": "Get-ChildItem Env:"
+          },
+          "level": "intermediate",
+          "howToUse": "Prints every environment variable. Look for one with env | grep PATH. Variables you set with export last only for the current session unless you add them to ~/.bashrc."
+        },
+        {
+          "id": "edit-bashrc",
+          "title": "Edit shell startup file",
+          "code": "nano ~/.bashrc",
+          "description": "Opens your shell configuration file for editing aliases, environment variables, and startup commands.",
+          "whenToUse": "Customising your Termux environment.",
+          "platforms": {
+            "termux": "nano ~/.bashrc",
+            "linux": "nano ~/.bashrc",
+            "macos": "nano ~/.zshrc",
+            "windows": "notepad $PROFILE"
+          },
+          "level": "intermediate",
+          "howToUse": "Opens your startup file in nano. Add aliases or export lines at the bottom, save with Ctrl+O then Enter, leave with Ctrl+X, then reload with source ~/.bashrc."
+        },
+        {
+          "id": "reload-bashrc",
+          "title": "Reload shell configuration",
+          "code": "source ~/.bashrc",
+          "description": "Applies changes made to your shell configuration without reopening Termux.",
+          "whenToUse": "After editing .bashrc or adding aliases.",
+          "platforms": {
+            "termux": "source ~/.bashrc",
+            "linux": "source ~/.bashrc",
+            "macos": "source ~/.zshrc",
+            "windows": ". $PROFILE"
+          },
+          "level": "intermediate",
+          "howToUse": "Run it after editing ~/.bashrc so the changes apply to the current session without restarting Termux."
+        },
+        {
+          "id": "create-alias",
+          "title": "Create a command alias",
+          "code": "echo \"alias ll='ls -lah'\" >> ~/.bashrc",
+          "description": "Creates a shortcut command for frequently used terminal commands.",
+          "whenToUse": "Speeding up repetitive workflows.",
+          "platforms": {
+            "termux": "echo \"alias ll='ls -lah'\" >> ~/.bashrc",
+            "linux": "echo \"alias ll='ls -lah'\" >> ~/.bashrc",
+            "macos": "echo \"alias ll='ls -lah'\" >> ~/.zshrc",
+            "windows": "Add-Content $PROFILE \"function ll { Get-ChildItem -Force }\""
+          },
+          "level": "intermediate",
+          "howToUse": "Adds a shortcut called ll that runs ls -lah and saves it to ~/.bashrc. Run source ~/.bashrc, then type ll. Change the name and the command inside the quotes."
+        },
+        {
+          "id": "termux-open",
+          "title": "Open file with Android app",
+          "code": "termux-open filename.pdf",
+          "description": "Opens a file using Android's default application for that file type.",
+          "whenToUse": "Viewing PDFs, images, videos, or documents from Termux.",
+          "platforms": {
+            "termux": "termux-open filename.pdf",
+            "linux": "xdg-open filename.pdf",
+            "macos": "open filename.pdf",
+            "windows": "Invoke-Item filename.pdf"
+          },
+          "level": "intermediate",
+          "howToUse": "Replace filename.pdf with your file. Android opens it with the app that handles that file type. Add --chooser to pick the app yourself."
+        },
+        {
+          "id": "termux-share",
+          "title": "Share file using Android",
+          "code": "termux-share report.pdf",
+          "description": "Opens Android's share sheet for sending files to apps, email, or cloud storage.",
+          "whenToUse": "Sharing exported reports, backups, or project files.",
+          "platforms": {
+            "termux": "termux-share report.pdf"
+          },
+          "level": "intermediate",
+          "howToUse": "Replace report.pdf with your file. Android shows its share sheet so you can send it through WhatsApp, email, Drive and so on."
+        },
+        {
+          "id": "termux-battery",
+          "title": "Show battery information",
+          "code": "termux-battery-status",
+          "description": "Displays battery percentage, charging status, temperature, and health information.",
+          "whenToUse": "Monitoring battery status during long development sessions.",
+          "platforms": {
+            "termux": "termux-battery-status"
+          },
+          "level": "intermediate",
+          "howToUse": "Needs the Termux:API app plus pkg install termux-api. It prints battery level, charging status and temperature as JSON."
+        },
+        {
+          "id": "termux-clipboard-get",
+          "title": "Read Android clipboard",
+          "code": "termux-clipboard-get",
+          "description": "Prints the current contents of the Android clipboard.",
+          "whenToUse": "Quickly pasting copied text into scripts or terminal commands.",
+          "platforms": {
+            "termux": "termux-clipboard-get",
+            "linux": "xclip -o -selection clipboard",
+            "macos": "pbpaste",
+            "windows": "Get-Clipboard"
+          },
+          "level": "intermediate",
+          "howToUse": "Prints whatever is on the Android clipboard. Send it into a file with termux-clipboard-get > note.txt. Needs the Termux:API app and package."
+        },
+        {
+          "id": "termux-clipboard-set",
+          "title": "Copy text to Android clipboard",
+          "code": "echo \"Hello World\" | termux-clipboard-set",
+          "description": "Sends text from the terminal directly to the Android clipboard.",
+          "whenToUse": "Copying URLs, SSH keys, API keys, or command output.",
+          "platforms": {
+            "termux": "echo \"Hello World\" | termux-clipboard-set",
+            "linux": "echo \"Hello World\" | xclip -selection clipboard",
+            "macos": "echo \"Hello World\" | pbcopy",
+            "windows": "Set-Clipboard \"Hello World\""
+          },
+          "level": "intermediate",
+          "howToUse": "Puts the quoted text on the Android clipboard so you can paste it into any app. Change Hello World to your own text. Needs the Termux:API app and package."
+        },
         {
           "id": "wc",
           "title": "Count lines / words / bytes",
           "code": "wc -l filename.js\nwc -l src/*.js   # multiple files with total",
           "description": "-l counts lines, -w counts words, -c counts bytes. Works on multiple files and shows a grand total.",
-          "whenToUse": "Checking file sizes, counting rows in a dataset, or seeing how large your codebase has grown."
+          "whenToUse": "Checking file sizes, counting rows in a dataset, or seeing how large your codebase has grown.",
+          "platforms": {
+            "termux": "wc -l filename.js\nwc -l src/*.js   # multiple files with total",
+            "linux": "wc -l filename.js\nwc -l src/*.js   # multiple files with total",
+            "macos": "wc -l filename.js\nwc -l src/*.js   # multiple files with total",
+            "windows": "(Get-Content filename.js).Count"
+          },
+          "level": "beginner",
+          "howToUse": "Counts the lines in filename.js (-l). Use -w for words or -c for bytes, and name several files to also get a total."
+        }
+      ]
+    },
+    {
+      "id": "cat-power",
+      "title": "Termux Power Tools",
+      "icon": "fa-solid fa-mobile-screen",
+      "description": "Go beyond the basics on Android.",
+      "commands": [
+        {
+          "id": "t-wakelock",
+          "title": "Keep Termux awake",
+          "code": "termux-wake-lock",
+          "platforms": {
+            "termux": "termux-wake-lock"
+          },
+          "description": "Stops Android from suspending Termux while you work.",
+          "howToUse": "Run it before long builds or servers. When you are finished, run termux-wake-unlock or tap Release wakelock in the notification. It uses extra battery while active.",
+          "whenToUse": "Long builds and servers.",
+          "tip": "💡 Release with termux-wake-unlock.",
+          "level": "beginner"
+        },
+        {
+          "id": "t-changerepo",
+          "title": "Choose a faster mirror",
+          "code": "termux-change-repo",
+          "platforms": {
+            "termux": "termux-change-repo"
+          },
+          "description": "Switches the mirror that Termux downloads packages from.",
+          "howToUse": "Run it, move with the arrow keys, pick a mirror near your country with Space, press OK, then run pkg update.",
+          "whenToUse": "pkg is slow or failing.",
+          "tip": "💡 Pick a mirror close to your country.",
+          "level": "beginner"
+        },
+        {
+          "id": "t-root-repo",
+          "title": "Enable extra package repos",
+          "code": "pkg install root-repo x11-repo -y",
+          "platforms": {
+            "termux": "pkg install root-repo x11-repo -y"
+          },
+          "description": "Adds extra package repositories to Termux.",
+          "howToUse": "Run it once, then run pkg update. More packages, including X11 tools, then appear in pkg search.",
+          "whenToUse": "More packages.",
+          "tip": "💡 Then pkg update.",
+          "level": "intermediate"
+        },
+        {
+          "id": "t-sshd",
+          "title": "Start an SSH server on your phone",
+          "code": "pkg install openssh -y && passwd && sshd",
+          "platforms": {
+            "termux": "pkg install openssh -y && passwd && sshd"
+          },
+          "description": "Starts an SSH server so a computer can log in to your phone.",
+          "howToUse": "Run it and choose a password when asked. From the computer use ssh -p 8022 USER@PHONE-IP, where USER comes from whoami and the IP from ifconfig. Stop the server with pkill sshd.",
+          "whenToUse": "Control Termux from a PC.",
+          "tip": "💡 Connect: ssh -p 8022 USER@PHONE-IP. Find the user with whoami.",
+          "level": "pro"
+        },
+        {
+          "id": "t-reload",
+          "title": "Reload Termux settings",
+          "code": "termux-reload-settings",
+          "platforms": {
+            "termux": "termux-reload-settings"
+          },
+          "description": "Applies changes you made to Termux's configuration files.",
+          "howToUse": "After editing ~/.termux/termux.properties, for example to change the extra keys row, run it. No restart is needed.",
+          "whenToUse": "After editing termux.properties.",
+          "tip": "💡 Config lives in ~/.termux/.",
+          "level": "intermediate"
+        },
+        {
+          "id": "t-shebang",
+          "title": "Fix a script shebang",
+          "code": "termux-fix-shebang script.sh",
+          "platforms": {
+            "termux": "termux-fix-shebang script.sh"
+          },
+          "description": "Rewrites a script's first line so it runs on Android.",
+          "howToUse": "Run it on scripts that start with #!/bin/bash or #!/usr/bin/env python. Then make it executable with chmod +x script.sh and run it with ./script.sh.",
+          "whenToUse": "Script fails with bad interpreter.",
+          "tip": "💡 Android has no /bin/bash.",
+          "level": "intermediate"
+        },
+        {
+          "id": "t-backup",
+          "title": "Back up your Termux environment",
+          "code": "tar -zcf /sdcard/termux-backup.tar.gz -C /data/data/com.termux/files ./home ./usr",
+          "platforms": {
+            "termux": "tar -zcf /sdcard/termux-backup.tar.gz -C /data/data/com.termux/files ./home ./usr"
+          },
+          "description": "Saves your Termux home folder and packages into one archive.",
+          "howToUse": "Run termux-setup-storage first so /sdcard is writable. The archive appears at /sdcard/termux-backup.tar.gz. Restore it with tar -zxf /sdcard/termux-backup.tar.gz -C /data/data/com.termux/files --recursive-unlink --preserve-permissions.",
+          "whenToUse": "Before reinstalling.",
+          "tip": "💡 Needs storage permission. Restore with tar -xzf.",
+          "level": "pro"
+        },
+        {
+          "id": "t-proot-list",
+          "title": "List proot Linux distros",
+          "code": "proot-distro list",
+          "platforms": {
+            "termux": "proot-distro list"
+          },
+          "description": "Shows the Linux distributions you can install with proot-distro.",
+          "howToUse": "Run it to see names such as ubuntu and debian. Install one with proot-distro install NAME and enter it with proot-distro login NAME.",
+          "whenToUse": "Pick a distro.",
+          "tip": "💡 Install one with proot-distro install NAME.",
+          "level": "intermediate"
+        },
+        {
+          "id": "t-nano-keys",
+          "title": "Use extra keys row shortcuts",
+          "code": "Volume Up + Q toggles the extra keys row",
+          "platforms": {
+            "termux": "Volume Up + Q toggles the extra keys row"
+          },
+          "description": "Shows or hides the extra keys row above the keyboard.",
+          "howToUse": "Hold Volume Up and press Q. Volume Up with W, A, S and D works as the arrow keys, which helps in nano and vim.",
+          "whenToUse": "Type Ctrl, Tab and arrows.",
+          "tip": "💡 Volume Up + W/A/S/D acts as arrows.",
+          "level": "intermediate"
+        },
+        {
+          "id": "t-pyenv",
+          "title": "Fix pip build errors",
+          "code": "pkg install python-numpy clang make libffi openssl -y",
+          "platforms": {
+            "termux": "pkg install python-numpy clang make libffi openssl -y"
+          },
+          "description": "Installs the compilers and libraries that Python packages need to build.",
+          "howToUse": "Run it when pip install fails with build errors, then try pip again. For numpy, pkg install python-numpy is easier than pip.",
+          "whenToUse": "Native packages fail to build.",
+          "tip": "💡 Prefer pkg python-* packages when available.",
+          "level": "intermediate"
+        }
+      ]
+    },
+    {
+      "id": "cat-api",
+      "title": "Termux:API & Device Tools",
+      "icon": "fa-solid fa-mobile-screen",
+      "description": "Use phone hardware from the shell (install the Termux:API app + pkg install termux-api).",
+      "commands": [
+        {
+          "id": "a-install",
+          "title": "Install Termux:API",
+          "code": "pkg install termux-api -y",
+          "platforms": {
+            "termux": "pkg install termux-api -y"
+          },
+          "description": "Installs the command-line half of Termux:API.",
+          "howToUse": "Run it, then also install the Termux:API app from the same source as Termux (for example F-Droid). Both are needed. Allow the permissions each command asks for.",
+          "whenToUse": "Enable device commands.",
+          "tip": "💡 Also install the Termux:API app from F-Droid.",
+          "level": "beginner"
+        },
+        {
+          "id": "a-notify",
+          "title": "Send a notification",
+          "code": "termux-notification --title \"Done\" --content \"Build finished\"",
+          "platforms": {
+            "termux": "termux-notification --title \"Done\" --content \"Build finished\""
+          },
+          "description": "Shows an Android notification from the terminal.",
+          "howToUse": "Change the title and the content text. Add it after a long job so you get pinged when it ends, for example npm run build; termux-notification --title Done.",
+          "whenToUse": "Alert when a job ends.",
+          "tip": "💡 Chain after a command with ;.",
+          "level": "beginner"
+        },
+        {
+          "id": "a-toast",
+          "title": "Show a toast message",
+          "code": "termux-toast \"Hello\"",
+          "platforms": {
+            "termux": "termux-toast \"Hello\""
+          },
+          "description": "Shows a short pop-up message on the screen.",
+          "howToUse": "Put your message in quotes. It is handy at the end of scripts. Needs the Termux:API app and package.",
+          "whenToUse": "Quick feedback.",
+          "tip": "💡 Works from scripts.",
+          "level": "beginner"
+        },
+        {
+          "id": "a-vibrate",
+          "title": "Vibrate the phone",
+          "code": "termux-vibrate -d 300",
+          "platforms": {
+            "termux": "termux-vibrate -d 300"
+          },
+          "description": "Makes the phone vibrate.",
+          "howToUse": "-d sets the length in milliseconds, so 300 is about a third of a second. Use it to signal that a job has finished.",
+          "whenToUse": "Signal completion.",
+          "tip": "💡 Duration is in milliseconds.",
+          "level": "beginner"
+        },
+        {
+          "id": "a-tts",
+          "title": "Speak text aloud",
+          "code": "termux-tts-speak \"Build finished\"",
+          "platforms": {
+            "termux": "termux-tts-speak \"Build finished\""
+          },
+          "description": "Reads text out loud with Android text-to-speech.",
+          "howToUse": "Put the sentence in quotes and make sure the phone volume is up.",
+          "whenToUse": "Hands-free alerts.",
+          "tip": "💡 Uses Android text-to-speech.",
+          "level": "intermediate"
+        },
+        {
+          "id": "a-location",
+          "title": "Get GPS location",
+          "code": "termux-location",
+          "platforms": {
+            "termux": "termux-location"
+          },
+          "description": "Prints your phone's GPS position as JSON.",
+          "howToUse": "Run it and allow the location permission for Termux:API. It can take a few seconds. Add -p network for a faster, rougher position.",
+          "whenToUse": "Location-aware scripts.",
+          "tip": "💡 Needs location permission.",
+          "level": "intermediate"
+        },
+        {
+          "id": "a-photo",
+          "title": "Take a photo",
+          "code": "termux-camera-photo -c 0 photo.jpg",
+          "platforms": {
+            "termux": "termux-camera-photo -c 0 photo.jpg"
+          },
+          "description": "Takes a photo with the phone camera and saves it.",
+          "howToUse": "-c 0 uses the back camera and -c 1 the front one. photo.jpg is the file to save to. Allow the camera permission first.",
+          "whenToUse": "Camera automation.",
+          "tip": "💡 Needs camera permission.",
+          "level": "intermediate"
+        },
+        {
+          "id": "a-wifi",
+          "title": "Show Wi-Fi info",
+          "code": "termux-wifi-connectioninfo",
+          "platforms": {
+            "termux": "termux-wifi-connectioninfo"
+          },
+          "description": "Shows details of the Wi-Fi network you are connected to.",
+          "howToUse": "Run it for JSON with the network name, signal strength and IP. Pick one field with jq, for example termux-wifi-connectioninfo | jq .ip.",
+          "whenToUse": "Check connection.",
+          "tip": "💡 Outputs JSON; pipe to jq.",
+          "level": "intermediate"
+        },
+        {
+          "id": "a-torch",
+          "title": "Toggle the flashlight",
+          "code": "termux-torch on",
+          "platforms": {
+            "termux": "termux-torch on"
+          },
+          "description": "Turns the phone flashlight on.",
+          "howToUse": "Use on to switch it on and off to switch it off.",
+          "whenToUse": "Quick utility.",
+          "tip": "💡 Use off to turn it off.",
+          "level": "beginner"
+        },
+        {
+          "id": "a-dialog",
+          "title": "Ask for input with a dialog",
+          "code": "termux-dialog text -t \"Your name\"",
+          "platforms": {
+            "termux": "termux-dialog text -t \"Your name\""
+          },
+          "description": "Pops up an Android input box and returns what you typed.",
+          "howToUse": "Run it, type in the box and tap OK. Your answer is printed as JSON, which scripts can read into a variable.",
+          "whenToUse": "Interactive scripts.",
+          "tip": "💡 Returns JSON.",
+          "level": "intermediate"
         }
       ]
     }

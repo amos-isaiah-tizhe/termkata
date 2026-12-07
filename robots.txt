@@ -1,5 +1,5 @@
-# robots.txt for OneXp Mobile Devs Command Toolkit
-# https://devtoolkit.onexportalhq.com/
+# robots.txt for TermKata
+# https://termkata.onexportalhq.com/
 
 # Default: allow all traditional search engine crawlers
 User-agent: *
@@ -7,6 +7,9 @@ Allow: /
 Disallow: /tools/
 Disallow: /assets/data/*.bak
 Disallow: /sw.js
+Allow: /commands/
+Allow: /llms.txt
+Allow: /llms-full.txt
 Disallow: /offline.html
 
 # ---- AI / GEO (Generative Engine Optimization) crawlers ----
@@ -73,5 +76,14 @@ Allow: /
 User-agent: Diffbot
 Allow: /
 
+# GEO: plain-text guides for language models
+# https://termkata.onexportalhq.com/llms.txt  and  /llms-full.txt
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Bytespider
+Allow: /
+
 # Sitemap
-Sitemap: https://devtoolkit.onexportalhq.com/sitemap.xml
+Sitemap: https://termkata.onexportalhq.com/sitemap.xml

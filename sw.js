@@ -1,13 +1,13 @@
-/* OneXp Mobile Devs Command Toolkit — Service Worker
+/* TermKata — Service Worker
  * Strategy:
  *  - Precache the app shell (HTML, CSS, JS, data, icons) on install
  *  - NetworkFirst for HTML navigations (fresh when online, cache when offline)
  *  - CacheFirst for same-origin static assets (css/js/json/img/fonts)
  *  - Falls back to /offline.html if a navigation fails and isn't cached
  */
-const VERSION = 'v1.0.0';
-const STATIC_CACHE = `onexp-static-${VERSION}`;
-const RUNTIME_CACHE = `onexp-runtime-${VERSION}`;
+const VERSION = 'v1.20.1';
+const STATIC_CACHE = `termkata-static-${VERSION}`;
+const RUNTIME_CACHE = `termkata-runtime-${VERSION}`;
 
 const PRECACHE_URLS = [
   '/',
@@ -16,11 +16,29 @@ const PRECACHE_URLS = [
   '/git-termux.html',
   '/offline.html',
   '/manifest.webmanifest',
-  '/assets/css/styles.css',
+  '/assets/css/git-styles.css',
+  '/assets/css/toolkit.css',
+  '/assets/js/tour.js',
+  '/assets/js/header.js',
+  '/assets/js/search.js',
+  '/assets/css/search.css',
+  '/img/install-qr.svg',
+  '/install.html',
+  '/about.html',
+  '/assets/js/install.js',
+  '/assets/js/static.js',
+  '/assets/css/pages.css',
+  '/assets/css/header.css',
+  '/assets/css/theme.css',
+  '/assets/js/theme.js',
+  '/dev-essentials.html',
+  '/assets/data/commands-desktop.json',
   '/assets/js/scripts.js',
   '/assets/data/commands-termux.json',
   '/assets/data/commands-git.json',
   '/img/favicon.png',
+  '/img/favicon.svg',
+  '/img/icon-maskable-512.png',
   '/img/logo.png',
   '/img/icon-192.png',
   '/img/icon-512.png',
@@ -29,7 +47,7 @@ const PRECACHE_URLS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(STATIC_CACHE).then((cache) => cache.addAll(PRECACHE_URLS))
+    caches.open(STATIC_CACHE).then((cache) => Promise.allSettled(PRECACHE_URLS.map((u) => cache.add(u))))
       .then(() => self.skipWaiting())
   );
 });

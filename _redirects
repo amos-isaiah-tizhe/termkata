@@ -1,0 +1,6 @@
+https://devtoolkit.onexportalhq.com/*  https://termkata.onexportalhq.com/:splat  301!
+http://devtoolkit.onexportalhq.com/*   https://termkata.onexportalhq.com/:splat  301!
+
+/install      /scripts/setup.sh   200
+/install.ps1  /scripts/setup.ps1  200
+/install.sh   /scripts/setup.sh   200

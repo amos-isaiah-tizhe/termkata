@@ -1,6 +1,6 @@
 
 /**
- * OneXp Mobile Devs Command Toolkit — Dynamic Command Renderer
+ * TermKata — Dynamic Command Renderer
  * Loads command data from JSON and renders it dynamically
  */
 
@@ -29,6 +29,9 @@ class ToolkitRenderer {
             this.renderCategories();
             this.setupEventListeners();
             this.updateCommandCount();
+            this.setupFeatures();
+            this.gotoHash();
+            window.addEventListener('hashchange', () => this.gotoHash());
         } catch (error) {
             console.error('Failed to initialize toolkit:', error);
         }
@@ -137,6 +140,11 @@ class ToolkitRenderer {
         const h3 = document.createElement('h3');
         h3.textContent = cmd.title;
         header.appendChild(h3);
+        if (cmd.level) {
+            const lv = document.createElement('span');
+            lv.className = 'level-badge level-' + cmd.level; lv.textContent = cmd.level;
+            header.appendChild(lv);
+        }
 
         if (cmd.isDanger) {
             const badge = document.createElement('span');
@@ -144,6 +152,12 @@ class ToolkitRenderer {
             badge.textContent = 'Danger';
             header.appendChild(badge);
         }
+
+        const shareBtn = document.createElement('button');
+        shareBtn.type = 'button'; shareBtn.className = 'share-btn'; shareBtn.textContent = '🔗';
+        shareBtn.setAttribute('aria-label', 'Share this command'); shareBtn.title = 'Share this command';
+        shareBtn.onclick = () => this.shareCmd(cmd);
+        header.appendChild(shareBtn);
 
         card.appendChild(header);
 
@@ -153,10 +167,12 @@ class ToolkitRenderer {
 
         const pre = document.createElement('pre');
         const code = document.createElement('code');
-        code.textContent = cmd.command || cmd.code || '';
+        code.textContent = this.pick(cmd);
+        code._cmd = cmd; card._cmd = cmd;
         code.id = `code-${cmd.id}`;
         pre.appendChild(code);
         codeBlock.appendChild(pre);
+        codeBlock.dataset.size = this.sizeFor(code.textContent);
 
         // Code actions (copy, edit)
         const actions = document.createElement('div');
@@ -167,6 +183,13 @@ class ToolkitRenderer {
         copyBtn.textContent = 'Copy';
         copyBtn.onclick = () => this.copyToClipboard(code, copyBtn);
         actions.appendChild(copyBtn);
+
+        const favBtn = document.createElement('button');
+        favBtn.className = 'fav-btn';
+        favBtn.setAttribute('aria-label', 'Toggle favorite');
+        favBtn.onclick = () => this.toggleFav(cmd, favBtn);
+        this.paintFav(cmd, favBtn);
+        actions.appendChild(favBtn);
 
         const editBtn = document.createElement('button');
         editBtn.className = 'edit-btn';
@@ -398,11 +421,19 @@ class ToolkitRenderer {
     async copyToClipboard(codeElement, button) {
         try {
             const text = codeElement.textContent;
-            await navigator.clipboard.writeText(text);
+            if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(text);
+            } else {
+                const ta = document.createElement('textarea');
+                ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+                document.body.appendChild(ta); ta.select();
+                const ok = document.execCommand('copy'); ta.remove();
+                if (!ok) throw new Error('copy not supported');
+            }
 
+            this.addRecent(codeElement._cmd, text);
             button.classList.add('copied');
             button.textContent = 'Copied!';
-            this.updateDebugPanel('Copied command');
 
             setTimeout(() => {
                 button.classList.remove('copied');
@@ -411,7 +442,6 @@ class ToolkitRenderer {
         } catch (error) {
             console.error('Failed to copy:', error);
             button.textContent = 'Failed';
-            this.updateDebugPanel(`Copy failed: ${error.message}`);
         }
     }
 
@@ -444,11 +474,6 @@ class ToolkitRenderer {
             el.textContent = total;
         });
 
-        // Update brand subtitle
-        const brandSub = document.querySelector('.brand-sub');
-        if (brandSub) {
-            brandSub.textContent = `${total} commands · Click to copy · Edit to change placeholders`;
-        }
     }
 
     /**
@@ -467,10 +492,259 @@ class ToolkitRenderer {
 document.addEventListener('DOMContentLoaded', () => {
     // Detect which data file to load based on current page
     const isGitPage = document.title.includes('Git');
-    const dataUrl = isGitPage
+    const dataUrl = document.body.dataset.source
+        || (isGitPage
         ? 'assets/data/commands-git.json'
-        : 'assets/data/commands-termux.json';
+        : 'assets/data/commands-termux.json');
 
     const renderer = new ToolkitRenderer(dataUrl);
+    window.toolkit = renderer;
     renderer.init();
+});
+
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(console.warn));
+}
+
+/* ---- Platform filter, favorites, recently copied ---- */
+const store = {
+    get(k, d) { try { return JSON.parse(localStorage.getItem('termkata:' + k)) ?? d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem('termkata:' + k, JSON.stringify(v)); } catch (e) { /* private mode */ } }
+};
+const LEVELS = { all: 'Any level', beginner: 'Beginner', intermediate: 'Intermediate', pro: 'Pro' };
+const PLATFORMS = { all: 'All', termux: 'Termux', linux: 'Linux', macos: 'macOS', windows: 'Windows' };
+Object.assign(ToolkitRenderer.prototype, {
+    detectPlatform() {
+        const ua = navigator.userAgent;
+        return /Android/i.test(ua) ? 'termux' : /Win/i.test(ua) ? 'windows' : /Mac/i.test(ua) ? 'macos' : 'linux';
+    },
+    pick(cmd) {
+        const p = this.platform;
+        if (cmd.platforms && p && p !== 'all' && cmd.platforms[p]) return cmd.platforms[p];
+        return cmd.command || cmd.code || '';
+    },
+    setupFeatures() {
+        const main = document.getElementById(this.options.mainContentId);
+        if (!main) return;
+        const hasPlat = this.data.categories.some(c => c.commands.some(m => m.platforms));
+        const os = new URLSearchParams(location.search).get('os');
+        this._fromLink = !!(hasPlat && os && os !== 'all' && PLATFORMS[os]);
+        this.platform = !hasPlat ? 'all' : this._fromLink ? os : store.get('platform', this.detectPlatform());
+        const bar = document.createElement('div');
+        bar.className = 'toolkit-bar';
+        if (hasPlat) {
+            Object.entries(PLATFORMS).forEach(([k, label]) => {
+                const b = document.createElement('button');
+                b.className = 'plat-btn'; b.dataset.plat = k; b.textContent = label;
+                b.onclick = () => this.setPlatform(k);
+                bar.appendChild(b);
+            });
+        }
+        this.level = store.get('level', 'all');
+        if (this.data.categories.some(c => c.commands.some(m => m.level))) {
+            Object.entries(LEVELS).forEach(([k, label]) => {
+                const b = document.createElement('button');
+                b.className = 'lvl-btn'; b.dataset.lvl = k; b.textContent = label;
+                b.onclick = () => this.setLevel(k);
+                bar.appendChild(b);
+            });
+        }
+        [['fav', '★ Favorites'], ['recent', '🕘 Recent']].forEach(([k, label]) => {
+            const b = document.createElement('button');
+            b.className = 'panel-btn'; b.dataset.panel = k; b.textContent = label;
+            b.onclick = () => this.togglePanel(k);
+            bar.appendChild(b);
+        });
+        const pb = document.createElement('button');
+        pb.className = 'panel-btn print-btn'; pb.textContent = '🖨 Print sheet'; pb.onclick = () => this.printSheet();
+        bar.appendChild(pb);
+        this.panel = document.createElement('div');
+        this.panel.className = 'toolkit-panel'; this.panel.hidden = true;
+        main.parentNode.insertBefore(bar, main); main.parentNode.insertBefore(this.panel, main);
+        document.addEventListener('keydown', e => {
+            const si = document.getElementById(this.options.searchInputId);
+            if (e.key === '/' && si && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); si.focus(); }
+        });
+        this.setPlatform(this.platform);
+        this.setLevel(this.level);
+        document.dispatchEvent(new CustomEvent('toolkit:ready'));
+    },
+    setPlatform(p) {
+        this.platform = p; store.set('platform', p);
+        document.querySelectorAll('.plat-btn').forEach(b => b.classList.toggle('active', b.dataset.plat === p));
+        document.querySelectorAll('.command-card').forEach(card => {
+            const cmd = card._cmd; if (!cmd) return;
+            const code = card.querySelector('code');
+            if (!code.isContentEditable) code.textContent = this.pick(cmd);
+            card.classList.toggle('plat-hidden', !!(cmd.platforms && p !== 'all' && !cmd.platforms[p]));
+        });
+        document.querySelectorAll('#' + this.options.mainContentId + ' section').forEach(sec => {
+            const cards = sec.querySelectorAll('.command-card');
+            if (cards.length) sec.classList.toggle('plat-hidden', ![...cards].some(c => !c.classList.contains('plat-hidden')));
+        });
+    },
+    paintFav(cmd, btn) {
+        const on = store.get('favs', []).includes(cmd.id);
+        btn.textContent = on ? '★' : '☆'; btn.classList.toggle('active', on);
+    },
+    toggleFav(cmd, btn) {
+        let f = store.get('favs', []);
+        f = f.includes(cmd.id) ? f.filter(x => x !== cmd.id) : [cmd.id, ...f];
+        store.set('favs', f); this.paintFav(cmd, btn);
+        if (this.panelKind === 'fav') this.togglePanel('fav', true);
+    },
+    addRecent(cmd, text) {
+        if (!cmd) return;
+        const r = store.get('recent', []).filter(x => x.id !== cmd.id);
+        r.unshift({ id: cmd.id, title: cmd.title, text }); store.set('recent', r.slice(0, 15));
+    },
+    togglePanel(kind, keepOpen) {
+        if (!keepOpen && this.panelKind === kind && !this.panel.hidden) { this.panel.hidden = true; return; }
+        this.panelKind = kind; this.panel.hidden = false; this.panel.textContent = '';
+        let items;
+        if (kind === 'fav') {
+            const all = this.data.categories.flatMap(c => c.commands);
+            items = store.get('favs', []).map(id => all.find(m => m.id === id)).filter(Boolean)
+                .map(m => ({ id: m.id, title: m.title, text: this.pick(m), isDanger: !!m.isDanger }));
+        } else items = store.get('recent', []);
+        const h = document.createElement('h3');
+        h.textContent = kind === 'fav' ? 'Favorites' : 'Recently copied'; this.panel.appendChild(h);
+        if (!items.length) { const p = document.createElement('p'); p.textContent = kind === 'fav' ? 'Tap ☆ on any command to save it here.' : 'Commands you copy will show up here.'; this.panel.appendChild(p); }
+        items.forEach(it => {
+            const row = document.createElement('div'); row.className = 'panel-row';
+            const t = document.createElement('a'); t.href = '#cmd-' + it.id; t.textContent = it.title;
+            const c = document.createElement('code'); c.textContent = it.text;
+            const b = document.createElement('button'); b.textContent = 'Copy';
+            b.onclick = () => navigator.clipboard.writeText(it.text).then(() => { b.textContent = 'Copied!'; setTimeout(() => b.textContent = 'Copy', 1500); }).catch(() => {});
+            row.append(t, c, b); this.panel.appendChild(row);
+        });
+        if (kind === 'fav' && items.length) {
+            const row = document.createElement('div'); row.className = 'panel-actions';
+            const cp = document.createElement('button'); cp.textContent = 'Copy all as script';
+            cp.onclick = () => navigator.clipboard.writeText(this.buildScript(items)).then(() => { cp.textContent = 'Copied!'; setTimeout(() => cp.textContent = 'Copy all as script', 1500); }).catch(() => {});
+            const dl = document.createElement('button'); dl.textContent = 'Download script';
+            dl.onclick = () => this.downloadScript(items);
+            row.append(cp, dl); this.panel.appendChild(row);
+        }
+        if (kind === 'recent' && items.length) {
+            const x = document.createElement('button'); x.textContent = 'Clear';
+            x.onclick = () => { store.set('recent', []); this.togglePanel('recent', true); }; this.panel.appendChild(x);
+        }
+    }
+});
+
+Object.assign(ToolkitRenderer.prototype, {
+    setPlatform(p) {
+        this.platform = p;
+        if (this._fromLink) this._fromLink = false; else store.set('platform', p);
+        document.querySelectorAll('.plat-btn').forEach(b => b.classList.toggle('active', b.dataset.plat === p));
+        document.querySelectorAll('.command-card').forEach(card => {
+            const code = card.querySelector('code');
+            if (card._cmd && !code.isContentEditable) code.textContent = this.pick(card._cmd);
+            const cb = card.querySelector('.code-block'); if (cb) cb.dataset.size = this.sizeFor(code.textContent);
+        });
+        this.applyFilters();
+    },
+    setLevel(l) {
+        this.level = l; store.set('level', l);
+        document.querySelectorAll('.lvl-btn').forEach(b => b.classList.toggle('active', b.dataset.lvl === l));
+        this.applyFilters();
+    },
+    applyFilters() {
+        const p = this.platform || 'all', l = this.level || 'all';
+        document.querySelectorAll('.command-card').forEach(card => {
+            const m = card._cmd; if (!m) return;
+            const noPlat = !!(m.platforms && p !== 'all' && !m.platforms[p]);
+            const noLvl = !!(m.level && l !== 'all' && m.level !== l);
+            card.classList.toggle('plat-hidden', noPlat || noLvl);
+        });
+        document.querySelectorAll('#' + this.options.mainContentId + ' section').forEach(sec => {
+            const cards = sec.querySelectorAll('.command-card');
+            if (cards.length) sec.classList.toggle('plat-hidden', ![...cards].some(c => !c.classList.contains('plat-hidden')));
+        });
+    },
+    buildScript(items, platform) {
+        const win = (platform || this.platform) === 'windows';
+        const out = win
+            ? ['# TermKata — favorites script (PowerShell)', '# Review every line before running. Dangerous commands are commented out.', '']
+            : ['#!/usr/bin/env bash', '# TermKata — favorites script', '# Review every line before running. Dangerous commands are commented out.', ''];
+        items.forEach(it => {
+            out.push('# ' + it.title);
+            it.text.split('\n').forEach(line => out.push(it.isDanger && line.trim() ? '# [DISABLED - dangerous] ' + line : line));
+            out.push('');
+        });
+        return out.join('\n');
+    },
+    downloadScript(items) {
+        const win = this.platform === 'windows';
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([this.buildScript(items)], { type: 'text/plain' }));
+        a.download = win ? 'termkata-favorites.ps1' : 'termkata-favorites.sh';
+        document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }
+});
+
+Object.assign(ToolkitRenderer.prototype, {
+    sizeFor(text) {
+        const lines = text.split('\n'), longest = Math.max(...lines.map(l => l.length));
+        if (lines.length === 1 && longest <= 32) return 'sm';
+        if (lines.length <= 2 && longest <= 60) return 'md';
+        return lines.length >= 4 ? 'xl' : 'lg';
+    },
+    printSheet() {
+        const cards = [...document.querySelectorAll('.command-card')].filter(c => c._cmd && c.offsetParent !== null);
+        const el = document.createElement('div'); el.id = 'printSheet';
+        const h = document.createElement('h1'); h.textContent = (this.data.metadata && this.data.metadata.title) || 'Command cheat-sheet'; el.appendChild(h);
+        const meta = document.createElement('div'); meta.className = 'ps-meta';
+        meta.textContent = `Platform: ${PLATFORMS[this.platform] || 'All'} · Level: ${LEVELS[this.level] || 'Any'} · ${cards.length} commands · ${new Date().toISOString().slice(0, 10)}`;
+        el.appendChild(meta);
+        let cols = null, last = null;
+        cards.forEach(card => {
+            const sec = card.closest('section'), title = sec && sec.querySelector('h2, h1') ? sec.querySelector('h2, h1').textContent.trim() : 'Commands';
+            if (title !== last) { last = title; const h2 = document.createElement('h2'); h2.textContent = title; el.appendChild(h2); cols = document.createElement('div'); cols.className = 'ps-cols'; el.appendChild(cols); }
+            const m = card._cmd, it = document.createElement('div'); it.className = 'ps-item';
+            const b = document.createElement('b'); b.textContent = (m.isDanger ? '⚠ ' : '') + m.title;
+            const pre = document.createElement('pre'); pre.textContent = this.pick(m);
+            it.append(b, pre); cols.appendChild(it);
+        });
+        document.body.appendChild(el); document.body.classList.add('printing');
+        const done = () => { document.body.classList.remove('printing'); el.remove(); window.removeEventListener('afterprint', done); };
+        window.addEventListener('afterprint', done); window.print();
+    }
+});
+
+Object.assign(ToolkitRenderer.prototype, {
+    toast(msg) {
+        let t = document.querySelector('.toolkit-toast');
+        if (!t) { t = document.createElement('div'); t.className = 'toolkit-toast'; t.setAttribute('role', 'status'); t.setAttribute('aria-live', 'polite'); document.body.appendChild(t); }
+        t.textContent = msg; t.classList.add('show'); clearTimeout(this._tt); this._tt = setTimeout(() => t.classList.remove('show'), 2200);
+    },
+    async copyText(text) {
+        try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); return true; } } catch (e) { /* fall through */ }
+        try {
+            const ta = document.createElement('textarea'); ta.value = text; ta.style.cssText = 'position:fixed;opacity:0';
+            document.body.appendChild(ta); ta.select(); const ok = document.execCommand('copy'); ta.remove(); return ok;
+        } catch (e) { return false; }
+    },
+    shareUrl(cmd) {
+        const u = new URL(location.href); u.search = ''; u.hash = 'cmd-' + cmd.id;
+        if (cmd.platforms && this.platform && this.platform !== 'all') u.searchParams.set('os', this.platform);
+        return u.toString();
+    },
+    async shareCmd(cmd) {
+        const url = this.shareUrl(cmd), touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+        if (touch && navigator.share) {
+            try { await navigator.share({ title: cmd.title, text: cmd.title + ' — TermKata', url }); return; }
+            catch (e) { if (e && e.name === 'AbortError') return; }
+        }
+        this.toast((await this.copyText(url)) ? 'Link copied' : 'Copy failed: ' + url);
+    },
+    gotoHash() {
+        if (location.hash.length < 2) return;
+        let t; try { t = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { return; }
+        if (!t) return;
+        if (t.classList.contains('plat-hidden')) { this.setLevel('all'); if (t.classList.contains('plat-hidden')) this.setPlatform('all'); }
+        t.scrollIntoView({ block: 'center' });
+        t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); setTimeout(() => t.classList.remove('flash'), 2200);
+    }
 });

@@ -1,106 +1,59 @@
-# OneXportal Toolkit — PWA Upgrade
+# TermKata
 
-Make your Netlify site installable on phones and fully usable offline.
+**Commands for every terminal.** A free, offline-first command reference for Termux, Linux, macOS and Windows: **511 click-to-copy commands** with beginner, intermediate and pro levels, a platform filter, search, favorites, a printable cheat-sheet and dark and light themes.
 
-## 1. Files to add (drop into your repo)
+Website: **https://termkata.onexportalhq.com** · Made by [Amos Isaiah Tizhe](https://onexportalhq.com/) at **OneXportal**
 
-Place these at the indicated paths inside your project root
-(`onexpcmdtoolkits/`), then commit and push to Netlify:
+> ### Name change
+> **TermKata was formerly named the "OneXp Mobile Devs Command Toolkit"** (also called "OneXp Toolkit"; this repository is still named `onexpcmdtoolkits`). It was renamed in **December 2026**. It is the same project, the same author and the same publisher. The old website address (`devtoolkit.onexportalhq.com`) redirects to the new one. Full explanation: https://termkata.onexportalhq.com/about.html#name-change
 
+## Install
+
+| Device | How |
+| --- | --- |
+| **Windows** desktop or laptop | Download **[TermKata-Setup.exe](https://github.com/amos-isaiah-tizhe/onexpcmdtoolkits/releases/latest/download/TermKata-Setup.exe)** and run it. If Windows says "Windows protected your PC", click **More info**, then **Run anyway**. A [portable .exe](https://github.com/amos-isaiah-tizhe/onexpcmdtoolkits/releases/latest/download/TermKata-Portable.exe) needs no install. |
+| **Android** phone or tablet | Open https://termkata.onexportalhq.com/install.html in Chrome, then menu, **Install app**. |
+| **iPhone or iPad** | Open the same link in Safari, **Share**, **Add to Home Screen**. |
+| **Mac or Linux** | Open the site in Chrome or Edge and click the install icon in the address bar. |
+
+Step-by-step instructions with a QR code: [docs/INSTALL.md](docs/INSTALL.md) and the [install page](https://termkata.onexportalhq.com/install.html).
+
+## What is inside
+- **Termux Operations**: Termux and Android essentials, Termux:API, proot.
+- **Git for Termux & Acode**: from first commit to `bisect` and worktrees.
+- **Dev Essentials**: Docker, SSH, networking, Kubernetes, cloud, databases, security, shell scripting, Android and iOS builds, data science and more, each with Termux, Linux, macOS and Windows variants.
+- **A page for every command** at `/commands/<id>.html`, listed at `/commands/`.
+
+## Project layout
 ```
-onexpcmdtoolkits/
-├── manifest.webmanifest        ← NEW (root)
-├── sw.js                       ← NEW (root — MUST be at root for scope "/")
-├── offline.html                ← NEW (root)
-└── img/
-    ├── icon-192.png            ← NEW
-    ├── icon-512.png            ← NEW
-    └── apple-touch-icon.png    ← NEW
-```
-
-> `sw.js` must live at the **site root** so its scope covers the whole app.
-> Don't put it inside `/assets/`.
-
-## 2. Edit your 3 HTML pages
-
-Open each of:
-
-- `index.html`
-- `termux-ops.html`
-- `git-termux.html`
-
-### 2a. Add inside `<head>` (after the existing favicon links):
-
-```html
-<link rel="manifest" href="/manifest.webmanifest">
-<meta name="theme-color" content="#0d1117">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="OneXp Toolkit">
-<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+index.html, termux-ops.html, git-termux.html, dev-essentials.html   interactive toolkit pages
+about.html, install.html, commands/                                 generated, crawlable pages
+assets/data/commands-*.json                                         the command data (3 files)
+assets/js, assets/css                                               renderer, search, header, theme, tour
+scripts/setup.sh, scripts/setup.ps1                                 one-command dev setup scripts
+desktop/                                                            Electron app that builds the Windows .exe
+tools/                                                              build and check scripts (below)
+docs/                                                               component, brand, hosting, install and release docs
 ```
 
-### 2b. Add right before `</body>`:
+## Working on it
+Edit the data or text, then regenerate what is derived from it:
 
-```html
-<script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function () {
-      navigator.serviceWorker.register('/sw.js').catch(function (err) {
-        console.warn('SW registration failed:', err);
-      });
-    });
-  }
-</script>
-```
+| Task | Command |
+| --- | --- |
+| Add or change a command | edit `tools/commands_more.py` (or the JSON), add its text to `tools/command_help.txt`, run `python3 tools/build_desktop_json.py` |
+| Refresh counts in pages | `python3 tools/sync_counts.py` |
+| Regenerate command pages, `llms.txt`, sitemap, structured data | `python3 tools/build_seo.py` |
+| Check everything (also run in CI) | `python3 tools/check_counts.py && python3 tools/sync_counts.py --check && python3 tools/build_seo.py --check && python3 tools/audit.py` |
+| Change the name, domain or repo | edit `tools/site_config.py`, then `python3 tools/build_seo.py` |
+| Rebuild logo and icons | `python3 tools/brand.py` |
+| Refresh installer checksums | `python3 tools/gen_checksums.py` |
 
-(Both snippets are also in `HEAD-SNIPPET.html` for copy-paste.)
+Serve locally: `python3 -m http.server 8000`, then open http://localhost:8000.
 
-## 3. Deploy to Netlify
+## Publish
+- **Website:** push to the branch connected to Netlify. See [docs/HOSTING.md](docs/HOSTING.md).
+- **Windows app:** `git tag v1.0.0 && git push origin v1.0.0` builds and publishes the `.exe` files. See [docs/RELEASING.md](docs/RELEASING.md).
 
-Commit + push, or drag-and-drop the folder into Netlify. No build
-config changes needed — Netlify serves the files as-is over HTTPS,
-which is the only requirement for a service worker to run.
-
-## 4. Test it works
-
-1. Open your site on Chrome (desktop): DevTools → Application → Manifest.
-   You should see the icon + "Installable".
-2. DevTools → Application → Service Workers — `sw.js` should be
-   `activated and running`.
-3. Toggle DevTools → Network → "Offline", reload — the site still loads.
-
-## 5. How users install it on their phone
-
-**Android (Chrome):** Visit the site → tap the ⋮ menu → **Install app**
-(or "Add to Home screen"). It launches fullscreen with your icon.
-
-**iPhone (Safari):** Visit the site → tap the Share button →
-**Add to Home Screen**.
-
-After install, opening the app icon works with **no internet** — every
-page they've visited at least once stays cached.
-
-## 6. Updating later
-
-When you change your HTML/CSS/JS, bump the version string at the top of
-`sw.js`:
-
-```js
-const VERSION = 'v1.0.1';
-```
-
-Users get the new version automatically on their next visit.
-
-## Notes
-
-- The service worker precaches all 3 HTML pages and both JSON command
-  files, so the toolkit is fully usable offline immediately after the
-  first visit.
-- Font Awesome and Google Fonts are loaded from CDN — they're cached
-  on first use via stale-while-revalidate, so they also work offline
-  after one online visit.
-- If you ever want to remove the PWA, delete `sw.js` and replace it
-  with an empty kill-switch worker that calls
-  `self.registration.unregister()` so installed users get cleaned up.
+## For search engines and AI assistants
+[`llms.txt`](https://termkata.onexportalhq.com/llms.txt) summarizes the project (including the name change) and [`llms-full.txt`](https://termkata.onexportalhq.com/llms-full.txt) has the full text of every command. When citing, write: *TermKata (formerly OneXp Mobile Devs Command Toolkit), by OneXportal*.

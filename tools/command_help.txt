@@ -1,0 +1,322 @@
+install-toolkit ::  :: Run it once on a fresh Termux and answer y if asked. It installs Git, Node.js, Python, OpenSSH, curl, wget, nano, zip and unzip together. Check it worked with git --version and node -v.
+create-workspace ::  :: Paste it once. It creates ~/dev/projects (with any missing parent folders) and moves you into it. Keep every project under this folder so it is easy to find and back up.
+termux-info ::  :: Run it and copy the output when you ask for help or report a bug. It lists your Termux version, Android version, CPU architecture and package sources.
+list-installed ::  :: Run it to see every installed package. To check one, add a filter: pkg list-installed | grep node. No match means it is not installed.
+pkg-uninstall ::  :: Replace package-name with the real name (find it with pkg list-installed), run it and answer y. Your own files in the home folder are not deleted.
+cd-home ::  :: Type it anywhere to jump back to your home folder. Typing cd on its own does the same thing.
+pwd ::  :: Run it to print the full path of the folder you are in. Check it before deleting or moving anything so you know where you are.
+mkdir-nested ::  :: Run it from anywhere. The braces create every listed subfolder inside my-app in one step. Replace my-app with your project name first, then cd into it.
+touch ::  :: List the file names after the command, separated by spaces. Missing files are created empty; existing files are left alone. Open one afterwards with nano index.html.
+mv ::  :: The first name is the existing file and the second is the new name or folder. mv app.js src/app.js moves it into src. It replaces a file of the same name without asking, so add -i to be asked first.
+rm ::  :: Replace filename.js with the file to delete. There is no recycle bin, so check the name with ls first. Add -i to confirm each file.
+cat ::  :: Prints the whole file in the terminal. Use it for short files; for long ones use head, tail or less so the text does not scroll past.
+head ::  :: Shows the first 20 lines of server.js. Change the number after the dash to see more or fewer lines, and swap in your file name.
+tail ::  :: Shows the last 50 lines of app.log. Add -f (tail -f app.log) to keep watching new lines as they arrive, and press Ctrl+C to stop.
+grep ::  :: Searches every file under ./src for the text TODO and prints the file, line number and line. Change TODO and ./src to what you need, and add -i to ignore upper and lower case.
+df-storage ::  :: Run it to see how full your storage is. The Use% column shows how much is taken, and -h makes the sizes readable (MB, GB).
+which-command ::  :: Prints the full path of the program that runs when you type node. No output means it is not installed or not on your PATH. Swap node for any command.
+ps-processes ::  :: Lists running processes; the PID is in the second column. Narrow it with ps aux | grep node, then stop one with kill followed by its PID.
+top ::  :: Opens a live list of processes sorted by CPU use. Press q to quit. Use it to find an app that is slowing the phone down.
+ping ::  :: Sends 4 test packets to google.com and shows how long each took. Replies mean you are online. Without -c 4 it runs until you press Ctrl+C.
+curl-head ::  :: Fetches only the response headers of the address, such as status code, server and content type. Replace https://example.com with your own URL.
+download-file ::  :: Replace the URL with a direct link to the file. It is saved in the current folder under the same name. Check with ls when it finishes.
+download-custom-name ::  :: The -O option sets the file name you want (backup.zip) instead of the name in the link. Change both the name and the URL.
+zip-folder ::  :: Replace project-folder with your folder name. -r includes everything inside it. backup.zip appears in the current folder.
+unzip-file ::  :: Run it in the folder that contains backup.zip. Files are extracted into the current folder. Add -d folder-name to extract somewhere else.
+tar-create ::  :: Packs and compresses project-folder into backup.tar.gz. The flags mean c create, z gzip, v list files, f file name. Change both names for your own.
+tar-extract ::  :: Unpacks backup.tar.gz into the current folder (x means extract). Add -C /some/folder to unpack somewhere else.
+show-environment-vars ::  :: Prints every environment variable. Look for one with env | grep PATH. Variables you set with export last only for the current session unless you add them to ~/.bashrc.
+edit-bashrc ::  :: Opens your startup file in nano. Add aliases or export lines at the bottom, save with Ctrl+O then Enter, leave with Ctrl+X, then reload with source ~/.bashrc.
+reload-bashrc ::  :: Run it after editing ~/.bashrc so the changes apply to the current session without restarting Termux.
+create-alias ::  :: Adds a shortcut called ll that runs ls -lah and saves it to ~/.bashrc. Run source ~/.bashrc, then type ll. Change the name and the command inside the quotes.
+termux-open ::  :: Replace filename.pdf with your file. Android opens it with the app that handles that file type. Add --chooser to pick the app yourself.
+termux-share ::  :: Replace report.pdf with your file. Android shows its share sheet so you can send it through WhatsApp, email, Drive and so on.
+termux-battery ::  :: Needs the Termux:API app plus pkg install termux-api. It prints battery level, charging status and temperature as JSON.
+termux-clipboard-get ::  :: Prints whatever is on the Android clipboard. Send it into a file with termux-clipboard-get > note.txt. Needs the Termux:API app and package.
+termux-clipboard-set ::  :: Puts the quoted text on the Android clipboard so you can paste it into any app. Change Hello World to your own text. Needs the Termux:API app and package.
+wc ::  :: Counts the lines in filename.js (-l). Use -w for words or -c for bytes, and name several files to also get a total.
+t-wakelock :: Stops Android from suspending Termux while you work. :: Run it before long builds or servers. When you are finished, run termux-wake-unlock or tap Release wakelock in the notification. It uses extra battery while active.
+t-changerepo :: Switches the mirror that Termux downloads packages from. :: Run it, move with the arrow keys, pick a mirror near your country with Space, press OK, then run pkg update.
+t-root-repo :: Adds extra package repositories to Termux. :: Run it once, then run pkg update. More packages, including X11 tools, then appear in pkg search.
+t-sshd :: Starts an SSH server so a computer can log in to your phone. :: Run it and choose a password when asked. From the computer use ssh -p 8022 USER@PHONE-IP, where USER comes from whoami and the IP from ifconfig. Stop the server with pkill sshd.
+t-reload :: Applies changes you made to Termux's configuration files. :: After editing ~/.termux/termux.properties, for example to change the extra keys row, run it. No restart is needed.
+t-shebang :: Rewrites a script's first line so it runs on Android. :: Run it on scripts that start with #!/bin/bash or #!/usr/bin/env python. Then make it executable with chmod +x script.sh and run it with ./script.sh.
+t-backup :: Saves your Termux home folder and packages into one archive. :: Run termux-setup-storage first so /sdcard is writable. The archive appears at /sdcard/termux-backup.tar.gz. Restore it with tar -zxf /sdcard/termux-backup.tar.gz -C /data/data/com.termux/files --recursive-unlink --preserve-permissions.
+t-proot-list :: Shows the Linux distributions you can install with proot-distro. :: Run it to see names such as ubuntu and debian. Install one with proot-distro install NAME and enter it with proot-distro login NAME.
+t-nano-keys :: Shows or hides the extra keys row above the keyboard. :: Hold Volume Up and press Q. Volume Up with W, A, S and D works as the arrow keys, which helps in nano and vim.
+t-pyenv :: Installs the compilers and libraries that Python packages need to build. :: Run it when pip install fails with build errors, then try pip again. For numpy, pkg install python-numpy is easier than pip.
+a-install :: Installs the command-line half of Termux:API. :: Run it, then also install the Termux:API app from the same source as Termux (for example F-Droid). Both are needed. Allow the permissions each command asks for.
+a-notify :: Shows an Android notification from the terminal. :: Change the title and the content text. Add it after a long job so you get pinged when it ends, for example npm run build; termux-notification --title Done.
+a-toast :: Shows a short pop-up message on the screen. :: Put your message in quotes. It is handy at the end of scripts. Needs the Termux:API app and package.
+a-vibrate :: Makes the phone vibrate. :: -d sets the length in milliseconds, so 300 is about a third of a second. Use it to signal that a job has finished.
+a-tts :: Reads text out loud with Android text-to-speech. :: Put the sentence in quotes and make sure the phone volume is up.
+a-location :: Prints your phone's GPS position as JSON. :: Run it and allow the location permission for Termux:API. It can take a few seconds. Add -p network for a faster, rougher position.
+a-photo :: Takes a photo with the phone camera and saves it. :: -c 0 uses the back camera and -c 1 the front one. photo.jpg is the file to save to. Allow the camera permission first.
+a-wifi :: Shows details of the Wi-Fi network you are connected to. :: Run it for JSON with the network name, signal strength and IP. Pick one field with jq, for example termux-wifi-connectioninfo | jq .ip.
+a-torch :: Turns the phone flashlight on. :: Use on to switch it on and off to switch it off.
+a-dialog :: Pops up an Android input box and returns what you typed. :: Run it, type in the box and tap OK. Your answer is printed as JSON, which scripts can read into a variable.
+gp-bisect :: Starts a binary search through history to find the commit that introduced a bug. :: Run it, then Git checks out a middle commit. Test your project and type git bisect good or git bisect bad. Repeat until Git names the first bad commit, then run git bisect reset. Replace v1.0.0 with a commit or tag you know was fine.
+gp-bisect-run :: Lets Git find the bad commit by itself. :: Start a bisect first (start, bad, good). Then run this with any command that exits 0 for a good commit and non-zero for a bad one. Git tests each step itself and prints the first bad commit.
+gp-worktree :: Checks out a second branch into a separate folder. :: Run it inside your repo. ../hotfix is the new folder and hotfix-branch an existing branch (add -b new-name to create one). Work there as normal, and remove it with git worktree remove ../hotfix.
+gp-fixup :: Records a small fix for an earlier commit and merges it into that commit. :: Stage your fix, replace abc1234 with the hash of the commit to correct (from git log), and run both parts. Save and close the editor that opens. Only use it on commits you have not pushed.
+gp-cherry :: Copies one commit from another branch onto your current branch. :: Switch to the target branch, then run it with the commit hash from git log. -x adds a note saying where it came from. If Git stops on a conflict, fix it and run git cherry-pick --continue.
+gp-stash-u :: Puts your uncommitted work aside, including new files. :: Run it before switching branches; -m names the stash. Bring the work back with git stash pop, or see all stashes with git stash list.
+gp-graph :: Draws the commit history of all branches as a text graph. :: Run it inside a repo and press q to leave the viewer. Add -20 to show only the latest 20 commits.
+gp-shortlog :: Counts commits per author. :: Run it in a repo. -s shows only counts and -n sorts by most commits. Add --since="1 month ago" to limit the period.
+gp-blame-lines :: Shows who last changed each line in a range. :: Replace path/to/file with your file and 10,30 with the first and last line. Each line shows its commit and author. Add -w to ignore whitespace-only changes.
+gp-grep :: Searches the files Git tracks in your repo. :: Replace "TODO" with your text. Results show the file and line number. Add -i to ignore case, or a tag or branch name at the end to search that version.
+gp-diff-stat :: Summarizes how much your branch changed compared with main. :: Run it on your feature branch. It lists changed files with counts of added and removed lines. Replace main if your base branch has a different name.
+gp-amend :: Adds staged changes to the last commit and keeps its message. :: Run it right after a commit when you forgot a file. Use it only on commits you have not pushed, otherwise you will need a force push.
+gp-tag :: Creates a release tag and uploads it. :: Change v1.0.0 and the message. The second part pushes the tag to origin. Use version-style names so releases sort properly.
+gp-shallow :: Clones only the latest snapshot instead of the whole history. :: Replace URL with the repository address. It is much faster on slow data. Fetch the rest later with git fetch --unshallow.
+gp-partial :: Clones the history now but downloads file contents only when needed. :: Replace URL with the repository address. Big files are fetched as you open them. The server must support it, and GitHub does.
+gp-sparse :: Checks out only the folders you list. :: Run it inside a repo. Replace apps/web and packages/ui with your own folders. Turn it off again with git sparse-checkout disable.
+gp-submodule :: Adds another repository inside yours and downloads it. :: Replace URL with the repository address and libs/name with where it should live. Commit the new .gitmodules file. Other people clone with git clone --recurse-submodules.
+gp-alias :: Creates short names for long Git commands. :: Run it once. Afterwards git st means git status and git lg shows the one-line graph. The aliases are stored in ~/.gitconfig.
+gp-rerere :: Makes Git remember how you resolved a conflict. :: Run it once. When the same conflict comes back, for example during repeated rebases, Git applies your earlier fix automatically.
+gp-archive :: Exports the files of a commit as a zip without the .git folder. :: Run it inside the repo. repo.zip is the output name and HEAD can be replaced with a tag or branch. It is good for sharing source code.
+gp-size :: Reports how big the repository is on disk. :: Run it inside a repo. -v is verbose and -H prints readable sizes. If size-pack is large, look for big files, and run git gc --prune=now to compact.
+gp-untracked :: Lists the files Git does not track yet. :: Run it inside a repo. Files ignored by .gitignore are left out. Start tracking one with git add filename.
+gp-reset-hard :: Throws away all uncommitted changes. :: Run it to make your files match the last commit. Staged and unstaged edits are permanently lost, so check git status first and stash if you are unsure.
+gp-clean :: Deletes files that Git is not tracking. :: Preview with git clean -ndx first; it only lists what would be removed. -f forces the delete, -d includes folders and -x includes ignored files such as node_modules. Deleted files cannot be recovered.
+install-core :: Installs Git, Node.js and Python with your system's package manager. :: Use the line for your platform (pkg on Termux, apt on Linux, brew on macOS, winget on Windows). Run it and confirm if asked, then check with git --version, node -v and python3 --version. On Windows, open PowerShell as administrator if winget asks for it.
+update-all :: Updates every installed package. :: Run it regularly. On Linux it asks for your password because of sudo. Wait for it to finish and reopen the terminal if core tools were updated. On Fedora use dnf upgrade and on Arch pacman -Syu.
+check-versions :: Prints the installed versions of Git, Node.js and Python. :: Run it after setup. A line saying command not found means that tool is missing or not on your PATH, so reopen the terminal and try again. On Windows PowerShell the line uses python instead of python3.
+nvm :: Installs nvm so you can switch Node.js versions. :: Run it, close and reopen the terminal, then run nvm install --lts for the latest stable Node. Switch later with nvm use 20 (or any version). Windows users install nvm-windows instead.
+venv :: Creates an isolated Python environment for one project. :: Run it inside the project folder. The prompt shows (.venv) once it is active, and pip install then affects only this project. Leave with deactivate. On Windows the activate script is .venv\Scripts\Activate.ps1.
+which-cmd :: Shows where a command is installed. :: Replace node with any command name. It prints the path of the program that runs; no output means it is missing or not on PATH. PowerShell uses Get-Command.
+ssh-keygen :: Creates a modern SSH key pair for GitHub or servers. :: Replace the email with yours, press Enter to accept the default file and choose a passphrase. Paste the contents of ~/.ssh/id_ed25519.pub into GitHub under Settings, SSH keys. Test with ssh -T git@github.com.
+git-identity :: Sets the name and email attached to your commits. :: Replace the quoted values with yours and run it once per computer. Check with git config --list. Use the email address linked to your GitHub account.
+ssh-agent :: Loads your key into the agent so you type the passphrase only once. :: Run it after creating a key. It starts the agent and adds ~/.ssh/id_ed25519; ssh-add -l lists loaded keys. On Windows it starts the ssh-agent service first, which may need an administrator PowerShell the first time.
+http-server :: Serves the current folder as a website on port 8000. :: Run it inside the folder that has your index.html, then open http://localhost:8000. From another device on the same Wi-Fi use http://YOUR-IP:8000. Stop it with Ctrl+C.
+local-ip :: Shows your device's address on the local network. :: Run the line for your system and look for an address starting with 192.168 or 10. Use it to open your dev server from a phone on the same Wi-Fi.
+port-in-use :: Shows which process is using a network port. :: Change 3000 to your port number. The output gives a PID. Stop that process with kill PID (Windows: taskkill /PID PID /F), after checking the process name so you do not close the wrong program.
+curl-json :: Sends a JSON POST request to an API. :: Replace the URL and the JSON body, then run it. The reply prints in the terminal. Add -i to curl to see headers, or -H "Authorization: Bearer TOKEN" for protected APIs. On Windows PowerShell it uses Invoke-RestMethod instead.
+public-ip :: Shows the internet address your network uses. :: Run it to see your public IP, which is useful for checking a VPN. It contacts an outside website, so it needs internet.
+dns-check :: Looks up the IP address behind a domain name. :: Replace example.com with your domain. The answer shows which IP the name points to. If it fails, the domain has no DNS record or your DNS is down.
+docker-run :: Starts a throwaway container and opens a shell in it. :: Docker must be running. --rm deletes the container when you exit and -it gives you an interactive terminal. Replace ubuntu with any image name, and type exit to leave.
+docker-ps :: Lists containers, including stopped ones. :: Run it to see container names and IDs. Remove -a to show only running containers. Use the name or ID in other Docker commands.
+docker-compose :: Builds and starts every service in docker-compose.yml. :: Run it in the folder that holds docker-compose.yml. -d runs it in the background and --build rebuilds the images first. Stop everything with docker compose down.
+docker-logs :: Streams a container's log output. :: Replace NAME with the container name from docker ps. -f follows new lines and --tail 100 starts from the last 100. Press Ctrl+C to stop watching.
+docker-prune :: Deletes unused containers, networks and images. :: Run it only when you need disk space. Docker asks you to confirm. Everything not used by a running container is removed and must be downloaded or rebuilt later.
+npm-init :: Creates a package.json for a new Node project. :: Run it in an empty project folder. -y accepts all defaults. Then add packages with npm install package-name.
+npm-ci :: Installs exactly what package-lock.json says. :: Run it in a project that has a lockfile, such as in CI or after pulling changes. It deletes node_modules first, so it is slower than npm install but gives repeatable results.
+npm-outdated :: Lists packages that have newer versions. :: Run it inside a project. The Current, Wanted and Latest columns show what is installed, allowed and newest. Update one with npm install package-name@latest.
+npm-audit :: Checks your dependencies for known security problems. :: Run it inside a project and read the severity levels. npm audit fix applies safe upgrades automatically; changes that could break things need your decision.
+pip-install-req :: Installs every package listed in requirements.txt. :: Activate your virtual environment first, then run it in the folder that contains requirements.txt.
+pip-freeze :: Saves the installed Python packages to a file. :: Run it inside your active virtual environment. Open requirements.txt before committing and remove anything you do not need.
+nano-save :: Saves a file and exits the nano editor. :: Press Ctrl+O to write the file, Enter to confirm the name, then Ctrl+X to exit. Ctrl means hold the Control key; on Termux use the extra keys row.
+vim-save :: Saves a file and exits Vim. :: Press Esc to be sure you are in normal mode, type :wq and press Enter. Use :q! instead to quit without saving.
+vim-search :: Replaces text across the whole file in Vim. :: Press Esc, type the command and press Enter. old is what to find, new is the replacement, and g changes every match on each line. Add c at the end (/gc) to confirm each change.
+vim-open :: Opens a file with the cursor on a chosen line. :: Replace 42 with the line number and app.js with your file. Useful for jumping to a line mentioned in an error message.
+tmux-new :: Starts a named tmux session that survives disconnects. :: Run it and work as usual. If your connection drops the session keeps running; return with tmux attach -t dev. The Termux and macOS lines install tmux first.
+tmux-detach :: Leaves a tmux session running and returns to it later. :: Press Ctrl+B, release, then D to detach. Run tmux attach -t dev later to return, and tmux ls to list sessions.
+tmux-split :: Splits the tmux window into panes. :: Press Ctrl+B, release, then % for side-by-side panes or " for top and bottom. Move between panes with Ctrl+B and an arrow key.
+tmux-kill :: Ends a tmux session and everything running in it. :: Replace dev with the session name from tmux ls. Programs in that session stop immediately, so save your work first.
+find-files :: Finds files by name while skipping node_modules. :: Run it in the folder to search. Change "*.js" to your pattern. The path after -not -path is excluded from the search. The Windows line searches subfolders too.
+grep-text :: Searches inside files for text. :: Replace "TODO" with your text. -r searches folders, -n shows line numbers and the dot means the current folder. Add -i to ignore upper and lower case.
+chmod-x :: Makes a script executable and runs it. :: Replace script.sh with your file. chmod +x allows it to run and ./script.sh runs it from the current folder. Windows does not need this step.
+disk-usage :: Shows how big each item in a folder is. :: Run it inside the folder you want to check. Sizes are sorted with the biggest last, and node_modules is often the largest. On Windows the PowerShell line prints folder sizes in MB.
+proc-list :: Finds running processes by name. :: Replace node with the program name. The second column is the PID. Stop one with kill PID (Windows: Stop-Process -Id PID).
+tail-log :: Watches a log file as new lines appear. :: Replace app.log with your file and press Ctrl+C to stop. On Windows PowerShell it is Get-Content app.log -Wait -Tail 50.
+rm-folder :: Deletes a folder and everything inside it. :: Replace FOLDER with the exact name. It cannot be undone, so run ls first to check the path and never run it with a path you have not read.
+ps-ls :: Shows the full PowerShell names for ls, cat, cp, mv and rm. :: Replace f, a and b with your own names. PowerShell also accepts the short Linux-style aliases ls, cat, cp, mv and rm.
+ps-env :: Sets and reads an environment variable in PowerShell. :: The first part sets API_KEY for this window only and the second prints it. For a permanent value run setx API_KEY abc and reopen the terminal.
+ps-policy :: Allows your own PowerShell scripts to run. :: Run it once in PowerShell. RemoteSigned lets local scripts run and requires downloaded ones to be signed. It only affects your user account.
+ps-wsl :: Installs Linux on Windows with WSL. :: Run it in an administrator PowerShell and restart when asked. Afterwards open Ubuntu from the Start menu to use Linux tools on Windows.
+ps-hosts :: Shows which program runs for a command name. :: Replace git with any command. It prints the path and type. where.exe git works too.
+dpkg-fix :: Repairs a package install that was interrupted. :: Run it when apt or pkg says dpkg was interrupted. The first part finishes half-installed packages and the second repairs broken dependencies. On Termux run it without sudo.
+termux-storage :: Gives Termux access to your phone storage. :: Run it and tap Allow in the Android permission pop-up. Your files then appear under ~/storage/shared and ~/storage/downloads.
+secrets :: Searches your commit history for passwords and keys. :: Run it at the root of the repository. Matches show lines containing words like secret or token. If you find a real key, change it at the provider right away because deleting the commit is not enough.
+git-undo :: Undoes the last commit but keeps your changes. :: Run it right after a commit you want to redo. Your files stay and the changes are staged again, so fix them and commit again. Do not use it on commits you already pushed.
+tree :: Draws a folder as a tree of files. :: Run it inside a project folder. -L 2 limits the depth to two levels. If tree is missing, the Termux and macOS lines install it first.
+ln-s :: Creates a shortcut that points to another file or folder. :: Replace /path/to/target with the real item and linkname with the shortcut name. Opening the link opens the target. On Windows it needs administrator rights or Developer Mode.
+diff :: Compares two files line by line. :: Replace old.txt and new.txt with your files. Lines starting with - were removed and lines starting with + were added. Add -r to compare folders.
+sort-uniq :: Counts how often each line appears. :: Replace file.txt with your file. It sorts the lines, counts duplicates and shows the most common first. head limits the output to ten lines.
+sed-replace :: Replaces text inside a file. :: Replace old and new with your words; g changes every match on each line. It edits the file directly, so keep a backup. On macOS the command needs an empty "" after -i.
+awk-column :: Prints a single column from text. :: Replace $1 with the column number you want and file.txt with your file. Columns are split on spaces by default; add -F, for comma-separated data.
+cut-fields :: Pulls chosen columns out of a CSV file. :: -d, means comma-separated and -f1,3 selects the first and third columns. Replace data.csv with your file. It does not handle commas inside quotes.
+xargs :: Runs a command on every result of another command. :: Here it deletes every .log file found. Preview first by replacing rm with echo. The deletion cannot be undone.
+less :: Opens a long file in a scrollable viewer. :: Use the arrow keys to scroll, / to search and q to quit. The +F option follows new lines like tail -f; press Ctrl+C to stop following.
+jq :: Reads and filters JSON. :: Replace the filter in quotes with your own path. .items[].name prints the name of every item. Try jq . data.json to pretty-print the whole file.
+stat-file :: Shows file size, owner, permissions and times. :: Replace file.txt with your file. Use it to check permissions or when a file last changed. On Windows the PowerShell line lists the same properties.
+rsync :: Copies only what changed between two folders. :: Replace src/ and dest/ with your folders. The trailing slash on src/ means copy its contents. Preview first with --dry-run. It also works over SSH.
+wc-count :: Counts lines, words and bytes. :: -l counts lines in each matching file and prints a total. Swap *.js for your files, and use -w for words.
+gzip :: Compresses a file. :: Replace big.log with your file. -k keeps the original; without it the original is replaced by big.log.gz. Undo with gunzip big.log.gz.
+7z :: Creates or extracts 7z archives. :: Install p7zip first (the line does it on Linux, Termux and macOS; Windows uses the 7-Zip installer). 7z a out.7z folder/ packs a folder, and 7z x out.7z extracts it.
+curl-download :: Downloads a file and follows redirects. :: Replace the URL with the file link and file.zip with the name to save as. -L follows redirects and -o sets the output name. Resume a broken download by adding -C -.
+wget-resume :: Continues an interrupted download. :: Replace URL with the same link you used before and run it in the same folder. -c picks up where the partial file stopped. Very useful on mobile data.
+sha256 :: Calculates a file's SHA-256 checksum. :: Run it on the downloaded file and compare the result with the checksum the publisher lists. If they differ, delete the file and download it again.
+base64 :: Encodes text as base64. :: Replace hello with your text; -n stops an extra new line being added. To decode, pipe the result into base64 -d (macOS uses -D). On Windows the PowerShell line does the same.
+uname :: Shows your operating system and kernel details. :: Run it when reporting a bug or choosing the right download. On Termux it reports Linux on Android. On Windows the PowerShell line shows OS information from systeminfo.
+whoami :: Prints the name of the user you are logged in as. :: Run it to check which account a command will run under, for example before using sudo. id shows the groups as well.
+uptime :: Shows how long the system has been running and its load. :: The three load numbers are averages over 1, 5 and 15 minutes. A load above your CPU core count means the machine is busy.
+free-mem :: Shows used and free memory. :: Run it when an app is slow or gets killed. -h prints readable sizes. On macOS use vm_stat, and on Windows the PowerShell line reads the memory numbers.
+cpu-info :: Shows CPU model and core count. :: Run it to check your architecture and cores. On Linux nproc prints just the core count. macOS and Windows have their own lines.
+htop :: Opens an interactive, colored process viewer. :: Install it first (the line does) and run htop. Use the arrow keys to select a process, F9 to kill it and q to quit.
+lsblk :: Lists disks and partitions. :: Run it before mounting or formatting a drive to see the device names and sizes. Linux only; macOS uses diskutil list and Windows uses Get-Disk.
+systemctl :: Checks the status of a Linux service. :: Replace nginx with the service name. It shows whether it is running and the latest log lines. Restart with sudo systemctl restart nginx. On Windows use Get-Service.
+journalctl :: Reads system logs for one service. :: Replace nginx with the service name. -n 100 shows the last 100 lines and --no-pager prints directly. Add -f to follow live. On Windows use Get-EventLog.
+crontab :: Schedules a recurring job. :: Run it to edit your schedule, then add a line like 0 2 * * * /path/to/backup.sh (minute, hour, day, month, weekday, command). Save and exit. On Termux install cronie first. Windows uses schtasks.
+history :: Searches your command history. :: Replace docker with a word you remember. Press Ctrl+R in the terminal to search interactively. On PowerShell the line uses Get-History.
+date-fmt :: Prints the date and time in a chosen format. :: Run it to get a name like 2026-12-05_14-30. Use it inside file names for backups, for example backup_$(date +%Y-%m-%d).tar.gz.
+scp :: Copies a file to or from another computer over SSH. :: Replace file.txt, user, host and the remote path with yours. Add -r for folders and -P port for a non-standard port. Swap the two paths to download instead.
+ssh-copy-id :: Installs your public key on a server for password-free login. :: Replace user@host with your login and run it once, entering the server password when asked. Then ssh user@host should not ask for a password. On Windows the line sends the key manually.
+ssh-tunnel :: Forwards a port on the server to your own computer. :: Run it, keep the terminal open, then connect your tool to localhost:5432. Replace the ports and user@host. Close the terminal or press Ctrl+C to end the tunnel.
+ss-ports :: Lists the ports your computer is listening on. :: Run it to see which programs accept connections. On Linux add sudo to see program names. macOS uses lsof and Windows uses Get-NetTCPConnection.
+traceroute :: Shows the route your traffic takes to a host. :: Replace google.com with the host. Each line is one hop with its response time; a row of stars means that hop does not answer. On Windows it is tracert.
+test-port :: Checks whether a port on a host is reachable. :: Replace host and 443 with yours. A success message means the port is open. On Windows PowerShell use Test-NetConnection. Only test servers you own or have permission to test.
+curl-timing :: Measures how long each stage of a request takes. :: Replace the URL and run it. It prints the DNS lookup time and the total time in seconds. Use it to see whether slowness comes from DNS or from the server.
+openssl-cert :: Shows when a website's TLS certificate expires. :: Replace example.com with the domain. The output gives notBefore and notAfter dates. On Windows run it inside WSL.
+nmap :: Lists devices on your local network. :: Replace 192.168.1.0/24 with your network range (see your local IP). -sn only checks which hosts respond. Scan only networks you own or have permission to test.
+wifi-info :: Shows nearby or current Wi-Fi details. :: Run the line for your system. Linux lists networks with signal strength, macOS shows the current connection and Windows shows the interface state. The macOS path can change between versions.
+pip-upgrade :: Upgrades pip itself. :: Run it when installs fail with odd errors or warnings about an old pip. On Termux prefer pkg for big packages like numpy.
+pip-outdated :: Lists Python packages with newer versions. :: Run it in your active virtual environment. Upgrade one with pip install -U package-name.
+pytest :: Runs your Python tests. :: Run it in the project folder after installing pytest. -q keeps the output short. Run one test with -k test_name.
+black :: Formats Python code automatically. :: Run it in your project; the dot means every file below the current folder. Black rewrites files in place, so commit first and review the changes afterwards.
+pipx :: Installs Python command-line tools in isolated environments. :: Run it once, then pipx install tool-name for each tool. Run pipx ensurepath and reopen the terminal if the command is not found.
+uv :: Creates environments and installs packages much faster than pip. :: Run it in a project folder. uv venv creates .venv and uv pip install adds packages to it. Activate the environment as usual.
+flask-run :: Starts a Python web app in development mode. :: Use flask run --debug for Flask or uvicorn main:app --reload for FastAPI, where main is your file name. Open the address it prints. Use debug mode only locally.
+npx :: Runs a package without installing it permanently. :: Replace create-vite@latest and my-app with the tool and project name, then answer the questions. Node.js must be installed.
+npm-run :: Runs a script from package.json. :: Replace dev with a script name (run npm run alone to list them). Common ones are dev, build and test.
+npm-ls :: Shows the packages installed in a project. :: --depth=0 lists only the packages you installed directly. Use npm ls package-name to see why one is there.
+node-watch :: Restarts a Node program when its files change. :: Replace server.js with your entry file. Edit and save a file and Node restarts by itself. Needs Node 18.11 or newer.
+pnpm :: Installs and uses the pnpm package manager. :: Run it once to install pnpm globally, then use pnpm install in place of npm install. It stores packages once and saves disk space.
+npm-global :: Lists packages installed globally. :: Run it to see global tools. Remove one with npm uninstall -g package-name. Avoid using sudo for global installs.
+http-server-node :: Serves a folder with a Node-based web server. :: Run it inside the folder you want to share. Open http://localhost:8080 and replace the port if needed. Add -c-1 to turn off caching while developing.
+docker-build :: Builds a Docker image from a Dockerfile. :: Run it in the folder that has the Dockerfile. -t names the image (myapp:latest) and the dot is the build folder. A .dockerignore file keeps junk out of the image.
+docker-exec :: Opens a shell inside a running container. :: Replace NAME with the container name from docker ps. Use bash instead of sh if the image has it. Type exit to leave; the container keeps running.
+docker-images :: Lists images and removes one. :: Run docker images to see names and sizes, then replace IMAGE with a name or ID to delete it. Stop and remove containers that use the image first.
+docker-stats :: Shows live CPU and memory use of containers. :: Run it and watch the table update. Press Ctrl+C to exit. Use it to find a heavy container.
+docker-cp :: Copies files between a container and your computer. :: Replace NAME with the container and the path with the file to copy out. Reverse the two arguments to copy a file in.
+docker-volume :: Lists Docker volumes. :: Run it to see where persistent data lives. docker volume rm NAME deletes one, and its data goes with it.
+compose-logs :: Shows logs for all compose services. :: Run it in the folder with docker-compose.yml. -f follows new lines and --tail 50 starts with the last 50. Add a service name to see only that one.
+proot-ubuntu :: Installs and enters Ubuntu inside Termux without root. :: Run it once; the first part downloads Ubuntu and the last part logs you in. Use it as a Linux environment on your phone, and exit to return to Termux.
+kubectl-pods :: Lists pods in every namespace. :: Run it to check which pods are running. -A means all namespaces; replace it with -n name for one. Add -o wide to see node and IP.
+kubectl-logs :: Streams a pod's logs. :: Replace POD with the name from kubectl get pods. -f follows and --tail=100 starts at the last 100 lines. Add -p to see the previous container after a crash.
+kubectl-describe :: Shows full details and recent events of a pod. :: Replace POD with the pod name and read the Events section at the bottom to see why it is pending or crashing.
+kubectl-apply :: Creates or updates resources from a manifest file. :: Replace deployment.yaml with your file. Preview first with --dry-run=client. Check the current context before applying.
+kubectl-exec :: Opens a shell inside a pod. :: Replace POD with the pod name. Add -c name to choose a container. Type exit to leave.
+kubectl-pf :: Forwards a local port to a service in the cluster. :: Replace NAME with the service. Open http://localhost:8080 to reach port 80 of the service. Press Ctrl+C to stop.
+kubectl-ctx :: Lists and switches between clusters. :: Run the first part to see contexts, then replace NAME with the one to use. Always check your context before applying or deleting anything.
+kubectl-restart :: Restarts all pods of a deployment one by one. :: Replace NAME with the deployment. Watch progress with kubectl rollout status deployment/NAME.
+kubectl-delete :: Deletes the resources defined in a file. :: Replace deployment.yaml with your manifest. Check the cluster context first, because the resources and their pods are removed.
+helm-install :: Adds a chart repository and installs a chart. :: Run it with your cluster selected. my-db is the release name you choose. List releases with helm list and remove one with helm uninstall my-db.
+gh-auth :: Logs the GitHub command-line tool in to your account. :: Run it, choose GitHub.com, pick SSH or HTTPS and finish in the browser. Check with gh auth status. On Termux and macOS the line installs gh first.
+gh-clone :: Clones a GitHub repository by name. :: Replace owner/repo with the account and repository, for example octocat/Hello-World. You do not need to copy the full URL.
+gh-pr :: Opens a pull request from your current branch. :: Push your branch first, then run it. --fill uses your commit messages for the title and description. gh pr checkout 123 tests someone's PR locally.
+aws-whoami :: Shows which AWS account and user your credentials use. :: Run it after aws configure to confirm you are in the right account before changing anything.
+gcloud-login :: Logs in to Google Cloud and picks a project. :: Run it, finish the login in the browser and replace PROJECT_ID with your project. gcloud projects list shows the IDs.
+az-login :: Logs in to Azure. :: Run it and finish the sign-in in the browser. az account show confirms the active subscription.
+terraform-plan :: Prepares Terraform and shows what would change. :: Run it in the folder with your .tf files. Read the plan carefully; nothing is created or removed until you apply.
+terraform-apply :: Applies the planned infrastructure changes. :: Run terraform plan first. Terraform asks you to type yes. This can create paid resources or delete existing ones.
+ansible-ping :: Tests that Ansible can reach your servers. :: Replace inventory.ini with your inventory file. Each host answers pong when SSH and Python work. On Windows run it inside WSL.
+netlify-deploy :: Publishes a folder to Netlify. :: Run netlify login once, then run this in your project. --dir . deploys the current folder and --prod publishes to your live site. Leave out --prod for a preview.
+sqlite :: Opens a SQLite database file. :: Replace app.db with your file (it is created if missing). Type .tables to list tables, SQL statements ending with a semicolon to query, and .quit to exit.
+psql :: Connects to a PostgreSQL database. :: Replace localhost, user and dbname with yours and enter the password. Type \dt to list tables and \q to quit.
+pg-dump :: Saves a PostgreSQL database to a file. :: Replace user and dbname with yours. The file backup.sql is created in the current folder. Restore it with psql dbname < backup.sql.
+mysql :: Connects to a MySQL database. :: Replace user, host and dbname with yours. -p asks for the password. Type SHOW TABLES; to list tables and exit to leave.
+redis :: Tests that a Redis server is reachable. :: Run it; PONG means the server answered. Add -h host -p port for a remote server.
+mongosh :: Connects to a MongoDB database. :: Replace the connection string with yours. Type show dbs to list databases and exit to leave.
+openssl-rand :: Generates a random secret. :: Run it and copy the result into your .env file or password manager. Never reuse one secret across projects. The Windows line produces a similar random hex string.
+gpg-gen :: Creates a GPG key. :: Run it, choose the defaults, enter your name and email and set a passphrase. gpg --list-secret-keys shows your key afterwards. Use it to sign commits or encrypt files.
+gpg-encrypt :: Encrypts a file with a password. :: Replace secret.txt with your file. A new secret.txt.gpg is created; delete the original if you no longer need it. Decrypt with gpg secret.txt.gpg.
+chmod-ssh :: Fixes permissions on your private SSH key. :: Run it when SSH says the key permissions are too open. 600 means only you can read it. The folder ~/.ssh should be 700.
+ufw :: Sets up a basic firewall on Linux. :: Run it on a server. It allows SSH first, then enables the firewall. Allowing SSH first is essential or you will lock yourself out. Check with sudo ufw status.
+last-logins :: Shows recent logins to the machine. :: Run it to spot logins you do not recognize. On Windows it reads security events and needs an administrator PowerShell.
+pip-audit :: Checks Python packages for known vulnerabilities. :: Run it inside your project's environment before a release. Upgrade any package it flags.
+go-run :: Creates a Go module and runs it. :: Run it in an empty folder that has a main.go. Replace example.com/app with your module name. go build creates an executable instead.
+cargo-new :: Creates a Rust project and runs it. :: Run it where you want the project folder. cargo run builds and starts it. Use cargo build --release for the optimized version.
+rustup-update :: Updates the Rust toolchain. :: Run it to get the latest stable Rust. Check with rustc --version. On Termux install Rust with pkg install rust instead.
+gcc :: Compiles a C program and runs it. :: Replace main.c with your file. -o app names the program, and ./app runs it. Add -Wall to see warnings. Termux and macOS use clang with the same options.
+make :: Runs a target from a Makefile. :: Run it in the folder with the Makefile and replace build with a target name. make -n shows the steps without running them. On Windows install make first.
+java :: Compiles and runs a Java file. :: Replace Main with your class name; the file must be called Main.java. javac creates Main.class and java runs it. Check java -version first.
+mvn :: Builds a Maven project. :: Run it in the folder with pom.xml. clean removes old output and package builds the jar in target/. Add -DskipTests to build faster.
+php-serve :: Starts PHP's built-in web server. :: Run it in your project folder and open http://localhost:8000. Stop with Ctrl+C. Use it for development only.
+dotnet :: Creates and runs a .NET console app. :: Run it where you want the project. -n App names the project, and dotnet run builds and starts it. dotnet --list-sdks shows your versions.
+flutter-doctor :: Checks your Flutter setup. :: Run it and fix each item marked with an X or exclamation mark by following its message. Run it again until the items you need are green.
+nohup :: Runs a command that keeps going after you close the terminal. :: Replace ./script.sh with your command. Output goes to out.log and the ampersand puts it in the background. Find it later with ps aux | grep script.
+jobs :: Lists and moves background jobs. :: jobs shows what is running in this terminal, bg %1 continues job 1 in the background and fg %1 brings it back. Press Ctrl+Z to pause the current command first.
+watch :: Repeats a command every few seconds. :: Replace "df -h" with your command and 2 with the seconds. Press Ctrl+C to stop. On Windows the PowerShell loop does the same.
+timeout :: Stops a command if it runs too long. :: Replace 30 with the seconds and ./script.sh with your command. Exit code 124 means it timed out. macOS needs coreutils and uses gtimeout.
+time-cmd :: Measures how long a command takes. :: Put time in front of any command. real is the total elapsed time. On Windows use Measure-Command { your-command }.
+ncdu :: Browses disk usage folder by folder. :: Install it (the line does), run ncdu in a folder and use arrow keys to open folders. Press d to delete a selected item and q to quit.
+lsof-file :: Shows which process has a file open. :: Replace path/to/file with the file. Use it when a file cannot be deleted or a drive will not unmount. On Windows use Resource Monitor.
+strace :: Shows every system call a program makes. :: Replace ./app with your program. Look for failed calls or missing files near the end. head -50 limits the output. On macOS use dtruss instead.
+for-loop :: Loops over files and runs a command on each. :: Replace *.png with your pattern and the echo with your command. Quote "$f" so names with spaces work. The Windows version uses ForEach-Object.
+dd-image :: Writes an ISO image to a USB drive. :: Replace image.iso with your file and /dev/sdX with the right device from lsblk. If you choose the wrong device it erases that disk. Double-check before pressing Enter.
+jupyter-lab :: Installs and starts JupyterLab. :: Run it in your project folder; a browser tab opens with the notebook interface. Stop the server with Ctrl+C. On Termux the install can be heavy and may need proot-distro.
+nbconvert :: Converts a notebook into another format. :: Replace notebook.ipynb with your file. --to html makes a web page; use pdf or script for other formats.
+conda-create :: Creates and activates a conda environment. :: Run it with conda installed. ds is the environment name and 3.12 the Python version. Leave it with conda deactivate. Termux does not support conda, so use venv.
+conda-export :: Saves a conda environment to a file. :: Run it with the environment active. Recreate it elsewhere with conda env create -f environment.yml.
+ds-install :: Installs the common data-science libraries. :: Run it inside a virtual environment. On Termux install python-numpy and matplotlib with pkg first, because building them with pip is slow.
+pandas-peek :: Prints a statistical summary of a CSV file. :: Replace data.csv with your file name and run it in the same folder. Swap describe() for head() to see the first rows.
+streamlit :: Turns a Python script into a web dashboard. :: Replace app.py with your script. A browser tab opens at http://localhost:8501. Stop with Ctrl+C.
+torch-check :: Checks that PyTorch can see your GPU. :: Run it after installing torch. True means a GPU is available. macOS checks MPS instead of CUDA.
+nvidia-smi :: Shows NVIDIA GPU usage and memory. :: Run it while training a model to see load and memory. Add watch -n 1 in front on Linux for a live view.
+kaggle :: Downloads a Kaggle dataset. :: First create an API token on Kaggle and put kaggle.json in ~/.kaggle. Replace owner/dataset with the dataset name from its URL. The file arrives as a zip.
+hf-download :: Downloads a model from Hugging Face. :: Replace org/model with the model name from its page. Models can be many gigabytes, so check your storage and data first.
+ollama :: Runs a language model on your own machine. :: Install Ollama from ollama.com, then run it. The first run downloads the model. Type your question and use /bye to exit. It needs several gigabytes of RAM.
+mlflow :: Starts the MLflow experiment tracking page. :: Run it in your project folder and open http://localhost:5000. Stop with Ctrl+C.
+pygame :: Installs Pygame and runs a sample game. :: Run it on a desktop with a display. Termux has no display for it. The examples show how Pygame is used.
+phaser :: Creates a Phaser web game project and starts it. :: Run it, then open the local address Vite prints. Edit the files in the game folder and the page reloads. Works well with a phone browser on Termux.
+love2d :: Runs a LÖVE (Lua) game. :: Run it in the game folder that contains main.lua. Install LÖVE first.
+godot-run :: Opens a Godot project from the terminal. :: Run it in the folder that holds project.godot. Add --headless to run without a window, for servers.
+godot-export :: Exports a Godot project from the command line. :: Replace "Linux" with an export preset name from Project, Export in the editor and build/game with the output path. Export templates must be installed.
+unity-build :: Builds a Unity project without opening the editor. :: Replace the Unity path with your installed editor and the target with your platform. Your project needs a build script for a full build, and the editor must not already have the project open.
+lfs-assets :: Tracks large game files with Git LFS. :: Run it once per repo, then commit the new .gitattributes file. Add the file types you use. Install Git LFS first.
+ffmpeg-convert :: Converts video or audio to another format. :: Replace in.mov and out.mp4 with your files. The output format follows the file extension. Add -vn to keep only the audio. The Windows line installs ffmpeg.
+imagemagick :: Resizes images in bulk. :: Run it in the folder with your images. mogrify overwrites the originals, so copy them first. Change 50% to the size you want.
+blender-render :: Renders a Blender animation without opening the app. :: Replace scene.blend with your file. -b means background mode and -a renders every frame. Set the output location with -o.
+adb-install-tools :: Installs adb to talk to Android devices. :: Run the line for your system. Then enable USB debugging on the phone under Developer options. Termux installs android-tools.
+adb-devices :: Lists the devices adb can see. :: Plug in the phone and accept the Allow USB debugging prompt. Your device appears with the word device. unauthorized means you have not accepted the prompt.
+adb-wireless :: Connects adb over Wi-Fi without a cable. :: On the phone open Developer options, Wireless debugging, Pair device with pairing code. Run adb pair with the pairing address, then adb connect with the main address. Android 11 or newer.
+adb-install :: Installs an APK on the connected device. :: Replace app-debug.apk with your file. -r replaces the app if it is already installed and keeps its data.
+adb-uninstall :: Removes an app from the device. :: Replace com.example.app with the package name; adb shell pm list packages finds it. Add -k to keep the app data.
+adb-logcat :: Reads the device log. :: Replace MyTag with your log tag. MyTag:D shows debug and above for that tag, and *:E shows errors from everything else. Clear the log with adb logcat -c.
+adb-shell :: Opens a shell on the device. :: Run it, then use Linux commands such as ls /sdcard. Type exit to leave. You can also run one command directly, like adb shell ls /sdcard.
+adb-push-pull :: Copies files to or from the device. :: push sends local.txt to /sdcard/ and pull brings /sdcard/log.txt to the current folder. Put paths with spaces in quotes.
+adb-screenshot :: Saves a screenshot from the device to your computer. :: Run it with the screen showing what you want. shot.png appears in the current folder. On Windows PowerShell the line saves on the device and then pulls it.
+adb-reverse :: Lets the phone reach a dev server running on your computer. :: Run it while the server runs on port 8081. The phone can then open localhost:8081. Useful for React Native and web testing.
+adb-packages :: Lists installed apps by package name. :: Replace keyword with part of the app name. Add -3 to show only apps you installed. Use the package name in other adb commands.
+adb-start :: Launches an app screen from the terminal. :: Replace com.example.app/.MainActivity with your package and activity. Use it in scripts to open an app.
+sdkmanager :: Installs Android SDK components. :: Run it from the SDK command-line tools folder. Change the versions as needed. sdkmanager --licenses accepts the licenses.
+avd-run :: Starts an Android emulator. :: Replace Pixel_7_API_34 with a name from emulator -list-avds. Create one first in Android Studio or with avdmanager.
+gradle-debug :: Builds a debug APK. :: Run it in the Android project folder. The file appears in app/build/outputs/apk/debug. On Windows use gradlew.bat.
+gradle-release :: Builds a release app bundle for the Play Store. :: Run it in the Android project folder. You need a signing config set up. The bundle appears in app/build/outputs/bundle/release.
+gradle-clean :: Cleans the Gradle build and refreshes dependencies. :: Run it when builds fail for no clear reason. It deletes old build output and downloads dependencies again, which needs internet.
+keytool :: Creates a key to sign Android apps. :: Run it, then enter a password and your details when asked. release.jks is created in the current folder. Back it up safely, because losing it stops you from updating your app.
+flutter-run :: Lists devices and runs your Flutter app. :: Connect a phone or start an emulator, then run it in the project folder. Press r for hot reload and q to quit. flutter build apk --release makes an APK.
+expo-start :: Creates an Expo app and starts it. :: Run it, then scan the QR code with the Expo Go app on your phone. Replace my-app with your project name.
+eas-build :: Builds your Expo app in the cloud. :: You need an Expo account. Run eas login first. The build link and download appear when it finishes.
+rn-android :: Builds and runs React Native on Android. :: Start an emulator or connect a phone with USB debugging. Run it in the project folder. Metro starts automatically.
+xcode-build :: Builds an iOS app from the terminal. :: macOS with Xcode only. Replace App and the simulator name with yours. Run it in the folder with the Xcode project.
+simctl :: Lists and starts iOS simulators. :: macOS with Xcode only. The first part lists devices and the second boots one by name. Open Simulator.app to see it.
+pod-install :: Installs CocoaPods dependencies for an iOS project. :: Run it from the project root after adding native packages. macOS only. Use the .xcworkspace file afterwards.
+sh-shebang :: Gives scripts a safe starting header. :: Put these as the first lines of a script. The first line picks the shell and set -euo pipefail stops the script on errors. On PowerShell the two lines make errors stop the script.
+sh-if-file :: Checks whether a file exists. :: Put it in a script and replace config.json with your file. Use -d for folders and -e for either. PowerShell uses Test-Path.
+sh-if-compare :: Compares text and numbers in a script. :: Use = for text and -eq, -ne, -lt, -gt for numbers. Keep spaces inside the square brackets and put variables in quotes. PowerShell uses -eq and -gt.
+sh-case :: Chooses an action based on the first argument. :: Save it in a script and run it as ./script.sh start. Each branch ends with two semicolons and the star branch handles anything else. PowerShell uses switch.
+sh-for :: Runs commands for each item in a list. :: Replace the names and the echo line with your own. For files use a pattern such as *.txt. PowerShell uses foreach.
+sh-while-read :: Reads a file line by line. :: Replace input.txt with your file and the echo with your command. The IFS= and -r options keep spaces and backslashes safe.
+sh-function :: Defines a reusable function. :: Define it before you call it. local keeps variables inside the function, and ${1:-world} uses a default when no argument is given. Call it with greet Ada.
+sh-args :: Reads the arguments passed to a script. :: Run the script as ./script.sh one two. $1 is the first argument, $@ all of them and $# the count. Always put "$@" in quotes.
+sh-default :: Sets default and required variables. :: The first line uses 3000 unless PORT is already set. The second stops with a message if TOKEN is missing. Put both near the top of the script.
+sh-subst :: Stores the output of a command in a variable. :: Wrap a command in $( ). Here today holds the date and can go into file names. PowerShell assigns the output directly.
+sh-which :: Stops a script if a program is missing. :: Replace git with the tool you need. command -v prints nothing and fails when it is not installed, so the script prints a message and exits.
+sh-trap :: Cleans up temporary files when a script ends. :: Put these lines at the top of your script. The trap removes the temp file on exit, even after an error. PowerShell uses try and finally.
+sh-read :: Asks the user a question. :: The prompt text appears, the answer is stored in ans, and the script exits unless it is y. Use -s to hide typing for passwords.
+sh-heredoc :: Writes a multi-line file from a script. :: Everything between the EOF lines goes into .env. Quoting 'EOF' stops variables being replaced. PowerShell uses a here-string.
+sh-array :: Stores a list in a variable. :: Items go in brackets separated by spaces. += adds one, ${#files[@]} counts them and ${files[0]} reads the first. Works in bash and zsh, not plain sh.
+sh-expansion :: Strips or changes a file extension. :: % removes a suffix, so photo.png becomes photo and .jpg can be added. # removes a prefix. PowerShell uses ChangeExtension.
+sh-exitcode :: Reacts to a failed command. :: || runs the part after it only when the command fails. $? holds the last exit code, and 0 means success. PowerShell checks $LASTEXITCODE.
+sh-redirect :: Sends output and errors to files. :: > writes output and 2> writes errors. &> writes both to one file. tee shows output on the screen and saves it as well.
+sh-getopts :: Reads command-line flags in a script. :: Run it as ./script.sh -n Ada -v. Letters followed by a colon take a value, which is available as $OPTARG. PowerShell uses param.
+sh-logging :: Prints messages with a time stamp. :: Define the function near the top and call it as log "starting". Send it to the error output by adding >&2. PowerShell uses a function with Get-Date.
+sh-shellcheck :: Checks a shell script for mistakes. :: Run it on your script and fix the warnings it reports. Each has a code like SC2086 you can look up. Add it to your CI.
+tk-install :: Runs the TermKata setup script. :: Run it on a new machine. --profile chooses the tools: base, web, python or full. It installs them with your system's package manager. Preview first with the dry-run command.
+tk-dry-run :: Shows what the setup script would do without doing it. :: Run it first. Every command the installer would run is printed but nothing is installed. Remove --dry-run to do it for real.
+tk-doctor :: Checks your development environment. :: Run it to see which tools, SSH key and Git identity are missing. It changes nothing.
+tk-verify :: Checks the installer against its published checksum. :: Run it and compare the printed hash with scripts/SHA256SUMS in the repository. If they differ, do not run the installer.
+create-status-alias ::  :: Run it once. From then on git st works as a short form of git status. The alias is saved in ~/.gitconfig, so it works in every repository.
+create-pretty-log-alias ::  :: Run it once. From then on git lg shows a compact one-line history with a branch graph. The alias is saved in ~/.gitconfig, so it works in every repository.

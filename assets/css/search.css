@@ -1,0 +1,18 @@
+/* Shared search dropdown (floating layer, never clipped by hero/header overflow) */
+.tk-search-panel { position: fixed; z-index: 10000; display: none; overflow-y: auto; overscroll-behavior: contain; background: var(--card, #171C22); color: var(--fg, #F4F1EA); border: 1px solid var(--border, #2B323B); border-radius: 14px; box-shadow: 0 20px 50px -18px rgba(0, 0, 0, .55); font-family: var(--font-sans, system-ui, sans-serif); }
+.tk-search-panel.open { display: block; }
+.tk-status { padding: 14px 16px; font-size: 13px; color: var(--muted, #8B93A0); }
+.tk-group { position: sticky; top: 0; z-index: 1; padding: 10px 16px 6px; background: var(--card, #171C22); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; color: var(--muted, #8B93A0); }
+.tk-item { display: block; padding: 10px 16px; text-decoration: none; color: inherit; border-top: 1px solid var(--border, #2B323B); }
+.tk-item:hover, .tk-item.active { background: var(--accent, #1F252C); }
+.tk-item code { display: block; font: 500 13px var(--font-mono, ui-monospace, monospace); color: var(--primary, #FF6B52); white-space: pre-wrap; word-break: break-word; background: none; padding: 0; }
+.tk-meta { display: flex; gap: 8px; align-items: baseline; margin-top: 3px; font-size: 12.5px; }
+.tk-meta strong { font-weight: 600; flex: 0 0 auto; max-width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tk-desc { color: var(--muted, #8B93A0); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.tk-level { flex: 0 0 auto; font-size: 10px; text-transform: uppercase; letter-spacing: .05em; padding: 0 6px; border-radius: 999px; border: 1px solid; }
+.tk-level-beginner { color: #3fb950; border-color: #238636; } .tk-level-intermediate { color: #d29922; border-color: #9e6a03; } .tk-level-pro { color: #f85149; border-color: #da3633; }
+html[data-theme="light"] .tk-level-beginner { color: #1a7f37; } html[data-theme="light"] .tk-level-intermediate { color: #8a5a00; } html[data-theme="light"] .tk-level-pro { color: #cf222e; }
+.tk-search-panel mark { background: rgba(255, 107, 82, .28); color: inherit; border-radius: 3px; padding: 0 1px; }
+html[data-theme="light"] .tk-search-panel mark { background: rgba(201, 58, 38, .16); }
+.tk-foot { padding: 8px 16px; font-size: 11.5px; color: var(--muted, #8B93A0); border-top: 1px solid var(--border, #2B323B); }
+@media (max-width: 560px) { .tk-desc { display: none; } }

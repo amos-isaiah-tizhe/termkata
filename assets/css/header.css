@@ -1,0 +1,54 @@
+/* Shared header: mobile layout + slide-in menu. Everything that changes layout is inside the <=768px query, so desktop is untouched. Loaded last. */
+.site-drawer, .nav-backdrop { display: none; }
+.nav-toggle-btn .burger { display: grid; gap: 4px; }
+.nav-toggle-btn .burger i { display: block; width: 18px; height: 2px; border-radius: 2px; background: currentColor; }
+
+@media (max-width: 768px) {
+  /* Row 1: logo + title left, theme toggle + hamburger right. Row 2: search. Row 3: tagline. */
+  html .header .header-inner { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; column-gap: 10px; row-gap: 0; padding: 10px 14px 8px; }
+  html .header .header-left, html .header .brand { display: contents; }
+  html .header .logo-box { grid-column: 1; grid-row: 1; width: 42px; height: 42px; }
+  html .header .brand-text { grid-column: 2; grid-row: 1; font-size: 19px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; }
+  html .header .header-right { grid-column: 3; grid-row: 1; order: 0; display: flex; align-items: center; gap: 8px; margin: 0; }
+  html .header .header-center { grid-column: 1 / -1; grid-row: 2; order: 0; flex: none; width: 100%; margin: 10px 0 0; }
+  html .header .brand-sub { grid-column: 1 / -1; grid-row: 3; margin-top: 7px; font-size: 11.5px; line-height: 1.35; color: var(--muted); white-space: normal; text-align: left; }
+  html .header .header-nav, html .header .nav-toggle-input { display: none !important; }
+  html .header .theme-toggle { margin: 0; width: 40px; height: 40px; }
+  html .header .nav-toggle-btn { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; padding: 0; border-radius: 50%; border: 1px solid var(--border); background: var(--accent); color: var(--fg); cursor: pointer; }
+  html .header .nav-toggle-btn:hover, html .header .nav-toggle-btn:focus-visible { border-color: var(--primary); color: var(--primary); }
+  html .header .search-wrap .search-input { height: 42px; }
+
+  /* Slide-in side menu */
+  html.menu-open, html.menu-open body { overflow: hidden; }
+  .nav-backdrop { display: block; position: fixed; inset: 0; z-index: 998; background: rgba(8, 10, 12, .6); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); opacity: 0; transition: opacity .28s ease; }
+  .nav-backdrop[hidden] { display: none; }
+  .nav-backdrop.show { opacity: 1; }
+  .site-drawer { display: flex; flex-direction: column; position: fixed; top: 0; right: 0; bottom: 0; z-index: 999; width: min(84vw, 320px); overflow-y: auto; overscroll-behavior: contain;
+    background: var(--card); color: var(--fg); border-left: 1px solid var(--border); box-shadow: -24px 0 60px -20px rgba(0, 0, 0, .6);
+    transform: translateX(105%); visibility: hidden; transition: transform .3s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .3s; padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .site-drawer.open { transform: none; visibility: visible; transition: transform .3s cubic-bezier(.22, 1, .36, 1), visibility 0s; }
+  .drawer-top { display: flex; align-items: center; justify-content: space-between; padding: 14px 14px 14px 18px; border-bottom: 1px solid var(--border); }
+  .drawer-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--fg); text-decoration: none; font-size: 18px; font-weight: 800; letter-spacing: -.01em; }
+  .drawer-close { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border); background: var(--accent); color: var(--fg); cursor: pointer; }
+  .drawer-close:hover, .drawer-close:focus-visible { border-color: var(--primary); color: var(--primary); }
+  .drawer-label { padding: 18px 20px 8px; font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .drawer-links { display: flex; flex-direction: column; padding: 0 10px; }
+  .drawer-link { display: flex; align-items: center; justify-content: space-between; min-height: 52px; margin-bottom: 4px; padding: 0 16px; border-radius: 12px; color: var(--fg); text-decoration: none; font-size: 16px; font-weight: 600; transition: background .2s, color .2s; }
+  .drawer-link::after { content: "›"; font-size: 22px; line-height: 1; color: var(--muted); }
+  .drawer-link:hover, .drawer-link:focus-visible { background: var(--accent); outline: none; }
+  .drawer-link.active { color: var(--primary); background: color-mix(in srgb, var(--primary) 12%, transparent); box-shadow: inset 3px 0 0 var(--primary); }
+  .drawer-link.active::after { color: var(--primary); }
+  .drawer-foot { margin-top: auto; display: grid; gap: 2px; padding: 18px 20px 22px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); }
+  .drawer-foot strong { color: var(--fg); font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { .site-drawer, .nav-backdrop { transition: none !important; } }
+@media print { .site-drawer, .nav-backdrop { display: none !important; } }
+
+/* Phones only (<=560px): hide the tagline completely. Tablets and desktop keep it. */
+@media (max-width: 560px) {
+  html .header .brand-sub { display: none; }
+  html .header .header-inner { padding-bottom: 10px; }
+}
+
+.drawer-install { display: flex; align-items: center; justify-content: center; min-height: 44px; margin-bottom: 14px; border-radius: 12px; background: var(--primary); color: var(--bg); font-weight: 700; text-decoration: none; }
+@media (min-width: 769px) { .drawer-install { display: none; } }

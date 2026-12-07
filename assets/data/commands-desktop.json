@@ -1,0 +1,3973 @@
+{
+  "metadata": {
+    "title": "TermKata Dev Essentials",
+    "description": "Cross-platform commands for Termux, Linux, macOS and Windows.",
+    "author": "Amos Isaiah Tizhe — OneXportal",
+    "commandCount": 239,
+    "lastUpdated": "2026-12-03"
+  },
+  "categories": [
+    {
+      "id": "cat-env",
+      "title": "Environment & Packages",
+      "icon": "fa-solid fa-terminal",
+      "description": "Install and verify dev tools on every platform.",
+      "commands": [
+        {
+          "id": "install-core",
+          "title": "Install Git, Node.js and Python",
+          "code": "sudo apt install git nodejs python3 -y",
+          "platforms": {
+            "termux": "pkg install git nodejs python -y",
+            "linux": "sudo apt install git nodejs python3 -y",
+            "macos": "brew install git node python",
+            "windows": "winget install Git.Git OpenJS.NodeJS Python.Python.3.12"
+          },
+          "description": "Installs Git, Node.js and Python with your system's package manager.",
+          "howToUse": "Use the line for your platform (pkg on Termux, apt on Linux, brew on macOS, winget on Windows). Run it and confirm if asked, then check with git --version, node -v and python3 --version. On Windows, open PowerShell as administrator if winget asks for it.",
+          "whenToUse": "Setting up a new phone or laptop.",
+          "tip": "💡 Never use sudo inside Termux.",
+          "level": "beginner"
+        },
+        {
+          "id": "update-all",
+          "title": "Update all packages",
+          "code": "sudo apt update && sudo apt upgrade -y",
+          "platforms": {
+            "termux": "pkg update && pkg upgrade -y",
+            "linux": "sudo apt update && sudo apt upgrade -y",
+            "macos": "brew update && brew upgrade",
+            "windows": "winget upgrade --all"
+          },
+          "description": "Updates every installed package.",
+          "howToUse": "Run it regularly. On Linux it asks for your password because of sudo. Wait for it to finish and reopen the terminal if core tools were updated. On Fedora use dnf upgrade and on Arch pacman -Syu.",
+          "whenToUse": "Keep tools current and secure.",
+          "tip": "💡 Fedora: sudo dnf upgrade. Arch: sudo pacman -Syu.",
+          "level": "beginner"
+        },
+        {
+          "id": "check-versions",
+          "title": "Check tool versions",
+          "code": "git --version && node -v && python3 --version",
+          "platforms": {
+            "termux": "git --version && node -v && python3 --version",
+            "linux": "git --version && node -v && python3 --version",
+            "macos": "git --version && node -v && python3 --version",
+            "windows": "git --version; node -v; python --version"
+          },
+          "description": "Prints the installed versions of Git, Node.js and Python.",
+          "howToUse": "Run it after setup. A line saying command not found means that tool is missing or not on your PATH, so reopen the terminal and try again. On Windows PowerShell the line uses python instead of python3.",
+          "whenToUse": "After setup, or when a build says a tool is missing.",
+          "tip": "💡 Reopen the terminal if a new tool is not found.",
+          "level": "beginner"
+        },
+        {
+          "id": "nvm",
+          "title": "Install Node with nvm",
+          "code": "curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash && nvm install --lts",
+          "platforms": {
+            "termux": "curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash && nvm install --lts",
+            "linux": "curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash && nvm install --lts",
+            "macos": "curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash && nvm install --lts",
+            "windows": "winget install CoreyButler.NVMforWindows"
+          },
+          "description": "Installs nvm so you can switch Node.js versions.",
+          "howToUse": "Run it, close and reopen the terminal, then run nvm install --lts for the latest stable Node. Switch later with nvm use 20 (or any version). Windows users install nvm-windows instead.",
+          "whenToUse": "Projects that need different Node versions.",
+          "tip": "💡 Read any script before piping it to bash.",
+          "level": "intermediate"
+        },
+        {
+          "id": "venv",
+          "title": "Create a Python virtual environment",
+          "code": "python3 -m venv .venv && source .venv/bin/activate",
+          "platforms": {
+            "termux": "python3 -m venv .venv && source .venv/bin/activate",
+            "linux": "python3 -m venv .venv && source .venv/bin/activate",
+            "macos": "python3 -m venv .venv && source .venv/bin/activate",
+            "windows": "python -m venv .venv; .venv\\Scripts\\Activate.ps1"
+          },
+          "description": "Creates an isolated Python environment for one project.",
+          "howToUse": "Run it inside the project folder. The prompt shows (.venv) once it is active, and pip install then affects only this project. Leave with deactivate. On Windows the activate script is .venv\\Scripts\\Activate.ps1.",
+          "whenToUse": "Start of every Python project.",
+          "tip": "💡 Add .venv/ to .gitignore.",
+          "level": "beginner"
+        },
+        {
+          "id": "which-cmd",
+          "title": "Find where a command lives",
+          "code": "which node",
+          "platforms": {
+            "termux": "which node",
+            "linux": "which node",
+            "macos": "which node",
+            "windows": "Get-Command node"
+          },
+          "description": "Shows where a command is installed.",
+          "howToUse": "Replace node with any command name. It prints the path of the program that runs; no output means it is missing or not on PATH. PowerShell uses Get-Command.",
+          "whenToUse": "Debugging PATH problems.",
+          "tip": "💡 Use type -a node to see every match.",
+          "level": "beginner"
+        }
+      ]
+    },
+    {
+      "id": "cat-ssh",
+      "title": "SSH & Git Auth",
+      "icon": "fa-solid fa-terminal",
+      "description": "Keys and identity for GitHub and servers.",
+      "commands": [
+        {
+          "id": "ssh-keygen",
+          "title": "Generate an SSH key",
+          "code": "ssh-keygen -t ed25519 -C \"you@example.com\"",
+          "platforms": {
+            "termux": "ssh-keygen -t ed25519 -C \"you@example.com\"",
+            "linux": "ssh-keygen -t ed25519 -C \"you@example.com\"",
+            "macos": "ssh-keygen -t ed25519 -C \"you@example.com\"",
+            "windows": "ssh-keygen -t ed25519 -C \"you@example.com\""
+          },
+          "description": "Creates a modern SSH key pair for GitHub or servers.",
+          "howToUse": "Replace the email with yours, press Enter to accept the default file and choose a passphrase. Paste the contents of ~/.ssh/id_ed25519.pub into GitHub under Settings, SSH keys. Test with ssh -T git@github.com.",
+          "whenToUse": "Before your first push over SSH.",
+          "tip": "💡 Add the .pub file to GitHub, then test: ssh -T git@github.com.",
+          "level": "beginner"
+        },
+        {
+          "id": "git-identity",
+          "title": "Set Git name and email",
+          "code": "git config --global user.name \"Your Name\" && git config --global user.email \"you@example.com\"",
+          "platforms": {
+            "termux": "git config --global user.name \"Your Name\" && git config --global user.email \"you@example.com\"",
+            "linux": "git config --global user.name \"Your Name\" && git config --global user.email \"you@example.com\"",
+            "macos": "git config --global user.name \"Your Name\" && git config --global user.email \"you@example.com\"",
+            "windows": "git config --global user.name \"Your Name\"; git config --global user.email \"you@example.com\""
+          },
+          "description": "Sets the name and email attached to your commits.",
+          "howToUse": "Replace the quoted values with yours and run it once per computer. Check with git config --list. Use the email address linked to your GitHub account.",
+          "whenToUse": "Once per machine.",
+          "tip": "💡 On PowerShell replace && with ;",
+          "level": "beginner"
+        },
+        {
+          "id": "ssh-agent",
+          "title": "Load your key into ssh-agent",
+          "code": "eval \"$(ssh-agent -s)\" && ssh-add ~/.ssh/id_ed25519",
+          "platforms": {
+            "termux": "eval \"$(ssh-agent -s)\" && ssh-add ~/.ssh/id_ed25519",
+            "linux": "eval \"$(ssh-agent -s)\" && ssh-add ~/.ssh/id_ed25519",
+            "macos": "eval \"$(ssh-agent -s)\" && ssh-add ~/.ssh/id_ed25519",
+            "windows": "Start-Service ssh-agent; ssh-add $env:USERPROFILE\\.ssh\\id_ed25519"
+          },
+          "description": "Loads your key into the agent so you type the passphrase only once.",
+          "howToUse": "Run it after creating a key. It starts the agent and adds ~/.ssh/id_ed25519; ssh-add -l lists loaded keys. On Windows it starts the ssh-agent service first, which may need an administrator PowerShell the first time.",
+          "whenToUse": "Avoid typing the passphrase repeatedly.",
+          "tip": "💡 On Windows run PowerShell as admin once to enable the service.",
+          "level": "intermediate"
+        }
+      ]
+    },
+    {
+      "id": "cat-net",
+      "title": "Dev Servers & Network",
+      "icon": "fa-solid fa-terminal",
+      "description": "Serve, inspect and debug locally.",
+      "commands": [
+        {
+          "id": "http-server",
+          "title": "Serve this folder over HTTP",
+          "code": "python3 -m http.server 8000",
+          "platforms": {
+            "termux": "python3 -m http.server 8000",
+            "linux": "python3 -m http.server 8000",
+            "macos": "python3 -m http.server 8000",
+            "windows": "python -m http.server 8000"
+          },
+          "description": "Serves the current folder as a website on port 8000.",
+          "howToUse": "Run it inside the folder that has your index.html, then open http://localhost:8000. From another device on the same Wi-Fi use http://YOUR-IP:8000. Stop it with Ctrl+C.",
+          "whenToUse": "Previewing a static site.",
+          "tip": "💡 Open http://YOUR-IP:8000 from another device on the same Wi-Fi.",
+          "level": "beginner"
+        },
+        {
+          "id": "local-ip",
+          "title": "Find your local IP",
+          "code": "ip addr | grep inet",
+          "platforms": {
+            "termux": "ip addr | grep inet",
+            "linux": "ip addr | grep inet",
+            "macos": "ipconfig getifaddr en0",
+            "windows": "ipconfig"
+          },
+          "description": "Shows your device's address on the local network.",
+          "howToUse": "Run the line for your system and look for an address starting with 192.168 or 10. Use it to open your dev server from a phone on the same Wi-Fi.",
+          "whenToUse": "Testing on another device.",
+          "tip": "💡 Look for 192.168.x.x or 10.x.x.x.",
+          "level": "beginner"
+        },
+        {
+          "id": "port-in-use",
+          "title": "Find what is using a port",
+          "code": "lsof -i :3000",
+          "platforms": {
+            "termux": "lsof -i :3000",
+            "linux": "lsof -i :3000",
+            "macos": "lsof -i :3000",
+            "windows": "netstat -ano | findstr :3000"
+          },
+          "description": "Shows which process is using a network port.",
+          "howToUse": "Change 3000 to your port number. The output gives a PID. Stop that process with kill PID (Windows: taskkill /PID PID /F), after checking the process name so you do not close the wrong program.",
+          "whenToUse": "Error: address already in use.",
+          "tip": "💡 Then stop it: kill PID (Windows: taskkill /PID PID /F).",
+          "level": "intermediate"
+        },
+        {
+          "id": "curl-json",
+          "title": "POST JSON with curl",
+          "code": "curl -s -H \"Content-Type: application/json\" -d '{\"name\":\"test\"}' https://api.example.com/items",
+          "platforms": {
+            "termux": "curl -s -H \"Content-Type: application/json\" -d '{\"name\":\"test\"}' https://api.example.com/items",
+            "linux": "curl -s -H \"Content-Type: application/json\" -d '{\"name\":\"test\"}' https://api.example.com/items",
+            "macos": "curl -s -H \"Content-Type: application/json\" -d '{\"name\":\"test\"}' https://api.example.com/items",
+            "windows": "Invoke-RestMethod -Method Post -Uri https://api.example.com/items -ContentType application/json -Body '{\"name\":\"test\"}'"
+          },
+          "description": "Sends a JSON POST request to an API.",
+          "howToUse": "Replace the URL and the JSON body, then run it. The reply prints in the terminal. Add -i to curl to see headers, or -H \"Authorization: Bearer TOKEN\" for protected APIs. On Windows PowerShell it uses Invoke-RestMethod instead.",
+          "whenToUse": "Debugging an API.",
+          "tip": "💡 Add -i to curl to see headers.",
+          "level": "intermediate"
+        },
+        {
+          "id": "public-ip",
+          "title": "Show your public IP",
+          "code": "curl -s ifconfig.me",
+          "platforms": {
+            "termux": "curl -s ifconfig.me",
+            "linux": "curl -s ifconfig.me",
+            "macos": "curl -s ifconfig.me",
+            "windows": "(Invoke-RestMethod ifconfig.me)"
+          },
+          "description": "Shows the internet address your network uses.",
+          "howToUse": "Run it to see your public IP, which is useful for checking a VPN. It contacts an outside website, so it needs internet.",
+          "whenToUse": "Checking VPN or network.",
+          "tip": "💡 Contacts an external service.",
+          "level": "intermediate"
+        },
+        {
+          "id": "dns-check",
+          "title": "Check DNS for a domain",
+          "code": "nslookup example.com",
+          "platforms": {
+            "termux": "nslookup example.com",
+            "linux": "nslookup example.com",
+            "macos": "nslookup example.com",
+            "windows": "Resolve-DnsName example.com"
+          },
+          "description": "Looks up the IP address behind a domain name.",
+          "howToUse": "Replace example.com with your domain. The answer shows which IP the name points to. If it fails, the domain has no DNS record or your DNS is down.",
+          "whenToUse": "Domain not resolving.",
+          "tip": "💡 Try dig +short example.com when installed.",
+          "level": "intermediate"
+        }
+      ]
+    },
+    {
+      "id": "cat-docker",
+      "title": "Docker",
+      "icon": "fa-solid fa-terminal",
+      "description": "Containers for repeatable dev environments (not supported natively in Termux).",
+      "commands": [
+        {
+          "id": "docker-run",
+          "title": "Run a container",
+          "code": "docker run --rm -it ubuntu bash",
+          "platforms": {
+            "linux": "docker run --rm -it ubuntu bash",
+            "macos": "docker run --rm -it ubuntu bash",
+            "windows": "docker run --rm -it ubuntu bash"
+          },
+          "description": "Starts a throwaway container and opens a shell in it.",
+          "howToUse": "Docker must be running. --rm deletes the container when you exit and -it gives you an interactive terminal. Replace ubuntu with any image name, and type exit to leave.",
+          "whenToUse": "Try a tool without installing it.",
+          "tip": "💡 Termux: use proot-distro instead.",
+          "level": "beginner"
+        },
+        {
+          "id": "docker-ps",
+          "title": "List containers",
+          "code": "docker ps -a",
+          "platforms": {
+            "linux": "docker ps -a",
+            "macos": "docker ps -a",
+            "windows": "docker ps -a"
+          },
+          "description": "Lists containers, including stopped ones.",
+          "howToUse": "Run it to see container names and IDs. Remove -a to show only running containers. Use the name or ID in other Docker commands.",
+          "whenToUse": "See what is running.",
+          "tip": "💡 Drop -a to show only running ones.",
+          "level": "beginner"
+        },
+        {
+          "id": "docker-compose",
+          "title": "Start a compose project",
+          "code": "docker compose up -d --build",
+          "platforms": {
+            "linux": "docker compose up -d --build",
+            "macos": "docker compose up -d --build",
+            "windows": "docker compose up -d --build"
+          },
+          "description": "Builds and starts every service in docker-compose.yml.",
+          "howToUse": "Run it in the folder that holds docker-compose.yml. -d runs it in the background and --build rebuilds the images first. Stop everything with docker compose down.",
+          "whenToUse": "Run an app with its database.",
+          "tip": "💡 Stop with docker compose down.",
+          "level": "intermediate"
+        },
+        {
+          "id": "docker-logs",
+          "title": "Follow container logs",
+          "code": "docker logs -f --tail 100 NAME",
+          "platforms": {
+            "linux": "docker logs -f --tail 100 NAME",
+            "macos": "docker logs -f --tail 100 NAME",
+            "windows": "docker logs -f --tail 100 NAME"
+          },
+          "description": "Streams a container's log output.",
+          "howToUse": "Replace NAME with the container name from docker ps. -f follows new lines and --tail 100 starts from the last 100. Press Ctrl+C to stop watching.",
+          "whenToUse": "Debugging a running service.",
+          "tip": "💡 Get NAME from docker ps.",
+          "level": "beginner"
+        },
+        {
+          "id": "docker-prune",
+          "title": "Delete unused Docker data",
+          "code": "docker system prune -a",
+          "platforms": {
+            "linux": "docker system prune -a",
+            "macos": "docker system prune -a",
+            "windows": "docker system prune -a"
+          },
+          "description": "Deletes unused containers, networks and images.",
+          "howToUse": "Run it only when you need disk space. Docker asks you to confirm. Everything not used by a running container is removed and must be downloaded or rebuilt later.",
+          "whenToUse": "Disk is full.",
+          "tip": "💡 Removes unused images and stopped containers.",
+          "isDanger": true,
+          "level": "intermediate"
+        }
+      ]
+    },
+    {
+      "id": "cat-pkgmgr",
+      "title": "npm & pip",
+      "icon": "fa-solid fa-terminal",
+      "description": "JavaScript and Python package basics.",
+      "commands": [
+        {
+          "id": "npm-init",
+          "title": "Start a Node project",
+          "code": "npm init -y",
+          "platforms": {
+            "termux": "npm init -y",
+            "linux": "npm init -y",
+            "macos": "npm init -y",
+            "windows": "npm init -y"
+          },
+          "description": "Creates a package.json for a new Node project.",
+          "howToUse": "Run it in an empty project folder. -y accepts all defaults. Then add packages with npm install package-name.",
+          "whenToUse": "New JavaScript project.",
+          "tip": "💡 Then npm install express etc.",
+          "level": "beginner"
+        },
+        {
+          "id": "npm-ci",
+          "title": "Clean install from lockfile",
+          "code": "npm ci",
+          "platforms": {
+            "termux": "npm ci",
+            "linux": "npm ci",
+            "macos": "npm ci",
+            "windows": "npm ci"
+          },
+          "description": "Installs exactly what package-lock.json says.",
+          "howToUse": "Run it in a project that has a lockfile, such as in CI or after pulling changes. It deletes node_modules first, so it is slower than npm install but gives repeatable results.",
+          "whenToUse": "CI or fixing weird dependency state.",
+          "tip": "💡 Deletes node_modules first and follows package-lock.json.",
+          "level": "intermediate"
+        },
+        {
+          "id": "npm-outdated",
+          "title": "See outdated packages",
+          "code": "npm outdated",
+          "platforms": {
+            "termux": "npm outdated",
+            "linux": "npm outdated",
+            "macos": "npm outdated",
+            "windows": "npm outdated"
+          },
+          "description": "Lists packages that have newer versions.",
+          "howToUse": "Run it inside a project. The Current, Wanted and Latest columns show what is installed, allowed and newest. Update one with npm install package-name@latest.",
+          "whenToUse": "Before upgrading.",
+          "tip": "💡 Upgrade one with npm install pkg@latest.",
+          "level": "intermediate"
+        },
+        {
+          "id": "npm-audit",
+          "title": "Audit dependencies",
+          "code": "npm audit",
+          "platforms": {
+            "termux": "npm audit",
+            "linux": "npm audit",
+            "macos": "npm audit",
+            "windows": "npm audit"
+          },
+          "description": "Checks your dependencies for known security problems.",
+          "howToUse": "Run it inside a project and read the severity levels. npm audit fix applies safe upgrades automatically; changes that could break things need your decision.",
+          "whenToUse": "Check for known vulnerabilities.",
+          "tip": "💡 npm audit fix applies safe fixes.",
+          "level": "intermediate"
+        },
+        {
+          "id": "pip-install-req",
+          "title": "Install Python requirements",
+          "code": "pip install -r requirements.txt",
+          "platforms": {
+            "termux": "pip install -r requirements.txt",
+            "linux": "pip install -r requirements.txt",
+            "macos": "pip install -r requirements.txt",
+            "windows": "pip install -r requirements.txt"
+          },
+          "description": "Installs every package listed in requirements.txt.",
+          "howToUse": "Activate your virtual environment first, then run it in the folder that contains requirements.txt.",
+          "whenToUse": "Setting up a Python project.",
+          "tip": "💡 Activate your venv first.",
+          "level": "beginner"
+        },
+        {
+          "id": "pip-freeze",
+          "title": "Save installed Python packages",
+          "code": "pip freeze > requirements.txt",
+          "platforms": {
+            "termux": "pip freeze > requirements.txt",
+            "linux": "pip freeze > requirements.txt",
+            "macos": "pip freeze > requirements.txt",
+            "windows": "pip freeze > requirements.txt"
+          },
+          "description": "Saves the installed Python packages to a file.",
+          "howToUse": "Run it inside your active virtual environment. Open requirements.txt before committing and remove anything you do not need.",
+          "whenToUse": "Share your environment.",
+          "tip": "💡 Review the file before committing.",
+          "level": "beginner"
+        }
+      ]
+    },
+    {
+      "id": "cat-vim",
+      "title": "Vim & Nano",
+      "icon": "fa-solid fa-terminal",
+      "description": "Edit files in the terminal.",
+      "commands": [
+        {
+          "id": "nano-save",
+          "title": "Nano: save and exit",
+          "code": "Ctrl+O, Enter, Ctrl+X",
+          "platforms": {
+            "termux": "Ctrl+O, Enter, Ctrl+X",
+            "linux": "Ctrl+O, Enter, Ctrl+X",
+            "macos": "Ctrl+O, Enter, Ctrl+X",
+            "windows": "Ctrl+O, Enter, Ctrl+X"
+          },
+          "description": "Saves a file and exits the nano editor.",
+          "howToUse": "Press Ctrl+O to write the file, Enter to confirm the name, then Ctrl+X to exit. Ctrl means hold the Control key; on Termux use the extra keys row.",
+          "whenToUse": "Editing a file with nano.",
+          "tip": "💡 Termux: install with pkg install nano.",
+          "level": "beginner"
+        },
+        {
+          "id": "vim-save",
+          "title": "Vim: save and quit",
+          "code": "Esc, then :wq",
+          "platforms": {
+            "termux": "Esc, then :wq",
+            "linux": "Esc, then :wq",
+            "macos": "Esc, then :wq",
+            "windows": "Esc, then :wq"
+          },
+          "description": "Saves a file and exits Vim.",
+          "howToUse": "Press Esc to be sure you are in normal mode, type :wq and press Enter. Use :q! instead to quit without saving.",
+          "whenToUse": "Stuck inside vim.",
+          "tip": "💡 :q! quits without saving.",
+          "level": "beginner"
+        },
+        {
+          "id": "vim-search",
+          "title": "Vim: search and replace",
+          "code": ":%s/old/new/g",
+          "platforms": {
+            "termux": ":%s/old/new/g",
+            "linux": ":%s/old/new/g",
+            "macos": ":%s/old/new/g",
+            "windows": ":%s/old/new/g"
+          },
+          "description": "Replaces text across the whole file in Vim.",
+          "howToUse": "Press Esc, type the command and press Enter. old is what to find, new is the replacement, and g changes every match on each line. Add c at the end (/gc) to confirm each change.",
+          "whenToUse": "Rename text in a file.",
+          "tip": "💡 Add c at the end to confirm each change.",
+          "level": "intermediate"
+        },
+        {
+          "id": "vim-open",
+          "title": "Open a file at a line",
+          "code": "vim +42 app.js",
+          "platforms": {
+            "termux": "vim +42 app.js",
+            "linux": "vim +42 app.js",
+            "macos": "vim +42 app.js",
+            "windows": "vim +42 app.js"
+          },
+          "description": "Opens a file with the cursor on a chosen line.",
+          "howToUse": "Replace 42 with the line number and app.js with your file. Useful for jumping to a line mentioned in an error message.",
+          "whenToUse": "Jump to an error.",
+          "tip": "💡 nano +42 app.js works too.",
+          "level": "beginner"
+        }
+      ]
+    },
+    {
+      "id": "cat-tmux",
+      "title": "tmux",
+      "icon": "fa-solid fa-terminal",
+      "description": "Keep sessions alive and split your screen.",
+      "commands": [
+        {
+          "id": "tmux-new",
+          "title": "Start a named session",
+          "code": "tmux new -s dev",
+          "platforms": {
+            "termux": "pkg install tmux -y && tmux new -s dev",
+            "linux": "tmux new -s dev",
+            "macos": "brew install tmux && tmux new -s dev"
+          },
+          "description": "Starts a named tmux session that survives disconnects.",
+          "howToUse": "Run it and work as usual. If your connection drops the session keeps running; return with tmux attach -t dev. The Termux and macOS lines install tmux first.",
+          "whenToUse": "Long-running work.",
+          "tip": "💡 Not available natively on Windows; use WSL.",
+          "level": "intermediate"
+        },
+        {
+          "id": "tmux-detach",
+          "title": "Detach and reattach",
+          "code": "Ctrl+B then D   |   tmux attach -t dev",
+          "platforms": {
+            "termux": "Ctrl+B then D   |   tmux attach -t dev",
+            "linux": "Ctrl+B then D   |   tmux attach -t dev",
+            "macos": "Ctrl+B then D   |   tmux attach -t dev"
+          },
+          "description": "Leaves a tmux session running and returns to it later.",
+          "howToUse": "Press Ctrl+B, release, then D to detach. Run tmux attach -t dev later to return, and tmux ls to list sessions.",
+          "whenToUse": "Leave a job running.",
+          "tip": "💡 List sessions with tmux ls.",
+          "level": "intermediate"
+        },
+        {
+          "id": "tmux-split",
+          "title": "Split the window",
+          "code": "Ctrl+B then %  (vertical)   |   Ctrl+B then \"  (horizontal)",
+          "platforms": {
+            "termux": "Ctrl+B then %  (vertical)   |   Ctrl+B then \"  (horizontal)",
+            "linux": "Ctrl+B then %  (vertical)   |   Ctrl+B then \"  (horizontal)",
+            "macos": "Ctrl+B then %  (vertical)   |   Ctrl+B then \"  (horizontal)"
+          },
+          "description": "Splits the tmux window into panes.",
+          "howToUse": "Press Ctrl+B, release, then % for side-by-side panes or \" for top and bottom. Move between panes with Ctrl+B and an arrow key.",
+          "whenToUse": "Run a server and a shell together.",
+          "tip": "💡 Switch panes with Ctrl+B then arrow keys.",
+          "level": "intermediate"
+        },
+        {
+          "id": "tmux-kill",
+          "title": "Kill a session",
+          "code": "tmux kill-session -t dev",
+          "platforms": {
+            "termux": "tmux kill-session -t dev",
+            "linux": "tmux kill-session -t dev",
+            "macos": "tmux kill-session -t dev"
+          },
+          "description": "Ends a tmux session and everything running in it.",
+          "howToUse": "Replace dev with the session name from tmux ls. Programs in that session stop immediately, so save your work first.",
+          "whenToUse": "Clean up.",
+          "tip": "💡 tmux kill-server stops all sessions.",
+          "isDanger": true,
+          "level": "pro"
+        }
+      ]
+    },
+    {
+      "id": "cat-linux",
+      "title": "Linux Basics",
+      "icon": "fa-solid fa-terminal",
+      "description": "Everyday shell commands (Termux, Linux, macOS).",
+      "commands": [
+        {
+          "id": "find-files",
+          "title": "Find files by name",
+          "code": "find . -name \"*.js\" -not -path \"./node_modules/*\"",
+          "platforms": {
+            "termux": "find . -name \"*.js\" -not -path \"./node_modules/*\"",
+            "linux": "find . -name \"*.js\" -not -path \"./node_modules/*\"",
+            "macos": "find . -name \"*.js\" -not -path \"./node_modules/*\"",
+            "windows": "Get-ChildItem -Recurse -Filter *.js"
+          },
+          "description": "Finds files by name while skipping node_modules.",
+          "howToUse": "Run it in the folder to search. Change \"*.js\" to your pattern. The path after -not -path is excluded from the search. The Windows line searches subfolders too.",
+          "whenToUse": "Locate a file.",
+          "tip": "💡 Fast text search: grep -rn \"text\" .",
+          "level": "intermediate"
+        },
+        {
+          "id": "grep-text",
+          "title": "Search inside files",
+          "code": "grep -rn \"TODO\" .",
+          "platforms": {
+            "termux": "grep -rn \"TODO\" .",
+            "linux": "grep -rn \"TODO\" .",
+            "macos": "grep -rn \"TODO\" .",
+            "windows": "Select-String -Path . -Pattern TODO -Recurse"
+          },
+          "description": "Searches inside files for text.",
+          "howToUse": "Replace \"TODO\" with your text. -r searches folders, -n shows line numbers and the dot means the current folder. Add -i to ignore upper and lower case.",
+          "whenToUse": "Find where something is used.",
+          "tip": "💡 Use rg for faster searching if installed.",
+          "level": "intermediate"
+        },
+        {
+          "id": "chmod-x",
+          "title": "Make a script executable",
+          "code": "chmod +x script.sh && ./script.sh",
+          "platforms": {
+            "termux": "chmod +x script.sh && ./script.sh",
+            "linux": "chmod +x script.sh && ./script.sh",
+            "macos": "chmod +x script.sh && ./script.sh"
+          },
+          "description": "Makes a script executable and runs it.",
+          "howToUse": "Replace script.sh with your file. chmod +x allows it to run and ./script.sh runs it from the current folder. Windows does not need this step.",
+          "whenToUse": "Permission denied on a script.",
+          "tip": "💡 Windows does not need this.",
+          "level": "intermediate"
+        },
+        {
+          "id": "disk-usage",
+          "title": "See what uses disk space",
+          "code": "du -sh * | sort -h",
+          "platforms": {
+            "termux": "du -sh * | sort -h",
+            "linux": "du -sh * | sort -h",
+            "macos": "du -sh * | sort -h",
+            "windows": "Get-ChildItem | ForEach-Object { \"{0:N1} MB {1}\" -f ((Get-ChildItem $_ -Recurse -File -EA 0 | Measure-Object Length -Sum).Sum/1MB), $_.Name }"
+          },
+          "description": "Shows how big each item in a folder is.",
+          "howToUse": "Run it inside the folder you want to check. Sizes are sorted with the biggest last, and node_modules is often the largest. On Windows the PowerShell line prints folder sizes in MB.",
+          "whenToUse": "Storage is full.",
+          "tip": "💡 node_modules is usually the culprit.",
+          "level": "beginner"
+        },
+        {
+          "id": "proc-list",
+          "title": "List and stop processes",
+          "code": "ps aux | grep node",
+          "platforms": {
+            "termux": "ps aux | grep node",
+            "linux": "ps aux | grep node",
+            "macos": "ps aux | grep node",
+            "windows": "Get-Process node"
+          },
+          "description": "Finds running processes by name.",
+          "howToUse": "Replace node with the program name. The second column is the PID. Stop one with kill PID (Windows: Stop-Process -Id PID).",
+          "whenToUse": "Something is hanging.",
+          "tip": "💡 Stop with kill PID / Stop-Process -Id PID.",
+          "level": "intermediate"
+        },
+        {
+          "id": "tail-log",
+          "title": "Follow a log file",
+          "code": "tail -f app.log",
+          "platforms": {
+            "termux": "tail -f app.log",
+            "linux": "tail -f app.log",
+            "macos": "tail -f app.log",
+            "windows": "Get-Content app.log -Wait -Tail 50"
+          },
+          "description": "Watches a log file as new lines appear.",
+          "howToUse": "Replace app.log with your file and press Ctrl+C to stop. On Windows PowerShell it is Get-Content app.log -Wait -Tail 50.",
+          "whenToUse": "Watching live output.",
+          "tip": "💡 Ctrl+C to stop.",
+          "level": "intermediate"
+        },
+        {
+          "id": "rm-folder",
+          "title": "Delete a folder recursively",
+          "code": "rm -rf FOLDER",
+          "platforms": {
+            "termux": "rm -rf FOLDER",
+            "linux": "rm -rf FOLDER",
+            "macos": "rm -rf FOLDER",
+            "windows": "Remove-Item -Recurse -Force FOLDER"
+          },
+          "description": "Deletes a folder and everything inside it.",
+          "howToUse": "Replace FOLDER with the exact name. It cannot be undone, so run ls first to check the path and never run it with a path you have not read.",
+          "whenToUse": "Remove a project or cache.",
+          "tip": "💡 Double-check the path. This cannot be undone.",
+          "isDanger": true,
+          "level": "pro"
+        }
+      ]
+    },
+    {
+      "id": "cat-ps",
+      "title": "Windows PowerShell Equivalents",
+      "icon": "fa-solid fa-terminal",
+      "description": "Map familiar Linux commands to PowerShell.",
+      "commands": [
+        {
+          "id": "ps-ls",
+          "title": "ls / cat / cp / mv / rm",
+          "code": "Get-ChildItem; Get-Content f; Copy-Item a b; Move-Item a b; Remove-Item f",
+          "platforms": {
+            "windows": "Get-ChildItem; Get-Content f; Copy-Item a b; Move-Item a b; Remove-Item f"
+          },
+          "description": "Shows the full PowerShell names for ls, cat, cp, mv and rm.",
+          "howToUse": "Replace f, a and b with your own names. PowerShell also accepts the short Linux-style aliases ls, cat, cp, mv and rm.",
+          "whenToUse": "Moving from Linux to Windows.",
+          "tip": "💡 PowerShell also accepts ls, cat, cp, mv, rm as aliases.",
+          "level": "beginner"
+        },
+        {
+          "id": "ps-env",
+          "title": "Set and read env vars",
+          "code": "$env:API_KEY=\"abc\"; $env:API_KEY",
+          "platforms": {
+            "windows": "$env:API_KEY=\"abc\"; $env:API_KEY"
+          },
+          "description": "Sets and reads an environment variable in PowerShell.",
+          "howToUse": "The first part sets API_KEY for this window only and the second prints it. For a permanent value run setx API_KEY abc and reopen the terminal.",
+          "whenToUse": "Configuring a tool.",
+          "tip": "💡 Permanent: setx API_KEY abc (restart terminal).",
+          "level": "intermediate"
+        },
+        {
+          "id": "ps-policy",
+          "title": "Allow local scripts",
+          "code": "Set-ExecutionPolicy -Scope CurrentUser RemoteSigned",
+          "platforms": {
+            "windows": "Set-ExecutionPolicy -Scope CurrentUser RemoteSigned"
+          },
+          "description": "Allows your own PowerShell scripts to run.",
+          "howToUse": "Run it once in PowerShell. RemoteSigned lets local scripts run and requires downloaded ones to be signed. It only affects your user account.",
+          "whenToUse": "Running .ps1 is blocked.",
+          "tip": "💡 Only affects your user account.",
+          "level": "intermediate"
+        },
+        {
+          "id": "ps-wsl",
+          "title": "Install WSL (Linux on Windows)",
+          "code": "wsl --install",
+          "platforms": {
+            "windows": "wsl --install"
+          },
+          "description": "Installs Linux on Windows with WSL.",
+          "howToUse": "Run it in an administrator PowerShell and restart when asked. Afterwards open Ubuntu from the Start menu to use Linux tools on Windows.",
+          "whenToUse": "Use Linux tools on Windows.",
+          "tip": "💡 Restart when asked.",
+          "level": "beginner"
+        },
+        {
+          "id": "ps-hosts",
+          "title": "Which program owns a command",
+          "code": "Get-Command git | Format-List",
+          "platforms": {
+            "windows": "Get-Command git | Format-List"
+          },
+          "description": "Shows which program runs for a command name.",
+          "howToUse": "Replace git with any command. It prints the path and type. where.exe git works too.",
+          "whenToUse": "Debugging PATH.",
+          "tip": "💡 where.exe git also works.",
+          "level": "beginner"
+        }
+      ]
+    },
+    {
+      "id": "cat-fix",
+      "title": "Debug & Fix",
+      "icon": "fa-solid fa-terminal",
+      "description": "Fix common environment problems.",
+      "commands": [
+        {
+          "id": "dpkg-fix",
+          "title": "Fix an interrupted package install",
+          "code": "sudo dpkg --configure -a && sudo apt install -f",
+          "platforms": {
+            "termux": "dpkg --configure -a && pkg install -f -y",
+            "linux": "sudo dpkg --configure -a && sudo apt install -f"
+          },
+          "description": "Repairs a package install that was interrupted.",
+          "howToUse": "Run it when apt or pkg says dpkg was interrupted. The first part finishes half-installed packages and the second repairs broken dependencies. On Termux run it without sudo.",
+          "whenToUse": "pkg/apt says dpkg was interrupted.",
+          "tip": "💡 Bad mirrors in Termux: run termux-change-repo.",
+          "level": "intermediate"
+        },
+        {
+          "id": "termux-storage",
+          "title": "Grant Termux storage access",
+          "code": "termux-setup-storage",
+          "platforms": {
+            "termux": "termux-setup-storage"
+          },
+          "description": "Gives Termux access to your phone storage.",
+          "howToUse": "Run it and tap Allow in the Android permission pop-up. Your files then appear under ~/storage/shared and ~/storage/downloads.",
+          "whenToUse": "Cannot see phone files.",
+          "tip": "💡 Files appear under ~/storage.",
+          "level": "beginner"
+        },
+        {
+          "id": "secrets",
+          "title": "Scan history for committed secrets",
+          "code": "git log -p | grep -iE \"api[_-]?key|secret|token|password\"",
+          "platforms": {
+            "termux": "git log -p | grep -iE \"api[_-]?key|secret|token|password\"",
+            "linux": "git log -p | grep -iE \"api[_-]?key|secret|token|password\"",
+            "macos": "git log -p | grep -iE \"api[_-]?key|secret|token|password\"",
+            "windows": "git log -p | Select-String -Pattern \"api[_-]?key|secret|token|password\""
+          },
+          "description": "Searches your commit history for passwords and keys.",
+          "howToUse": "Run it at the root of the repository. Matches show lines containing words like secret or token. If you find a real key, change it at the provider right away because deleting the commit is not enough.",
+          "whenToUse": "Before making a repo public.",
+          "tip": "💡 If a secret leaked, rotate it. Deleting the commit is not enough.",
+          "level": "intermediate"
+        },
+        {
+          "id": "git-undo",
+          "title": "Undo the last commit (keep changes)",
+          "code": "git reset --soft HEAD~1",
+          "platforms": {
+            "termux": "git reset --soft HEAD~1",
+            "linux": "git reset --soft HEAD~1",
+            "macos": "git reset --soft HEAD~1",
+            "windows": "git reset --soft HEAD~1"
+          },
+          "description": "Undoes the last commit but keeps your changes.",
+          "howToUse": "Run it right after a commit you want to redo. Your files stay and the changes are staged again, so fix them and commit again. Do not use it on commits you already pushed.",
+          "whenToUse": "Committed too early.",
+          "tip": "💡 Use --hard only if you want to lose changes.",
+          "level": "beginner"
+        }
+      ]
+    },
+    {
+      "id": "cat-files",
+      "title": "Files & Text Processing",
+      "icon": "fa-solid fa-terminal",
+      "description": "Everyday file and text tools, beginner to advanced.",
+      "commands": [
+        {
+          "id": "tree",
+          "title": "Show a folder as a tree",
+          "code": "tree -L 2",
+          "platforms": {
+            "termux": "pkg install tree -y && tree -L 2",
+            "linux": "tree -L 2",
+            "macos": "brew install tree && tree -L 2",
+            "windows": "tree /F"
+          },
+          "description": "Draws a folder as a tree of files.",
+          "howToUse": "Run it inside a project folder. -L 2 limits the depth to two levels. If tree is missing, the Termux and macOS lines install it first.",
+          "whenToUse": "Understand a project layout.",
+          "tip": "💡 Add -I node_modules to hide a folder.",
+          "level": "beginner"
+        },
+        {
+          "id": "ln-s",
+          "title": "Create a symbolic link",
+          "code": "ln -s /path/to/target linkname",
+          "platforms": {
+            "termux": "ln -s /path/to/target linkname",
+            "linux": "ln -s /path/to/target linkname",
+            "macos": "ln -s /path/to/target linkname",
+            "windows": "New-Item -ItemType SymbolicLink -Path linkname -Target C:\\path\\to\\target"
+          },
+          "description": "Creates a shortcut that points to another file or folder.",
+          "howToUse": "Replace /path/to/target with the real item and linkname with the shortcut name. Opening the link opens the target. On Windows it needs administrator rights or Developer Mode.",
+          "whenToUse": "Point one path at another.",
+          "tip": "💡 Windows needs admin or Developer Mode.",
+          "level": "intermediate"
+        },
+        {
+          "id": "diff",
+          "title": "Compare two files",
+          "code": "diff -u old.txt new.txt",
+          "platforms": {
+            "termux": "diff -u old.txt new.txt",
+            "linux": "diff -u old.txt new.txt",
+            "macos": "diff -u old.txt new.txt",
+            "windows": "Compare-Object (Get-Content old.txt) (Get-Content new.txt)"
+          },
+          "description": "Compares two files line by line.",
+          "howToUse": "Replace old.txt and new.txt with your files. Lines starting with - were removed and lines starting with + were added. Add -r to compare folders.",
+          "whenToUse": "See what changed.",
+          "tip": "💡 git diff --no-index also works anywhere.",
+          "level": "beginner"
+        },
+        {
+          "id": "sort-uniq",
+          "title": "Count duplicate lines",
+          "code": "sort file.txt | uniq -c | sort -rn | head",
+          "platforms": {
+            "termux": "sort file.txt | uniq -c | sort -rn | head",
+            "linux": "sort file.txt | uniq -c | sort -rn | head",
+            "macos": "sort file.txt | uniq -c | sort -rn | head",
+            "windows": "Get-Content file.txt | Group-Object | Sort-Object Count -Descending | Select-Object -First 10"
+          },
+          "description": "Counts how often each line appears.",
+          "howToUse": "Replace file.txt with your file. It sorts the lines, counts duplicates and shows the most common first. head limits the output to ten lines.",
+          "whenToUse": "Summarize a log.",
+          "tip": "💡 sort must come before uniq.",
+          "level": "intermediate"
+        },
+        {
+          "id": "sed-replace",
+          "title": "Replace text in a file",
+          "code": "sed -i \"s/old/new/g\" file.txt",
+          "platforms": {
+            "termux": "sed -i \"s/old/new/g\" file.txt",
+            "linux": "sed -i \"s/old/new/g\" file.txt",
+            "macos": "sed -i \"\" \"s/old/new/g\" file.txt",
+            "windows": "(Get-Content file.txt) -replace \"old\",\"new\" | Set-Content file.txt"
+          },
+          "description": "Replaces text inside a file.",
+          "howToUse": "Replace old and new with your words; g changes every match on each line. It edits the file directly, so keep a backup. On macOS the command needs an empty \"\" after -i.",
+          "whenToUse": "Bulk rename a word.",
+          "tip": "💡 macOS sed needs the empty \"\" after -i.",
+          "level": "intermediate"
+        },
+        {
+          "id": "awk-column",
+          "title": "Print one column",
+          "code": "awk '{print $1}' file.txt",
+          "platforms": {
+            "termux": "awk '{print $1}' file.txt",
+            "linux": "awk '{print $1}' file.txt",
+            "macos": "awk '{print $1}' file.txt"
+          },
+          "description": "Prints a single column from text.",
+          "howToUse": "Replace $1 with the column number you want and file.txt with your file. Columns are split on spaces by default; add -F, for comma-separated data.",
+          "whenToUse": "Pull a field from output.",
+          "tip": "💡 Use -F, for CSV files.",
+          "level": "intermediate"
+        },
+        {
+          "id": "cut-fields",
+          "title": "Cut fields from a CSV",
+          "code": "cut -d, -f1,3 data.csv",
+          "platforms": {
+            "termux": "cut -d, -f1,3 data.csv",
+            "linux": "cut -d, -f1,3 data.csv",
+            "macos": "cut -d, -f1,3 data.csv"
+          },
+          "description": "Pulls chosen columns out of a CSV file.",
+          "howToUse": "-d, means comma-separated and -f1,3 selects the first and third columns. Replace data.csv with your file. It does not handle commas inside quotes.",
+          "whenToUse": "Quick column extraction.",
+          "tip": "💡 Does not handle quoted commas.",
+          "level": "intermediate"
+        },
+        {
+          "id": "xargs",
+          "title": "Run a command on each result",
+          "code": "find . -name \"*.log\" | xargs rm",
+          "platforms": {
+            "termux": "find . -name \"*.log\" | xargs rm",
+            "linux": "find . -name \"*.log\" | xargs rm",
+            "macos": "find . -name \"*.log\" | xargs rm"
+          },
+          "description": "Runs a command on every result of another command.",
+          "howToUse": "Here it deletes every .log file found. Preview first by replacing rm with echo. The deletion cannot be undone.",
+          "whenToUse": "Chain find with another tool.",
+          "tip": "💡 Use -print0 and xargs -0 for names with spaces.",
+          "isDanger": true,
+          "level": "pro"
+        },
+        {
+          "id": "less",
+          "title": "Page through a long file",
+          "code": "less +F app.log",
+          "platforms": {
+            "termux": "less +F app.log",
+            "linux": "less +F app.log",
+            "macos": "less +F app.log"
+          },
+          "description": "Opens a long file in a scrollable viewer.",
+          "howToUse": "Use the arrow keys to scroll, / to search and q to quit. The +F option follows new lines like tail -f; press Ctrl+C to stop following.",
+          "whenToUse": "Read big files.",
+          "tip": "💡 Press q to quit, / to search.",
+          "level": "intermediate"
+        },
+        {
+          "id": "jq",
+          "title": "Query JSON",
+          "code": "jq \".items[].name\" data.json",
+          "platforms": {
+            "termux": "pkg install jq -y && jq \".items[].name\" data.json",
+            "linux": "jq \".items[].name\" data.json",
+            "macos": "brew install jq && jq \".items[].name\" data.json",
+            "windows": "Get-Content data.json | ConvertFrom-Json | Select-Object -ExpandProperty items"
+          },
+          "description": "Reads and filters JSON.",
+          "howToUse": "Replace the filter in quotes with your own path. .items[].name prints the name of every item. Try jq . data.json to pretty-print the whole file.",
+          "whenToUse": "Read API output.",
+          "tip": "💡 jq . pretty-prints any JSON.",
+          "level": "intermediate"
+        },
+        {
+          "id": "stat-file",
+          "title": "File details",
+          "code": "stat file.txt",
+          "platforms": {
+            "termux": "stat file.txt",
+            "linux": "stat file.txt",
+            "macos": "stat file.txt",
+            "windows": "Get-Item file.txt | Format-List *"
+          },
+          "description": "Shows file size, owner, permissions and times.",
+          "howToUse": "Replace file.txt with your file. Use it to check permissions or when a file last changed. On Windows the PowerShell line lists the same properties.",
+          "whenToUse": "Size, owner, modified time.",
+          "tip": "💡 file name.bin tells you the type.",
+          "level": "intermediate"
+        },
+        {
+          "id": "rsync",
+          "title": "Sync folders efficiently",
+          "code": "rsync -avh --progress src/ dest/",
+          "platforms": {
+            "termux": "rsync -avh --progress src/ dest/",
+            "linux": "rsync -avh --progress src/ dest/",
+            "macos": "rsync -avh --progress src/ dest/"
+          },
+          "description": "Copies only what changed between two folders.",
+          "howToUse": "Replace src/ and dest/ with your folders. The trailing slash on src/ means copy its contents. Preview first with --dry-run. It also works over SSH.",
+          "whenToUse": "Backups and deploys.",
+          "tip": "💡 Trailing slash matters. Add --dry-run first.",
+          "level": "intermediate"
+        },
+        {
+          "id": "wc-count",
+          "title": "Count lines, words, bytes",
+          "code": "wc -l *.js",
+          "platforms": {
+            "termux": "wc -l *.js",
+            "linux": "wc -l *.js",
+            "macos": "wc -l *.js",
+            "windows": "Get-Content file.js | Measure-Object -Line -Word -Character"
+          },
+          "description": "Counts lines, words and bytes.",
+          "howToUse": "-l counts lines in each matching file and prints a total. Swap *.js for your files, and use -w for words.",
+          "whenToUse": "Measure a file.",
+          "tip": "💡 Shows a total for multiple files.",
+          "level": "beginner"
+        }
+      ]
+    },
+    {
+      "id": "cat-archive",
+      "title": "Archives, Downloads & Hashes",
+      "icon": "fa-solid fa-terminal",
+      "description": "Compress, fetch and verify.",
+      "commands": [
+        {
+          "id": "gzip",
+          "title": "Compress a file",
+          "code": "gzip -k big.log",
+          "platforms": {
+            "termux": "gzip -k big.log",
+            "linux": "gzip -k big.log",
+            "macos": "gzip -k big.log"
+          },
+          "description": "Compresses a file.",
+          "howToUse": "Replace big.log with your file. -k keeps the original; without it the original is replaced by big.log.gz. Undo with gunzip big.log.gz.",
+          "whenToUse": "Shrink logs.",
+          "tip": "💡 -k keeps the original. gunzip reverses it.",
+          "level": "beginner"
+        },
+        {
+          "id": "7z",
+          "title": "Create or extract 7z",
+          "code": "sudo apt install p7zip-full -y && 7z a out.7z folder/",
+          "platforms": {
+            "termux": "pkg install p7zip -y && 7z a out.7z folder/",
+            "linux": "sudo apt install p7zip-full -y && 7z a out.7z folder/",
+            "macos": "brew install p7zip && 7z a out.7z folder/",
+            "windows": "winget install 7zip.7zip"
+          },
+          "description": "Creates or extracts 7z archives.",
+          "howToUse": "Install p7zip first (the line does it on Linux, Termux and macOS; Windows uses the 7-Zip installer). 7z a out.7z folder/ packs a folder, and 7z x out.7z extracts it.",
+          "whenToUse": "Strong compression.",
+          "tip": "💡 Extract with 7z x out.7z.",
+          "level": "beginner"
+        },
+        {
+          "id": "curl-download",
+          "title": "Download and follow redirects",
+          "code": "curl -L -o file.zip https://example.com/file.zip",
+          "platforms": {
+            "termux": "curl -L -o file.zip https://example.com/file.zip",
+            "linux": "curl -L -o file.zip https://example.com/file.zip",
+            "macos": "curl -L -o file.zip https://example.com/file.zip",
+            "windows": "curl.exe -L -o file.zip https://example.com/file.zip"
+          },
+          "description": "Downloads a file and follows redirects.",
+          "howToUse": "Replace the URL with the file link and file.zip with the name to save as. -L follows redirects and -o sets the output name. Resume a broken download by adding -C -.",
+          "whenToUse": "Fetch a file by URL.",
+          "tip": "💡 Resume a download with -C -.",
+          "level": "beginner"
+        },
+        {
+          "id": "wget-resume",
+          "title": "Resume an interrupted download",
+          "code": "wget -c URL",
+          "platforms": {
+            "termux": "wget -c URL",
+            "linux": "wget -c URL",
+            "macos": "curl -C - -O URL",
+            "windows": "curl.exe -C - -O URL"
+          },
+          "description": "Continues an interrupted download.",
+          "howToUse": "Replace URL with the same link you used before and run it in the same folder. -c picks up where the partial file stopped. Very useful on mobile data.",
+          "whenToUse": "Large files on bad networks.",
+          "tip": "💡 Great on mobile data.",
+          "level": "beginner"
+        },
+        {
+          "id": "sha256",
+          "title": "Verify a file checksum",
+          "code": "sha256sum file.iso",
+          "platforms": {
+            "termux": "sha256sum file.iso",
+            "linux": "sha256sum file.iso",
+            "macos": "shasum -a 256 file.iso",
+            "windows": "Get-FileHash file.iso -Algorithm SHA256"
+          },
+          "description": "Calculates a file's SHA-256 checksum.",
+          "howToUse": "Run it on the downloaded file and compare the result with the checksum the publisher lists. If they differ, delete the file and download it again.",
+          "whenToUse": "Check a download.",
+          "tip": "💡 Compare with the publisher value.",
+          "level": "beginner"
+        },
+        {
+          "id": "base64",
+          "title": "Encode and decode base64",
+          "code": "echo -n \"hello\" | base64",
+          "platforms": {
+            "termux": "echo -n \"hello\" | base64",
+            "linux": "echo -n \"hello\" | base64",
+            "macos": "echo -n \"hello\" | base64",
+            "windows": "[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes(\"hello\"))"
+          },
+          "description": "Encodes text as base64.",
+          "howToUse": "Replace hello with your text; -n stops an extra new line being added. To decode, pipe the result into base64 -d (macOS uses -D). On Windows the PowerShell line does the same.",
+          "whenToUse": "Inspect tokens and blobs.",
+          "tip": "💡 Decode with base64 -d (macOS: -D).",
+          "level": "beginner"
+        }
+      ]
+    },
+    {
+      "id": "cat-sysinfo",
+      "title": "System Info & Monitoring",
+      "icon": "fa-solid fa-terminal",
+      "description": "Know what your machine is doing.",
+      "commands": [
+        {
+          "id": "uname",
+          "title": "OS and kernel info",
+          "code": "uname -a",
+          "platforms": {
+            "termux": "uname -a",
+            "linux": "uname -a",
+            "macos": "uname -a",
+            "windows": "systeminfo | Select-String \"OS\""
+          },
+          "description": "Shows your operating system and kernel details.",
+          "howToUse": "Run it when reporting a bug or choosing the right download. On Termux it reports Linux on Android. On Windows the PowerShell line shows OS information from systeminfo.",
+          "whenToUse": "Report a bug or pick a download.",
+          "tip": "💡 Termux shows Android Linux.",
+          "level": "beginner"
+        },
+        {
+          "id": "whoami",
+          "title": "Current user",
+          "code": "whoami",
+          "platforms": {
+            "termux": "whoami",
+            "linux": "whoami",
+            "macos": "whoami",
+            "windows": "whoami"
+          },
+          "description": "Prints the name of the user you are logged in as.",
+          "howToUse": "Run it to check which account a command will run under, for example before using sudo. id shows the groups as well.",
+          "whenToUse": "Check permissions.",
+          "tip": "💡 id shows groups on Unix.",
+          "level": "beginner"
+        },
+        {
+          "id": "uptime",
+          "title": "How long the system has run",
+          "code": "uptime",
+          "platforms": {
+            "termux": "uptime",
+            "linux": "uptime",
+            "macos": "uptime",
+            "windows": "(Get-Date) - (gcim Win32_OperatingSystem).LastBootUpTime"
+          },
+          "description": "Shows how long the system has been running and its load.",
+          "howToUse": "The three load numbers are averages over 1, 5 and 15 minutes. A load above your CPU core count means the machine is busy.",
+          "whenToUse": "Check load average.",
+          "tip": "💡 Load above core count means busy.",
+          "level": "beginner"
+        },
+        {
+          "id": "free-mem",
+          "title": "Memory usage",
+          "code": "free -h",
+          "platforms": {
+            "termux": "free -h",
+            "linux": "free -h",
+            "macos": "vm_stat",
+            "windows": "Get-CimInstance Win32_OperatingSystem | Select FreePhysicalMemory,TotalVisibleMemorySize"
+          },
+          "description": "Shows used and free memory.",
+          "howToUse": "Run it when an app is slow or gets killed. -h prints readable sizes. On macOS use vm_stat, and on Windows the PowerShell line reads the memory numbers.",
+          "whenToUse": "App is slow or killed.",
+          "tip": "💡 macOS: Activity Monitor is easier.",
+          "level": "intermediate"
+        },
+        {
+          "id": "cpu-info",
+          "title": "CPU details",
+          "code": "lscpu",
+          "platforms": {
+            "termux": "lscpu",
+            "linux": "lscpu",
+            "macos": "sysctl -n machdep.cpu.brand_string",
+            "windows": "Get-CimInstance Win32_Processor | Select Name,NumberOfCores"
+          },
+          "description": "Shows CPU model and core count.",
+          "howToUse": "Run it to check your architecture and cores. On Linux nproc prints just the core count. macOS and Windows have their own lines.",
+          "whenToUse": "Check cores and architecture.",
+          "tip": "💡 nproc prints the core count.",
+          "level": "intermediate"
+        },
+        {
+          "id": "htop",
+          "title": "Interactive process viewer",
+          "code": "sudo apt install htop -y && htop",
+          "platforms": {
+            "termux": "pkg install htop -y && htop",
+            "linux": "sudo apt install htop -y && htop",
+            "macos": "brew install htop && htop",
+            "windows": "winget install htop.htop"
+          },
+          "description": "Opens an interactive, colored process viewer.",
+          "howToUse": "Install it first (the line does) and run htop. Use the arrow keys to select a process, F9 to kill it and q to quit.",
+          "whenToUse": "Find resource hogs.",
+          "tip": "💡 F9 kills a process, q quits.",
+          "level": "beginner"
+        },
+        {
+          "id": "lsblk",
+          "title": "List disks and partitions",
+          "code": "lsblk",
+          "platforms": {
+            "linux": "lsblk",
+            "macos": "diskutil list",
+            "windows": "Get-Disk"
+          },
+          "description": "Lists disks and partitions.",
+          "howToUse": "Run it before mounting or formatting a drive to see the device names and sizes. Linux only; macOS uses diskutil list and Windows uses Get-Disk.",
+          "whenToUse": "Before mounting or formatting.",
+          "tip": "💡 Not available in Termux.",
+          "level": "pro"
+        },
+        {
+          "id": "systemctl",
+          "title": "Check or restart a service",
+          "code": "systemctl status nginx",
+          "platforms": {
+            "linux": "systemctl status nginx",
+            "windows": "Get-Service nginx"
+          },
+          "description": "Checks the status of a Linux service.",
+          "howToUse": "Replace nginx with the service name. It shows whether it is running and the latest log lines. Restart with sudo systemctl restart nginx. On Windows use Get-Service.",
+          "whenToUse": "Server service is down.",
+          "tip": "💡 sudo systemctl restart nginx to restart.",
+          "level": "intermediate"
+        },
+        {
+          "id": "journalctl",
+          "title": "Read system logs",
+          "code": "journalctl -u nginx -n 100 --no-pager",
+          "platforms": {
+            "linux": "journalctl -u nginx -n 100 --no-pager",
+            "windows": "Get-EventLog -LogName Application -Newest 50"
+          },
+          "description": "Reads system logs for one service.",
+          "howToUse": "Replace nginx with the service name. -n 100 shows the last 100 lines and --no-pager prints directly. Add -f to follow live. On Windows use Get-EventLog.",
+          "whenToUse": "Why did a service fail?",
+          "tip": "💡 Add -f to follow live.",
+          "level": "pro"
+        },
+        {
+          "id": "crontab",
+          "title": "Schedule a recurring job",
+          "code": "crontab -e",
+          "platforms": {
+            "termux": "crontab -e",
+            "linux": "crontab -e",
+            "macos": "crontab -e",
+            "windows": "schtasks /create /sc daily /tn Backup /tr \"C:\\backup.bat\" /st 02:00"
+          },
+          "description": "Schedules a recurring job.",
+          "howToUse": "Run it to edit your schedule, then add a line like 0 2 * * * /path/to/backup.sh (minute, hour, day, month, weekday, command). Save and exit. On Termux install cronie first. Windows uses schtasks.",
+          "whenToUse": "Run a backup every night.",
+          "tip": "💡 Format: min hour day month weekday command. Termux needs pkg install cronie.",
+          "level": "pro"
+        },
+        {
+          "id": "history",
+          "title": "Search command history",
+          "code": "history | grep docker",
+          "platforms": {
+            "termux": "history | grep docker",
+            "linux": "history | grep docker",
+            "macos": "history | grep docker",
+            "windows": "Get-History | Select-String docker"
+          },
+          "description": "Searches your command history.",
+          "howToUse": "Replace docker with a word you remember. Press Ctrl+R in the terminal to search interactively. On PowerShell the line uses Get-History.",
+          "whenToUse": "Find a command you ran before.",
+          "tip": "💡 Ctrl+R searches interactively.",
+          "level": "beginner"
+        },
+        {
+          "id": "date-fmt",
+          "title": "Print a formatted date",
+          "code": "date +%Y-%m-%d_%H-%M",
+          "platforms": {
+            "termux": "date +%Y-%m-%d_%H-%M",
+            "linux": "date +%Y-%m-%d_%H-%M",
+            "macos": "date +%Y-%m-%d_%H-%M",
+            "windows": "Get-Date -Format \"yyyy-MM-dd_HH-mm\""
+          },
+          "description": "Prints the date and time in a chosen format.",
+          "howToUse": "Run it to get a name like 2026-12-05_14-30. Use it inside file names for backups, for example backup_$(date +%Y-%m-%d).tar.gz.",
+          "whenToUse": "Name backups.",
+          "tip": "💡 Use in file names.",
+          "level": "beginner"
+        }
+      ]
+    },
+    {
+      "id": "cat-netpro",
+      "title": "Networking & Remote Access",
+      "icon": "fa-solid fa-terminal",
+      "description": "Connect, copy and debug across machines.",
+      "commands": [
+        {
+          "id": "scp",
+          "title": "Copy a file over SSH",
+          "code": "scp file.txt user@host:/remote/path/",
+          "platforms": {
+            "termux": "scp file.txt user@host:/remote/path/",
+            "linux": "scp file.txt user@host:/remote/path/",
+            "macos": "scp file.txt user@host:/remote/path/",
+            "windows": "scp file.txt user@host:/remote/path/"
+          },
+          "description": "Copies a file to or from another computer over SSH.",
+          "howToUse": "Replace file.txt, user, host and the remote path with yours. Add -r for folders and -P port for a non-standard port. Swap the two paths to download instead.",
+          "whenToUse": "Send files to a server.",
+          "tip": "💡 Add -r for folders, -P for a custom port.",
+          "level": "intermediate"
+        },
+        {
+          "id": "ssh-copy-id",
+          "title": "Install your key on a server",
+          "code": "ssh-copy-id user@host",
+          "platforms": {
+            "termux": "ssh-copy-id user@host",
+            "linux": "ssh-copy-id user@host",
+            "macos": "ssh-copy-id user@host",
+            "windows": "type $env:USERPROFILE\\.ssh\\id_ed25519.pub | ssh user@host \"cat >> ~/.ssh/authorized_keys\""
+          },
+          "description": "Installs your public key on a server for password-free login.",
+          "howToUse": "Replace user@host with your login and run it once, entering the server password when asked. Then ssh user@host should not ask for a password. On Windows the line sends the key manually.",
+          "whenToUse": "Passwordless login.",
+          "tip": "💡 Then disable password login on the server.",
+          "level": "intermediate"
+        },
+        {
+          "id": "ssh-tunnel",
+          "title": "Forward a remote port to local",
+          "code": "ssh -L 5432:localhost:5432 user@host",
+          "platforms": {
+            "termux": "ssh -L 5432:localhost:5432 user@host",
+            "linux": "ssh -L 5432:localhost:5432 user@host",
+            "macos": "ssh -L 5432:localhost:5432 user@host",
+            "windows": "ssh -L 5432:localhost:5432 user@host"
+          },
+          "description": "Forwards a port on the server to your own computer.",
+          "howToUse": "Run it, keep the terminal open, then connect your tool to localhost:5432. Replace the ports and user@host. Close the terminal or press Ctrl+C to end the tunnel.",
+          "whenToUse": "Reach a private database.",
+          "tip": "💡 Then connect to localhost:5432.",
+          "level": "pro"
+        },
+        {
+          "id": "ss-ports",
+          "title": "List listening ports",
+          "code": "ss -tulpn",
+          "platforms": {
+            "linux": "ss -tulpn",
+            "macos": "lsof -iTCP -sTCP:LISTEN -n -P",
+            "windows": "Get-NetTCPConnection -State Listen"
+          },
+          "description": "Lists the ports your computer is listening on.",
+          "howToUse": "Run it to see which programs accept connections. On Linux add sudo to see program names. macOS uses lsof and Windows uses Get-NetTCPConnection.",
+          "whenToUse": "What is exposed?",
+          "tip": "💡 Add sudo to see process names on Linux.",
+          "level": "intermediate"
+        },
+        {
+          "id": "traceroute",
+          "title": "Trace the network path",
+          "code": "traceroute google.com",
+          "platforms": {
+            "termux": "pkg install traceroute -y && traceroute google.com",
+            "linux": "traceroute google.com",
+            "macos": "traceroute google.com",
+            "windows": "tracert google.com"
+          },
+          "description": "Shows the route your traffic takes to a host.",
+          "howToUse": "Replace google.com with the host. Each line is one hop with its response time; a row of stars means that hop does not answer. On Windows it is tracert.",
+          "whenToUse": "Find where traffic is slow.",
+          "tip": "💡 Stars mean a hop does not reply.",
+          "level": "intermediate"
+        },
+        {
+          "id": "test-port",
+          "title": "Test if a port is open",
+          "code": "nc -vz host 443",
+          "platforms": {
+            "termux": "nc -vz host 443",
+            "linux": "nc -vz host 443",
+            "macos": "nc -vz host 443",
+            "windows": "Test-NetConnection host -Port 443"
+          },
+          "description": "Checks whether a port on a host is reachable.",
+          "howToUse": "Replace host and 443 with yours. A success message means the port is open. On Windows PowerShell use Test-NetConnection. Only test servers you own or have permission to test.",
+          "whenToUse": "Is the server reachable?",
+          "tip": "💡 Only test hosts you own or may test.",
+          "level": "intermediate"
+        },
+        {
+          "id": "curl-timing",
+          "title": "Measure request timing",
+          "code": "curl -o /dev/null -s -w \"dns:%{time_namelookup} total:%{time_total}\\n\" https://example.com",
+          "platforms": {
+            "termux": "curl -o /dev/null -s -w \"dns:%{time_namelookup} total:%{time_total}\\n\" https://example.com",
+            "linux": "curl -o /dev/null -s -w \"dns:%{time_namelookup} total:%{time_total}\\n\" https://example.com",
+            "macos": "curl -o /dev/null -s -w \"dns:%{time_namelookup} total:%{time_total}\\n\" https://example.com"
+          },
+          "description": "Measures how long each stage of a request takes.",
+          "howToUse": "Replace the URL and run it. It prints the DNS lookup time and the total time in seconds. Use it to see whether slowness comes from DNS or from the server.",
+          "whenToUse": "Debug a slow API.",
+          "tip": "💡 Windows: use curl.exe and NUL.",
+          "level": "pro"
+        },
+        {
+          "id": "openssl-cert",
+          "title": "Inspect a site TLS certificate",
+          "code": "echo | openssl s_client -connect example.com:443 2>/dev/null | openssl x509 -noout -dates",
+          "platforms": {
+            "termux": "echo | openssl s_client -connect example.com:443 2>/dev/null | openssl x509 -noout -dates",
+            "linux": "echo | openssl s_client -connect example.com:443 2>/dev/null | openssl x509 -noout -dates",
+            "macos": "echo | openssl s_client -connect example.com:443 2>/dev/null | openssl x509 -noout -dates"
+          },
+          "description": "Shows when a website's TLS certificate expires.",
+          "howToUse": "Replace example.com with the domain. The output gives notBefore and notAfter dates. On Windows run it inside WSL.",
+          "whenToUse": "Check expiry.",
+          "tip": "💡 Works in WSL on Windows.",
+          "level": "pro"
+        },
+        {
+          "id": "nmap",
+          "title": "Scan your own network",
+          "code": "nmap -sn 192.168.1.0/24",
+          "platforms": {
+            "termux": "pkg install nmap -y && nmap -sn 192.168.1.0/24",
+            "linux": "nmap -sn 192.168.1.0/24",
+            "macos": "brew install nmap && nmap -sn 192.168.1.0/24",
+            "windows": "winget install Insecure.Nmap"
+          },
+          "description": "Lists devices on your local network.",
+          "howToUse": "Replace 192.168.1.0/24 with your network range (see your local IP). -sn only checks which hosts respond. Scan only networks you own or have permission to test.",
+          "whenToUse": "Find devices on your LAN.",
+          "tip": "💡 Only scan networks you own or have permission to test.",
+          "level": "pro"
+        },
+        {
+          "id": "wifi-info",
+          "title": "Show Wi-Fi details",
+          "code": "nmcli dev wifi",
+          "platforms": {
+            "linux": "nmcli dev wifi",
+            "macos": "/System/Library/PrivateFrameworks/Apple80211.framework/Resources/airport -I",
+            "windows": "netsh wlan show interfaces"
+          },
+          "description": "Shows nearby or current Wi-Fi details.",
+          "howToUse": "Run the line for your system. Linux lists networks with signal strength, macOS shows the current connection and Windows shows the interface state. The macOS path can change between versions.",
+          "whenToUse": "Check signal and network.",
+          "tip": "💡 macOS path may differ by version.",
+          "level": "intermediate"
+        }
+      ]
+    },
+    {
+      "id": "cat-pyx",
+      "title": "Python Pro Tools",
+      "icon": "fa-solid fa-terminal",
+      "description": "Testing, formatting and fast package managers.",
+      "commands": [
+        {
+          "id": "pip-upgrade",
+          "title": "Upgrade pip",
+          "code": "python3 -m pip install --upgrade pip",
+          "platforms": {
+            "termux": "python3 -m pip install --upgrade pip",
+            "linux": "python3 -m pip install --upgrade pip",
+            "macos": "python3 -m pip install --upgrade pip",
+            "windows": "python -m pip install --upgrade pip"
+          },
+          "description": "Upgrades pip itself.",
+          "howToUse": "Run it when installs fail with odd errors or warnings about an old pip. On Termux prefer pkg for big packages like numpy.",
+          "whenToUse": "Fix install errors.",
+          "tip": "💡 Termux: use pkg for numpy/scipy when pip fails.",
+          "level": "beginner"
+        },
+        {
+          "id": "pip-outdated",
+          "title": "List outdated Python packages",
+          "code": "pip list --outdated",
+          "platforms": {
+            "termux": "pip list --outdated",
+            "linux": "pip list --outdated",
+            "macos": "pip list --outdated",
+            "windows": "pip list --outdated"
+          },
+          "description": "Lists Python packages with newer versions.",
+          "howToUse": "Run it in your active virtual environment. Upgrade one with pip install -U package-name.",
+          "whenToUse": "Plan upgrades.",
+          "tip": "💡 Upgrade one with pip install -U name.",
+          "level": "beginner"
+        },
+        {
+          "id": "pytest",
+          "title": "Run Python tests",
+          "code": "python3 -m pytest -q",
+          "platforms": {
+            "termux": "python3 -m pytest -q",
+            "linux": "python3 -m pytest -q",
+            "macos": "python3 -m pytest -q",
+            "windows": "python -m pytest -q"
+          },
+          "description": "Runs your Python tests.",
+          "howToUse": "Run it in the project folder after installing pytest. -q keeps the output short. Run one test with -k test_name.",
+          "whenToUse": "Check your code.",
+          "tip": "💡 Use -k name to run one test.",
+          "level": "intermediate"
+        },
+        {
+          "id": "black",
+          "title": "Auto-format Python",
+          "code": "pip install black && black .",
+          "platforms": {
+            "termux": "pip install black && black .",
+            "linux": "pip install black && black .",
+            "macos": "pip install black && black .",
+            "windows": "pip install black; black ."
+          },
+          "description": "Formats Python code automatically.",
+          "howToUse": "Run it in your project; the dot means every file below the current folder. Black rewrites files in place, so commit first and review the changes afterwards.",
+          "whenToUse": "Consistent style.",
+          "tip": "💡 ruff is a faster all-in-one alternative.",
+          "level": "intermediate"
+        },
+        {
+          "id": "pipx",
+          "title": "Install CLI tools in isolation",
+          "code": "pip install pipx && pipx install httpie",
+          "platforms": {
+            "termux": "pip install pipx && pipx install httpie",
+            "linux": "pip install pipx && pipx install httpie",
+            "macos": "pip install pipx && pipx install httpie",
+            "windows": "pip install pipx; pipx install httpie"
+          },
+          "description": "Installs Python command-line tools in isolated environments.",
+          "howToUse": "Run it once, then pipx install tool-name for each tool. Run pipx ensurepath and reopen the terminal if the command is not found.",
+          "whenToUse": "Use tools without polluting venvs.",
+          "tip": "💡 Run pipx ensurepath once.",
+          "level": "intermediate"
+        },
+        {
+          "id": "uv",
+          "title": "Fast package and project manager",
+          "code": "pip install uv && uv venv && uv pip install requests",
+          "platforms": {
+            "termux": "pip install uv && uv venv && uv pip install requests",
+            "linux": "pip install uv && uv venv && uv pip install requests",
+            "macos": "pip install uv && uv venv && uv pip install requests",
+            "windows": "pip install uv; uv venv; uv pip install requests"
+          },
+          "description": "Creates environments and installs packages much faster than pip.",
+          "howToUse": "Run it in a project folder. uv venv creates .venv and uv pip install adds packages to it. Activate the environment as usual.",
+          "whenToUse": "Replace pip and venv.",
+          "tip": "💡 Much faster than pip.",
+          "level": "intermediate"
+        },
+        {
+          "id": "flask-run",
+          "title": "Run a Flask or FastAPI app",
+          "code": "flask run --debug  |  uvicorn main:app --reload",
+          "platforms": {
+            "termux": "flask run --debug  |  uvicorn main:app --reload",
+            "linux": "flask run --debug  |  uvicorn main:app --reload",
+            "macos": "flask run --debug  |  uvicorn main:app --reload",
+            "windows": "flask run --debug; uvicorn main:app --reload"
+          },
+          "description": "Starts a Python web app in development mode.",
+          "howToUse": "Use flask run --debug for Flask or uvicorn main:app --reload for FastAPI, where main is your file name. Open the address it prints. Use debug mode only locally.",
+          "whenToUse": "Start a Python web server.",
+          "tip": "💡 Debug mode is for local use only.",
+          "level": "intermediate"
+        }
+      ]
+    },
+    {
+      "id": "cat-nodex",
+      "title": "Node & JavaScript Pro",
+      "icon": "fa-solid fa-terminal",
+      "description": "Run, watch and manage JS projects.",
+      "commands": [
+        {
+          "id": "npx",
+          "title": "Run a package without installing",
+          "code": "npx create-vite@latest my-app",
+          "platforms": {
+            "termux": "npx create-vite@latest my-app",
+            "linux": "npx create-vite@latest my-app",
+            "macos": "npx create-vite@latest my-app",
+            "windows": "npx create-vite@latest my-app"
+          },
+          "description": "Runs a package without installing it permanently.",
+          "howToUse": "Replace create-vite@latest and my-app with the tool and project name, then answer the questions. Node.js must be installed.",
+          "whenToUse": "Try a tool once.",
+          "tip": "💡 Also try npx serve to preview a build.",
+          "level": "beginner"
+        },
+        {
+          "id": "npm-run",
+          "title": "Run a package script",
+          "code": "npm run dev",
+          "platforms": {
+            "termux": "npm run dev",
+            "linux": "npm run dev",
+            "macos": "npm run dev",
+            "windows": "npm run dev"
+          },
+          "description": "Runs a script from package.json.",
+          "howToUse": "Replace dev with a script name (run npm run alone to list them). Common ones are dev, build and test.",
+          "whenToUse": "Start, build or test.",
+          "tip": "💡 npm run lists available scripts.",
+          "level": "beginner"
+        },
+        {
+          "id": "npm-ls",
+          "title": "See the dependency tree",
+          "code": "npm ls --depth=0",
+          "platforms": {
+            "termux": "npm ls --depth=0",
+            "linux": "npm ls --depth=0",
+            "macos": "npm ls --depth=0",
+            "windows": "npm ls --depth=0"
+          },
+          "description": "Shows the packages installed in a project.",
+          "howToUse": "--depth=0 lists only the packages you installed directly. Use npm ls package-name to see why one is there.",
+          "whenToUse": "Debug version conflicts.",
+          "tip": "💡 npm why name explains why it is installed.",
+          "level": "intermediate"
+        },
+        {
+          "id": "node-watch",
+          "title": "Restart Node on file changes",
+          "code": "node --watch server.js",
+          "platforms": {
+            "termux": "node --watch server.js",
+            "linux": "node --watch server.js",
+            "macos": "node --watch server.js",
+            "windows": "node --watch server.js"
+          },
+          "description": "Restarts a Node program when its files change.",
+          "howToUse": "Replace server.js with your entry file. Edit and save a file and Node restarts by itself. Needs Node 18.11 or newer.",
+          "whenToUse": "Faster dev loop.",
+          "tip": "💡 Requires Node 18.11 or newer.",
+          "level": "intermediate"
+        },
+        {
+          "id": "pnpm",
+          "title": "Use pnpm",
+          "code": "npm i -g pnpm && pnpm install",
+          "platforms": {
+            "termux": "npm i -g pnpm && pnpm install",
+            "linux": "npm i -g pnpm && pnpm install",
+            "macos": "npm i -g pnpm && pnpm install",
+            "windows": "npm i -g pnpm; pnpm install"
+          },
+          "description": "Installs and uses the pnpm package manager.",
+          "howToUse": "Run it once to install pnpm globally, then use pnpm install in place of npm install. It stores packages once and saves disk space.",
+          "whenToUse": "Faster, disk-saving installs.",
+          "tip": "💡 Also try corepack enable.",
+          "level": "intermediate"
+        },
+        {
+          "id": "npm-global",
+          "title": "List global packages",
+          "code": "npm ls -g --depth=0",
+          "platforms": {
+            "termux": "npm ls -g --depth=0",
+            "linux": "npm ls -g --depth=0",
+            "macos": "npm ls -g --depth=0",
+            "windows": "npm ls -g --depth=0"
+          },
+          "description": "Lists packages installed globally.",
+          "howToUse": "Run it to see global tools. Remove one with npm uninstall -g package-name. Avoid using sudo for global installs.",
+          "whenToUse": "See what you installed globally.",
+          "tip": "💡 Avoid sudo for global installs.",
+          "level": "intermediate"
+        },
+        {
+          "id": "http-server-node",
+          "title": "Serve a folder with Node",
+          "code": "npx http-server -p 8080",
+          "platforms": {
+            "termux": "npx http-server -p 8080",
+            "linux": "npx http-server -p 8080",
+            "macos": "npx http-server -p 8080",
+            "windows": "npx http-server -p 8080"
+          },
+          "description": "Serves a folder with a Node-based web server.",
+          "howToUse": "Run it inside the folder you want to share. Open http://localhost:8080 and replace the port if needed. Add -c-1 to turn off caching while developing.",
+          "whenToUse": "Static preview without Python.",
+          "tip": "💡 Add -c-1 to disable caching.",
+          "level": "intermediate"
+        }
+      ]
+    },
+    {
+      "id": "cat-docker2",
+      "title": "Docker & Containers Pro",
+      "icon": "fa-solid fa-terminal",
+      "description": "Build, inspect and clean up.",
+      "commands": [
+        {
+          "id": "docker-build",
+          "title": "Build an image",
+          "code": "docker build -t myapp:latest .",
+          "platforms": {
+            "linux": "docker build -t myapp:latest .",
+            "macos": "docker build -t myapp:latest .",
+            "windows": "docker build -t myapp:latest ."
+          },
+          "description": "Builds a Docker image from a Dockerfile.",
+          "howToUse": "Run it in the folder that has the Dockerfile. -t names the image (myapp:latest) and the dot is the build folder. A .dockerignore file keeps junk out of the image.",
+          "whenToUse": "Package your app.",
+          "tip": "💡 Use a .dockerignore file.",
+          "level": "intermediate"
+        },
+        {
+          "id": "docker-exec",
+          "title": "Open a shell in a running container",
+          "code": "docker exec -it NAME sh",
+          "platforms": {
+            "linux": "docker exec -it NAME sh",
+            "macos": "docker exec -it NAME sh",
+            "windows": "docker exec -it NAME sh"
+          },
+          "description": "Opens a shell inside a running container.",
+          "howToUse": "Replace NAME with the container name from docker ps. Use bash instead of sh if the image has it. Type exit to leave; the container keeps running.",
+          "whenToUse": "Debug inside.",
+          "tip": "💡 Try bash if sh is minimal.",
+          "level": "intermediate"
+        },
+        {
+          "id": "docker-images",
+          "title": "List and remove images",
+          "code": "docker images && docker rmi IMAGE",
+          "platforms": {
+            "linux": "docker images && docker rmi IMAGE",
+            "macos": "docker images && docker rmi IMAGE",
+            "windows": "docker images; docker rmi IMAGE"
+          },
+          "description": "Lists images and removes one.",
+          "howToUse": "Run docker images to see names and sizes, then replace IMAGE with a name or ID to delete it. Stop and remove containers that use the image first.",
+          "whenToUse": "Free disk space.",
+          "tip": "💡 Stop containers using the image first.",
+          "level": "beginner"
+        },
+        {
+          "id": "docker-stats",
+          "title": "Live container resource use",
+          "code": "docker stats",
+          "platforms": {
+            "linux": "docker stats",
+            "macos": "docker stats",
+            "windows": "docker stats"
+          },
+          "description": "Shows live CPU and memory use of containers.",
+          "howToUse": "Run it and watch the table update. Press Ctrl+C to exit. Use it to find a heavy container.",
+          "whenToUse": "Find a heavy container.",
+          "tip": "💡 Ctrl+C to exit.",
+          "level": "intermediate"
+        },
+        {
+          "id": "docker-cp",
+          "title": "Copy files in or out",
+          "code": "docker cp NAME:/app/config.json .",
+          "platforms": {
+            "linux": "docker cp NAME:/app/config.json .",
+            "macos": "docker cp NAME:/app/config.json .",
+            "windows": "docker cp NAME:/app/config.json ."
+          },
+          "description": "Copies files between a container and your computer.",
+          "howToUse": "Replace NAME with the container and the path with the file to copy out. Reverse the two arguments to copy a file in.",
+          "whenToUse": "Grab a config file.",
+          "tip": "💡 Reverse the arguments to copy in.",
+          "level": "intermediate"
+        },
+        {
+          "id": "docker-volume",
+          "title": "Manage volumes",
+          "code": "docker volume ls",
+          "platforms": {
+            "linux": "docker volume ls",
+            "macos": "docker volume ls",
+            "windows": "docker volume ls"
+          },
+          "description": "Lists Docker volumes.",
+          "howToUse": "Run it to see where persistent data lives. docker volume rm NAME deletes one, and its data goes with it.",
+          "whenToUse": "Persist data.",
+          "tip": "💡 Deleting a volume deletes its data.",
+          "level": "intermediate"
+        },
+        {
+          "id": "compose-logs",
+          "title": "Compose logs",
+          "code": "docker compose logs -f --tail 50",
+          "platforms": {
+            "linux": "docker compose logs -f --tail 50",
+            "macos": "docker compose logs -f --tail 50",
+            "windows": "docker compose logs -f --tail 50"
+          },
+          "description": "Shows logs for all compose services.",
+          "howToUse": "Run it in the folder with docker-compose.yml. -f follows new lines and --tail 50 starts with the last 50. Add a service name to see only that one.",
+          "whenToUse": "Follow all services.",
+          "tip": "💡 Name a service to filter.",
+          "level": "intermediate"
+        },
+        {
+          "id": "proot-ubuntu",
+          "title": "Ubuntu on Android (no root)",
+          "code": "pkg install proot-distro -y && proot-distro install ubuntu && proot-distro login ubuntu",
+          "platforms": {
+            "termux": "pkg install proot-distro -y && proot-distro install ubuntu && proot-distro login ubuntu"
+          },
+          "description": "Installs and enters Ubuntu inside Termux without root.",
+          "howToUse": "Run it once; the first part downloads Ubuntu and the last part logs you in. Use it as a Linux environment on your phone, and exit to return to Termux.",
+          "whenToUse": "Run Linux tools on a phone.",
+          "tip": "💡 Use this instead of Docker on Termux.",
+          "level": "intermediate"
+        }
+      ]
+    },
+    {
+      "id": "cat-k8s",
+      "title": "Kubernetes & Helm",
+      "icon": "fa-solid fa-terminal",
+      "description": "Operate clusters (needs kubectl).",
+      "commands": [
+        {
+          "id": "kubectl-pods",
+          "title": "List pods",
+          "code": "kubectl get pods -A",
+          "platforms": {
+            "termux": "kubectl get pods -A",
+            "linux": "kubectl get pods -A",
+            "macos": "kubectl get pods -A",
+            "windows": "kubectl get pods -A"
+          },
+          "description": "Lists pods in every namespace.",
+          "howToUse": "Run it to check which pods are running. -A means all namespaces; replace it with -n name for one. Add -o wide to see node and IP.",
+          "whenToUse": "See workloads.",
+          "tip": "💡 Add -o wide for node and IP.",
+          "level": "pro"
+        },
+        {
+          "id": "kubectl-logs",
+          "title": "Pod logs",
+          "code": "kubectl logs -f POD --tail=100",
+          "platforms": {
+            "termux": "kubectl logs -f POD --tail=100",
+            "linux": "kubectl logs -f POD --tail=100",
+            "macos": "kubectl logs -f POD --tail=100",
+            "windows": "kubectl logs -f POD --tail=100"
+          },
+          "description": "Streams a pod's logs.",
+          "howToUse": "Replace POD with the name from kubectl get pods. -f follows and --tail=100 starts at the last 100 lines. Add -p to see the previous container after a crash.",
+          "whenToUse": "Debug a crash.",
+          "tip": "💡 Add -p for the previous container.",
+          "level": "pro"
+        },
+        {
+          "id": "kubectl-describe",
+          "title": "Describe a resource",
+          "code": "kubectl describe pod POD",
+          "platforms": {
+            "termux": "kubectl describe pod POD",
+            "linux": "kubectl describe pod POD",
+            "macos": "kubectl describe pod POD",
+            "windows": "kubectl describe pod POD"
+          },
+          "description": "Shows full details and recent events of a pod.",
+          "howToUse": "Replace POD with the pod name and read the Events section at the bottom to see why it is pending or crashing.",
+          "whenToUse": "Why is it pending?",
+          "tip": "💡 Check Events at the bottom.",
+          "level": "pro"
+        },
+        {
+          "id": "kubectl-apply",
+          "title": "Apply a manifest",
+          "code": "kubectl apply -f deployment.yaml",
+          "platforms": {
+            "termux": "kubectl apply -f deployment.yaml",
+            "linux": "kubectl apply -f deployment.yaml",
+            "macos": "kubectl apply -f deployment.yaml",
+            "windows": "kubectl apply -f deployment.yaml"
+          },
+          "description": "Creates or updates resources from a manifest file.",
+          "howToUse": "Replace deployment.yaml with your file. Preview first with --dry-run=client. Check the current context before applying.",
+          "whenToUse": "Deploy a change.",
+          "tip": "💡 Preview with --dry-run=client.",
+          "level": "pro"
+        },
+        {
+          "id": "kubectl-exec",
+          "title": "Shell into a pod",
+          "code": "kubectl exec -it POD -- sh",
+          "platforms": {
+            "termux": "kubectl exec -it POD -- sh",
+            "linux": "kubectl exec -it POD -- sh",
+            "macos": "kubectl exec -it POD -- sh",
+            "windows": "kubectl exec -it POD -- sh"
+          },
+          "description": "Opens a shell inside a pod.",
+          "howToUse": "Replace POD with the pod name. Add -c name to choose a container. Type exit to leave.",
+          "whenToUse": "Inspect a running app.",
+          "tip": "💡 Use -c for a specific container.",
+          "level": "pro"
+        },
+        {
+          "id": "kubectl-pf",
+          "title": "Port-forward a service",
+          "code": "kubectl port-forward svc/NAME 8080:80",
+          "platforms": {
+            "termux": "kubectl port-forward svc/NAME 8080:80",
+            "linux": "kubectl port-forward svc/NAME 8080:80",
+            "macos": "kubectl port-forward svc/NAME 8080:80",
+            "windows": "kubectl port-forward svc/NAME 8080:80"
+          },
+          "description": "Forwards a local port to a service in the cluster.",
+          "howToUse": "Replace NAME with the service. Open http://localhost:8080 to reach port 80 of the service. Press Ctrl+C to stop.",
+          "whenToUse": "Reach a cluster app locally.",
+          "tip": "💡 Open http://localhost:8080.",
+          "level": "pro"
+        },
+        {
+          "id": "kubectl-ctx",
+          "title": "Switch cluster context",
+          "code": "kubectl config get-contexts && kubectl config use-context NAME",
+          "platforms": {
+            "termux": "kubectl config get-contexts && kubectl config use-context NAME",
+            "linux": "kubectl config get-contexts && kubectl config use-context NAME",
+            "macos": "kubectl config get-contexts && kubectl config use-context NAME",
+            "windows": "kubectl config get-contexts; kubectl config use-context NAME"
+          },
+          "description": "Lists and switches between clusters.",
+          "howToUse": "Run the first part to see contexts, then replace NAME with the one to use. Always check your context before applying or deleting anything.",
+          "whenToUse": "Avoid hitting production by mistake.",
+          "tip": "💡 Always check your context first.",
+          "level": "pro"
+        },
+        {
+          "id": "kubectl-restart",
+          "title": "Restart a deployment",
+          "code": "kubectl rollout restart deployment/NAME",
+          "platforms": {
+            "termux": "kubectl rollout restart deployment/NAME",
+            "linux": "kubectl rollout restart deployment/NAME",
+            "macos": "kubectl rollout restart deployment/NAME",
+            "windows": "kubectl rollout restart deployment/NAME"
+          },
+          "description": "Restarts all pods of a deployment one by one.",
+          "howToUse": "Replace NAME with the deployment. Watch progress with kubectl rollout status deployment/NAME.",
+          "whenToUse": "Reload config.",
+          "tip": "💡 Watch: kubectl rollout status deployment/NAME.",
+          "level": "pro"
+        },
+        {
+          "id": "kubectl-delete",
+          "title": "Delete a resource",
+          "code": "kubectl delete -f deployment.yaml",
+          "platforms": {
+            "termux": "kubectl delete -f deployment.yaml",
+            "linux": "kubectl delete -f deployment.yaml",
+            "macos": "kubectl delete -f deployment.yaml",
+            "windows": "kubectl delete -f deployment.yaml"
+          },
+          "description": "Deletes the resources defined in a file.",
+          "howToUse": "Replace deployment.yaml with your manifest. Check the cluster context first, because the resources and their pods are removed.",
+          "whenToUse": "Remove a broken workload.",
+          "tip": "💡 Confirm the context first.",
+          "isDanger": true,
+          "level": "pro"
+        },
+        {
+          "id": "helm-install",
+          "title": "Install a Helm chart",
+          "code": "helm repo add bitnami https://charts.bitnami.com/bitnami && helm install my-db bitnami/postgresql",
+          "platforms": {
+            "termux": "helm repo add bitnami https://charts.bitnami.com/bitnami && helm install my-db bitnami/postgresql",
+            "linux": "helm repo add bitnami https://charts.bitnami.com/bitnami && helm install my-db bitnami/postgresql",
+            "macos": "helm repo add bitnami https://charts.bitnami.com/bitnami && helm install my-db bitnami/postgresql",
+            "windows": "helm repo add bitnami https://charts.bitnami.com/bitnami; helm install my-db bitnami/postgresql"
+          },
+          "description": "Adds a chart repository and installs a chart.",
+          "howToUse": "Run it with your cluster selected. my-db is the release name you choose. List releases with helm list and remove one with helm uninstall my-db.",
+          "whenToUse": "Deploy packaged apps.",
+          "tip": "💡 helm list shows releases.",
+          "level": "pro"
+        }
+      ]
+    },
+    {
+      "id": "cat-cloud",
+      "title": "Cloud, DevOps & GitHub CLI",
+      "icon": "fa-solid fa-terminal",
+      "description": "Cloud logins, infra as code and gh.",
+      "commands": [
+        {
+          "id": "gh-auth",
+          "title": "Log in to GitHub CLI",
+          "code": "gh auth login",
+          "platforms": {
+            "termux": "pkg install gh -y && gh auth login",
+            "linux": "gh auth login",
+            "macos": "brew install gh && gh auth login",
+            "windows": "winget install GitHub.cli"
+          },
+          "description": "Logs the GitHub command-line tool in to your account.",
+          "howToUse": "Run it, choose GitHub.com, pick SSH or HTTPS and finish in the browser. Check with gh auth status. On Termux and macOS the line installs gh first.",
+          "whenToUse": "Use GitHub from the terminal.",
+          "tip": "💡 Choose SSH or a browser login.",
+          "level": "beginner"
+        },
+        {
+          "id": "gh-clone",
+          "title": "Clone with gh",
+          "code": "gh repo clone owner/repo",
+          "platforms": {
+            "termux": "gh repo clone owner/repo",
+            "linux": "gh repo clone owner/repo",
+            "macos": "gh repo clone owner/repo",
+            "windows": "gh repo clone owner/repo"
+          },
+          "description": "Clones a GitHub repository by name.",
+          "howToUse": "Replace owner/repo with the account and repository, for example octocat/Hello-World. You do not need to copy the full URL.",
+          "whenToUse": "Skip copying URLs.",
+          "tip": "💡 gh repo create makes a new repo.",
+          "level": "beginner"
+        },
+        {
+          "id": "gh-pr",
+          "title": "Create a pull request",
+          "code": "gh pr create --fill",
+          "platforms": {
+            "termux": "gh pr create --fill",
+            "linux": "gh pr create --fill",
+            "macos": "gh pr create --fill",
+            "windows": "gh pr create --fill"
+          },
+          "description": "Opens a pull request from your current branch.",
+          "howToUse": "Push your branch first, then run it. --fill uses your commit messages for the title and description. gh pr checkout 123 tests someone's PR locally.",
+          "whenToUse": "Open a PR from your branch.",
+          "tip": "💡 gh pr checkout 123 tests a PR locally.",
+          "level": "pro"
+        },
+        {
+          "id": "aws-whoami",
+          "title": "Check AWS identity",
+          "code": "aws sts get-caller-identity",
+          "platforms": {
+            "termux": "aws sts get-caller-identity",
+            "linux": "aws sts get-caller-identity",
+            "macos": "aws sts get-caller-identity",
+            "windows": "aws sts get-caller-identity"
+          },
+          "description": "Shows which AWS account and user your credentials use.",
+          "howToUse": "Run it after aws configure to confirm you are in the right account before changing anything.",
+          "whenToUse": "Confirm which account you use.",
+          "tip": "💡 Set up with aws configure.",
+          "level": "pro"
+        },
+        {
+          "id": "gcloud-login",
+          "title": "Log in to Google Cloud",
+          "code": "gcloud auth login && gcloud config set project PROJECT_ID",
+          "platforms": {
+            "termux": "gcloud auth login && gcloud config set project PROJECT_ID",
+            "linux": "gcloud auth login && gcloud config set project PROJECT_ID",
+            "macos": "gcloud auth login && gcloud config set project PROJECT_ID",
+            "windows": "gcloud auth login; gcloud config set project PROJECT_ID"
+          },
+          "description": "Logs in to Google Cloud and picks a project.",
+          "howToUse": "Run it, finish the login in the browser and replace PROJECT_ID with your project. gcloud projects list shows the IDs.",
+          "whenToUse": "Authenticate gcloud.",
+          "tip": "💡 gcloud projects list shows projects.",
+          "level": "pro"
+        },
+        {
+          "id": "az-login",
+          "title": "Log in to Azure",
+          "code": "az login",
+          "platforms": {
+            "termux": "az login",
+            "linux": "az login",
+            "macos": "az login",
+            "windows": "az login"
+          },
+          "description": "Logs in to Azure.",
+          "howToUse": "Run it and finish the sign-in in the browser. az account show confirms the active subscription.",
+          "whenToUse": "Authenticate az.",
+          "tip": "💡 az account show confirms the subscription.",
+          "level": "pro"
+        },
+        {
+          "id": "terraform-plan",
+          "title": "Preview infrastructure changes",
+          "code": "terraform init && terraform plan",
+          "platforms": {
+            "termux": "terraform init && terraform plan",
+            "linux": "terraform init && terraform plan",
+            "macos": "terraform init && terraform plan",
+            "windows": "terraform init; terraform plan"
+          },
+          "description": "Prepares Terraform and shows what would change.",
+          "howToUse": "Run it in the folder with your .tf files. Read the plan carefully; nothing is created or removed until you apply.",
+          "whenToUse": "Before applying.",
+          "tip": "💡 Read the plan before apply.",
+          "level": "pro"
+        },
+        {
+          "id": "terraform-apply",
+          "title": "Apply infrastructure changes",
+          "code": "terraform apply",
+          "platforms": {
+            "termux": "terraform apply",
+            "linux": "terraform apply",
+            "macos": "terraform apply",
+            "windows": "terraform apply"
+          },
+          "description": "Applies the planned infrastructure changes.",
+          "howToUse": "Run terraform plan first. Terraform asks you to type yes. This can create paid resources or delete existing ones.",
+          "whenToUse": "Create or change cloud resources.",
+          "tip": "💡 This can cost money and delete resources.",
+          "isDanger": true,
+          "level": "pro"
+        },
+        {
+          "id": "ansible-ping",
+          "title": "Ping hosts with Ansible",
+          "code": "ansible all -m ping -i inventory.ini",
+          "platforms": {
+            "termux": "ansible all -m ping -i inventory.ini",
+            "linux": "ansible all -m ping -i inventory.ini",
+            "macos": "ansible all -m ping -i inventory.ini"
+          },
+          "description": "Tests that Ansible can reach your servers.",
+          "howToUse": "Replace inventory.ini with your inventory file. Each host answers pong when SSH and Python work. On Windows run it inside WSL.",
+          "whenToUse": "Test inventory and SSH.",
+          "tip": "💡 Windows: run in WSL.",
+          "level": "pro"
+        },
+        {
+          "id": "netlify-deploy",
+          "title": "Deploy a static site",
+          "code": "npx netlify-cli deploy --prod --dir .",
+          "platforms": {
+            "termux": "npx netlify-cli deploy --prod --dir .",
+            "linux": "npx netlify-cli deploy --prod --dir .",
+            "macos": "npx netlify-cli deploy --prod --dir .",
+            "windows": "npx netlify-cli deploy --prod --dir ."
+          },
+          "description": "Publishes a folder to Netlify.",
+          "howToUse": "Run netlify login once, then run this in your project. --dir . deploys the current folder and --prod publishes to your live site. Leave out --prod for a preview.",
+          "whenToUse": "Publish your toolkit.",
+          "tip": "💡 Run netlify login once.",
+          "level": "intermediate"
+        }
+      ]
+    },
+    {
+      "id": "cat-db",
+      "title": "Databases",
+      "icon": "fa-solid fa-terminal",
+      "description": "Connect and query common databases.",
+      "commands": [
+        {
+          "id": "sqlite",
+          "title": "Open a SQLite database",
+          "code": "sqlite3 app.db",
+          "platforms": {
+            "termux": "pkg install sqlite -y && sqlite3 app.db",
+            "linux": "sqlite3 app.db",
+            "macos": "sqlite3 app.db",
+            "windows": "winget install SQLite.SQLite"
+          },
+          "description": "Opens a SQLite database file.",
+          "howToUse": "Replace app.db with your file (it is created if missing). Type .tables to list tables, SQL statements ending with a semicolon to query, and .quit to exit.",
+          "whenToUse": "Light local data.",
+          "tip": "💡 .tables lists tables, .quit exits.",
+          "level": "beginner"
+        },
+        {
+          "id": "psql",
+          "title": "Connect to PostgreSQL",
+          "code": "psql -h localhost -U user -d dbname",
+          "platforms": {
+            "termux": "psql -h localhost -U user -d dbname",
+            "linux": "psql -h localhost -U user -d dbname",
+            "macos": "psql -h localhost -U user -d dbname",
+            "windows": "psql -h localhost -U user -d dbname"
+          },
+          "description": "Connects to a PostgreSQL database.",
+          "howToUse": "Replace localhost, user and dbname with yours and enter the password. Type \\dt to list tables and \\q to quit.",
+          "whenToUse": "Query Postgres.",
+          "tip": "💡 \\dt lists tables.",
+          "level": "intermediate"
+        },
+        {
+          "id": "pg-dump",
+          "title": "Back up a PostgreSQL database",
+          "code": "pg_dump -U user dbname > backup.sql",
+          "platforms": {
+            "termux": "pg_dump -U user dbname > backup.sql",
+            "linux": "pg_dump -U user dbname > backup.sql",
+            "macos": "pg_dump -U user dbname > backup.sql",
+            "windows": "pg_dump -U user dbname > backup.sql"
+          },
+          "description": "Saves a PostgreSQL database to a file.",
+          "howToUse": "Replace user and dbname with yours. The file backup.sql is created in the current folder. Restore it with psql dbname < backup.sql.",
+          "whenToUse": "Before risky changes.",
+          "tip": "💡 Restore with psql dbname < backup.sql.",
+          "level": "intermediate"
+        },
+        {
+          "id": "mysql",
+          "title": "Connect to MySQL",
+          "code": "mysql -u user -p -h localhost dbname",
+          "platforms": {
+            "termux": "mysql -u user -p -h localhost dbname",
+            "linux": "mysql -u user -p -h localhost dbname",
+            "macos": "mysql -u user -p -h localhost dbname",
+            "windows": "mysql -u user -p -h localhost dbname"
+          },
+          "description": "Connects to a MySQL database.",
+          "howToUse": "Replace user, host and dbname with yours. -p asks for the password. Type SHOW TABLES; to list tables and exit to leave.",
+          "whenToUse": "Query MySQL.",
+          "tip": "💡 SHOW TABLES; lists tables.",
+          "level": "intermediate"
+        },
+        {
+          "id": "redis",
+          "title": "Test Redis",
+          "code": "redis-cli ping",
+          "platforms": {
+            "termux": "redis-cli ping",
+            "linux": "redis-cli ping",
+            "macos": "redis-cli ping",
+            "windows": "redis-cli ping"
+          },
+          "description": "Tests that a Redis server is reachable.",
+          "howToUse": "Run it; PONG means the server answered. Add -h host -p port for a remote server.",
+          "whenToUse": "Check cache connectivity.",
+          "tip": "💡 Expect PONG.",
+          "level": "intermediate"
+        },
+        {
+          "id": "mongosh",
+          "title": "Connect to MongoDB",
+          "code": "mongosh \"mongodb://localhost:27017\"",
+          "platforms": {
+            "termux": "mongosh \"mongodb://localhost:27017\"",
+            "linux": "mongosh \"mongodb://localhost:27017\"",
+            "macos": "mongosh \"mongodb://localhost:27017\"",
+            "windows": "mongosh \"mongodb://localhost:27017\""
+          },
+          "description": "Connects to a MongoDB database.",
+          "howToUse": "Replace the connection string with yours. Type show dbs to list databases and exit to leave.",
+          "whenToUse": "Query Mongo.",
+          "tip": "💡 show dbs lists databases.",
+          "level": "intermediate"
+        }
+      ]
+    },
+    {
+      "id": "cat-sec",
+      "title": "Security & Crypto",
+      "icon": "fa-solid fa-terminal",
+      "description": "Protect keys, files and servers.",
+      "commands": [
+        {
+          "id": "openssl-rand",
+          "title": "Generate a random secret",
+          "code": "openssl rand -hex 32",
+          "platforms": {
+            "termux": "openssl rand -hex 32",
+            "linux": "openssl rand -hex 32",
+            "macos": "openssl rand -hex 32",
+            "windows": "-join ((1..32) | ForEach-Object { \"{0:x2}\" -f (Get-Random -Max 256) })"
+          },
+          "description": "Generates a random secret.",
+          "howToUse": "Run it and copy the result into your .env file or password manager. Never reuse one secret across projects. The Windows line produces a similar random hex string.",
+          "whenToUse": "API keys and salts.",
+          "tip": "💡 Never reuse secrets across projects.",
+          "level": "beginner"
+        },
+        {
+          "id": "gpg-gen",
+          "title": "Create a GPG key",
+          "code": "gpg --full-generate-key",
+          "platforms": {
+            "termux": "pkg install gnupg -y && gpg --full-generate-key",
+            "linux": "gpg --full-generate-key",
+            "macos": "brew install gnupg && gpg --full-generate-key",
+            "windows": "winget install GnuPG.Gpg4win"
+          },
+          "description": "Creates a GPG key.",
+          "howToUse": "Run it, choose the defaults, enter your name and email and set a passphrase. gpg --list-secret-keys shows your key afterwards. Use it to sign commits or encrypt files.",
+          "whenToUse": "Sign commits and encrypt.",
+          "tip": "💡 gpg --list-secret-keys shows your key.",
+          "level": "pro"
+        },
+        {
+          "id": "gpg-encrypt",
+          "title": "Encrypt a file with a password",
+          "code": "gpg -c secret.txt",
+          "platforms": {
+            "termux": "gpg -c secret.txt",
+            "linux": "gpg -c secret.txt",
+            "macos": "gpg -c secret.txt"
+          },
+          "description": "Encrypts a file with a password.",
+          "howToUse": "Replace secret.txt with your file. A new secret.txt.gpg is created; delete the original if you no longer need it. Decrypt with gpg secret.txt.gpg.",
+          "whenToUse": "Share something safely.",
+          "tip": "💡 Decrypt with gpg secret.txt.gpg.",
+          "level": "pro"
+        },
+        {
+          "id": "chmod-ssh",
+          "title": "Fix key file permissions",
+          "code": "chmod 600 ~/.ssh/id_ed25519",
+          "platforms": {
+            "termux": "chmod 600 ~/.ssh/id_ed25519",
+            "linux": "chmod 600 ~/.ssh/id_ed25519",
+            "macos": "chmod 600 ~/.ssh/id_ed25519"
+          },
+          "description": "Fixes permissions on your private SSH key.",
+          "howToUse": "Run it when SSH says the key permissions are too open. 600 means only you can read it. The folder ~/.ssh should be 700.",
+          "whenToUse": "SSH says permissions are too open.",
+          "tip": "💡 Folder should be 700.",
+          "level": "beginner"
+        },
+        {
+          "id": "ufw",
+          "title": "Basic Linux firewall",
+          "code": "sudo ufw allow OpenSSH && sudo ufw enable && sudo ufw status",
+          "platforms": {
+            "linux": "sudo ufw allow OpenSSH && sudo ufw enable && sudo ufw status"
+          },
+          "description": "Sets up a basic firewall on Linux.",
+          "howToUse": "Run it on a server. It allows SSH first, then enables the firewall. Allowing SSH first is essential or you will lock yourself out. Check with sudo ufw status.",
+          "whenToUse": "Secure a server.",
+          "tip": "💡 Allow SSH before enabling or you will be locked out.",
+          "level": "intermediate"
+        },
+        {
+          "id": "last-logins",
+          "title": "See recent logins",
+          "code": "last -n 10",
+          "platforms": {
+            "linux": "last -n 10",
+            "macos": "last -10",
+            "windows": "Get-WinEvent -FilterHashtable @{LogName=\"Security\";Id=4624} -MaxEvents 10"
+          },
+          "description": "Shows recent logins to the machine.",
+          "howToUse": "Run it to spot logins you do not recognize. On Windows it reads security events and needs an administrator PowerShell.",
+          "whenToUse": "Spot unknown access.",
+          "tip": "💡 Windows needs admin.",
+          "level": "intermediate"
+        },
+        {
+          "id": "pip-audit",
+          "title": "Audit Python dependencies",
+          "code": "pip install pip-audit && pip-audit",
+          "platforms": {
+            "termux": "pip install pip-audit && pip-audit",
+            "linux": "pip install pip-audit && pip-audit",
+            "macos": "pip install pip-audit && pip-audit",
+            "windows": "pip install pip-audit; pip-audit"
+          },
+          "description": "Checks Python packages for known vulnerabilities.",
+          "howToUse": "Run it inside your project's environment before a release. Upgrade any package it flags.",
+          "whenToUse": "Find vulnerable packages.",
+          "tip": "💡 Run before releasing.",
+          "level": "intermediate"
+        }
+      ]
+    },
+    {
+      "id": "cat-build",
+      "title": "Languages & Build Tools",
+      "icon": "fa-solid fa-terminal",
+      "description": "Go, Rust, Java, C, PHP, .NET, Flutter and make.",
+      "commands": [
+        {
+          "id": "go-run",
+          "title": "Go: start and run a module",
+          "code": "go mod init example.com/app && go run .",
+          "platforms": {
+            "termux": "go mod init example.com/app && go run .",
+            "linux": "go mod init example.com/app && go run .",
+            "macos": "go mod init example.com/app && go run .",
+            "windows": "go mod init example.com/app; go run ."
+          },
+          "description": "Creates a Go module and runs it.",
+          "howToUse": "Run it in an empty folder that has a main.go. Replace example.com/app with your module name. go build creates an executable instead.",
+          "whenToUse": "New Go project.",
+          "tip": "💡 go build creates a binary.",
+          "level": "beginner"
+        },
+        {
+          "id": "cargo-new",
+          "title": "Rust: create and run",
+          "code": "cargo new app && cd app && cargo run",
+          "platforms": {
+            "termux": "cargo new app && cd app && cargo run",
+            "linux": "cargo new app && cd app && cargo run",
+            "macos": "cargo new app && cd app && cargo run",
+            "windows": "cargo new app; cd app; cargo run"
+          },
+          "description": "Creates a Rust project and runs it.",
+          "howToUse": "Run it where you want the project folder. cargo run builds and starts it. Use cargo build --release for the optimized version.",
+          "whenToUse": "New Rust project.",
+          "tip": "💡 cargo build --release for production.",
+          "level": "beginner"
+        },
+        {
+          "id": "rustup-update",
+          "title": "Rust: update toolchain",
+          "code": "rustup update",
+          "platforms": {
+            "termux": "rustup update",
+            "linux": "rustup update",
+            "macos": "rustup update",
+            "windows": "rustup update"
+          },
+          "description": "Updates the Rust toolchain.",
+          "howToUse": "Run it to get the latest stable Rust. Check with rustc --version. On Termux install Rust with pkg install rust instead.",
+          "whenToUse": "Stay current.",
+          "tip": "💡 Termux: pkg install rust.",
+          "level": "intermediate"
+        },
+        {
+          "id": "gcc",
+          "title": "Compile a C program",
+          "code": "gcc main.c -o app && ./app",
+          "platforms": {
+            "termux": "pkg install clang -y && clang main.c -o app && ./app",
+            "linux": "gcc main.c -o app && ./app",
+            "macos": "clang main.c -o app && ./app",
+            "windows": "gcc main.c -o app.exe; .\\app.exe"
+          },
+          "description": "Compiles a C program and runs it.",
+          "howToUse": "Replace main.c with your file. -o app names the program, and ./app runs it. Add -Wall to see warnings. Termux and macOS use clang with the same options.",
+          "whenToUse": "Build native code.",
+          "tip": "💡 Add -Wall to see warnings.",
+          "level": "intermediate"
+        },
+        {
+          "id": "make",
+          "title": "Run a Makefile target",
+          "code": "make build",
+          "platforms": {
+            "termux": "make build",
+            "linux": "make build",
+            "macos": "make build",
+            "windows": "winget install GnuWin32.Make"
+          },
+          "description": "Runs a target from a Makefile.",
+          "howToUse": "Run it in the folder with the Makefile and replace build with a target name. make -n shows the steps without running them. On Windows install make first.",
+          "whenToUse": "Build or test with make.",
+          "tip": "💡 make -n shows steps without running.",
+          "level": "intermediate"
+        },
+        {
+          "id": "java",
+          "title": "Java: compile and run",
+          "code": "javac Main.java && java Main",
+          "platforms": {
+            "termux": "javac Main.java && java Main",
+            "linux": "javac Main.java && java Main",
+            "macos": "javac Main.java && java Main",
+            "windows": "javac Main.java; java Main"
+          },
+          "description": "Compiles and runs a Java file.",
+          "howToUse": "Replace Main with your class name; the file must be called Main.java. javac creates Main.class and java runs it. Check java -version first.",
+          "whenToUse": "Build a Java file.",
+          "tip": "💡 Check java -version first.",
+          "level": "beginner"
+        },
+        {
+          "id": "mvn",
+          "title": "Maven: build",
+          "code": "mvn clean package",
+          "platforms": {
+            "termux": "mvn clean package",
+            "linux": "mvn clean package",
+            "macos": "mvn clean package",
+            "windows": "mvn clean package"
+          },
+          "description": "Builds a Maven project.",
+          "howToUse": "Run it in the folder with pom.xml. clean removes old output and package builds the jar in target/. Add -DskipTests to build faster.",
+          "whenToUse": "Java project build.",
+          "tip": "💡 Add -DskipTests to build faster.",
+          "level": "intermediate"
+        },
+        {
+          "id": "php-serve",
+          "title": "PHP built-in server",
+          "code": "php -S localhost:8000",
+          "platforms": {
+            "termux": "php -S localhost:8000",
+            "linux": "php -S localhost:8000",
+            "macos": "php -S localhost:8000",
+            "windows": "php -S localhost:8000"
+          },
+          "description": "Starts PHP's built-in web server.",
+          "howToUse": "Run it in your project folder and open http://localhost:8000. Stop with Ctrl+C. Use it for development only.",
+          "whenToUse": "Quick PHP test.",
+          "tip": "💡 Not for production.",
+          "level": "beginner"
+        },
+        {
+          "id": "dotnet",
+          "title": ".NET: new console app",
+          "code": "dotnet new console -n App && cd App && dotnet run",
+          "platforms": {
+            "termux": "dotnet new console -n App && cd App && dotnet run",
+            "linux": "dotnet new console -n App && cd App && dotnet run",
+            "macos": "dotnet new console -n App && cd App && dotnet run",
+            "windows": "dotnet new console -n App; cd App; dotnet run"
+          },
+          "description": "Creates and runs a .NET console app.",
+          "howToUse": "Run it where you want the project. -n App names the project, and dotnet run builds and starts it. dotnet --list-sdks shows your versions.",
+          "whenToUse": "Start a C# project.",
+          "tip": "💡 dotnet --list-sdks shows versions.",
+          "level": "intermediate"
+        },
+        {
+          "id": "flutter-doctor",
+          "title": "Flutter: check setup",
+          "code": "flutter doctor",
+          "platforms": {
+            "linux": "flutter doctor",
+            "macos": "flutter doctor",
+            "windows": "flutter doctor"
+          },
+          "description": "Checks your Flutter setup.",
+          "howToUse": "Run it and fix each item marked with an X or exclamation mark by following its message. Run it again until the items you need are green.",
+          "whenToUse": "Mobile dev setup.",
+          "tip": "💡 Fix each item it reports.",
+          "level": "intermediate"
+        }
+      ]
+    },
+    {
+      "id": "cat-proc",
+      "title": "Processes & Productivity",
+      "icon": "fa-solid fa-terminal",
+      "description": "Background jobs, timers and loops.",
+      "commands": [
+        {
+          "id": "nohup",
+          "title": "Run a job that survives logout",
+          "code": "nohup ./script.sh > out.log 2>&1 &",
+          "platforms": {
+            "termux": "nohup ./script.sh > out.log 2>&1 &",
+            "linux": "nohup ./script.sh > out.log 2>&1 &",
+            "macos": "nohup ./script.sh > out.log 2>&1 &"
+          },
+          "description": "Runs a command that keeps going after you close the terminal.",
+          "howToUse": "Replace ./script.sh with your command. Output goes to out.log and the ampersand puts it in the background. Find it later with ps aux | grep script.",
+          "whenToUse": "Long tasks.",
+          "tip": "💡 Find it later with ps aux | grep script.",
+          "level": "intermediate"
+        },
+        {
+          "id": "jobs",
+          "title": "Background and foreground jobs",
+          "code": "jobs; bg %1; fg %1",
+          "platforms": {
+            "termux": "jobs; bg %1; fg %1",
+            "linux": "jobs; bg %1; fg %1",
+            "macos": "jobs; bg %1; fg %1"
+          },
+          "description": "Lists and moves background jobs.",
+          "howToUse": "jobs shows what is running in this terminal, bg %1 continues job 1 in the background and fg %1 brings it back. Press Ctrl+Z to pause the current command first.",
+          "whenToUse": "Manage a running task.",
+          "tip": "💡 Ctrl+Z suspends the current job.",
+          "level": "intermediate"
+        },
+        {
+          "id": "watch",
+          "title": "Repeat a command every few seconds",
+          "code": "watch -n 2 \"df -h\"",
+          "platforms": {
+            "termux": "watch -n 2 \"df -h\"",
+            "linux": "watch -n 2 \"df -h\"",
+            "macos": "brew install watch && watch -n 2 \"df -h\"",
+            "windows": "while ($true) { Get-Date; Start-Sleep 2 }"
+          },
+          "description": "Repeats a command every few seconds.",
+          "howToUse": "Replace \"df -h\" with your command and 2 with the seconds. Press Ctrl+C to stop. On Windows the PowerShell loop does the same.",
+          "whenToUse": "Monitor something.",
+          "tip": "💡 Ctrl+C stops it.",
+          "level": "intermediate"
+        },
+        {
+          "id": "timeout",
+          "title": "Limit how long a command runs",
+          "code": "timeout 30 ./script.sh",
+          "platforms": {
+            "termux": "timeout 30 ./script.sh",
+            "linux": "timeout 30 ./script.sh",
+            "macos": "brew install coreutils && gtimeout 30 ./script.sh"
+          },
+          "description": "Stops a command if it runs too long.",
+          "howToUse": "Replace 30 with the seconds and ./script.sh with your command. Exit code 124 means it timed out. macOS needs coreutils and uses gtimeout.",
+          "whenToUse": "Stop hung commands.",
+          "tip": "💡 Exit code 124 means it timed out.",
+          "level": "intermediate"
+        },
+        {
+          "id": "time-cmd",
+          "title": "Time how long a command takes",
+          "code": "time ./script.sh",
+          "platforms": {
+            "termux": "time ./script.sh",
+            "linux": "time ./script.sh",
+            "macos": "time ./script.sh",
+            "windows": "Measure-Command { .\\script.ps1 }"
+          },
+          "description": "Measures how long a command takes.",
+          "howToUse": "Put time in front of any command. real is the total elapsed time. On Windows use Measure-Command { your-command }.",
+          "whenToUse": "Compare performance.",
+          "tip": "💡 Real is wall-clock time.",
+          "level": "intermediate"
+        },
+        {
+          "id": "ncdu",
+          "title": "Interactive disk usage",
+          "code": "sudo apt install ncdu -y && ncdu",
+          "platforms": {
+            "termux": "pkg install ncdu -y && ncdu",
+            "linux": "sudo apt install ncdu -y && ncdu",
+            "macos": "brew install ncdu && ncdu"
+          },
+          "description": "Browses disk usage folder by folder.",
+          "howToUse": "Install it (the line does), run ncdu in a folder and use arrow keys to open folders. Press d to delete a selected item and q to quit.",
+          "whenToUse": "Find large folders quickly.",
+          "tip": "💡 Press d to delete a selected item.",
+          "level": "beginner"
+        },
+        {
+          "id": "lsof-file",
+          "title": "Who has a file open",
+          "code": "lsof path/to/file",
+          "platforms": {
+            "linux": "lsof path/to/file",
+            "macos": "lsof path/to/file"
+          },
+          "description": "Shows which process has a file open.",
+          "howToUse": "Replace path/to/file with the file. Use it when a file cannot be deleted or a drive will not unmount. On Windows use Resource Monitor.",
+          "whenToUse": "Cannot delete or unmount.",
+          "tip": "💡 Windows: Resource Monitor.",
+          "level": "intermediate"
+        },
+        {
+          "id": "strace",
+          "title": "Trace system calls",
+          "code": "strace -f ./app 2>&1 | head -50",
+          "platforms": {
+            "termux": "pkg install strace -y && strace -f ./app",
+            "linux": "strace -f ./app 2>&1 | head -50"
+          },
+          "description": "Shows every system call a program makes.",
+          "howToUse": "Replace ./app with your program. Look for failed calls or missing files near the end. head -50 limits the output. On macOS use dtruss instead.",
+          "whenToUse": "Debug a program that fails silently.",
+          "tip": "💡 macOS uses dtruss.",
+          "level": "pro"
+        },
+        {
+          "id": "for-loop",
+          "title": "Loop over files",
+          "code": "for f in *.png; do echo \"$f\"; done",
+          "platforms": {
+            "termux": "for f in *.png; do echo \"$f\"; done",
+            "linux": "for f in *.png; do echo \"$f\"; done",
+            "macos": "for f in *.png; do echo \"$f\"; done",
+            "windows": "Get-ChildItem *.png | ForEach-Object { $_.Name }"
+          },
+          "description": "Loops over files and runs a command on each.",
+          "howToUse": "Replace *.png with your pattern and the echo with your command. Quote \"$f\" so names with spaces work. The Windows version uses ForEach-Object.",
+          "whenToUse": "Batch operations.",
+          "tip": "💡 Quote variables to handle spaces.",
+          "level": "intermediate"
+        },
+        {
+          "id": "dd-image",
+          "title": "Write an ISO to a USB drive",
+          "code": "sudo dd if=image.iso of=/dev/sdX bs=4M status=progress",
+          "platforms": {
+            "linux": "sudo dd if=image.iso of=/dev/sdX bs=4M status=progress",
+            "macos": "sudo dd if=image.iso of=/dev/rdiskN bs=4m"
+          },
+          "description": "Writes an ISO image to a USB drive.",
+          "howToUse": "Replace image.iso with your file and /dev/sdX with the right device from lsblk. If you choose the wrong device it erases that disk. Double-check before pressing Enter.",
+          "whenToUse": "Make a bootable USB.",
+          "tip": "💡 Wrong device wipes your disk. Check lsblk first.",
+          "isDanger": true,
+          "level": "pro"
+        }
+      ]
+    },
+    {
+      "id": "cat-ds",
+      "title": "Data Science & AI",
+      "icon": "fa-solid fa-terminal",
+      "description": "Notebooks, environments, ML and local LLMs.",
+      "commands": [
+        {
+          "id": "jupyter-lab",
+          "title": "Start JupyterLab",
+          "code": "pip install jupyterlab && jupyter lab",
+          "platforms": {
+            "termux": "pip install jupyterlab && jupyter lab",
+            "linux": "pip install jupyterlab && jupyter lab",
+            "macos": "pip install jupyterlab && jupyter lab",
+            "windows": "pip install jupyterlab; jupyter lab"
+          },
+          "description": "Installs and starts JupyterLab.",
+          "howToUse": "Run it in your project folder; a browser tab opens with the notebook interface. Stop the server with Ctrl+C. On Termux the install can be heavy and may need proot-distro.",
+          "whenToUse": "Explore data in notebooks.",
+          "tip": "💡 Termux: install numpy via pkg first; Jupyter may need proot-distro.",
+          "level": "beginner"
+        },
+        {
+          "id": "nbconvert",
+          "title": "Convert a notebook",
+          "code": "jupyter nbconvert --to html notebook.ipynb",
+          "platforms": {
+            "termux": "jupyter nbconvert --to html notebook.ipynb",
+            "linux": "jupyter nbconvert --to html notebook.ipynb",
+            "macos": "jupyter nbconvert --to html notebook.ipynb",
+            "windows": "jupyter nbconvert --to html notebook.ipynb"
+          },
+          "description": "Converts a notebook into another format.",
+          "howToUse": "Replace notebook.ipynb with your file. --to html makes a web page; use pdf or script for other formats.",
+          "whenToUse": "Share results as HTML or PDF.",
+          "tip": "💡 Use --to script for a .py file.",
+          "level": "intermediate"
+        },
+        {
+          "id": "conda-create",
+          "title": "Create a conda environment",
+          "code": "conda create -n ds python=3.12 -y && conda activate ds",
+          "platforms": {
+            "linux": "conda create -n ds python=3.12 -y && conda activate ds",
+            "macos": "conda create -n ds python=3.12 -y && conda activate ds",
+            "windows": "conda create -n ds python=3.12 -y; conda activate ds"
+          },
+          "description": "Creates and activates a conda environment.",
+          "howToUse": "Run it with conda installed. ds is the environment name and 3.12 the Python version. Leave it with conda deactivate. Termux does not support conda, so use venv.",
+          "whenToUse": "Isolate data-science packages.",
+          "tip": "💡 Install Miniforge; Termux is not supported, use venv.",
+          "level": "intermediate"
+        },
+        {
+          "id": "conda-export",
+          "title": "Export an environment",
+          "code": "conda env export > environment.yml",
+          "platforms": {
+            "linux": "conda env export > environment.yml",
+            "macos": "conda env export > environment.yml",
+            "windows": "conda env export > environment.yml"
+          },
+          "description": "Saves a conda environment to a file.",
+          "howToUse": "Run it with the environment active. Recreate it elsewhere with conda env create -f environment.yml.",
+          "whenToUse": "Reproduce it elsewhere.",
+          "tip": "💡 Recreate: conda env create -f environment.yml.",
+          "level": "intermediate"
+        },
+        {
+          "id": "ds-install",
+          "title": "Install the core data stack",
+          "code": "pip install pandas numpy matplotlib scikit-learn",
+          "platforms": {
+            "termux": "pip install pandas numpy matplotlib scikit-learn",
+            "linux": "pip install pandas numpy matplotlib scikit-learn",
+            "macos": "pip install pandas numpy matplotlib scikit-learn",
+            "windows": "pip install pandas numpy matplotlib scikit-learn"
+          },
+          "description": "Installs the common data-science libraries.",
+          "howToUse": "Run it inside a virtual environment. On Termux install python-numpy and matplotlib with pkg first, because building them with pip is slow.",
+          "whenToUse": "Start analysis.",
+          "tip": "💡 Termux: pkg install python-numpy matplotlib first.",
+          "level": "beginner"
+        },
+        {
+          "id": "pandas-peek",
+          "title": "Describe a CSV in one line",
+          "code": "python3 -c \"import pandas as pd; print(pd.read_csv('data.csv').describe())\"",
+          "platforms": {
+            "termux": "python3 -c \"import pandas as pd; print(pd.read_csv('data.csv').describe())\"",
+            "linux": "python3 -c \"import pandas as pd; print(pd.read_csv('data.csv').describe())\"",
+            "macos": "python3 -c \"import pandas as pd; print(pd.read_csv('data.csv').describe())\"",
+            "windows": "python -c \"import pandas as pd; print(pd.read_csv('data.csv').describe())\""
+          },
+          "description": "Prints a statistical summary of a CSV file.",
+          "howToUse": "Replace data.csv with your file name and run it in the same folder. Swap describe() for head() to see the first rows.",
+          "whenToUse": "Quick data check.",
+          "tip": "💡 Replace describe() with head().",
+          "level": "intermediate"
+        },
+        {
+          "id": "streamlit",
+          "title": "Run a Streamlit data app",
+          "code": "pip install streamlit && streamlit run app.py",
+          "platforms": {
+            "termux": "pip install streamlit && streamlit run app.py",
+            "linux": "pip install streamlit && streamlit run app.py",
+            "macos": "pip install streamlit && streamlit run app.py",
+            "windows": "pip install streamlit; streamlit run app.py"
+          },
+          "description": "Turns a Python script into a web dashboard.",
+          "howToUse": "Replace app.py with your script. A browser tab opens at http://localhost:8501. Stop with Ctrl+C.",
+          "whenToUse": "Turn a script into a dashboard.",
+          "tip": "💡 Opens on port 8501.",
+          "level": "intermediate"
+        },
+        {
+          "id": "torch-check",
+          "title": "Check GPU availability in PyTorch",
+          "code": "python3 -c \"import torch; print(torch.cuda.is_available())\"",
+          "platforms": {
+            "linux": "python3 -c \"import torch; print(torch.cuda.is_available())\"",
+            "macos": "python3 -c \"import torch; print(torch.backends.mps.is_available())\"",
+            "windows": "python -c \"import torch; print(torch.cuda.is_available())\""
+          },
+          "description": "Checks that PyTorch can see your GPU.",
+          "howToUse": "Run it after installing torch. True means a GPU is available. macOS checks MPS instead of CUDA.",
+          "whenToUse": "Confirm CUDA works.",
+          "tip": "💡 macOS uses MPS instead of CUDA.",
+          "level": "intermediate"
+        },
+        {
+          "id": "nvidia-smi",
+          "title": "Show GPU usage",
+          "code": "nvidia-smi",
+          "platforms": {
+            "linux": "nvidia-smi",
+            "windows": "nvidia-smi"
+          },
+          "description": "Shows NVIDIA GPU usage and memory.",
+          "howToUse": "Run it while training a model to see load and memory. Add watch -n 1 in front on Linux for a live view.",
+          "whenToUse": "Monitor training.",
+          "tip": "💡 watch -n 1 nvidia-smi for live view.",
+          "level": "intermediate"
+        },
+        {
+          "id": "kaggle",
+          "title": "Download a Kaggle dataset",
+          "code": "pip install kaggle && kaggle datasets download -d owner/dataset",
+          "platforms": {
+            "termux": "pip install kaggle && kaggle datasets download -d owner/dataset",
+            "linux": "pip install kaggle && kaggle datasets download -d owner/dataset",
+            "macos": "pip install kaggle && kaggle datasets download -d owner/dataset",
+            "windows": "pip install kaggle; kaggle datasets download -d owner/dataset"
+          },
+          "description": "Downloads a Kaggle dataset.",
+          "howToUse": "First create an API token on Kaggle and put kaggle.json in ~/.kaggle. Replace owner/dataset with the dataset name from its URL. The file arrives as a zip.",
+          "whenToUse": "Get practice data.",
+          "tip": "💡 Needs an API token in ~/.kaggle.",
+          "level": "intermediate"
+        },
+        {
+          "id": "hf-download",
+          "title": "Download a Hugging Face model",
+          "code": "pip install -U huggingface_hub && huggingface-cli download org/model",
+          "platforms": {
+            "termux": "pip install -U huggingface_hub && huggingface-cli download org/model",
+            "linux": "pip install -U huggingface_hub && huggingface-cli download org/model",
+            "macos": "pip install -U huggingface_hub && huggingface-cli download org/model",
+            "windows": "pip install -U huggingface_hub; huggingface-cli download org/model"
+          },
+          "description": "Downloads a model from Hugging Face.",
+          "howToUse": "Replace org/model with the model name from its page. Models can be many gigabytes, so check your storage and data first.",
+          "whenToUse": "Fetch models offline.",
+          "tip": "💡 Models can be many GB.",
+          "level": "intermediate"
+        },
+        {
+          "id": "ollama",
+          "title": "Run a local LLM with Ollama",
+          "code": "ollama run llama3.2",
+          "platforms": {
+            "linux": "ollama run llama3.2",
+            "macos": "ollama run llama3.2",
+            "windows": "ollama run llama3.2"
+          },
+          "description": "Runs a language model on your own machine.",
+          "howToUse": "Install Ollama from ollama.com, then run it. The first run downloads the model. Type your question and use /bye to exit. It needs several gigabytes of RAM.",
+          "whenToUse": "Private on-device AI.",
+          "tip": "💡 Install from ollama.com. Needs several GB of RAM.",
+          "level": "beginner"
+        },
+        {
+          "id": "mlflow",
+          "title": "Start MLflow UI",
+          "code": "pip install mlflow && mlflow ui",
+          "platforms": {
+            "termux": "pip install mlflow && mlflow ui",
+            "linux": "pip install mlflow && mlflow ui",
+            "macos": "pip install mlflow && mlflow ui",
+            "windows": "pip install mlflow; mlflow ui"
+          },
+          "description": "Starts the MLflow experiment tracking page.",
+          "howToUse": "Run it in your project folder and open http://localhost:5000. Stop with Ctrl+C.",
+          "whenToUse": "Track experiments.",
+          "tip": "💡 Open http://localhost:5000.",
+          "level": "intermediate"
+        }
+      ]
+    },
+    {
+      "id": "cat-game",
+      "title": "Game Dev & Media",
+      "icon": "fa-solid fa-terminal",
+      "description": "Engines, assets and conversion.",
+      "commands": [
+        {
+          "id": "pygame",
+          "title": "Try Pygame",
+          "code": "pip install pygame && python3 -m pygame.examples.aliens",
+          "platforms": {
+            "termux": "pip install pygame && python -m pygame.examples.aliens",
+            "linux": "pip install pygame && python3 -m pygame.examples.aliens",
+            "macos": "pip install pygame && python3 -m pygame.examples.aliens",
+            "windows": "pip install pygame; python -m pygame.examples.aliens"
+          },
+          "description": "Installs Pygame and runs a sample game.",
+          "howToUse": "Run it on a desktop with a display. Termux has no display for it. The examples show how Pygame is used.",
+          "whenToUse": "First 2D game in Python.",
+          "tip": "💡 Termux has no display; use a desktop.",
+          "level": "intermediate"
+        },
+        {
+          "id": "phaser",
+          "title": "Start a Phaser web game",
+          "code": "npm create vite@latest game -- --template vanilla && cd game && npm i phaser && npm run dev",
+          "platforms": {
+            "termux": "npm create vite@latest game -- --template vanilla && cd game && npm i phaser && npm run dev",
+            "linux": "npm create vite@latest game -- --template vanilla && cd game && npm i phaser && npm run dev",
+            "macos": "npm create vite@latest game -- --template vanilla && cd game && npm i phaser && npm run dev",
+            "windows": "npm create vite@latest game -- --template vanilla; cd game; npm i phaser; npm run dev"
+          },
+          "description": "Creates a Phaser web game project and starts it.",
+          "howToUse": "Run it, then open the local address Vite prints. Edit the files in the game folder and the page reloads. Works well with a phone browser on Termux.",
+          "whenToUse": "HTML5 games.",
+          "tip": "💡 Works well on Termux with a phone browser.",
+          "level": "intermediate"
+        },
+        {
+          "id": "love2d",
+          "title": "Run a LÖVE game",
+          "code": "love .",
+          "platforms": {
+            "linux": "love .",
+            "macos": "love .",
+            "windows": "love ."
+          },
+          "description": "Runs a LÖVE (Lua) game.",
+          "howToUse": "Run it in the game folder that contains main.lua. Install LÖVE first.",
+          "whenToUse": "Lua 2D games.",
+          "tip": "💡 Folder needs a main.lua.",
+          "level": "intermediate"
+        },
+        {
+          "id": "godot-run",
+          "title": "Run a Godot project",
+          "code": "godot --path .",
+          "platforms": {
+            "linux": "godot --path .",
+            "macos": "godot --path .",
+            "windows": "godot --path ."
+          },
+          "description": "Opens a Godot project from the terminal.",
+          "howToUse": "Run it in the folder that holds project.godot. Add --headless to run without a window, for servers.",
+          "whenToUse": "Launch from the terminal.",
+          "tip": "💡 Add --headless for servers.",
+          "level": "intermediate"
+        },
+        {
+          "id": "godot-export",
+          "title": "Export a Godot build",
+          "code": "godot --headless --export-release \"Linux\" build/game",
+          "platforms": {
+            "linux": "godot --headless --export-release \"Linux\" build/game",
+            "macos": "godot --headless --export-release \"macOS\" build/game.zip",
+            "windows": "godot --headless --export-release \"Windows Desktop\" build/game.exe"
+          },
+          "description": "Exports a Godot project from the command line.",
+          "howToUse": "Replace \"Linux\" with an export preset name from Project, Export in the editor and build/game with the output path. Export templates must be installed.",
+          "whenToUse": "Ship the game.",
+          "tip": "💡 Preset names come from export_presets.cfg.",
+          "level": "intermediate"
+        },
+        {
+          "id": "unity-build",
+          "title": "Build Unity from CLI",
+          "code": "Unity -batchmode -quit -projectPath . -buildTarget Android",
+          "platforms": {
+            "linux": "Unity -batchmode -quit -projectPath . -buildTarget Android",
+            "macos": "/Applications/Unity/Hub/Editor/VERSION/Unity.app/Contents/MacOS/Unity -batchmode -quit -projectPath . -buildTarget Android",
+            "windows": "& \"C:\\Program Files\\Unity\\Hub\\Editor\\VERSION\\Editor\\Unity.exe\" -batchmode -quit -projectPath . -buildTarget Android"
+          },
+          "description": "Builds a Unity project without opening the editor.",
+          "howToUse": "Replace the Unity path with your installed editor and the target with your platform. Your project needs a build script for a full build, and the editor must not already have the project open.",
+          "whenToUse": "CI builds.",
+          "tip": "💡 Needs a build script in the project.",
+          "level": "intermediate"
+        },
+        {
+          "id": "lfs-assets",
+          "title": "Track game assets in Git LFS",
+          "code": "git lfs install && git lfs track \"*.png\" \"*.psd\" \"*.fbx\" \"*.wav\"",
+          "platforms": {
+            "termux": "git lfs install && git lfs track \"*.png\" \"*.psd\" \"*.fbx\" \"*.wav\"",
+            "linux": "git lfs install && git lfs track \"*.png\" \"*.psd\" \"*.fbx\" \"*.wav\"",
+            "macos": "git lfs install && git lfs track \"*.png\" \"*.psd\" \"*.fbx\" \"*.wav\"",
+            "windows": "git lfs install; git lfs track \"*.png\" \"*.psd\" \"*.fbx\" \"*.wav\""
+          },
+          "description": "Tracks large game files with Git LFS.",
+          "howToUse": "Run it once per repo, then commit the new .gitattributes file. Add the file types you use. Install Git LFS first.",
+          "whenToUse": "Large art and audio files.",
+          "tip": "💡 Commit .gitattributes.",
+          "level": "intermediate"
+        },
+        {
+          "id": "ffmpeg-convert",
+          "title": "Convert video or audio",
+          "code": "ffmpeg -i in.mov out.mp4",
+          "platforms": {
+            "termux": "pkg install ffmpeg -y && ffmpeg -i in.mov out.mp4",
+            "linux": "ffmpeg -i in.mov out.mp4",
+            "macos": "brew install ffmpeg && ffmpeg -i in.mov out.mp4",
+            "windows": "winget install Gyan.FFmpeg"
+          },
+          "description": "Converts video or audio to another format.",
+          "howToUse": "Replace in.mov and out.mp4 with your files. The output format follows the file extension. Add -vn to keep only the audio. The Windows line installs ffmpeg.",
+          "whenToUse": "Prepare media assets.",
+          "tip": "💡 Add -vn to extract audio.",
+          "level": "intermediate"
+        },
+        {
+          "id": "imagemagick",
+          "title": "Resize images in bulk",
+          "code": "magick mogrify -resize 50% *.png",
+          "platforms": {
+            "termux": "pkg install imagemagick -y && magick mogrify -resize 50% *.png",
+            "linux": "magick mogrify -resize 50% *.png",
+            "macos": "brew install imagemagick && magick mogrify -resize 50% *.png",
+            "windows": "winget install ImageMagick.ImageMagick"
+          },
+          "description": "Resizes images in bulk.",
+          "howToUse": "Run it in the folder with your images. mogrify overwrites the originals, so copy them first. Change 50% to the size you want.",
+          "whenToUse": "Make sprites and thumbnails.",
+          "tip": "💡 mogrify overwrites originals. Copy first.",
+          "isDanger": true,
+          "level": "intermediate"
+        },
+        {
+          "id": "blender-render",
+          "title": "Render in Blender headless",
+          "code": "blender -b scene.blend -a",
+          "platforms": {
+            "linux": "blender -b scene.blend -a",
+            "macos": "blender -b scene.blend -a",
+            "windows": "blender -b scene.blend -a"
+          },
+          "description": "Renders a Blender animation without opening the app.",
+          "howToUse": "Replace scene.blend with your file. -b means background mode and -a renders every frame. Set the output location with -o.",
+          "whenToUse": "Batch render animations.",
+          "tip": "💡 Use -o //out_#### for output.",
+          "level": "intermediate"
+        }
+      ]
+    },
+    {
+      "id": "cat-mobile",
+      "title": "Mobile Build Tools (Android, iOS, Flutter, React Native)",
+      "icon": "fa-solid fa-terminal",
+      "description": "adb, Gradle, emulators and app builds.",
+      "commands": [
+        {
+          "id": "adb-install-tools",
+          "title": "Install adb",
+          "code": "sudo apt install adb -y",
+          "platforms": {
+            "termux": "pkg install android-tools -y",
+            "linux": "sudo apt install adb -y",
+            "macos": "brew install android-platform-tools",
+            "windows": "winget install Google.PlatformTools"
+          },
+          "description": "Installs adb to talk to Android devices.",
+          "howToUse": "Run the line for your system. Then enable USB debugging on the phone under Developer options. Termux installs android-tools.",
+          "whenToUse": "Talk to Android devices.",
+          "tip": "💡 Enable USB debugging in Developer options.",
+          "level": "beginner"
+        },
+        {
+          "id": "adb-devices",
+          "title": "List connected devices",
+          "code": "adb devices",
+          "platforms": {
+            "termux": "adb devices",
+            "linux": "adb devices",
+            "macos": "adb devices",
+            "windows": "adb devices"
+          },
+          "description": "Lists the devices adb can see.",
+          "howToUse": "Plug in the phone and accept the Allow USB debugging prompt. Your device appears with the word device. unauthorized means you have not accepted the prompt.",
+          "whenToUse": "Check the connection.",
+          "tip": "💡 Approve the prompt on the phone.",
+          "level": "beginner"
+        },
+        {
+          "id": "adb-wireless",
+          "title": "Connect adb over Wi-Fi",
+          "code": "adb pair HOST:PAIRPORT && adb connect HOST:PORT",
+          "platforms": {
+            "termux": "adb pair HOST:PAIRPORT && adb connect HOST:PORT",
+            "linux": "adb pair HOST:PAIRPORT && adb connect HOST:PORT",
+            "macos": "adb pair HOST:PAIRPORT && adb connect HOST:PORT",
+            "windows": "adb pair HOST:PAIRPORT; adb connect HOST:PORT"
+          },
+          "description": "Connects adb over Wi-Fi without a cable.",
+          "howToUse": "On the phone open Developer options, Wireless debugging, Pair device with pairing code. Run adb pair with the pairing address, then adb connect with the main address. Android 11 or newer.",
+          "whenToUse": "No cable.",
+          "tip": "💡 Android 11+. Termux can control its own device this way.",
+          "level": "intermediate"
+        },
+        {
+          "id": "adb-install",
+          "title": "Install an APK",
+          "code": "adb install -r app-debug.apk",
+          "platforms": {
+            "termux": "adb install -r app-debug.apk",
+            "linux": "adb install -r app-debug.apk",
+            "macos": "adb install -r app-debug.apk",
+            "windows": "adb install -r app-debug.apk"
+          },
+          "description": "Installs an APK on the connected device.",
+          "howToUse": "Replace app-debug.apk with your file. -r replaces the app if it is already installed and keeps its data.",
+          "whenToUse": "Test a build.",
+          "tip": "💡 -r replaces an existing install.",
+          "level": "beginner"
+        },
+        {
+          "id": "adb-uninstall",
+          "title": "Uninstall an app",
+          "code": "adb uninstall com.example.app",
+          "platforms": {
+            "termux": "adb uninstall com.example.app",
+            "linux": "adb uninstall com.example.app",
+            "macos": "adb uninstall com.example.app",
+            "windows": "adb uninstall com.example.app"
+          },
+          "description": "Removes an app from the device.",
+          "howToUse": "Replace com.example.app with the package name; adb shell pm list packages finds it. Add -k to keep the app data.",
+          "whenToUse": "Clean test devices.",
+          "tip": "💡 Add -k to keep data.",
+          "level": "intermediate"
+        },
+        {
+          "id": "adb-logcat",
+          "title": "Read device logs",
+          "code": "adb logcat -s MyTag:D *:E",
+          "platforms": {
+            "termux": "adb logcat -s MyTag:D *:E",
+            "linux": "adb logcat -s MyTag:D *:E",
+            "macos": "adb logcat -s MyTag:D *:E",
+            "windows": "adb logcat -s MyTag:D *:E"
+          },
+          "description": "Reads the device log.",
+          "howToUse": "Replace MyTag with your log tag. MyTag:D shows debug and above for that tag, and *:E shows errors from everything else. Clear the log with adb logcat -c.",
+          "whenToUse": "Debug crashes.",
+          "tip": "💡 adb logcat -c clears the buffer.",
+          "level": "intermediate"
+        },
+        {
+          "id": "adb-shell",
+          "title": "Open a device shell",
+          "code": "adb shell",
+          "platforms": {
+            "termux": "adb shell",
+            "linux": "adb shell",
+            "macos": "adb shell",
+            "windows": "adb shell"
+          },
+          "description": "Opens a shell on the device.",
+          "howToUse": "Run it, then use Linux commands such as ls /sdcard. Type exit to leave. You can also run one command directly, like adb shell ls /sdcard.",
+          "whenToUse": "Inspect the device.",
+          "tip": "💡 Run one command: adb shell ls /sdcard.",
+          "level": "intermediate"
+        },
+        {
+          "id": "adb-push-pull",
+          "title": "Copy files to or from a device",
+          "code": "adb push local.txt /sdcard/ && adb pull /sdcard/log.txt .",
+          "platforms": {
+            "termux": "adb push local.txt /sdcard/ && adb pull /sdcard/log.txt .",
+            "linux": "adb push local.txt /sdcard/ && adb pull /sdcard/log.txt .",
+            "macos": "adb push local.txt /sdcard/ && adb pull /sdcard/log.txt .",
+            "windows": "adb push local.txt /sdcard/; adb pull /sdcard/log.txt ."
+          },
+          "description": "Copies files to or from the device.",
+          "howToUse": "push sends local.txt to /sdcard/ and pull brings /sdcard/log.txt to the current folder. Put paths with spaces in quotes.",
+          "whenToUse": "Move test data.",
+          "tip": "💡 Quote paths with spaces.",
+          "level": "intermediate"
+        },
+        {
+          "id": "adb-screenshot",
+          "title": "Take a device screenshot",
+          "code": "adb exec-out screencap -p > shot.png",
+          "platforms": {
+            "linux": "adb exec-out screencap -p > shot.png",
+            "macos": "adb exec-out screencap -p > shot.png",
+            "termux": "adb exec-out screencap -p > shot.png",
+            "windows": "adb shell screencap -p /sdcard/shot.png; adb pull /sdcard/shot.png"
+          },
+          "description": "Saves a screenshot from the device to your computer.",
+          "howToUse": "Run it with the screen showing what you want. shot.png appears in the current folder. On Windows PowerShell the line saves on the device and then pulls it.",
+          "whenToUse": "Bug reports.",
+          "tip": "💡 PowerShell corrupts binary pipes, so use pull.",
+          "level": "intermediate"
+        },
+        {
+          "id": "adb-reverse",
+          "title": "Expose a local dev server to the device",
+          "code": "adb reverse tcp:8081 tcp:8081",
+          "platforms": {
+            "termux": "adb reverse tcp:8081 tcp:8081",
+            "linux": "adb reverse tcp:8081 tcp:8081",
+            "macos": "adb reverse tcp:8081 tcp:8081",
+            "windows": "adb reverse tcp:8081 tcp:8081"
+          },
+          "description": "Lets the phone reach a dev server running on your computer.",
+          "howToUse": "Run it while the server runs on port 8081. The phone can then open localhost:8081. Useful for React Native and web testing.",
+          "whenToUse": "Test React Native or web.",
+          "tip": "💡 Device then reaches localhost:8081.",
+          "level": "intermediate"
+        },
+        {
+          "id": "adb-packages",
+          "title": "List installed packages",
+          "code": "adb shell pm list packages | grep keyword",
+          "platforms": {
+            "termux": "adb shell pm list packages | grep keyword",
+            "linux": "adb shell pm list packages | grep keyword",
+            "macos": "adb shell pm list packages | grep keyword",
+            "windows": "adb shell pm list packages | Select-String keyword"
+          },
+          "description": "Lists installed apps by package name.",
+          "howToUse": "Replace keyword with part of the app name. Add -3 to show only apps you installed. Use the package name in other adb commands.",
+          "whenToUse": "Find a package name.",
+          "tip": "💡 Add -3 for user apps only.",
+          "level": "intermediate"
+        },
+        {
+          "id": "adb-start",
+          "title": "Launch an activity",
+          "code": "adb shell am start -n com.example.app/.MainActivity",
+          "platforms": {
+            "termux": "adb shell am start -n com.example.app/.MainActivity",
+            "linux": "adb shell am start -n com.example.app/.MainActivity",
+            "macos": "adb shell am start -n com.example.app/.MainActivity",
+            "windows": "adb shell am start -n com.example.app/.MainActivity"
+          },
+          "description": "Launches an app screen from the terminal.",
+          "howToUse": "Replace com.example.app/.MainActivity with your package and activity. Use it in scripts to open an app.",
+          "whenToUse": "Open an app from scripts.",
+          "tip": "💡 Use monkey -p PKG 1 for the default launcher.",
+          "level": "beginner"
+        },
+        {
+          "id": "sdkmanager",
+          "title": "Install Android SDK parts",
+          "code": "sdkmanager \"platform-tools\" \"platforms;android-34\" \"build-tools;34.0.0\"",
+          "platforms": {
+            "termux": "sdkmanager \"platform-tools\" \"platforms;android-34\" \"build-tools;34.0.0\"",
+            "linux": "sdkmanager \"platform-tools\" \"platforms;android-34\" \"build-tools;34.0.0\"",
+            "macos": "sdkmanager \"platform-tools\" \"platforms;android-34\" \"build-tools;34.0.0\"",
+            "windows": "sdkmanager \"platform-tools\" \"platforms;android-34\" \"build-tools;34.0.0\""
+          },
+          "description": "Installs Android SDK components.",
+          "howToUse": "Run it from the SDK command-line tools folder. Change the versions as needed. sdkmanager --licenses accepts the licenses.",
+          "whenToUse": "Set up build tools.",
+          "tip": "💡 sdkmanager --licenses accepts licenses.",
+          "level": "intermediate"
+        },
+        {
+          "id": "avd-run",
+          "title": "Start an Android emulator",
+          "code": "emulator -avd Pixel_7_API_34",
+          "platforms": {
+            "termux": "emulator -avd Pixel_7_API_34",
+            "linux": "emulator -avd Pixel_7_API_34",
+            "macos": "emulator -avd Pixel_7_API_34",
+            "windows": "emulator -avd Pixel_7_API_34"
+          },
+          "description": "Starts an Android emulator.",
+          "howToUse": "Replace Pixel_7_API_34 with a name from emulator -list-avds. Create one first in Android Studio or with avdmanager.",
+          "whenToUse": "Test without a phone.",
+          "tip": "💡 List: emulator -list-avds.",
+          "level": "intermediate"
+        },
+        {
+          "id": "gradle-debug",
+          "title": "Build a debug APK",
+          "code": "./gradlew assembleDebug",
+          "platforms": {
+            "termux": "./gradlew assembleDebug",
+            "linux": "./gradlew assembleDebug",
+            "macos": "./gradlew assembleDebug",
+            "windows": ".\\gradlew.bat assembleDebug"
+          },
+          "description": "Builds a debug APK.",
+          "howToUse": "Run it in the Android project folder. The file appears in app/build/outputs/apk/debug. On Windows use gradlew.bat.",
+          "whenToUse": "Compile an Android app.",
+          "tip": "💡 Output: app/build/outputs/apk/debug.",
+          "level": "intermediate"
+        },
+        {
+          "id": "gradle-release",
+          "title": "Build a release bundle",
+          "code": "./gradlew bundleRelease",
+          "platforms": {
+            "termux": "./gradlew bundleRelease",
+            "linux": "./gradlew bundleRelease",
+            "macos": "./gradlew bundleRelease",
+            "windows": ".\\gradlew.bat bundleRelease"
+          },
+          "description": "Builds a release app bundle for the Play Store.",
+          "howToUse": "Run it in the Android project folder. You need a signing config set up. The bundle appears in app/build/outputs/bundle/release.",
+          "whenToUse": "Publish to Play Store.",
+          "tip": "💡 Needs a signing config.",
+          "level": "intermediate"
+        },
+        {
+          "id": "gradle-clean",
+          "title": "Clean Gradle build",
+          "code": "./gradlew clean --refresh-dependencies",
+          "platforms": {
+            "termux": "./gradlew clean --refresh-dependencies",
+            "linux": "./gradlew clean --refresh-dependencies",
+            "macos": "./gradlew clean --refresh-dependencies",
+            "windows": ".\\gradlew.bat clean --refresh-dependencies"
+          },
+          "description": "Cleans the Gradle build and refreshes dependencies.",
+          "howToUse": "Run it when builds fail for no clear reason. It deletes old build output and downloads dependencies again, which needs internet.",
+          "whenToUse": "Fix odd build errors.",
+          "tip": "💡 Deletes build outputs only.",
+          "level": "intermediate"
+        },
+        {
+          "id": "keytool",
+          "title": "Create a signing key",
+          "code": "keytool -genkeypair -v -keystore release.jks -alias key -keyalg RSA -keysize 2048 -validity 10000",
+          "platforms": {
+            "termux": "keytool -genkeypair -v -keystore release.jks -alias key -keyalg RSA -keysize 2048 -validity 10000",
+            "linux": "keytool -genkeypair -v -keystore release.jks -alias key -keyalg RSA -keysize 2048 -validity 10000",
+            "macos": "keytool -genkeypair -v -keystore release.jks -alias key -keyalg RSA -keysize 2048 -validity 10000",
+            "windows": "keytool -genkeypair -v -keystore release.jks -alias key -keyalg RSA -keysize 2048 -validity 10000"
+          },
+          "description": "Creates a key to sign Android apps.",
+          "howToUse": "Run it, then enter a password and your details when asked. release.jks is created in the current folder. Back it up safely, because losing it stops you from updating your app.",
+          "whenToUse": "Sign Android releases.",
+          "tip": "💡 Back it up. Losing it blocks updates.",
+          "level": "pro"
+        },
+        {
+          "id": "flutter-run",
+          "title": "Flutter: run and build",
+          "code": "flutter devices && flutter run",
+          "platforms": {
+            "linux": "flutter devices && flutter run",
+            "macos": "flutter devices && flutter run",
+            "windows": "flutter devices; flutter run"
+          },
+          "description": "Lists devices and runs your Flutter app.",
+          "howToUse": "Connect a phone or start an emulator, then run it in the project folder. Press r for hot reload and q to quit. flutter build apk --release makes an APK.",
+          "whenToUse": "Cross-platform apps.",
+          "tip": "💡 flutter build apk --release makes an APK.",
+          "level": "intermediate"
+        },
+        {
+          "id": "expo-start",
+          "title": "Expo: start a React Native app",
+          "code": "npx create-expo-app@latest my-app && cd my-app && npx expo start",
+          "platforms": {
+            "termux": "npx create-expo-app@latest my-app && cd my-app && npx expo start",
+            "linux": "npx create-expo-app@latest my-app && cd my-app && npx expo start",
+            "macos": "npx create-expo-app@latest my-app && cd my-app && npx expo start",
+            "windows": "npx create-expo-app@latest my-app; cd my-app; npx expo start"
+          },
+          "description": "Creates an Expo app and starts it.",
+          "howToUse": "Run it, then scan the QR code with the Expo Go app on your phone. Replace my-app with your project name.",
+          "whenToUse": "Fast RN development.",
+          "tip": "💡 Scan the QR code with Expo Go.",
+          "level": "intermediate"
+        },
+        {
+          "id": "eas-build",
+          "title": "Expo: cloud build",
+          "code": "npm i -g eas-cli && eas build -p android",
+          "platforms": {
+            "termux": "npm i -g eas-cli && eas build -p android",
+            "linux": "npm i -g eas-cli && eas build -p android",
+            "macos": "npm i -g eas-cli && eas build -p android",
+            "windows": "npm i -g eas-cli; eas build -p android"
+          },
+          "description": "Builds your Expo app in the cloud.",
+          "howToUse": "You need an Expo account. Run eas login first. The build link and download appear when it finishes.",
+          "whenToUse": "Build without local SDKs.",
+          "tip": "💡 Needs an Expo account.",
+          "level": "intermediate"
+        },
+        {
+          "id": "rn-android",
+          "title": "React Native: run on Android",
+          "code": "npx react-native run-android",
+          "platforms": {
+            "termux": "npx react-native run-android",
+            "linux": "npx react-native run-android",
+            "macos": "npx react-native run-android",
+            "windows": "npx react-native run-android"
+          },
+          "description": "Builds and runs React Native on Android.",
+          "howToUse": "Start an emulator or connect a phone with USB debugging. Run it in the project folder. Metro starts automatically.",
+          "whenToUse": "Classic RN workflow.",
+          "tip": "💡 Start Metro with npx react-native start.",
+          "level": "intermediate"
+        },
+        {
+          "id": "xcode-build",
+          "title": "Build an iOS app",
+          "code": "xcodebuild -scheme App -destination \"platform=iOS Simulator,name=iPhone 15\" build",
+          "platforms": {
+            "macos": "xcodebuild -scheme App -destination \"platform=iOS Simulator,name=iPhone 15\" build"
+          },
+          "description": "Builds an iOS app from the terminal.",
+          "howToUse": "macOS with Xcode only. Replace App and the simulator name with yours. Run it in the folder with the Xcode project.",
+          "whenToUse": "macOS only.",
+          "tip": "💡 Requires Xcode.",
+          "level": "intermediate"
+        },
+        {
+          "id": "simctl",
+          "title": "Manage iOS simulators",
+          "code": "xcrun simctl list devices && xcrun simctl boot \"iPhone 15\"",
+          "platforms": {
+            "macos": "xcrun simctl list devices && xcrun simctl boot \"iPhone 15\""
+          },
+          "description": "Lists and starts iOS simulators.",
+          "howToUse": "macOS with Xcode only. The first part lists devices and the second boots one by name. Open Simulator.app to see it.",
+          "whenToUse": "macOS only.",
+          "tip": "💡 Open Simulator.app to see it.",
+          "level": "intermediate"
+        },
+        {
+          "id": "pod-install",
+          "title": "Install CocoaPods dependencies",
+          "code": "cd ios && pod install",
+          "platforms": {
+            "macos": "cd ios && pod install"
+          },
+          "description": "Installs CocoaPods dependencies for an iOS project.",
+          "howToUse": "Run it from the project root after adding native packages. macOS only. Use the .xcworkspace file afterwards.",
+          "whenToUse": "iOS native deps.",
+          "tip": "💡 Run after adding native packages.",
+          "level": "intermediate"
+        }
+      ]
+    },
+    {
+      "id": "cat-shell",
+      "title": "Shell Scripting Patterns",
+      "icon": "fa-solid fa-terminal",
+      "description": "if, case, loops, functions and safe scripts for bash/zsh and PowerShell.",
+      "commands": [
+        {
+          "id": "sh-shebang",
+          "title": "Safe script header",
+          "code": "#!/usr/bin/env bash\nset -euo pipefail",
+          "platforms": {
+            "termux": "#!/usr/bin/env bash\nset -euo pipefail",
+            "linux": "#!/usr/bin/env bash\nset -euo pipefail",
+            "macos": "#!/usr/bin/env bash\nset -euo pipefail",
+            "windows": "$ErrorActionPreference = \"Stop\"\nSet-StrictMode -Version Latest"
+          },
+          "description": "Gives scripts a safe starting header.",
+          "howToUse": "Put these as the first lines of a script. The first line picks the shell and set -euo pipefail stops the script on errors. On PowerShell the two lines make errors stop the script.",
+          "whenToUse": "Start every script.",
+          "tip": "💡 Termux: the shebang is fixed by termux-fix-shebang.",
+          "level": "beginner"
+        },
+        {
+          "id": "sh-if-file",
+          "title": "if: check a file exists",
+          "code": "if [ -f \"config.json\" ]; then\n  echo \"found\"\nelse\n  echo \"missing\"\nfi",
+          "platforms": {
+            "termux": "if [ -f \"config.json\" ]; then\n  echo \"found\"\nelse\n  echo \"missing\"\nfi",
+            "linux": "if [ -f \"config.json\" ]; then\n  echo \"found\"\nelse\n  echo \"missing\"\nfi",
+            "macos": "if [ -f \"config.json\" ]; then\n  echo \"found\"\nelse\n  echo \"missing\"\nfi",
+            "windows": "if (Test-Path config.json) { \"found\" } else { \"missing\" }"
+          },
+          "description": "Checks whether a file exists.",
+          "howToUse": "Put it in a script and replace config.json with your file. Use -d for folders and -e for either. PowerShell uses Test-Path.",
+          "whenToUse": "Guard before using a file.",
+          "tip": "💡 -d checks folders, -e anything.",
+          "level": "beginner"
+        },
+        {
+          "id": "sh-if-compare",
+          "title": "if: compare strings and numbers",
+          "code": "if [ \"$a\" = \"$b\" ]; then echo same; fi\nif [ \"$n\" -gt 5 ]; then echo big; fi",
+          "platforms": {
+            "termux": "if [ \"$a\" = \"$b\" ]; then echo same; fi\nif [ \"$n\" -gt 5 ]; then echo big; fi",
+            "linux": "if [ \"$a\" = \"$b\" ]; then echo same; fi\nif [ \"$n\" -gt 5 ]; then echo big; fi",
+            "macos": "if [ \"$a\" = \"$b\" ]; then echo same; fi\nif [ \"$n\" -gt 5 ]; then echo big; fi",
+            "windows": "if ($a -eq $b) { \"same\" }\nif ($n -gt 5) { \"big\" }"
+          },
+          "description": "Compares text and numbers in a script.",
+          "howToUse": "Use = for text and -eq, -ne, -lt, -gt for numbers. Keep spaces inside the square brackets and put variables in quotes. PowerShell uses -eq and -gt.",
+          "whenToUse": "Branch on values.",
+          "tip": "💡 Use -eq -ne -lt -gt for numbers in sh.",
+          "level": "beginner"
+        },
+        {
+          "id": "sh-case",
+          "title": "case: handle multiple options",
+          "code": "case \"$1\" in\n  start) echo starting ;;\n  stop)  echo stopping ;;\n  *)     echo \"usage: $0 start|stop\" ;;\nesac",
+          "platforms": {
+            "termux": "case \"$1\" in\n  start) echo starting ;;\n  stop)  echo stopping ;;\n  *)     echo \"usage: $0 start|stop\" ;;\nesac",
+            "linux": "case \"$1\" in\n  start) echo starting ;;\n  stop)  echo stopping ;;\n  *)     echo \"usage: $0 start|stop\" ;;\nesac",
+            "macos": "case \"$1\" in\n  start) echo starting ;;\n  stop)  echo stopping ;;\n  *)     echo \"usage: $0 start|stop\" ;;\nesac",
+            "windows": "switch ($args[0]) {\n  \"start\" { \"starting\" }\n  \"stop\"  { \"stopping\" }\n  default { \"usage: start|stop\" }\n}"
+          },
+          "description": "Chooses an action based on the first argument.",
+          "howToUse": "Save it in a script and run it as ./script.sh start. Each branch ends with two semicolons and the star branch handles anything else. PowerShell uses switch.",
+          "whenToUse": "Command dispatchers.",
+          "tip": "💡 Each case ends with ;;.",
+          "level": "beginner"
+        },
+        {
+          "id": "sh-for",
+          "title": "for: loop a list",
+          "code": "for name in alice bob carol; do\n  echo \"Hello $name\"\ndone",
+          "platforms": {
+            "termux": "for name in alice bob carol; do\n  echo \"Hello $name\"\ndone",
+            "linux": "for name in alice bob carol; do\n  echo \"Hello $name\"\ndone",
+            "macos": "for name in alice bob carol; do\n  echo \"Hello $name\"\ndone",
+            "windows": "foreach ($name in \"alice\",\"bob\",\"carol\") { \"Hello $name\" }"
+          },
+          "description": "Runs commands for each item in a list.",
+          "howToUse": "Replace the names and the echo line with your own. For files use a pattern such as *.txt. PowerShell uses foreach.",
+          "whenToUse": "Process several items.",
+          "tip": "💡 Use \"${arr[@]}\" for arrays.",
+          "level": "beginner"
+        },
+        {
+          "id": "sh-while-read",
+          "title": "while read: process lines",
+          "code": "while IFS= read -r line; do\n  echo \"$line\"\ndone < input.txt",
+          "platforms": {
+            "termux": "while IFS= read -r line; do\n  echo \"$line\"\ndone < input.txt",
+            "linux": "while IFS= read -r line; do\n  echo \"$line\"\ndone < input.txt",
+            "macos": "while IFS= read -r line; do\n  echo \"$line\"\ndone < input.txt",
+            "windows": "Get-Content input.txt | ForEach-Object { $_ }"
+          },
+          "description": "Reads a file line by line.",
+          "howToUse": "Replace input.txt with your file and the echo with your command. The IFS= and -r options keep spaces and backslashes safe.",
+          "whenToUse": "Handle a file line by line.",
+          "tip": "💡 IFS= and -r preserve spaces and backslashes.",
+          "level": "intermediate"
+        },
+        {
+          "id": "sh-function",
+          "title": "Define a function",
+          "code": "greet() {\n  local name=\"${1:-world}\"\n  echo \"Hello $name\"\n}\ngreet Ada",
+          "platforms": {
+            "termux": "greet() {\n  local name=\"${1:-world}\"\n  echo \"Hello $name\"\n}\ngreet Ada",
+            "linux": "greet() {\n  local name=\"${1:-world}\"\n  echo \"Hello $name\"\n}\ngreet Ada",
+            "macos": "greet() {\n  local name=\"${1:-world}\"\n  echo \"Hello $name\"\n}\ngreet Ada",
+            "windows": "function Greet { param($Name = \"world\") \"Hello $Name\" }\nGreet Ada"
+          },
+          "description": "Defines a reusable function.",
+          "howToUse": "Define it before you call it. local keeps variables inside the function, and ${1:-world} uses a default when no argument is given. Call it with greet Ada.",
+          "whenToUse": "Reuse logic.",
+          "tip": "💡 local keeps variables inside the function.",
+          "level": "beginner"
+        },
+        {
+          "id": "sh-args",
+          "title": "Read script arguments",
+          "code": "echo \"first: $1, all: $@, count: $#\"",
+          "platforms": {
+            "termux": "echo \"first: $1, all: $@, count: $#\"",
+            "linux": "echo \"first: $1, all: $@, count: $#\"",
+            "macos": "echo \"first: $1, all: $@, count: $#\"",
+            "windows": "param([string]$First, [string[]]$Rest)\n\"first: $First\""
+          },
+          "description": "Reads the arguments passed to a script.",
+          "howToUse": "Run the script as ./script.sh one two. $1 is the first argument, $@ all of them and $# the count. Always put \"$@\" in quotes.",
+          "whenToUse": "Make scripts configurable.",
+          "tip": "💡 Always quote \"$@\".",
+          "level": "beginner"
+        },
+        {
+          "id": "sh-default",
+          "title": "Default and required variables",
+          "code": "PORT=\"${PORT:-3000}\"\nTOKEN=\"${TOKEN:?TOKEN is required}\"",
+          "platforms": {
+            "termux": "PORT=\"${PORT:-3000}\"\nTOKEN=\"${TOKEN:?TOKEN is required}\"",
+            "linux": "PORT=\"${PORT:-3000}\"\nTOKEN=\"${TOKEN:?TOKEN is required}\"",
+            "macos": "PORT=\"${PORT:-3000}\"\nTOKEN=\"${TOKEN:?TOKEN is required}\"",
+            "windows": "$Port = if ($env:PORT) { $env:PORT } else { 3000 }"
+          },
+          "description": "Sets default and required variables.",
+          "howToUse": "The first line uses 3000 unless PORT is already set. The second stops with a message if TOKEN is missing. Put both near the top of the script.",
+          "whenToUse": "Safe config.",
+          "tip": "💡 :? aborts with a message if unset.",
+          "level": "intermediate"
+        },
+        {
+          "id": "sh-subst",
+          "title": "Command substitution",
+          "code": "today=\"$(date +%F)\"\necho \"Backup $today\"",
+          "platforms": {
+            "termux": "today=\"$(date +%F)\"\necho \"Backup $today\"",
+            "linux": "today=\"$(date +%F)\"\necho \"Backup $today\"",
+            "macos": "today=\"$(date +%F)\"\necho \"Backup $today\"",
+            "windows": "$today = Get-Date -Format yyyy-MM-dd\n\"Backup $today\""
+          },
+          "description": "Stores the output of a command in a variable.",
+          "howToUse": "Wrap a command in $( ). Here today holds the date and can go into file names. PowerShell assigns the output directly.",
+          "whenToUse": "Use output as a value.",
+          "tip": "💡 Prefer $(...) over backticks.",
+          "level": "beginner"
+        },
+        {
+          "id": "sh-which",
+          "title": "Check a tool is installed",
+          "code": "command -v git >/dev/null || { echo \"git is required\"; exit 1; }",
+          "platforms": {
+            "termux": "command -v git >/dev/null || { echo \"git is required\"; exit 1; }",
+            "linux": "command -v git >/dev/null || { echo \"git is required\"; exit 1; }",
+            "macos": "command -v git >/dev/null || { echo \"git is required\"; exit 1; }",
+            "windows": "if (-not (Get-Command git -ErrorAction SilentlyContinue)) { throw \"git is required\" }"
+          },
+          "description": "Stops a script if a program is missing.",
+          "howToUse": "Replace git with the tool you need. command -v prints nothing and fails when it is not installed, so the script prints a message and exits.",
+          "whenToUse": "Fail early.",
+          "tip": "💡 Use in setup scripts.",
+          "level": "beginner"
+        },
+        {
+          "id": "sh-trap",
+          "title": "Clean up on exit",
+          "code": "tmp=\"$(mktemp)\"\ntrap 'rm -f \"$tmp\"' EXIT",
+          "platforms": {
+            "termux": "tmp=\"$(mktemp)\"\ntrap 'rm -f \"$tmp\"' EXIT",
+            "linux": "tmp=\"$(mktemp)\"\ntrap 'rm -f \"$tmp\"' EXIT",
+            "macos": "tmp=\"$(mktemp)\"\ntrap 'rm -f \"$tmp\"' EXIT",
+            "windows": "try { # work } finally { Remove-Item $tmp -ErrorAction SilentlyContinue }"
+          },
+          "description": "Cleans up temporary files when a script ends.",
+          "howToUse": "Put these lines at the top of your script. The trap removes the temp file on exit, even after an error. PowerShell uses try and finally.",
+          "whenToUse": "Remove temp files.",
+          "tip": "💡 EXIT runs on errors too.",
+          "level": "intermediate"
+        },
+        {
+          "id": "sh-read",
+          "title": "Prompt for input",
+          "code": "read -r -p \"Continue? [y/N] \" ans\n[ \"$ans\" = y ] || exit 0",
+          "platforms": {
+            "termux": "read -r -p \"Continue? [y/N] \" ans\n[ \"$ans\" = y ] || exit 0",
+            "linux": "read -r -p \"Continue? [y/N] \" ans\n[ \"$ans\" = y ] || exit 0",
+            "macos": "read -r -p \"Continue? [y/N] \" ans\n[ \"$ans\" = y ] || exit 0",
+            "windows": "$ans = Read-Host \"Continue? [y/N]\"\nif ($ans -ne \"y\") { exit }"
+          },
+          "description": "Asks the user a question.",
+          "howToUse": "The prompt text appears, the answer is stored in ans, and the script exits unless it is y. Use -s to hide typing for passwords.",
+          "whenToUse": "Interactive scripts.",
+          "tip": "💡 Use read -s for passwords.",
+          "level": "beginner"
+        },
+        {
+          "id": "sh-heredoc",
+          "title": "Write a multi-line file",
+          "code": "cat > .env <<'EOF'\nPORT=3000\nNODE_ENV=dev\nEOF",
+          "platforms": {
+            "termux": "cat > .env <<'EOF'\nPORT=3000\nNODE_ENV=dev\nEOF",
+            "linux": "cat > .env <<'EOF'\nPORT=3000\nNODE_ENV=dev\nEOF",
+            "macos": "cat > .env <<'EOF'\nPORT=3000\nNODE_ENV=dev\nEOF",
+            "windows": "@\"\nPORT=3000\nNODE_ENV=dev\n\"@ | Set-Content .env"
+          },
+          "description": "Writes a multi-line file from a script.",
+          "howToUse": "Everything between the EOF lines goes into .env. Quoting 'EOF' stops variables being replaced. PowerShell uses a here-string.",
+          "whenToUse": "Generate configs.",
+          "tip": "💡 Quote 'EOF' to stop variable expansion.",
+          "level": "intermediate"
+        },
+        {
+          "id": "sh-array",
+          "title": "Arrays",
+          "code": "files=(a.txt b.txt)\nfiles+=(c.txt)\necho \"${#files[@]} ${files[0]}\"",
+          "platforms": {
+            "termux": "files=(a.txt b.txt)\nfiles+=(c.txt)\necho \"${#files[@]} ${files[0]}\"",
+            "linux": "files=(a.txt b.txt)\nfiles+=(c.txt)\necho \"${#files[@]} ${files[0]}\"",
+            "macos": "files=(a.txt b.txt)\nfiles+=(c.txt)\necho \"${#files[@]} ${files[0]}\"",
+            "windows": "$files = @(\"a.txt\",\"b.txt\")\n$files += \"c.txt\"\n$files.Count"
+          },
+          "description": "Stores a list in a variable.",
+          "howToUse": "Items go in brackets separated by spaces. += adds one, ${#files[@]} counts them and ${files[0]} reads the first. Works in bash and zsh, not plain sh.",
+          "whenToUse": "Hold lists.",
+          "tip": "💡 Bash/zsh only, not plain sh.",
+          "level": "intermediate"
+        },
+        {
+          "id": "sh-expansion",
+          "title": "Strip an extension",
+          "code": "f=photo.png\necho \"${f%.png}.jpg\"",
+          "platforms": {
+            "termux": "f=photo.png\necho \"${f%.png}.jpg\"",
+            "linux": "f=photo.png\necho \"${f%.png}.jpg\"",
+            "macos": "f=photo.png\necho \"${f%.png}.jpg\"",
+            "windows": "[IO.Path]::ChangeExtension(\"photo.png\", \".jpg\")"
+          },
+          "description": "Strips or changes a file extension.",
+          "howToUse": "% removes a suffix, so photo.png becomes photo and .jpg can be added. # removes a prefix. PowerShell uses ChangeExtension.",
+          "whenToUse": "Rename files.",
+          "tip": "💡 % strips a suffix, # strips a prefix.",
+          "level": "intermediate"
+        },
+        {
+          "id": "sh-exitcode",
+          "title": "Check the last exit code",
+          "code": "make test || { echo \"tests failed\"; exit 1; }\necho \"status: $?\"",
+          "platforms": {
+            "termux": "make test || { echo \"tests failed\"; exit 1; }\necho \"status: $?\"",
+            "linux": "make test || { echo \"tests failed\"; exit 1; }\necho \"status: $?\"",
+            "macos": "make test || { echo \"tests failed\"; exit 1; }\necho \"status: $?\"",
+            "windows": "npm test\nif ($LASTEXITCODE -ne 0) { exit 1 }"
+          },
+          "description": "Reacts to a failed command.",
+          "howToUse": "|| runs the part after it only when the command fails. $? holds the last exit code, and 0 means success. PowerShell checks $LASTEXITCODE.",
+          "whenToUse": "React to failures.",
+          "tip": "💡 0 means success.",
+          "level": "intermediate"
+        },
+        {
+          "id": "sh-redirect",
+          "title": "Redirect output and errors",
+          "code": "cmd > out.log 2> err.log\ncmd &> all.log\ncmd | tee run.log",
+          "platforms": {
+            "termux": "cmd > out.log 2> err.log\ncmd &> all.log\ncmd | tee run.log",
+            "linux": "cmd > out.log 2> err.log\ncmd &> all.log\ncmd | tee run.log",
+            "macos": "cmd > out.log 2> err.log\ncmd &> all.log\ncmd | tee run.log",
+            "windows": "cmd > out.log 2> err.log\ncmd *> all.log\ncmd | Tee-Object run.log"
+          },
+          "description": "Sends output and errors to files.",
+          "howToUse": "> writes output and 2> writes errors. &> writes both to one file. tee shows output on the screen and saves it as well.",
+          "whenToUse": "Log or hide output.",
+          "tip": "💡 2>&1 merges errors into output.",
+          "level": "intermediate"
+        },
+        {
+          "id": "sh-getopts",
+          "title": "Parse flags",
+          "code": "while getopts \"n:v\" opt; do\n  case $opt in n) name=$OPTARG ;; v) verbose=1 ;; esac\ndone",
+          "platforms": {
+            "termux": "while getopts \"n:v\" opt; do\n  case $opt in n) name=$OPTARG ;; v) verbose=1 ;; esac\ndone",
+            "linux": "while getopts \"n:v\" opt; do\n  case $opt in n) name=$OPTARG ;; v) verbose=1 ;; esac\ndone",
+            "macos": "while getopts \"n:v\" opt; do\n  case $opt in n) name=$OPTARG ;; v) verbose=1 ;; esac\ndone",
+            "windows": "param([string]$Name, [switch]$Verbose)"
+          },
+          "description": "Reads command-line flags in a script.",
+          "howToUse": "Run it as ./script.sh -n Ada -v. Letters followed by a colon take a value, which is available as $OPTARG. PowerShell uses param.",
+          "whenToUse": "Scripts with options.",
+          "tip": "💡 Letters followed by : take a value.",
+          "level": "pro"
+        },
+        {
+          "id": "sh-logging",
+          "title": "Timestamped log function",
+          "code": "log() { printf \"[%s] %s\\n\" \"$(date +%T)\" \"$*\"; }\nlog \"starting\"",
+          "platforms": {
+            "termux": "log() { printf \"[%s] %s\\n\" \"$(date +%T)\" \"$*\"; }\nlog \"starting\"",
+            "linux": "log() { printf \"[%s] %s\\n\" \"$(date +%T)\" \"$*\"; }\nlog \"starting\"",
+            "macos": "log() { printf \"[%s] %s\\n\" \"$(date +%T)\" \"$*\"; }\nlog \"starting\"",
+            "windows": "function Log($m) { \"[{0}] {1}\" -f (Get-Date -Format T), $m }\nLog \"starting\""
+          },
+          "description": "Prints messages with a time stamp.",
+          "howToUse": "Define the function near the top and call it as log \"starting\". Send it to the error output by adding >&2. PowerShell uses a function with Get-Date.",
+          "whenToUse": "Readable script output.",
+          "tip": "💡 Send to stderr with >&2.",
+          "level": "pro"
+        },
+        {
+          "id": "sh-shellcheck",
+          "title": "Lint a shell script",
+          "code": "shellcheck script.sh",
+          "platforms": {
+            "termux": "pkg install shellcheck -y && shellcheck script.sh",
+            "linux": "shellcheck script.sh",
+            "macos": "brew install shellcheck && shellcheck script.sh",
+            "windows": "winget install koalaman.shellcheck"
+          },
+          "description": "Checks a shell script for mistakes.",
+          "howToUse": "Run it on your script and fix the warnings it reports. Each has a code like SC2086 you can look up. Add it to your CI.",
+          "whenToUse": "Catch bugs early.",
+          "tip": "💡 Add it to CI.",
+          "level": "intermediate"
+        }
+      ]
+    },
+    {
+      "id": "cat-toolkit",
+      "title": "TermKata Installer",
+      "icon": "fa-solid fa-terminal",
+      "description": "One-command setup scripts from this toolkit (inspect before running).",
+      "commands": [
+        {
+          "id": "tk-install",
+          "title": "One-command dev setup",
+          "code": "curl -fsSL https://termkata.onexportalhq.com/install | bash -s -- --profile web",
+          "platforms": {
+            "termux": "curl -fsSL https://termkata.onexportalhq.com/install | bash -s -- --profile web",
+            "linux": "curl -fsSL https://termkata.onexportalhq.com/install | bash -s -- --profile web",
+            "macos": "curl -fsSL https://termkata.onexportalhq.com/install | bash -s -- --profile web",
+            "windows": "& ([scriptblock]::Create((irm https://termkata.onexportalhq.com/install.ps1))) -Profile web"
+          },
+          "description": "Runs the TermKata setup script.",
+          "howToUse": "Run it on a new machine. --profile chooses the tools: base, web, python or full. It installs them with your system's package manager. Preview first with the dry-run command.",
+          "whenToUse": "Fresh machine or fresh Termux.",
+          "tip": "💡 Profiles: base, web, python, full. Add --dry-run first.",
+          "level": "beginner"
+        },
+        {
+          "id": "tk-dry-run",
+          "title": "Preview what setup would do",
+          "code": "curl -fsSL https://termkata.onexportalhq.com/install | bash -s -- --profile full --dry-run",
+          "platforms": {
+            "termux": "curl -fsSL https://termkata.onexportalhq.com/install | bash -s -- --profile full --dry-run",
+            "linux": "curl -fsSL https://termkata.onexportalhq.com/install | bash -s -- --profile full --dry-run",
+            "macos": "curl -fsSL https://termkata.onexportalhq.com/install | bash -s -- --profile full --dry-run",
+            "windows": "& ([scriptblock]::Create((irm https://termkata.onexportalhq.com/install.ps1))) -Profile full -DryRun"
+          },
+          "description": "Shows what the setup script would do without doing it.",
+          "howToUse": "Run it first. Every command the installer would run is printed but nothing is installed. Remove --dry-run to do it for real.",
+          "whenToUse": "Check before installing.",
+          "tip": "💡 Prints every command without running it.",
+          "level": "beginner"
+        },
+        {
+          "id": "tk-doctor",
+          "title": "Diagnose your dev environment",
+          "code": "curl -fsSL https://termkata.onexportalhq.com/install | bash -s -- --doctor",
+          "platforms": {
+            "termux": "curl -fsSL https://termkata.onexportalhq.com/install | bash -s -- --doctor",
+            "linux": "curl -fsSL https://termkata.onexportalhq.com/install | bash -s -- --doctor",
+            "macos": "curl -fsSL https://termkata.onexportalhq.com/install | bash -s -- --doctor",
+            "windows": "& ([scriptblock]::Create((irm https://termkata.onexportalhq.com/install.ps1))) -Doctor"
+          },
+          "description": "Checks your development environment.",
+          "howToUse": "Run it to see which tools, SSH key and Git identity are missing. It changes nothing.",
+          "whenToUse": "Something is missing or broken.",
+          "tip": "💡 Reports missing tools, SSH key and git identity.",
+          "level": "beginner"
+        },
+        {
+          "id": "tk-verify",
+          "title": "Verify the installer checksum",
+          "code": "curl -fsSL https://termkata.onexportalhq.com/scripts/setup.sh | sha256sum",
+          "platforms": {
+            "termux": "curl -fsSL https://termkata.onexportalhq.com/scripts/setup.sh | sha256sum",
+            "linux": "curl -fsSL https://termkata.onexportalhq.com/scripts/setup.sh | sha256sum",
+            "macos": "curl -fsSL https://termkata.onexportalhq.com/scripts/setup.sh | shasum -a 256",
+            "windows": "(Invoke-RestMethod https://termkata.onexportalhq.com/scripts/setup.ps1 | Out-String) | % { [BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes($_))) }"
+          },
+          "description": "Checks the installer against its published checksum.",
+          "howToUse": "Run it and compare the printed hash with scripts/SHA256SUMS in the repository. If they differ, do not run the installer.",
+          "whenToUse": "Be sure the script is untampered.",
+          "tip": "💡 Compare with scripts/SHA256SUMS in the repo.",
+          "level": "beginner"
+        }
+      ]
+    }
+  ]
+}

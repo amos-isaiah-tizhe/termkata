@@ -1,13 +1,14 @@
 /* TEAM */
 Creator & Developer: Amos Isaiah Tizhe
 Brand: OneXportal
-Site: https://devtoolkit.onexportalhq.com/
+Site: https://termkata.onexportalhq.com/
 
 /* PRODUCT */
-Name: OneXp Mobile Devs Command Toolkit
-Short Name: OneXp toolkit
-Purpose: Offline-first Termux & Git command reference for Android developers
-Last update: 2026/06/10
+Name: TermKata
+Formerly: OneXp Mobile Devs Command Toolkit (also "OneXp Toolkit"; repository onexpcmdtoolkits)
+Renamed: December 2026 (same project, same author)
+Purpose: Offline-first command reference for Termux, Linux, macOS and Windows
+Last update: 2026/12/06
 
 /* TECHNOLOGY */
-HTML5, CSS3, Vanilla JS, Service Worker (PWA), Netlify
+HTML5, CSS3, Vanilla JS, Service Worker (PWA), Electron (Windows .exe), Netlify

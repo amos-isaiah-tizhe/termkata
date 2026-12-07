@@ -1,0 +1,15 @@
+name: check
+on: [push, pull_request]
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/build_desktop_json.py && git diff --exit-code assets/data/commands-desktop.json
+      - run: python3 tools/check_counts.py
+      - run: python3 tools/sync_counts.py --check
+      - run: bash -n scripts/setup.sh
+      - run: python3 tools/gen_checksums.py --check
+      - run: node desktop/scripts/test-serve.js
+      - run: python3 tools/build_seo.py --check
+      - run: python3 tools/audit.py

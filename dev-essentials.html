@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Primary SEO -->
+  <title>Dev Essentials — Termux, Linux, macOS &amp; Windows | TermKata</title>
+
+  <meta name="description"
+    content="239 cross-platform commands for Termux, Linux, macOS and Windows. Pick your platform, click to copy, works offline.">
+
+  <meta name="author" content="Amos Isaiah Tizhe">
+  <meta name="publisher" content="OneXportal">
+
+  <link rel="canonical" href="https://termkata.onexportalhq.com/dev-essentials.html">
+
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+  <meta name="theme-color" content="#101418">
+  <meta name="application-name" content="TermKata">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="TermKata">
+  <meta property="og:title" content="Dev Essentials — Termux, Linux, macOS &amp; Windows — TermKata">
+  <meta property="og:description"
+    content="239 cross-platform commands for Termux, Linux, macOS and Windows. Pick your platform, click to copy, works offline.">
+  <meta property="og:url" content="https://termkata.onexportalhq.com/dev-essentials.html">
+  <meta property="og:image" content="https://termkata.onexportalhq.com/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Dev Essentials — Termux, Linux, macOS &amp; Windows">
+  <meta name="twitter:description"
+    content="239 cross-platform commands for Termux, Linux, macOS and Windows. Pick your platform, click to copy, works offline.">
+  <meta name="twitter:image" content="https://termkata.onexportalhq.com/img/og-image.png">
+
+  <!-- Schema.org -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://onexportalhq.com/#organization",
+      "name": "OneXportal",
+      "url": "https://onexportalhq.com/"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://onexportalhq.com/#amos-isaiah-tizhe",
+      "name": "Amos Isaiah Tizhe",
+      "jobTitle": "Founder & Developer",
+      "worksFor": {
+        "@id": "https://onexportalhq.com/#organization"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://termkata.onexportalhq.com/#website",
+      "url": "https://termkata.onexportalhq.com/",
+      "name": "TermKata",
+      "alternateName": [
+        "OneXp Mobile Devs Command Toolkit",
+        "OneXp Toolkit",
+        "onexpcmdtoolkits"
+      ],
+      "inLanguage": "en",
+      "description": "Commands for every terminal: Termux, Linux, macOS and Windows. Formerly called OneXp Mobile Devs Command Toolkit.",
+      "publisher": {
+        "@id": "https://onexportalhq.com/#organization"
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://termkata.onexportalhq.com/?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://termkata.onexportalhq.com/dev-essentials.html#page",
+      "url": "https://termkata.onexportalhq.com/dev-essentials.html",
+      "name": "Dev Essentials: Termux, Linux, macOS & Windows commands",
+      "description": "239 cross-platform commands for Termux, Linux, macOS and Windows from TermKata (formerly OneXp Mobile Devs Command Toolkit), with click-to-copy code and how-to text.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://termkata.onexportalhq.com/#website"
+      },
+      "about": {
+        "@id": "https://termkata.onexportalhq.com/#app"
+      },
+      "dateModified": "2026-12-06"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://termkata.onexportalhq.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Dev Essentials: Termux, Linux, macOS & Windows commands",
+          "item": "https://termkata.onexportalhq.com/dev-essentials.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+
+  <!-- PWA -->
+  <link rel="manifest" href="/manifest.webmanifest">
+
+  <!-- Icons -->
+  <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="img/favicon.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="assets/css/git-styles.css">
+
+  <!-- Scripts -->
+  <script src="assets/js/scripts.js" defer></script>
+  <script src="assets/js/tour.js" defer></script>
+
+  <link rel="stylesheet" href="assets/css/toolkit.css">
+  <link rel="stylesheet" href="assets/css/search.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
+  <link rel="stylesheet" href="assets/css/header.css">
+  <script src="assets/js/theme.js"></script>
+  <script src="assets/js/header.js"></script>
+  <script src="assets/js/search.js" defer></script>
+  <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+</head>
+
+<body data-source="assets/data/commands-desktop.json">
+  <!-- Header -->
+  <site-header><noscript><nav aria-label="Primary navigation" style="padding:12px 16px"><a href="index.html">Home</a> · <a href="termux-ops.html">Termux</a> · <a href="git-termux.html">Git</a> · <a href="dev-essentials.html">Dev Essentials</a></nav></noscript></site-header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-inner">
+
+      <!-- Left Content -->
+      <div class="hero-content">
+
+        <span class="hero-badge">
+          <span class="pulse-dot"></span>
+          Termux · Linux · macOS · Windows
+        </span>
+
+        <h1>
+          The complete <span class="gradient">command toolkit</span> for every developer.
+        </h1>
+
+        <p class="hero-description">
+          One reference for setup, packages, SSH, servers, Docker, tmux and PowerShell equivalents. Pick your platform and every command adapts.
+        </p>
+
+        <!-- CTA -->
+        <div class="hero-actions">
+          <a href="#mainContent" class="hero-btn primary-btn">
+            Browse Commands
+          </a>
+
+          <a href="scripts/setup.sh" class="hero-btn secondary-btn">
+            One-command setup
+          </a>
+        </div>
+
+        <!-- Stats -->
+        <div class="hero-stats">
+
+          <div class="stat-card">
+            <strong>50</strong>
+            <span>Commands</span>
+          </div>
+
+          <div class="stat-card">
+            <strong>100%</strong>
+            <span>Mobile Optimized</span>
+          </div>
+
+          <div class="stat-card">
+            <strong>4 Platforms</strong>
+            <span>Developer Workflows</span>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Right Side -->
+      <div class="hero-preview">
+
+        <div class="preview-window">
+
+          <div class="preview-topbar">
+            <span style="background: #ff5f56;"></span>
+            <span style="background: #ffbd2e;"></span>
+            <span style="background: #27c93f;"></span>
+          </div>
+
+          <div class="preview-body">
+
+            <pre><code>$ pkg update && pkg upgrade
+
+$ pkg install git nodejs -y
+
+$ git clone git@github.com:YOUR-USERNAME/repo.git
+
+$ cd repo
+
+$ npm install
+
+$ npm run dev
+
+✔ Server running on localhost:3000
+</code></pre>
+
+          </div>
+        </div>
+
+        <!-- Floating cards -->
+        <div class="floating-card floating-1">
+          <i class="fa-brands fa-git-alt"></i>
+          Git Workflows
+        </div>
+
+        <div class="floating-card floating-2">
+          <i class="fa-solid fa-mobile-screen"></i>
+          Android Dev
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Main -->
+  <div class="main-layout">
+    <div class="category-menu" id="categoryMenu">
+      <button type="button" class="category-menu-trigger" id="categoryMenuTrigger" aria-haspopup="true"
+        aria-expanded="false" aria-controls="categoryMenuPanel">
+        <i class="fa-solid fa-list-ul" aria-hidden="true"></i>
+        <span class="category-menu-label">Categories</span>
+        <span class="category-menu-current" id="categoryMenuCurrent">Environment &amp; Packages</span>
+        <i class="fa-solid fa-chevron-down category-menu-caret" aria-hidden="true"></i>
+      </button>
+      <div class="category-menu-panel" id="categoryMenuPanel" role="menu" aria-labelledby="categoryMenuTrigger" hidden>
+        <div class="category-menu-search-wrap">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <input type="search" class="category-menu-search" id="categoryMenuSearch" placeholder="Filter categories…"
+            aria-label="Filter categories">
+        </div>
+        <nav class="sidebar-nav" id="sidebarNav" role="none">
+          <a href="#cat-termux-setup" class="cat-link" data-cat="cat-termux-setup" role="menuitem"><i
+              class="fa-solid fa-mobile-screen-button"></i><span>Environment &amp; Packages</span></a>
+          <a href="#cat-setup" class="cat-link" data-cat="cat-setup" role="menuitem"><i
+              class="fa-solid fa-gear"></i><span>Setup &amp; Config</span></a>
+          <a href="#cat-ssh" class="cat-link" data-cat="cat-ssh" role="menuitem"><i
+              class="fa-solid fa-key"></i><span>SSH Key Setup</span></a>
+          <a href="#cat-start" class="cat-link" data-cat="cat-start" role="menuitem"><i
+              class="fa-solid fa-rocket"></i><span>Create &amp; Clone</span></a>
+          <a href="#cat-stage-commit" class="cat-link" data-cat="cat-stage-commit" role="menuitem"><i
+              class="fa-solid fa-camera"></i><span>Stage &amp; Commit</span></a>
+          <a href="#cat-branch" class="cat-link" data-cat="cat-branch" role="menuitem"><i
+              class="fa-solid fa-code-branch"></i><span>Branches</span></a>
+          <a href="#cat-remote" class="cat-link" data-cat="cat-remote" role="menuitem"><i
+              class="fa-solid fa-cloud"></i><span>Remotes &amp; Sync</span></a>
+          <a href="#cat-merge-rebase" class="cat-link" data-cat="cat-merge-rebase" role="menuitem"><i
+              class="fa-solid fa-code-merge"></i><span>Merge &amp; Rebase</span></a>
+          <a href="#cat-history" class="cat-link" data-cat="cat-history" role="menuitem"><i
+              class="fa-solid fa-magnifying-glass"></i><span>History &amp; Inspect</span></a>
+          <a href="#cat-undo" class="cat-link" data-cat="cat-undo" role="menuitem"><i
+              class="fa-solid fa-rotate-left"></i><span>Undo &amp; Recover</span></a>
+          <a href="#cat-stash" class="cat-link" data-cat="cat-stash" role="menuitem"><i
+              class="fa-solid fa-box-archive"></i><span>Stash</span></a>
+          <a href="#cat-tags" class="cat-link" data-cat="cat-tags" role="menuitem"><i
+              class="fa-solid fa-tag"></i><span>Tags &amp; Releases</span></a>
+          <a href="#cat-gitignore" class="cat-link" data-cat="cat-gitignore" role="menuitem"><i
+              class="fa-solid fa-ban"></i><span>.gitignore Patterns</span></a>
+          <a href="#cat-github" class="cat-link" data-cat="cat-github" role="menuitem"><i
+              class="fa-brands fa-github"></i><span>GitHub Workflows</span></a>
+          <a href="#cat-advanced" class="cat-link" data-cat="cat-advanced" role="menuitem"><i
+              class="fa-solid fa-bolt"></i><span>Advanced</span></a>
+          <a href="#cat-quickref" class="cat-link" data-cat="cat-quickref" role="menuitem"><i
+              class="fa-solid fa-star"></i><span>Quick Reference</span></a>
+        </nav>
+      </div>
+    </div>
+    <aside class="newbie-note" role="note">
+      <i class="fa-solid fa-mobile-screen"></i>
+      <span><strong>New to Termux?</strong> Start with the setup steps — install Termux, Acode, Git and your first tools.</span>
+      <a href="termux-ops.html#cmd-install-termux">Start here <i class="fa-solid fa-arrow-right"></i></a>
+    </aside>
+    <main id="mainContent">
+      <!-- Commands will be dynamically rendered here from JSON -->
+    </main>
+    <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <a href="https://onexportalhq.com/about-onexportal/" target="_blank" rel="noopener"><strong>OneXportal</strong></a>
+        · Built by Amos Isaiah Tizhe · © 2026<br>
+        <small>TermKata, formerly “OneXp Mobile Devs Command Toolkit”. <a href="about.html#name-change">About the name change</a></small>
+      </div>
+      <div class="footer-links">
+        <a href="install.html">Install</a>
+        <a href="commands/">All commands</a>
+        <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
+        <span>TermKata · 511 commands</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+
+</html>

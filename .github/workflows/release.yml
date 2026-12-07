@@ -1,0 +1,75 @@
+name: Build Windows app (.exe)
+
+# Publish a release:   git tag v1.0.0 && git push origin v1.0.0
+# Test build only:     Actions tab -> "Build Windows app (.exe)" -> Run workflow (artifacts are attached to the run)
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Set app version from the tag (v1.2.3 -> 1.2.3)
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        run: npm version "${GITHUB_REF_NAME#v}" --no-git-tag-version --allow-same-version
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Build installer and portable .exe
+        run: npm run dist
+
+      - name: Checksums
+        shell: pwsh
+        run: |
+          Set-Location dist
+          Get-ChildItem TermKata-*.exe | ForEach-Object { "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)" } | Set-Content SHA256SUMS.txt -Encoding ascii
+          Get-Content SHA256SUMS.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: termkata-windows
+          path: |
+            desktop/dist/TermKata-Setup.exe
+            desktop/dist/TermKata-Portable.exe
+            desktop/dist/SHA256SUMS.txt
+
+      - name: Publish GitHub release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            desktop/dist/TermKata-Setup.exe
+            desktop/dist/TermKata-Portable.exe
+            desktop/dist/SHA256SUMS.txt
+          generate_release_notes: true
+          body: |
+            ## Install TermKata on Windows
+            1. Download **TermKata-Setup.exe** below and run it. (No install wanted? Use **TermKata-Portable.exe**.)
+            2. If Windows says "Windows protected your PC", click **More info**, then **Run anyway**. The app is not code-signed yet.
+            3. Open **TermKata** from the Start menu.
+
+            Phones, tablets, Mac and Linux: open https://termkata.onexportalhq.com/install.html
+            Verify a download: `certutil -hashfile TermKata-Setup.exe SHA256` and compare with SHA256SUMS.txt.
+
+            TermKata was formerly named "OneXp Mobile Devs Command Toolkit". Same project, same author.

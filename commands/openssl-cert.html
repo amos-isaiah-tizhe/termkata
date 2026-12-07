@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inspect a site TLS certificate (echo) | TermKata</title>
+  <meta name="description" content="Shows when a website&#x27;s TLS certificate expires. Replace example.com with the domain. Check expiry. Copy-ready code for Termux / Linux / macOS.">
+  <meta name="author" content="Amos Isaiah Tizhe">
+  <meta name="publisher" content="OneXportal">
+  <link rel="canonical" href="https://termkata.onexportalhq.com/commands/openssl-cert.html">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="theme-color" content="#101418">
+  <meta name="application-name" content="TermKata">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="TermKata">
+  <meta property="og:title" content="Inspect a site TLS certificate (echo) | TermKata">
+  <meta property="og:description" content="Shows when a website&#x27;s TLS certificate expires. Replace example.com with the domain. Check expiry. Copy-ready code for Termux / Linux / macOS.">
+  <meta property="og:url" content="https://termkata.onexportalhq.com/commands/openssl-cert.html">
+  <meta property="og:image" content="https://termkata.onexportalhq.com/img/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Inspect a site TLS certificate (echo) | TermKata">
+  <meta name="twitter:description" content="Shows when a website&#x27;s TLS certificate expires. Replace example.com with the domain. Check expiry. Copy-ready code for Termux / Linux / macOS.">
+  <meta name="twitter:image" content="https://termkata.onexportalhq.com/img/og-image.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://onexportalhq.com/#organization",
+      "name": "OneXportal",
+      "url": "https://onexportalhq.com/"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://onexportalhq.com/#amos-isaiah-tizhe",
+      "name": "Amos Isaiah Tizhe",
+      "jobTitle": "Founder & Developer",
+      "worksFor": {
+        "@id": "https://onexportalhq.com/#organization"
+      }
+    },
+    {
+      "@type": "TechArticle",
+      "@id": "https://termkata.onexportalhq.com/commands/openssl-cert.html#article",
+      "headline": "Inspect a site TLS certificate",
+      "description": "Shows when a website's TLS certificate expires. Replace example.com with the domain. Check expiry. Copy-ready code for Termux / Linux / macOS.",
+      "url": "https://termkata.onexportalhq.com/commands/openssl-cert.html",
+      "inLanguage": "en",
+      "proficiencyLevel": "Expert",
+      "dateModified": "2026-12-06",
+      "author": {
+        "@id": "https://onexportalhq.com/#amos-isaiah-tizhe"
+      },
+      "publisher": {
+        "@id": "https://onexportalhq.com/#organization"
+      },
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://termkata.onexportalhq.com/#website",
+        "name": "TermKata",
+        "url": "https://termkata.onexportalhq.com/"
+      },
+      "mainEntityOfPage": "https://termkata.onexportalhq.com/commands/openssl-cert.html",
+      "about": {
+        "@type": "Thing",
+        "name": "Inspect a site TLS certificate"
+      },
+      "image": "https://termkata.onexportalhq.com/img/og-image.png"
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "name": "Inspect a site TLS certificate",
+      "codeSampleType": "snippet",
+      "programmingLanguage": "Shell",
+      "text": "echo | openssl s_client -connect example.com:443 2>/dev/null | openssl x509 -noout -dates",
+      "isPartOf": {
+        "@id": "https://termkata.onexportalhq.com/commands/openssl-cert.html#article"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://termkata.onexportalhq.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "All commands",
+          "item": "https://termkata.onexportalhq.com/commands/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Dev Essentials",
+          "item": "https://termkata.onexportalhq.com/dev-essentials.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Inspect a site TLS certificate",
+          "item": "https://termkata.onexportalhq.com/commands/openssl-cert.html"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon.png">
+  <link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/git-styles.css">
+  <link rel="stylesheet" href="../assets/css/search.css">
+  <link rel="stylesheet" href="../assets/css/theme.css">
+  <link rel="stylesheet" href="../assets/css/header.css">
+  <link rel="stylesheet" href="../assets/css/pages.css">
+  <script src="../assets/js/theme.js"></script>
+  <script src="../assets/js/header.js"></script>
+  <script src="../assets/js/search.js" defer></script>
+  <script src="../assets/js/static.js" defer></script>
+</head>
+<body>
+  <site-header><noscript><nav aria-label="Primary navigation" style="padding:12px 16px"><a href="../index.html">Home</a> · <a href="../termux-ops.html">Termux</a> · <a href="../git-termux.html">Git</a> · <a href="../dev-essentials.html">Dev Essentials</a></nav></noscript></site-header>
+  <main class="tk-page">
+    <nav class="tk-crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> › <a href="./">All commands</a> › <a href="../dev-essentials.html">Dev Essentials</a> › Networking &amp; Remote Access</nav>
+    <h1>Inspect a site TLS certificate</h1>
+    <p class="lead">Shows when a website&#x27;s TLS certificate expires.</p>
+    <div class="tk-badges"><span class="tk-badge pro">Pro</span><span class="tk-badge">Termux · Linux · macOS</span></div>
+    <h2>Command</h2>
+<figure class="cmd-block"><figcaption>Termux, Linux, macOS</figcaption><pre><code>echo | openssl s_client -connect example.com:443 2&gt;/dev/null | openssl x509 -noout -dates</code></pre><button class="copy" type="button">Copy</button></figure>
+    <h2>How to use</h2>
+    <p>Replace example.com with the domain. The output gives notBefore and notAfter dates. On Windows run it inside WSL.</p>
+    <h2>When to use it</h2>
+    <p>Check expiry.</p>
+    <h2>Tip</h2><p>💡 Works in WSL on Windows.</p>
+    <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-openssl-cert">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
+    <h2>Related commands</h2>
+    <ul class="tk-related"><li><a href="scp.html">Copy a file over SSH</a></li><li><a href="ssh-copy-id.html">Install your key on a server</a></li><li><a href="ssh-tunnel.html">Forward a remote port to local</a></li><li><a href="ss-ports.html">List listening ports</a></li><li><a href="traceroute.html">Trace the network path</a></li><li><a href="test-port.html">Test if a port is open</a></li><li><a href="curl-timing.html">Measure request timing</a></li><li><a href="nmap.html">Scan your own network</a></li></ul>
+    <p class="lead">Part of Dev Essentials · Networking &amp; Remote Access in TermKata (formerly OneXp Mobile Devs Command Toolkit).</p>
+  </main>
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <a href="https://onexportalhq.com/about-onexportal/" target="_blank" rel="noopener"><strong>OneXportal</strong></a>
+        · Built by Amos Isaiah Tizhe · © 2026<br>
+        <small>TermKata, formerly “OneXp Mobile Devs Command Toolkit”. <a href="../about.html#name-change">About the name change</a></small>
+      </div>
+      <div class="footer-links">
+        <a href="../install.html">Install</a>
+        <a href="../commands/">All commands</a>
+        <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
+        <span>TermKata · 511 commands</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

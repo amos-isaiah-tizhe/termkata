@@ -7,16 +7,16 @@
 }
 
 :root {
-  --bg: #1a1225;
-  --fg: #f0edf5;
-  --card: #251a36;
-  --border: #3a2952;
-  --primary: #8b5cf6;
-  --primary-fg: #faf5ff;
-  --glow: #a78bfa;
-  --muted: #7c6f8a;
-  --accent: #2f2044;
-  --code-bg: #150e20;
+  --bg: #101418;
+  --fg: #F4F1EA;
+  --card: #171C22;
+  --border: #2B323B;
+  --primary: #FF6B52;
+  --primary-fg: #101418;
+  --glow: #FF8F78;
+  --muted: #8B93A0;
+  --accent: #1F252C;
+  --code-bg: #0C0F12;
   --success: #34d399;
   --warning: #fbbf24;
   --info: #60a5fa;
@@ -68,7 +68,7 @@ a:hover {
 
   border-bottom: 1px solid var(--border);
 
-  background: rgba(26, 18, 37, 0.88);
+  background: rgba(16, 20, 24,0.88);
 
   backdrop-filter: blur(20px);
 }
@@ -248,8 +248,8 @@ a:hover {
 
 .header-nav .nav-link:hover,
 .header-nav .nav-link.active {
-  background: rgba(139, 92, 246, 0.2);
-  border-color: rgba(139, 92, 246, 0.36);
+  background: rgba(255, 107, 82,0.2);
+  border-color: rgba(255, 107, 82,0.36);
 }
 
 .nav-toggle-btn {
@@ -344,7 +344,7 @@ a:hover {
     padding: 0;
     border: 1px solid transparent;
     border-radius: 14px;
-    background: rgba(26, 18, 37, 0.96);
+    background: rgba(16, 20, 24,0.96);
   }
 
   .nav-toggle-input:checked + .nav-toggle-btn + .header-nav {
@@ -372,15 +372,15 @@ a:hover {
   background:
     radial-gradient(
       circle at top left,
-      rgba(139, 92, 246, 0.18),
+      rgba(255, 107, 82,0.18),
       transparent 35%
     ),
     radial-gradient(
       circle at bottom right,
-      rgba(167, 139, 250, 0.12),
+      rgba(255, 143, 120,0.12),
       transparent 30%
     ),
-    linear-gradient(180deg, rgba(37, 26, 54, 0.85), rgba(26, 18, 37, 1));
+    linear-gradient(180deg, rgba(23, 28, 34,0.85), rgba(16, 20, 24,1));
 }
 
 /* Layout */
@@ -413,7 +413,7 @@ a:hover {
   border-radius: 999px;
   border: 1px solid var(--border);
 
-  background: rgba(47, 32, 68, 0.75);
+  background: rgba(31, 37, 44,0.75);
 
   color: var(--muted);
 
@@ -546,7 +546,7 @@ a:hover {
   border-radius: 12px;
   border: 1px solid var(--border);
 
-  background: rgba(47, 32, 68, 0.55);
+  background: rgba(31, 37, 44,0.55);
 
   backdrop-filter: blur(10px);
 }
@@ -580,13 +580,13 @@ a:hover {
   border-radius: 18px;
   overflow: hidden;
 
-  border: 1px solid rgba(139, 92, 246, 0.25);
+  border: 1px solid rgba(255, 107, 82,0.25);
 
-  background: rgba(21, 14, 32, 0.95);
+  background: rgba(12, 15, 18,0.95);
 
   box-shadow:
     0 20px 60px rgba(0, 0, 0, 0.5),
-    0 0 80px rgba(139, 92, 246, 0.15);
+    0 0 80px rgba(255, 107, 82,0.15);
 
   transform: perspective(1200px) rotateY(-6deg) rotateX(2deg);
 }
@@ -600,7 +600,7 @@ a:hover {
 
   border-bottom: 1px solid var(--border);
 
-  background: rgba(47, 32, 68, 0.9);
+  background: rgba(31, 37, 44,0.9);
 }
 
 .preview-topbar span {
@@ -626,7 +626,7 @@ a:hover {
   font-size: 12px;
   line-height: 1.5;
 
-  color: #c4b5fd;
+  color: #FFC2B5;
 }
 
 /* Floating cards */
@@ -643,7 +643,7 @@ a:hover {
 
   border: 1px solid var(--border);
 
-  background: rgba(37, 26, 54, 0.92);
+  background: rgba(23, 28, 34,0.92);
 
   backdrop-filter: blur(12px);
 
@@ -842,14 +842,14 @@ a:hover {
   flex-direction: column;
   border-radius: var(--radius);
   border: 1px solid var(--border);
-  background: linear-gradient(180deg, var(--card), rgba(47, 32, 68, 0.3));
+  background: linear-gradient(180deg, var(--card), rgba(31, 37, 44,0.3));
   padding: 20px;
   transition: border-color 0.2s;
   min-width: 0;
   overflow: hidden;
 }
 .command-card:hover {
-  border-color: rgba(139, 92, 246, 0.4);
+  border-color: rgba(255, 107, 82,0.4);
 }
 .card-header {
   display: flex;
@@ -921,15 +921,15 @@ a:hover {
 .description {
   font-size: 14px;
   line-height: 1.6;
-  color: rgba(240, 237, 245, 0.85);
+  color: rgba(244, 241, 234,0.85);
   margin-bottom: 8px;
 }
 
 .how-to-use {
   margin-bottom: 8px;
   border-radius: 10px;
-  background: rgba(96, 165, 250, 0.08);
-  border: 1px solid rgba(96, 165, 250, 0.2);
+  background: rgba(242, 169, 0,0.08);
+  border: 1px solid rgba(242, 169, 0,0.2);
   padding: 12px;
 }
 .how-to-use .label {
@@ -958,7 +958,7 @@ a:hover {
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: rgba(139, 92, 246, 0.85);
+  color: rgba(255, 107, 82,0.85);
   margin-bottom: 4px;
 }
 .when-to-use p {
@@ -1244,7 +1244,7 @@ code[contenteditable="true"] {
   border-radius: 6px;
   display: block;
   padding: 6px 8px;
-  background: rgba(139, 92, 246, 0.08);
+  background: rgba(255, 107, 82,0.08);
   cursor: text;
   white-space: pre;
 }

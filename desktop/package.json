@@ -1,0 +1,47 @@
+{
+  "name": "termkata",
+  "productName": "TermKata",
+  "version": "1.0.0",
+  "description": "TermKata: commands for every terminal. Desktop app (formerly OneXp Mobile Devs Command Toolkit).",
+  "author": { "name": "Amos Isaiah Tizhe (OneXportal)" },
+  "homepage": "https://termkata.onexportalhq.com",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "npm run prepare:site && electron .",
+    "prepare:site": "node scripts/copy-site.js",
+    "test": "node scripts/test-serve.js",
+    "dist": "npm run prepare:site && electron-builder --win --publish never",
+    "dist:dir": "npm run prepare:site && electron-builder --win --dir --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.4.1",
+    "electron-builder": "26.18.1"
+  },
+  "build": {
+    "appId": "com.onexportal.termkata",
+    "productName": "TermKata",
+    "copyright": "© 2026 OneXportal",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["main.js", "lib/**/*", "app/**/*", "build/icon.png", "package.json"],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "TermKata",
+      "uninstallDisplayName": "TermKata",
+      "artifactName": "TermKata-Setup.${ext}"
+    },
+    "portable": { "artifactName": "TermKata-Portable.${ext}" }
+  }
+}

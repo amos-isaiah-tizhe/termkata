@@ -1,0 +1,41 @@
+/* Static content pages (about, install, command pages, command index) and the homepage notice. Uses the shared theme tokens. */
+.tk-page { max-width: 880px; margin: 0 auto; padding: 28px 18px 64px; color: var(--fg); line-height: 1.65; font-size: 16px; }
+.tk-page h1 { font-size: clamp(1.7rem, 4.5vw, 2.4rem); line-height: 1.2; margin: .4rem 0 .6rem; letter-spacing: -.01em; }
+.tk-page h2 { font-size: 1.35rem; margin: 2rem 0 .6rem; padding-top: .4rem; scroll-margin-top: 90px; }
+.tk-page h3 { font-size: 1.05rem; margin: 1.4rem 0 .4rem; }
+.tk-page p, .tk-page li { color: var(--fg); }
+.tk-page a { color: var(--primary); text-underline-offset: 3px; }
+.tk-page .lead { font-size: 1.12rem; color: var(--muted); margin: 0 0 1rem; }
+.tk-crumbs { font-size: .85rem; color: var(--muted); margin-bottom: .6rem; }
+.tk-crumbs a { color: var(--muted); text-decoration: none; } .tk-crumbs a:hover { color: var(--primary); text-decoration: underline; }
+.tk-badges { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0 1rem; }
+.tk-badge { display: inline-block; padding: .1rem .65rem; border: 1px solid var(--border); border-radius: 999px; font-size: .78rem; color: var(--muted); }
+.tk-badge.beginner { color: #3fb950; border-color: #238636; } .tk-badge.intermediate { color: #d29922; border-color: #9e6a03; } .tk-badge.pro { color: #f85149; border-color: #da3633; }
+html[data-theme="light"] .tk-badge.beginner { color: #1a7f37; } html[data-theme="light"] .tk-badge.intermediate { color: #8a5a00; } html[data-theme="light"] .tk-badge.pro { color: #cf222e; }
+.cmd-block { position: relative; margin: .8rem 0; border: 1px solid var(--border); border-radius: 12px; background: var(--code-bg); overflow: hidden; }
+.cmd-block figcaption { padding: .45rem .9rem; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--border); }
+.cmd-block pre { margin: 0; padding: .9rem 4.6rem .9rem .9rem; overflow-x: auto; }
+.cmd-block code { font: 500 .92rem/1.55 var(--font-mono, ui-monospace, monospace); color: var(--primary); white-space: pre-wrap; word-break: break-word; background: none; }
+.cmd-block .copy { position: absolute; right: .6rem; bottom: .6rem; min-height: 32px; padding: 0 .8rem; border-radius: 8px; border: 1px solid var(--border); background: var(--accent); color: var(--fg); cursor: pointer; font: inherit; font-size: .8rem; }
+.cmd-block .copy:hover { border-color: var(--primary); color: var(--primary); }
+.tk-callout { margin: 1.2rem 0; padding: 1rem 1.2rem; border: 1px solid var(--primary); border-radius: 14px; background: color-mix(in srgb, var(--primary) 10%, transparent); }
+.tk-callout.warn { border-color: #da3633; background: rgba(218, 54, 51, .1); } .tk-callout h2, .tk-callout h3 { margin-top: 0; } .tk-callout p:last-child { margin-bottom: 0; }
+.tk-table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .95rem; display: block; overflow-x: auto; }
+.tk-table th, .tk-table td { text-align: left; padding: .6rem .8rem; border-bottom: 1px solid var(--border); vertical-align: top; } .tk-table th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+.tk-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 1.3rem; border-radius: 12px; border: 1px solid var(--primary); background: var(--primary); color: var(--bg) !important; font-weight: 700; text-decoration: none !important; cursor: pointer; font-size: 1rem; }
+.tk-btn.secondary { background: transparent; color: var(--primary) !important; } .tk-btn:hover { filter: brightness(1.08); }
+.tk-actions { display: flex; flex-wrap: wrap; gap: .7rem; margin: 1rem 0; }
+.tk-faq details { border: 1px solid var(--border); border-radius: 12px; margin: .6rem 0; padding: .2rem 1rem; background: var(--card); }
+.tk-faq summary { cursor: pointer; padding: .7rem 0; font-weight: 600; } .tk-faq details[open] summary { color: var(--primary); } .tk-faq details p { margin-top: 0; }
+.tk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 1rem 0; }
+.tk-card { border: 1px solid var(--border); border-radius: 14px; padding: 1rem 1.1rem; background: var(--card); } .tk-card h3 { margin-top: 0; } .tk-card.recommended { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+.tk-steps { padding-left: 1.3rem; } .tk-steps li { margin: .4rem 0; }
+.tk-index ul { columns: 2; column-gap: 2rem; padding-left: 1.1rem; margin: .4rem 0 1rem; } .tk-index li { break-inside: avoid; margin: .2rem 0; font-size: .95rem; }
+.tk-qr { width: 168px; height: 168px; border-radius: 12px; background: #fff; padding: 8px; display: block; }
+.tk-related { columns: 2; column-gap: 2rem; } .tk-related li { break-inside: avoid; }
+/* homepage notice */
+.tk-notice-wrap { max-width: 1100px; margin: 2.5rem auto 0; padding: 0 18px; } .tk-notice { border: 1px solid var(--primary); border-radius: 16px; padding: 1.2rem 1.4rem; background: color-mix(in srgb, var(--primary) 9%, transparent); color: var(--fg); }
+.tk-notice h2 { margin: 0 0 .5rem; font-size: 1.2rem; } .tk-notice p { margin: .4rem 0; color: var(--fg); } .tk-notice a { color: var(--primary); font-weight: 600; }
+.footer-links a { margin-right: 1rem; }
+@media (max-width: 640px) { .tk-index ul, .tk-related { columns: 1; } .tk-actions .tk-btn { width: 100%; } }
+@media print { .tk-actions, .cmd-block .copy { display: none !important; } }
