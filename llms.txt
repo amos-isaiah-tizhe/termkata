@@ -20,7 +20,7 @@
 - Price: free, no account, no ads
 - Platforms: Termux and Acode (Android), Linux, macOS, Windows; any modern browser
 - Install: https://termkata.onexportalhq.com/install.html (phones and tablets from the browser; Windows .exe installer)
-- Source: https://github.com/amos-isaiah-tizhe/onexpcmdtoolkits
+- Source: https://github.com/amos-isaiah-tizhe/termkata
 - Last updated: 2026-12-06
 
 ## Pages
@@ -36,7 +36,7 @@
 
 - Android: open https://termkata.onexportalhq.com/install.html in Chrome, menu → Install app.
 - iPhone/iPad: open it in Safari, Share → Add to Home Screen.
-- Windows: download TermKata-Setup.exe from https://github.com/amos-isaiah-tizhe/onexpcmdtoolkits/releases/latest/download/TermKata-Setup.exe (choose More info → Run anyway if SmartScreen warns; the app is not code-signed yet).
+- Windows: download TermKata-Setup.exe from https://github.com/amos-isaiah-tizhe/termkata/releases/latest/download/TermKata-Setup.exe (choose More info → Run anyway if SmartScreen warns; the app is not code-signed yet).
 
 ## How to cite
 

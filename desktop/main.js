@@ -8,7 +8,7 @@ const SCHEME = 'termkata';
 const HOST = 'app';
 const ROOT = path.join(__dirname, 'app');
 const SITE = 'https://termkata.onexportalhq.com';
-const REPO = 'https://github.com/amos-isaiah-tizhe/onexpcmdtoolkits';
+const REPO = 'https://github.com/amos-isaiah-tizhe/termkata';
 const url = (page) => `${SCHEME}://${HOST}/${page}`;
 let win = null;
 

@@ -9,12 +9,12 @@ Website: **https://termkata.onexportalhq.com** · Made by [Amos Isaiah Tizhe](ht
 
 ## Install
 
-| Device | How |
-| --- | --- |
-| **Windows** desktop or laptop | Download **[TermKata-Setup.exe](https://github.com/amos-isaiah-tizhe/onexpcmdtoolkits/releases/latest/download/TermKata-Setup.exe)** and run it. If Windows says "Windows protected your PC", click **More info**, then **Run anyway**. A [portable .exe](https://github.com/amos-isaiah-tizhe/onexpcmdtoolkits/releases/latest/download/TermKata-Portable.exe) needs no install. |
-| **Android** phone or tablet | Open https://termkata.onexportalhq.com/install.html in Chrome, then menu, **Install app**. |
-| **iPhone or iPad** | Open the same link in Safari, **Share**, **Add to Home Screen**. |
-| **Mac or Linux** | Open the site in Chrome or Edge and click the install icon in the address bar. |
+| Device                        | How                                                                                                                                                                                                                                                                                                                                                               |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Windows** desktop or laptop | Download **[TermKata-Setup.exe](https://github.com/amos-isaiah-tizhe/termkata/releases/latest/download/TermKata-Setup.exe)** and run it. If Windows says "Windows protected your PC", click **More info**, then **Run anyway**. A [portable .exe](https://github.com/amos-isaiah-tizhe/termkata/releases/latest/download/TermKata-Portable.exe) needs no install. |
+| **Android** phone or tablet   | Open https://termkata.onexportalhq.com/install.html in Chrome, then menu, **Install app**.                                                                                                                                                                                                                                                                        |
+| **iPhone or iPad**            | Open the same link in Safari, **Share**, **Add to Home Screen**.                                                                                                                                                                                                                                                                                                  |
+| **Mac or Linux**              | Open the site in Chrome or Edge and click the install icon in the address bar.                                                                                                                                                                                                                                                                                    |
 
 Step-by-step instructions with a QR code: [docs/INSTALL.md](docs/INSTALL.md) and the [install page](https://termkata.onexportalhq.com/install.html).
 
@@ -39,15 +39,15 @@ docs/                                                               component, b
 ## Working on it
 Edit the data or text, then regenerate what is derived from it:
 
-| Task | Command |
-| --- | --- |
-| Add or change a command | edit `tools/commands_more.py` (or the JSON), add its text to `tools/command_help.txt`, run `python3 tools/build_desktop_json.py` |
-| Refresh counts in pages | `python3 tools/sync_counts.py` |
-| Regenerate command pages, `llms.txt`, sitemap, structured data | `python3 tools/build_seo.py` |
-| Check everything (also run in CI) | `python3 tools/check_counts.py && python3 tools/sync_counts.py --check && python3 tools/build_seo.py --check && python3 tools/audit.py` |
-| Change the name, domain or repo | edit `tools/site_config.py`, then `python3 tools/build_seo.py` |
-| Rebuild logo and icons | `python3 tools/brand.py` |
-| Refresh installer checksums | `python3 tools/gen_checksums.py` |
+| Task                                                           | Command                                                                                                                                 |
+| -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| Add or change a command                                        | edit `tools/commands_more.py` (or the JSON), add its text to `tools/command_help.txt`, run `python3 tools/build_desktop_json.py`        |
+| Refresh counts in pages                                        | `python3 tools/sync_counts.py`                                                                                                          |
+| Regenerate command pages, `llms.txt`, sitemap, structured data | `python3 tools/build_seo.py`                                                                                                            |
+| Check everything (also run in CI)                              | `python3 tools/check_counts.py && python3 tools/sync_counts.py --check && python3 tools/build_seo.py --check && python3 tools/audit.py` |
+| Change the name, domain or repo                                | edit `tools/site_config.py`, then `python3 tools/build_seo.py`                                                                          |
+| Rebuild logo and icons                                         | `python3 tools/brand.py`                                                                                                                |
+| Refresh installer checksums                                    | `python3 tools/gen_checksums.py`                                                                                                        |
 
 Serve locally: `python3 -m http.server 8000`, then open http://localhost:8000.
 
