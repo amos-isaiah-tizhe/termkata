@@ -1,48 +1,44 @@
-# Hosting the one-line installers
+# Hosting on Netlify and the one-line setup scripts
 
-The toolkit ships two installers in `scripts/`:
+The site is plain static files. Push to the branch connected to Netlify (or drag the folder into Netlify) and it is live. No build step is needed.
 
-| Script | Platforms | Short URL (after deploy) |
+## The setup scripts
+| Script | Platforms | Address |
 | --- | --- | --- |
-| `setup.sh` | Termux, Linux, macOS | `https://termkata.onexportalhq.com/install` |
-| `setup.ps1` | Windows (PowerShell 5.1+/7) | `https://termkata.onexportalhq.com/install.ps1` |
+| `setup.sh` | Termux, Linux, macOS | `https://termkata.onexportalhq.com/scripts/setup.sh` |
+| `setup.ps1` | Windows (PowerShell 5.1 or 7) | `https://termkata.onexportalhq.com/scripts/setup.ps1` |
 
-## 1. Deploy to Netlify
-1. Commit everything (the `scripts/` folder, `_redirects` and `_headers` are required) and push, or drag the folder into Netlify.
-2. `_redirects` maps `/install` and `/install.ps1` to the scripts with a **200 rewrite**, so `curl` works without `-L`.
-3. `_headers` serves them as `text/plain` with a 5-minute cache, so updates reach users quickly.
-4. Confirm: `curl -fsSL https://YOUR-DOMAIN/install | head -5` should print the script header, not HTML.
-
-If your domain differs, search the repo for `termkata.onexportalhq.com` (`tools/commands_more.py`, `README.md`, `llms.txt`) and replace it, then run `python3 tools/build_desktop_json.py`.
-
-## 2. How users run them
 ```bash
 # Termux / Linux / macOS
-curl -fsSL https://YOUR-DOMAIN/install | bash -s -- --profile web
+curl -fsSL https://termkata.onexportalhq.com/scripts/setup.sh | bash -s -- --profile web
 ```
 ```powershell
 # Windows PowerShell
-& ([scriptblock]::Create((irm https://YOUR-DOMAIN/install.ps1))) -Profile web
+& ([scriptblock]::Create((irm https://termkata.onexportalhq.com/scripts/setup.ps1))) -Profile web
 ```
-Profiles: `base`, `web`, `python`, `full`. Extra flags: `--dry-run`/`-DryRun`, `--doctor`/`-Doctor`, `--git-name`, `--git-email`.
+Profiles: `base`, `web`, `python`, `full`. Extra flags: `--dry-run` / `-DryRun`, `--doctor` / `-Doctor`, `--git-name`, `--git-email`.
 
-## 3. Release checklist
+`_headers` serves everything under `/scripts/` as `text/plain`, so the browser and `curl` show the script instead of trying to run it.
+
+## Do not reuse page names for scripts
+`/install` is the **install page** (`install.html`). Never add a `_headers` or `_redirects` rule for a path that is also a page, with or without `.html`. Netlify's *Pretty URLs* setting rewrites links such as `install.html` to `/install`, so a plain-text rule on that path turns the whole page into raw HTML source. `python3 tools/audit.py` now fails if a rule collides with a page.
+
+## Pretty URLs
+Netlify may rewrite `about.html` links to `/about`. Both forms work: the site and its service worker handle addresses with and without `.html`. Canonical links and the sitemap use the `.html` form.
+
+## Old address
+`_redirects` sends `devtoolkit.onexportalhq.com/*` to `termkata.onexportalhq.com/:splat` with a 301. This works while both hostnames are attached to the same Netlify site.
+
+## Release checklist for the scripts
 1. Edit the script.
-2. `bash -n scripts/setup.sh` and run `bash scripts/setup.sh --dry-run --profile full`.
-3. `python3 tools/gen_checksums.py` to refresh `scripts/SHA256SUMS`, then commit.
-4. Push. CI (`.github/workflows/check.yml`) fails if the checksums are stale.
+2. `bash -n scripts/setup.sh` and `bash scripts/setup.sh --dry-run --profile full`.
+3. `python3 tools/gen_checksums.py`, then commit. CI fails if the checksums are stale.
+4. Push.
 
-## 4. Security practices
-- Tell users to preview with `--dry-run` and to read the script first: `curl -fsSL URL/install | less`.
-- Publish checksums (`scripts/SHA256SUMS`) and show how to verify them (see the "Verify the installer checksum" command in Dev Essentials).
-- Serve only over HTTPS. Never put secrets, tokens or personal emails in the scripts.
-- The scripts never use `sudo` on Termux and only call it on Linux when installing packages.
-- For stable pinning, tag releases (`v1.0.0`) and let advanced users download the script from the matching raw GitHub tag instead of `latest`.
-
-## 5. Troubleshooting
+## Troubleshooting
 | Symptom | Fix |
 | --- | --- |
-| Browser/curl shows HTML | `_redirects` not deployed. Check the file is at the site root without an extension. |
+| A page shows raw HTML source | A `_headers` rule sets `Content-Type: text/plain` on that path. Remove it (see above). |
+| `curl` shows HTML instead of the script | Use the `/scripts/setup.sh` address, not the site root. |
 | Windows says scripts are disabled | `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` (the one-liner above avoids this for piped code). |
-| Termux: command not found after install | Close and reopen Termux so PATH reloads. |
-| Old script served | Wait 5 minutes (cache) or clear the Netlify cache and redeploy. |
+| Old content after a deploy | Reload once. The service worker updates in the background, and the cache version in `sw.js` is bumped with each release. |

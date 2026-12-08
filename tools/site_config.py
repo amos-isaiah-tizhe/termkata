@@ -1,6 +1,6 @@
 """Single source of truth for names, URLs and the rename story. Edit here, then run: python3 tools/build_seo.py"""
 SITE = 'https://termkata.onexportalhq.com'
-REPO = 'https://github.com/amos-isaiah-tizhe/termkata'   # the repository still carries the old name; GitHub redirects after a rename
+REPO = 'https://github.com/amos-isaiah-tizhe/termkata'   # renamed from onexpcmdtoolkits; GitHub redirects the old address
 ORG, ORG_URL = 'OneXportal', 'https://onexportalhq.com/'
 AUTHOR = 'Amos Isaiah Tizhe'
 NAME = 'TermKata'

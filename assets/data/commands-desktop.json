@@ -3906,12 +3906,12 @@
         {
           "id": "tk-install",
           "title": "One-command dev setup",
-          "code": "curl -fsSL https://termkata.onexportalhq.com/install | bash -s -- --profile web",
+          "code": "curl -fsSL https://termkata.onexportalhq.com/scripts/setup.sh | bash -s -- --profile web",
           "platforms": {
-            "termux": "curl -fsSL https://termkata.onexportalhq.com/install | bash -s -- --profile web",
-            "linux": "curl -fsSL https://termkata.onexportalhq.com/install | bash -s -- --profile web",
-            "macos": "curl -fsSL https://termkata.onexportalhq.com/install | bash -s -- --profile web",
-            "windows": "& ([scriptblock]::Create((irm https://termkata.onexportalhq.com/install.ps1))) -Profile web"
+            "termux": "curl -fsSL https://termkata.onexportalhq.com/scripts/setup.sh | bash -s -- --profile web",
+            "linux": "curl -fsSL https://termkata.onexportalhq.com/scripts/setup.sh | bash -s -- --profile web",
+            "macos": "curl -fsSL https://termkata.onexportalhq.com/scripts/setup.sh | bash -s -- --profile web",
+            "windows": "& ([scriptblock]::Create((irm https://termkata.onexportalhq.com/scripts/setup.ps1))) -Profile web"
           },
           "description": "Runs the TermKata setup script.",
           "howToUse": "Run it on a new machine. --profile chooses the tools: base, web, python or full. It installs them with your system's package manager. Preview first with the dry-run command.",
@@ -3922,12 +3922,12 @@
         {
           "id": "tk-dry-run",
           "title": "Preview what setup would do",
-          "code": "curl -fsSL https://termkata.onexportalhq.com/install | bash -s -- --profile full --dry-run",
+          "code": "curl -fsSL https://termkata.onexportalhq.com/scripts/setup.sh | bash -s -- --profile full --dry-run",
           "platforms": {
-            "termux": "curl -fsSL https://termkata.onexportalhq.com/install | bash -s -- --profile full --dry-run",
-            "linux": "curl -fsSL https://termkata.onexportalhq.com/install | bash -s -- --profile full --dry-run",
-            "macos": "curl -fsSL https://termkata.onexportalhq.com/install | bash -s -- --profile full --dry-run",
-            "windows": "& ([scriptblock]::Create((irm https://termkata.onexportalhq.com/install.ps1))) -Profile full -DryRun"
+            "termux": "curl -fsSL https://termkata.onexportalhq.com/scripts/setup.sh | bash -s -- --profile full --dry-run",
+            "linux": "curl -fsSL https://termkata.onexportalhq.com/scripts/setup.sh | bash -s -- --profile full --dry-run",
+            "macos": "curl -fsSL https://termkata.onexportalhq.com/scripts/setup.sh | bash -s -- --profile full --dry-run",
+            "windows": "& ([scriptblock]::Create((irm https://termkata.onexportalhq.com/scripts/setup.ps1))) -Profile full -DryRun"
           },
           "description": "Shows what the setup script would do without doing it.",
           "howToUse": "Run it first. Every command the installer would run is printed but nothing is installed. Remove --dry-run to do it for real.",
@@ -3938,12 +3938,12 @@
         {
           "id": "tk-doctor",
           "title": "Diagnose your dev environment",
-          "code": "curl -fsSL https://termkata.onexportalhq.com/install | bash -s -- --doctor",
+          "code": "curl -fsSL https://termkata.onexportalhq.com/scripts/setup.sh | bash -s -- --doctor",
           "platforms": {
-            "termux": "curl -fsSL https://termkata.onexportalhq.com/install | bash -s -- --doctor",
-            "linux": "curl -fsSL https://termkata.onexportalhq.com/install | bash -s -- --doctor",
-            "macos": "curl -fsSL https://termkata.onexportalhq.com/install | bash -s -- --doctor",
-            "windows": "& ([scriptblock]::Create((irm https://termkata.onexportalhq.com/install.ps1))) -Doctor"
+            "termux": "curl -fsSL https://termkata.onexportalhq.com/scripts/setup.sh | bash -s -- --doctor",
+            "linux": "curl -fsSL https://termkata.onexportalhq.com/scripts/setup.sh | bash -s -- --doctor",
+            "macos": "curl -fsSL https://termkata.onexportalhq.com/scripts/setup.sh | bash -s -- --doctor",
+            "windows": "& ([scriptblock]::Create((irm https://termkata.onexportalhq.com/scripts/setup.ps1))) -Doctor"
           },
           "description": "Checks your development environment.",
           "howToUse": "Run it to see which tools, SSH key and Git identity are missing. It changes nothing.",

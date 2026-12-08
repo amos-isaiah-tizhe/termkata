@@ -76,7 +76,7 @@
       "name": "One-command dev setup",
       "codeSampleType": "snippet",
       "programmingLanguage": "Shell",
-      "text": "curl -fsSL https://termkata.onexportalhq.com/install | bash -s -- --profile web",
+      "text": "curl -fsSL https://termkata.onexportalhq.com/scripts/setup.sh | bash -s -- --profile web",
       "isPartOf": {
         "@id": "https://termkata.onexportalhq.com/commands/tk-install.html#article"
       }
@@ -139,8 +139,8 @@
     <p class="lead">Runs the TermKata setup script.</p>
     <div class="tk-badges"><span class="tk-badge beginner">Beginner</span><span class="tk-badge">Termux · Linux · macOS · Windows</span></div>
     <h2>Command</h2>
-<figure class="cmd-block"><figcaption>Termux, Linux, macOS</figcaption><pre><code>curl -fsSL https://termkata.onexportalhq.com/install | bash -s -- --profile web</code></pre><button class="copy" type="button">Copy</button></figure>
-<figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>&amp; ([scriptblock]::Create((irm https://termkata.onexportalhq.com/install.ps1))) -Profile web</code></pre><button class="copy" type="button">Copy</button></figure>
+<figure class="cmd-block"><figcaption>Termux, Linux, macOS</figcaption><pre><code>curl -fsSL https://termkata.onexportalhq.com/scripts/setup.sh | bash -s -- --profile web</code></pre><button class="copy" type="button">Copy</button></figure>
+<figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>&amp; ([scriptblock]::Create((irm https://termkata.onexportalhq.com/scripts/setup.ps1))) -Profile web</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run it on a new machine. --profile chooses the tools: base, web, python or full. It installs them with your system&#x27;s package manager. Preview first with the dry-run command.</p>
     <h2>When to use it</h2>

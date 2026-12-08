@@ -76,7 +76,7 @@
       "name": "Diagnose your dev environment",
       "codeSampleType": "snippet",
       "programmingLanguage": "Shell",
-      "text": "curl -fsSL https://termkata.onexportalhq.com/install | bash -s -- --doctor",
+      "text": "curl -fsSL https://termkata.onexportalhq.com/scripts/setup.sh | bash -s -- --doctor",
       "isPartOf": {
         "@id": "https://termkata.onexportalhq.com/commands/tk-doctor.html#article"
       }
@@ -139,8 +139,8 @@
     <p class="lead">Checks your development environment.</p>
     <div class="tk-badges"><span class="tk-badge beginner">Beginner</span><span class="tk-badge">Termux · Linux · macOS · Windows</span></div>
     <h2>Command</h2>
-<figure class="cmd-block"><figcaption>Termux, Linux, macOS</figcaption><pre><code>curl -fsSL https://termkata.onexportalhq.com/install | bash -s -- --doctor</code></pre><button class="copy" type="button">Copy</button></figure>
-<figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>&amp; ([scriptblock]::Create((irm https://termkata.onexportalhq.com/install.ps1))) -Doctor</code></pre><button class="copy" type="button">Copy</button></figure>
+<figure class="cmd-block"><figcaption>Termux, Linux, macOS</figcaption><pre><code>curl -fsSL https://termkata.onexportalhq.com/scripts/setup.sh | bash -s -- --doctor</code></pre><button class="copy" type="button">Copy</button></figure>
+<figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>&amp; ([scriptblock]::Create((irm https://termkata.onexportalhq.com/scripts/setup.ps1))) -Doctor</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run it to see which tools, SSH key and Git identity are missing. It changes nothing.</p>
     <h2>When to use it</h2>

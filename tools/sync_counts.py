@@ -24,12 +24,12 @@ RULES = {
  ],
  'git-termux.html': [
   (r'\d+ Git commands', f'{G} Git commands'),
-  (r'<strong>\d+ \+</strong>' + S + r'<span>Commands</span>', f'<strong>{G}</strong>\n            <span>Commands</span>'),
+  (r'(<strong>)\d+(?: \+)?(</strong>\s*<span>Commands</span>)', lambda m: m.group(1) + str(G) + m.group(2)),
   (r'\d+ commands · Click to copy', f'{G} commands · Click to copy'),
  ],
  'dev-essentials.html': [
   (r'\d+ cross-platform commands', f'{D} cross-platform commands'),
-  (r'<strong>\d+ \+</strong>' + S + r'<span>Commands</span>', f'<strong>{D}</strong>\n            <span>Commands</span>'),
+  (r'(<strong>)\d+(?: \+)?(</strong>\s*<span>Commands</span>)', lambda m: m.group(1) + str(D) + m.group(2)),
   (r'\d+ commands · Click to copy', f'{D} commands · Click to copy'),
  ],
 }
@@ -38,7 +38,7 @@ stale = []
 for f, rules in RULES.items():
     p = R / f; s = old = p.read_text()
     for pat, rep in rules + ([FOOT] if f.endswith('.html') else []):
-        s = re.sub(pat, rep.replace('\\', '\\\\'), s)
+        s = re.sub(pat, rep if callable(rep) else rep.replace('\\', '\\\\'), s)
     if s != old:
         stale.append(f)
         if '--check' not in sys.argv: p.write_text(s)

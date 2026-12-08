@@ -34,8 +34,8 @@ Open the site in **Chrome** or **Edge** and click the **install icon** in the ad
 - **Phone, tablet or browser install:** press and hold the icon and remove it.
 
 ## Troubleshooting
-| Problem                        | Fix                                                                                                          |
-| ------------------------------ | ------------------------------------------------------------------------------------------------------------ |
-| No "Install" option on Android | Use Chrome (not an in-app browser) and reload the page.                                                      |
-| Windows blocks the file        | More info, then Run anyway. Or right-click the file, Properties, tick **Unblock**.                           |
-| The old name or icon appears   | Remove the old app and install again. The name changed from "OneXp Mobile Devs Command Toolkit" to TermKata. |
+| Problem | Fix |
+| --- | --- |
+| No "Install" option on Android | Use Chrome (not an in-app browser) and reload the page. |
+| Windows blocks the file | More info, then Run anyway. Or right-click the file, Properties, tick **Unblock**. |
+| The old name or icon appears | Remove the old app and install again. The name changed from "OneXp Mobile Devs Command Toolkit" to TermKata. |

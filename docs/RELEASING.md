@@ -31,5 +31,5 @@ npm test         # unit tests for the file server
 - **No auto-update yet.** Users download a new installer from the latest release.
 - **Windows only.** macOS and Linux users install from the browser (see `docs/INSTALL.md`).
 
-## Renaming the GitHub repository
-The repository is still called `onexpcmdtoolkits`. If you rename it (for example to `termkata`), GitHub keeps redirecting the old address. Then update `REPO` in `tools/site_config.py` and in `desktop/main.js` and `docs/INSTALL.md`, and run `python3 tools/build_seo.py`.
+## Repository name
+The repository is `termkata` (renamed from `onexpcmdtoolkits`; GitHub redirects the old address). If it is ever renamed again, update `REPO` in `tools/site_config.py` and `desktop/main.js`, then run `python3 tools/build_seo.py`.

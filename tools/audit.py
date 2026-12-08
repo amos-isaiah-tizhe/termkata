@@ -39,6 +39,17 @@ for f in sorted(glob.glob(str(R / '*.html')) + glob.glob(str(R / 'commands/*.htm
         try: _json.loads(b)
         except Exception as e: err.append(f'{rel}: invalid JSON-LD ({e})')
     if 'OneXp Mobile Devs Command Toolkit' not in h and rel in ('index.html', 'about.html'): err.append(f'{rel}: must mention the former name')
+# ---- _headers / _redirects must not target a path that is also a page (Netlify Pretty URLs serves /name for name.html)
+for cfg in ('_headers', '_redirects'):
+    p = R / cfg
+    if not p.exists(): continue
+    for line in p.read_text().splitlines():
+        if cfg == '_headers' and (line.startswith((' ', '\t', '#')) or not line.strip()): continue
+        m = re.match(r'^(/[^\s*:]*)(?:\s|$)', line)
+        if not m: continue
+        path = m.group(1).rstrip('/').lstrip('/')
+        if path and ((R / (path + '.html')).exists() or (R / path / 'index.html').exists()):
+            err.append(f'{cfg}: rule for /{path} collides with a page ({path}.html): Pretty URLs would serve the page with that rule applied')
 RISK = re.compile(r'rm -rf|Remove-Item -Recurse -Force|\bdd if=|mkfs|chmod -R 777|--hard|clean -f|terraform apply|kubectl delete|system prune|filter-branch|--force\b|push -f|drop (table|database)|kill-server', re.I)
 for n in ('termux', 'git', 'desktop'):
     d = json.loads((R / f'assets/data/commands-{n}.json').read_text()); codes = {}

@@ -5,7 +5,7 @@
  *  - CacheFirst for same-origin static assets (css/js/json/img/fonts)
  *  - Falls back to /offline.html if a navigation fails and isn't cached
  */
-const VERSION = 'v1.20.1';
+const VERSION = 'v1.21.0';
 const STATIC_CACHE = `termkata-static-${VERSION}`;
 const RUNTIME_CACHE = `termkata-runtime-${VERSION}`;
 
@@ -63,6 +63,13 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+// Netlify's Pretty URLs turns links like install.html into /install. The precache stores the .html name, so map between them.
+function altFor(url) {
+  const p = url.pathname;
+  if (p.endsWith('/')) return p + 'index.html';
+  return /\.[a-z0-9]+$/i.test(p) ? null : p + '.html';
+}
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
@@ -80,7 +87,11 @@ self.addEventListener('fetch', (event) => {
           return res;
         })
         .catch(() =>
-          caches.match(req).then((cached) => cached || caches.match('/offline.html'))
+          caches.match(req).then((cached) => {
+            if (cached) return cached;
+            const alt = altFor(url);
+            return (alt ? caches.match(alt) : null).then((hit) => hit || caches.match('/offline.html'));
+          })
         )
     );
     return;

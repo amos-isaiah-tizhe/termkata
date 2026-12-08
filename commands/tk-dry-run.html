@@ -76,7 +76,7 @@
       "name": "Preview what setup would do",
       "codeSampleType": "snippet",
       "programmingLanguage": "Shell",
-      "text": "curl -fsSL https://termkata.onexportalhq.com/install | bash -s -- --profile full --dry-run",
+      "text": "curl -fsSL https://termkata.onexportalhq.com/scripts/setup.sh | bash -s -- --profile full --dry-run",
       "isPartOf": {
         "@id": "https://termkata.onexportalhq.com/commands/tk-dry-run.html#article"
       }
@@ -139,8 +139,8 @@
     <p class="lead">Shows what the setup script would do without doing it.</p>
     <div class="tk-badges"><span class="tk-badge beginner">Beginner</span><span class="tk-badge">Termux · Linux · macOS · Windows</span></div>
     <h2>Command</h2>
-<figure class="cmd-block"><figcaption>Termux, Linux, macOS</figcaption><pre><code>curl -fsSL https://termkata.onexportalhq.com/install | bash -s -- --profile full --dry-run</code></pre><button class="copy" type="button">Copy</button></figure>
-<figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>&amp; ([scriptblock]::Create((irm https://termkata.onexportalhq.com/install.ps1))) -Profile full -DryRun</code></pre><button class="copy" type="button">Copy</button></figure>
+<figure class="cmd-block"><figcaption>Termux, Linux, macOS</figcaption><pre><code>curl -fsSL https://termkata.onexportalhq.com/scripts/setup.sh | bash -s -- --profile full --dry-run</code></pre><button class="copy" type="button">Copy</button></figure>
+<figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>&amp; ([scriptblock]::Create((irm https://termkata.onexportalhq.com/scripts/setup.ps1))) -Profile full -DryRun</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run it first. Every command the installer would run is printed but nothing is installed. Remove --dry-run to do it for real.</p>
     <h2>When to use it</h2>

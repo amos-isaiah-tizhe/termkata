@@ -5,7 +5,7 @@ Site: https://termkata.onexportalhq.com/
 
 /* PRODUCT */
 Name: TermKata
-Formerly: OneXp Mobile Devs Command Toolkit (also "OneXp Toolkit"; repository onexpcmdtoolkits)
+Formerly: OneXp Mobile Devs Command Toolkit (also "OneXp Toolkit"; repository formerly onexpcmdtoolkits, now termkata)
 Renamed: December 2026 (same project, same author)
 Purpose: Offline-first command reference for Termux, Linux, macOS and Windows
 Last update: 2026/12/06

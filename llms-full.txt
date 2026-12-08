@@ -7288,11 +7288,11 @@ URL: https://termkata.onexportalhq.com/commands/tk-install.html
 Level: Beginner; platforms: Termux, Linux, macOS, Windows
 Termux, Linux, macOS:
 ```
-curl -fsSL https://termkata.onexportalhq.com/install | bash -s -- --profile web
+curl -fsSL https://termkata.onexportalhq.com/scripts/setup.sh | bash -s -- --profile web
 ```
 Windows:
 ```
-& ([scriptblock]::Create((irm https://termkata.onexportalhq.com/install.ps1))) -Profile web
+& ([scriptblock]::Create((irm https://termkata.onexportalhq.com/scripts/setup.ps1))) -Profile web
 ```
 What it does: Runs the TermKata setup script.
 How to use: Run it on a new machine. --profile chooses the tools: base, web, python or full. It installs them with your system's package manager. Preview first with the dry-run command.
@@ -7304,11 +7304,11 @@ URL: https://termkata.onexportalhq.com/commands/tk-dry-run.html
 Level: Beginner; platforms: Termux, Linux, macOS, Windows
 Termux, Linux, macOS:
 ```
-curl -fsSL https://termkata.onexportalhq.com/install | bash -s -- --profile full --dry-run
+curl -fsSL https://termkata.onexportalhq.com/scripts/setup.sh | bash -s -- --profile full --dry-run
 ```
 Windows:
 ```
-& ([scriptblock]::Create((irm https://termkata.onexportalhq.com/install.ps1))) -Profile full -DryRun
+& ([scriptblock]::Create((irm https://termkata.onexportalhq.com/scripts/setup.ps1))) -Profile full -DryRun
 ```
 What it does: Shows what the setup script would do without doing it.
 How to use: Run it first. Every command the installer would run is printed but nothing is installed. Remove --dry-run to do it for real.
@@ -7320,11 +7320,11 @@ URL: https://termkata.onexportalhq.com/commands/tk-doctor.html
 Level: Beginner; platforms: Termux, Linux, macOS, Windows
 Termux, Linux, macOS:
 ```
-curl -fsSL https://termkata.onexportalhq.com/install | bash -s -- --doctor
+curl -fsSL https://termkata.onexportalhq.com/scripts/setup.sh | bash -s -- --doctor
 ```
 Windows:
 ```
-& ([scriptblock]::Create((irm https://termkata.onexportalhq.com/install.ps1))) -Doctor
+& ([scriptblock]::Create((irm https://termkata.onexportalhq.com/scripts/setup.ps1))) -Doctor
 ```
 What it does: Checks your development environment.
 How to use: Run it to see which tools, SSH key and Git identity are missing. It changes nothing.

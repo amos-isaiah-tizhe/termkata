@@ -252,9 +252,9 @@ def more2(C, G):
     ]))
     URL = 'https://termkata.onexportalhq.com'
     D.append(G('toolkit', 'TermKata Installer', 'One-command setup scripts from this toolkit (inspect before running).', [
-     C('tk-install', 'One-command dev setup', 'Fresh machine or fresh Termux.', {'u': 'curl -fsSL ' + URL + '/install | bash -s -- --profile web', 'w': '& ([scriptblock]::Create((irm ' + URL + '/install.ps1))) -Profile web'}, 'Profiles: base, web, python, full. Add --dry-run first.'),
-     C('tk-dry-run', 'Preview what setup would do', 'Check before installing.', {'u': 'curl -fsSL ' + URL + '/install | bash -s -- --profile full --dry-run', 'w': '& ([scriptblock]::Create((irm ' + URL + '/install.ps1))) -Profile full -DryRun'}, 'Prints every command without running it.'),
-     C('tk-doctor', 'Diagnose your dev environment', 'Something is missing or broken.', {'u': 'curl -fsSL ' + URL + '/install | bash -s -- --doctor', 'w': '& ([scriptblock]::Create((irm ' + URL + '/install.ps1))) -Doctor'}, 'Reports missing tools, SSH key and git identity.'),
+     C('tk-install', 'One-command dev setup', 'Fresh machine or fresh Termux.', {'u': 'curl -fsSL ' + URL + '/scripts/setup.sh | bash -s -- --profile web', 'w': '& ([scriptblock]::Create((irm ' + URL + '/scripts/setup.ps1))) -Profile web'}, 'Profiles: base, web, python, full. Add --dry-run first.'),
+     C('tk-dry-run', 'Preview what setup would do', 'Check before installing.', {'u': 'curl -fsSL ' + URL + '/scripts/setup.sh | bash -s -- --profile full --dry-run', 'w': '& ([scriptblock]::Create((irm ' + URL + '/scripts/setup.ps1))) -Profile full -DryRun'}, 'Prints every command without running it.'),
+     C('tk-doctor', 'Diagnose your dev environment', 'Something is missing or broken.', {'u': 'curl -fsSL ' + URL + '/scripts/setup.sh | bash -s -- --doctor', 'w': '& ([scriptblock]::Create((irm ' + URL + '/scripts/setup.ps1))) -Doctor'}, 'Reports missing tools, SSH key and git identity.'),
      C('tk-verify', 'Verify the installer checksum', 'Be sure the script is untampered.', {'u': 'curl -fsSL ' + URL + '/scripts/setup.sh | sha256sum', 'm': 'curl -fsSL ' + URL + '/scripts/setup.sh | shasum -a 256', 'w': '(Invoke-RestMethod ' + URL + '/scripts/setup.ps1 | Out-String) | % { [BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes($_))) }'}, 'Compare with scripts/SHA256SUMS in the repo.'),
     ]))
     G2 = G('git-power', 'Git Power Tools', 'Advanced Git for debugging, history and large repos.', [
