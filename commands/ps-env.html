@@ -82,6 +82,20 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/ps-env.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"The variable is empty in another window\" when using Set and read env vars?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "$env: values last only for the current session. Use setx for a permanent value."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +156,16 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>$env:API_KEY=&quot;abc&quot;; $env:API_KEY</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>The first part sets API_KEY for this window only and the second prints it. For a permanent value run setx API_KEY abc and reopen the terminal.</p>
+    <h2>What you will see</h2>
+    <p>The second command prints abc. Close the window and the variable is gone.</p>
     <h2>When to use it</h2>
     <p>Configuring a tool.</p>
     <h2>Tip</h2><p>💡 Permanent: setx API_KEY abc (restart terminal).</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>The variable is empty in another window</code></dt><dd>$env: values last only for the current session. Use setx for a permanent value.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-ps-env">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="ps-ls.html">ls / cat / cp / mv / rm</a></li><li><a href="ps-policy.html">Allow local scripts</a></li><li><a href="ps-wsl.html">Install WSL (Linux on Windows)</a></li><li><a href="ps-hosts.html">Which program owns a command</a></li></ul>
@@ -161,7 +182,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

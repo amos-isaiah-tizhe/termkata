@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/check-status.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"fatal: not a git repository (or any of the parent directories): .git\" when using Check status?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You are not inside a Git project. cd into it, or run git init."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"nothing to commit, working tree clean\" when using Check status?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nothing changed since the last commit. That is normal."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +164,30 @@
 <figure class="cmd-block"><figcaption>Any platform</figcaption><pre><code>git status</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run the command in your project folder to see Git&#x27;s view of your current changes.</p>
+    <h2>What you will see</h2>
+    <figure class="cmd-block"><figcaption>Real output from a test run on Linux, 12 Dec 2026</figcaption><pre><code>On branch main
+Changes to be committed:
+  (use &quot;git restore --staged &lt;file&gt;...&quot; to unstage)
+	new file:   staged.txt
+
+Changes not staged for commit:
+  (use &quot;git add &lt;file&gt;...&quot; to update what will be committed)
+  (use &quot;git restore &lt;file&gt;...&quot; to discard changes in working directory)
+	modified:   app.js
+
+Untracked files:
+  (use &quot;git add &lt;file&gt;...&quot; to include in what will be committed)
+	Main.java
+	Makefile
+…</code></pre></figure><p><small>Test runs use example files, so your own output will differ.</small></p>
     <h2>When to use it</h2>
     <p>Use before staging, committing, or whenever you&#x27;re unsure what Git is tracking.</p>
     <h2>Tip</h2><p>💡 Red files are untracked or modified, green files are staged and ready to commit.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>fatal: not a git repository (or any of the parent directories): .git</code></dt><dd>You are not inside a Git project. cd into it, or run git init.</dd><dt><code>nothing to commit, working tree clean</code></dt><dd>Nothing changed since the last commit. That is normal.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Linux:</strong> Ran on Linux on 12 Dec 2026 (git version 2.43.0)</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../git-termux.html#cmd-check-status">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="delete-a-file.html">Delete a file</a></li><li><a href="search-text-inside-files-grep.html">Search text inside files (grep)</a></li><li><a href="count-lines-words-bytes.html">Count lines / words / bytes</a></li><li><a href="verify-git-installation.html">Verify Git installation</a></li><li><a href="set-your-name.html">Set your name</a></li><li><a href="set-your-email.html">Set your email</a></li><li><a href="set-default-text-editor.html">Set default text editor</a></li><li><a href="view-all-your-git-config.html">View all your Git config</a></li></ul>
@@ -161,7 +204,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

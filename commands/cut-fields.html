@@ -82,6 +82,20 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/cut-fields.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Wrong columns appear\" when using Cut fields from a CSV?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "cut does not understand quoted commas. Use a CSV tool such as awk or csvkit."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +156,18 @@
 <figure class="cmd-block"><figcaption>Termux, Linux, macOS</figcaption><pre><code>cut -d, -f1,3 data.csv</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>-d, means comma-separated and -f1,3 selects the first and third columns. Replace data.csv with your file. It does not handle commas inside quotes.</p>
+    <h2>What you will see</h2>
+    <figure class="cmd-block"><figcaption>Real output from a test run on Linux, 12 Dec 2026</figcaption><pre><code>id,qty
+1,3
+2,5</code></pre></figure><p><small>Test runs use example files, so your own output will differ.</small></p>
     <h2>When to use it</h2>
     <p>Quick column extraction.</p>
     <h2>Tip</h2><p>💡 Does not handle quoted commas.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>Wrong columns appear</code></dt><dd>cut does not understand quoted commas. Use a CSV tool such as awk or csvkit.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Ran on Linux (same command on Termux) on 12 Dec 2026 (cut (GNU coreutils) 9.4)</li><li><strong>Linux:</strong> Ran on Linux on 12 Dec 2026 (cut (GNU coreutils) 9.4)</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-cut-fields">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="tree.html">Show a folder as a tree</a></li><li><a href="ln-s.html">Create a symbolic link</a></li><li><a href="diff.html">Compare two files</a></li><li><a href="sort-uniq.html">Count duplicate lines</a></li><li><a href="sed-replace.html">Replace text in a file</a></li><li><a href="awk-column.html">Print one column</a></li><li><a href="xargs.html">Run a command on each result</a></li><li><a href="less.html">Page through a long file</a></li></ul>
@@ -161,7 +184,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

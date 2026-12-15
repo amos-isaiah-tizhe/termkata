@@ -82,6 +82,20 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/git-filemode-off.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Real permission changes are ignored\" when using Ignore file-mode changes on shared storage?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use this only where permissions are unreliable, such as phone shared storage."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +156,16 @@
 <figure class="cmd-block"><figcaption>Termux</figcaption><pre><code>git config core.fileMode false</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run inside the repo.</p>
+    <h2>What you will see</h2>
+    <p>No output. git status stops listing files whose only change is permission bits.</p>
     <h2>When to use it</h2>
     <p>git status lists files you did not touch (repos under ~/storage).</p>
     <h2>Tip</h2><p>💡 Only for repos on phone shared storage.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>Real permission changes are ignored</code></dt><dd>Use this only where permissions are unreliable, such as phone shared storage.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../git-termux.html#cmd-git-filemode-off">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="delete-a-file.html">Delete a file</a></li><li><a href="search-text-inside-files-grep.html">Search text inside files (grep)</a></li><li><a href="count-lines-words-bytes.html">Count lines / words / bytes</a></li><li><a href="verify-git-installation.html">Verify Git installation</a></li><li><a href="set-your-name.html">Set your name</a></li><li><a href="set-your-email.html">Set your email</a></li><li><a href="set-default-text-editor.html">Set default text editor</a></li><li><a href="view-all-your-git-config.html">View all your Git config</a></li></ul>
@@ -161,7 +182,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

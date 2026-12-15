@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/touch.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"touch: cannot touch 'x': No such file or directory\" when using Create empty files?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The folder does not exist. Create it with mkdir -p first."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Permission denied\" when using Create empty files?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You cannot write in that folder. Use your home folder."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -143,8 +165,15 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>New-Item index.html, style.css, app.js</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>List the file names after the command, separated by spaces. Missing files are created empty; existing files are left alone. Open one afterwards with nano index.html.</p>
+    <h2>What you will see</h2>
+    <p>It prints nothing when it works.</p>
     <h2>When to use it</h2>
     <p>Starting any new component, config file, or script you&#x27;ll edit in Acode right after.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>touch: cannot touch &#x27;x&#x27;: No such file or directory</code></dt><dd>The folder does not exist. Create it with mkdir -p first.</dd><dt><code>Permission denied</code></dt><dd>You cannot write in that folder. Use your home folder.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Ran on Linux (same command on Termux) on 12 Dec 2026 (touch (GNU coreutils) 9.4)</li><li><strong>Linux:</strong> Ran on Linux on 12 Dec 2026 (touch (GNU coreutils) 9.4)</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../termux-ops.html#cmd-touch">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="echo-create.html">Create a file with content</a></li><li><a href="cp.html">Copy a file or directory</a></li><li><a href="mv.html">Move or rename a file</a></li><li><a href="rm.html">Delete a file</a></li></ul>
@@ -161,7 +190,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

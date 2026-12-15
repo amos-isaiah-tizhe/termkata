@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/gp-shallow.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Later git log shows almost nothing\" when using Clone quickly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Expected for a shallow clone. Get the rest with git fetch --unshallow."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Permission denied (publickey)\" when using Clone quickly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your SSH key is not set up with the host."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +164,16 @@
 <figure class="cmd-block"><figcaption>Termux, Linux, macOS, Windows</figcaption><pre><code>git clone --depth 1 URL</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Replace URL with the repository address. It is much faster on slow data. Fetch the rest later with git fetch --unshallow.</p>
+    <h2>What you will see</h2>
+    <p>A quick clone with far fewer objects than a full one. git log afterwards shows only the latest commit.</p>
     <h2>When to use it</h2>
     <p>Large repos or slow phone data.</p>
     <h2>Tip</h2><p>💡 Fetch history later with git fetch --unshallow.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>Later git log shows almost nothing</code></dt><dd>Expected for a shallow clone. Get the rest with git fetch --unshallow.</dd><dt><code>Permission denied (publickey)</code></dt><dd>Your SSH key is not set up with the host.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs internet</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../git-termux.html#cmd-gp-shallow">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="gp-bisect.html">Find the commit that broke things</a></li><li><a href="gp-bisect-run.html">Automate bisect with a test</a></li><li><a href="gp-worktree.html">Work on two branches at once</a></li><li><a href="gp-fixup.html">Fix up an earlier commit</a></li><li><a href="gp-cherry.html">Copy one commit to another branch</a></li><li><a href="gp-stash-u.html">Stash including untracked files</a></li><li><a href="gp-graph.html">Pretty branch graph</a></li><li><a href="gp-shortlog.html">Who contributed what</a></li></ul>
@@ -161,7 +190,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

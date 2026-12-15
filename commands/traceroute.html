@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/traceroute.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"traceroute: command not found\" when using Trace the network path?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Install it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Only stars\" when using Trace the network path?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The path blocks the probes. Try a different target."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -144,9 +166,16 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>tracert google.com</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Replace google.com with the host. Each line is one hop with its response time; a row of stars means that hop does not answer. On Windows it is tracert.</p>
+    <h2>What you will see</h2>
+    <p>Numbered lines, one per hop, each with a router name or IP and three response times. Lines of * mean that hop did not reply.</p>
     <h2>When to use it</h2>
     <p>Find where traffic is slow.</p>
     <h2>Tip</h2><p>💡 Stars mean a hop does not reply.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>traceroute: command not found</code></dt><dd>Install it.</dd><dt><code>Only stars</code></dt><dd>The path blocks the probes. Try a different target.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs internet</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-traceroute">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="scp.html">Copy a file over SSH</a></li><li><a href="ssh-copy-id.html">Install your key on a server</a></li><li><a href="ssh-tunnel.html">Forward a remote port to local</a></li><li><a href="ss-ports.html">List listening ports</a></li><li><a href="test-port.html">Test if a port is open</a></li><li><a href="curl-timing.html">Measure request timing</a></li><li><a href="openssl-cert.html">Inspect a site TLS certificate</a></li><li><a href="nmap.html">Scan your own network</a></li></ul>
@@ -163,7 +192,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

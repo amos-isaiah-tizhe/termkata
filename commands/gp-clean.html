@@ -82,6 +82,20 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/gp-clean.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Files are gone for good\" when using Delete untracked files?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "clean has no undo. Preview first with git clean -ndx."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -143,9 +157,30 @@
     <div class="tk-callout warn"><p><strong>Careful:</strong> this command can delete data or change a live system. Read it, replace every placeholder and check the target first.</p></div>
     <h2>How to use</h2>
     <p>Preview with git clean -ndx first; it only lists what would be removed. -f forces the delete, -d includes folders and -x includes ignored files such as node_modules. Deleted files cannot be recovered.</p>
+    <h2>What you will see</h2>
+    <figure class="cmd-block"><figcaption>Real output from a test run on Linux, 12 Dec 2026</figcaption><pre><code>Removing Main.java
+Removing Makefile
+Removing app.log
+Removing backup.tar.gz
+Removing backup.zip
+Removing big.log
+Removing component.jsx
+Removing config.json
+Removing data.csv
+Removing data.json
+Removing file.iso
+Removing file.txt
+Removing file1.txt
+Removing file2.txt
+…</code></pre></figure><p><small>Test runs use example files, so your own output will differ.</small></p>
     <h2>When to use it</h2>
     <p>Clean build junk.</p>
     <h2>Tip</h2><p>💡 Preview first with git clean -ndx.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>Files are gone for good</code></dt><dd>clean has no undo. Preview first with git clean -ndx.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Ran on Linux (same command on Termux) on 12 Dec 2026 (git version 2.43.0)</li><li><strong>Linux:</strong> Ran on Linux on 12 Dec 2026 (git version 2.43.0)</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../git-termux.html#cmd-gp-clean">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="gp-bisect.html">Find the commit that broke things</a></li><li><a href="gp-bisect-run.html">Automate bisect with a test</a></li><li><a href="gp-worktree.html">Work on two branches at once</a></li><li><a href="gp-fixup.html">Fix up an earlier commit</a></li><li><a href="gp-cherry.html">Copy one commit to another branch</a></li><li><a href="gp-stash-u.html">Stash including untracked files</a></li><li><a href="gp-graph.html">Pretty branch graph</a></li><li><a href="gp-shortlog.html">Who contributed what</a></li></ul>
@@ -162,7 +197,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

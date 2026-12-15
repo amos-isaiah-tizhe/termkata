@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/ncdu.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"ncdu: command not found\" when using Interactive disk usage?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Install it first."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"You deleted something by mistake\" when using Interactive disk usage?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "d asks for confirmation. Read it before you confirm."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -144,9 +166,16 @@
 <figure class="cmd-block"><figcaption>macOS</figcaption><pre><code>brew install ncdu &amp;&amp; ncdu</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Install it (the line does), run ncdu in a folder and use arrow keys to open folders. Press d to delete a selected item and q to quit.</p>
+    <h2>What you will see</h2>
+    <p>A full-screen list of folders sorted by size, with bars. Arrow keys move, Enter opens a folder, d deletes and q quits.</p>
     <h2>When to use it</h2>
     <p>Find large folders quickly.</p>
     <h2>Tip</h2><p>💡 Press d to delete a selected item.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>ncdu: command not found</code></dt><dd>Install it first.</dd><dt><code>You deleted something by mistake</code></dt><dd>d asks for confirmation. Read it before you confirm.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it changes the system</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-ncdu">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="nohup.html">Run a job that survives logout</a></li><li><a href="jobs.html">Background and foreground jobs</a></li><li><a href="watch.html">Repeat a command every few seconds</a></li><li><a href="timeout.html">Limit how long a command runs</a></li><li><a href="time-cmd.html">Time how long a command takes</a></li><li><a href="lsof-file.html">Who has a file open</a></li><li><a href="strace.html">Trace system calls</a></li><li><a href="for-loop.html">Loop over files</a></li></ul>
@@ -163,7 +192,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

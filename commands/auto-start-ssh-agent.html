@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/auto-start-ssh-agent.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"It asks for your passphrase in every new session\" when using Auto-start SSH agent?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Normal for a passphrase-protected key."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Nothing happens in new sessions\" when using Auto-start SSH agent?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Reload your shell file: source ~/.bashrc."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -145,9 +167,16 @@
     <div class="tk-callout warn"><p><strong>Careful:</strong> this command can delete data or change a live system. Read it, replace every placeholder and check the target first.</p></div>
     <h2>How to use</h2>
     <p>Run once to append the command to your shell configuration.</p>
+    <h2>What you will see</h2>
+    <p>No output. From the next new terminal session the agent starts and your key loads automatically.</p>
     <h2>When to use it</h2>
     <p>Use after verifying SSH works correctly.</p>
     <h2>Tip</h2><p>💡 Automates SSH setup for every session.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>It asks for your passphrase in every new session</code></dt><dd>Normal for a passphrase-protected key.</dd><dt><code>Nothing happens in new sessions</code></dt><dd>Reload your shell file: source ~/.bashrc.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs internet</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../git-termux.html#cmd-auto-start-ssh-agent">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="delete-a-file.html">Delete a file</a></li><li><a href="search-text-inside-files-grep.html">Search text inside files (grep)</a></li><li><a href="count-lines-words-bytes.html">Count lines / words / bytes</a></li><li><a href="verify-git-installation.html">Verify Git installation</a></li><li><a href="set-your-name.html">Set your name</a></li><li><a href="set-your-email.html">Set your email</a></li><li><a href="set-default-text-editor.html">Set default text editor</a></li><li><a href="view-all-your-git-config.html">View all your Git config</a></li></ul>
@@ -164,7 +193,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

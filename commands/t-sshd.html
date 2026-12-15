@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/t-sshd.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"ssh: connect to host ... port 8022: Connection refused\" when using Start an SSH server on your phone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "sshd is not running. Run sshd again in Termux."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Permission denied, please try again\" when using Start an SSH server on your phone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wrong user or password. Run whoami for the user name and passwd to set a new password."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +164,16 @@
 <figure class="cmd-block"><figcaption>Termux</figcaption><pre><code>pkg install openssh -y &amp;&amp; passwd &amp;&amp; sshd</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run it and choose a password when asked. From the computer use ssh -p 8022 USER@PHONE-IP, where USER comes from whoami and the IP from ifconfig. Stop the server with pkill sshd.</p>
+    <h2>What you will see</h2>
+    <p>It asks you to type a new password twice (nothing is shown as you type), then returns to the prompt. The server keeps running quietly on port 8022.</p>
     <h2>When to use it</h2>
     <p>Control Termux from a PC.</p>
     <h2>Tip</h2><p>💡 Connect: ssh -p 8022 USER@PHONE-IP. Find the user with whoami.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>ssh: connect to host ... port 8022: Connection refused</code></dt><dd>sshd is not running. Run sshd again in Termux.</dd><dt><code>Permission denied, please try again</code></dt><dd>Wrong user or password. Run whoami for the user name and passwd to set a new password.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../termux-ops.html#cmd-t-sshd">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="t-wakelock.html">Keep Termux awake</a></li><li><a href="t-changerepo.html">Choose a faster mirror</a></li><li><a href="t-root-repo.html">Enable extra package repos</a></li><li><a href="t-reload.html">Reload Termux settings</a></li><li><a href="t-shebang.html">Fix a script shebang</a></li><li><a href="t-backup.html">Back up your Termux environment</a></li><li><a href="t-proot-list.html">List proot Linux distros</a></li><li><a href="t-nano-keys.html">Use extra keys row shortcuts</a></li></ul>
@@ -161,7 +190,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

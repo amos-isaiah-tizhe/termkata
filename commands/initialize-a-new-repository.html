@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/initialize-a-new-repository.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Reinitialized existing Git repository\" when using Initialize a new repository?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A repo is already here. That is safe; nothing was lost."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"hint: Using master as the name for the initial branch\" when using Initialize a new repository?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Harmless hint. Run git config --global init.defaultBranch main to silence it."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +164,16 @@
 <figure class="cmd-block"><figcaption>Any platform</figcaption><pre><code>git init</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Navigate into your project folder and run the command to initialize Git tracking.</p>
+    <h2>What you will see</h2>
+    <figure class="cmd-block"><figcaption>Real output from a test run on Linux, 12 Dec 2026</figcaption><pre><code>Reinitialized existing Git repository in /home/user/demo/.git/</code></pre></figure><p><small>Test runs use example files, so your own output will differ.</small></p>
     <h2>When to use it</h2>
     <p>Use when starting a brand-new project before making your first commit.</p>
     <h2>Tip</h2><p>💡 Always run inside your project folder, not in home or system directories.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>Reinitialized existing Git repository</code></dt><dd>A repo is already here. That is safe; nothing was lost.</dd><dt><code>hint: Using master as the name for the initial branch</code></dt><dd>Harmless hint. Run git config --global init.defaultBranch main to silence it.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Linux:</strong> Ran on Linux on 12 Dec 2026 (git version 2.43.0)</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../git-termux.html#cmd-initialize-a-new-repository">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="delete-a-file.html">Delete a file</a></li><li><a href="search-text-inside-files-grep.html">Search text inside files (grep)</a></li><li><a href="count-lines-words-bytes.html">Count lines / words / bytes</a></li><li><a href="verify-git-installation.html">Verify Git installation</a></li><li><a href="set-your-name.html">Set your name</a></li><li><a href="set-your-email.html">Set your email</a></li><li><a href="set-default-text-editor.html">Set default text editor</a></li><li><a href="view-all-your-git-config.html">View all your Git config</a></li></ul>
@@ -161,7 +190,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

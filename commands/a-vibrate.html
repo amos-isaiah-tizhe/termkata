@@ -82,6 +82,20 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/a-vibrate.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"No vibration\" when using Vibrate the phone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check that the phone is not in a mode that disables vibration and that Termux:API is installed."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +156,16 @@
 <figure class="cmd-block"><figcaption>Termux</figcaption><pre><code>termux-vibrate -d 300</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>-d sets the length in milliseconds, so 300 is about a third of a second. Use it to signal that a job has finished.</p>
+    <h2>What you will see</h2>
+    <p>The phone vibrates for the length you set.</p>
     <h2>When to use it</h2>
     <p>Signal completion.</p>
     <h2>Tip</h2><p>💡 Duration is in milliseconds.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>No vibration</code></dt><dd>Check that the phone is not in a mode that disables vibration and that Termux:API is installed.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../termux-ops.html#cmd-a-vibrate">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="a-install.html">Install Termux:API</a></li><li><a href="a-notify.html">Send a notification</a></li><li><a href="a-toast.html">Show a toast message</a></li><li><a href="a-tts.html">Speak text aloud</a></li><li><a href="a-location.html">Get GPS location</a></li><li><a href="a-photo.html">Take a photo</a></li><li><a href="a-wifi.html">Show Wi-Fi info</a></li><li><a href="a-torch.html">Toggle the flashlight</a></li></ul>
@@ -161,7 +182,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

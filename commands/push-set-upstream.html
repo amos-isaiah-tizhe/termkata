@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/push-set-upstream.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Permission denied (publickey)\" when using Push + set upstream?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The host does not have your SSH key. See Test GitHub connection."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"remote: Repository not found\" when using Push + set upstream?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The URL is wrong or you have no access. Check git remote -v."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +164,18 @@
 <figure class="cmd-block"><figcaption>Any platform</figcaption><pre><code>git push -u origin main</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Replace &#x27;main&#x27; with your branch name and run once per branch.</p>
+    <h2>What you will see</h2>
+    <figure class="cmd-block"><figcaption>Real output from a test run on Linux, 12 Dec 2026</figcaption><pre><code>branch &#x27;main&#x27; set up to track &#x27;origin/main&#x27;.
+
+Everything up-to-date</code></pre></figure><p><small>Test runs use example files, so your own output will differ.</small></p>
     <h2>When to use it</h2>
     <p>Use when pushing a new branch to GitHub for the first time.</p>
     <h2>Tip</h2><p>💡 After this, you can use plain &#x27;git push&#x27; and &#x27;git pull&#x27;.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>Permission denied (publickey)</code></dt><dd>The host does not have your SSH key. See Test GitHub connection.</dd><dt><code>remote: Repository not found</code></dt><dd>The URL is wrong or you have no access. Check git remote -v.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Linux:</strong> Ran on Linux on 12 Dec 2026 (git version 2.43.0)</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../git-termux.html#cmd-push-set-upstream">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="delete-a-file.html">Delete a file</a></li><li><a href="search-text-inside-files-grep.html">Search text inside files (grep)</a></li><li><a href="count-lines-words-bytes.html">Count lines / words / bytes</a></li><li><a href="verify-git-installation.html">Verify Git installation</a></li><li><a href="set-your-name.html">Set your name</a></li><li><a href="set-your-email.html">Set your email</a></li><li><a href="set-default-text-editor.html">Set default text editor</a></li><li><a href="view-all-your-git-config.html">View all your Git config</a></li></ul>
@@ -161,7 +192,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

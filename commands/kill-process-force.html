@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/kill-process-force.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"bash: kill: (1234) - No such process\" when using Force stop a process?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check the PID with ps aux first."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Unsaved data lost or lock files left behind\" when using Force stop a process?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "-9 gives the program no chance to clean up. Try plain kill first."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -144,9 +166,16 @@
     <div class="tk-callout warn"><p><strong>Careful:</strong> this command can delete data or change a live system. Read it, replace every placeholder and check the target first.</p></div>
     <h2>How to use</h2>
     <p>Replace PID with the process number.</p>
+    <h2>What you will see</h2>
+    <p>No output. The process ends immediately without any cleanup.</p>
     <h2>When to use it</h2>
     <p>Last resort when a process becomes unresponsive.</p>
     <h2>Tip</h2><p>⚠️ Use only when normal kill fails.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>bash: kill: (1234) - No such process</code></dt><dd>Check the PID with ps aux first.</dd><dt><code>Unsaved data lost or lock files left behind</code></dt><dd>-9 gives the program no chance to clean up. Try plain kill first.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs your own values</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../termux-ops.html#cmd-kill-process-force">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="cat.html">Print full file contents</a></li><li><a href="head.html">View first N lines</a></li><li><a href="tail.html">View last N lines + follow mode</a></li><li><a href="grep.html">Search text inside files (grep)</a></li><li><a href="df-storage.html">Show storage usage</a></li><li><a href="du-folder-size.html">Show folder size</a></li><li><a href="find-file.html">Find files by name</a></li><li><a href="which-command.html">Locate installed command</a></li></ul>
@@ -163,7 +192,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

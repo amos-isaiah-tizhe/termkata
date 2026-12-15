@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/local-ip.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"ip: command not found\" when using Find your local IP?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Install iproute2, or use ifconfig."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Many addresses are listed\" when using Find your local IP?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Look for 192.168.x.x or 10.x.x.x, not 127.0.0.1."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -144,9 +166,17 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>ipconfig</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run the line for your system and look for an address starting with 192.168 or 10. Use it to open your dev server from a phone on the same Wi-Fi.</p>
+    <h2>What you will see</h2>
+    <figure class="cmd-block"><figcaption>Real output from a test run on Linux, 12 Dec 2026</figcaption><pre><code>    inet 127.0.0.1/8 scope host lo
+    inet 192.0.2.2/24 brd 192.0.2.255 scope global eth0</code></pre></figure><p><small>Test runs use example files, so your own output will differ.</small></p>
     <h2>When to use it</h2>
     <p>Testing on another device.</p>
     <h2>Tip</h2><p>💡 Look for 192.168.x.x or 10.x.x.x.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>ip: command not found</code></dt><dd>Install iproute2, or use ifconfig.</dd><dt><code>Many addresses are listed</code></dt><dd>Look for 192.168.x.x or 10.x.x.x, not 127.0.0.1.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Ran on Linux (same command on Termux) on 12 Dec 2026 (ip utility, iproute2-6.1.0, libbpf 1.3.0)</li><li><strong>Linux:</strong> Ran on Linux on 12 Dec 2026 (ip utility, iproute2-6.1.0, libbpf 1.3.0)</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-local-ip">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="http-server.html">Serve this folder over HTTP</a></li><li><a href="port-in-use.html">Find what is using a port</a></li><li><a href="curl-json.html">POST JSON with curl</a></li><li><a href="public-ip.html">Show your public IP</a></li><li><a href="dns-check.html">Check DNS for a domain</a></li></ul>
@@ -163,7 +193,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

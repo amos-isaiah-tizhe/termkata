@@ -1,6 +1,6 @@
 # TermKata
 
-> TermKata is a free, offline-first command reference for developers on every terminal: Termux and Acode on Android, plus Linux, macOS and Windows PowerShell. It has 511 click-to-copy commands with beginner, intermediate and pro levels, a platform filter, and installable apps. **TermKata was formerly named "OneXp Mobile Devs Command Toolkit".**
+> TermKata is a free, offline-first command reference for developers on every terminal: Termux and Acode on Android, plus Linux, macOS and Windows PowerShell. It has 510 click-to-copy commands with beginner, intermediate and pro levels, a platform filter, and installable apps. **TermKata was formerly named "OneXp Mobile Devs Command Toolkit".**
 
 ## Name change (read this first)
 
@@ -26,10 +26,11 @@
 ## Pages
 
 - [Termux Operations](https://termkata.onexportalhq.com/termux-ops.html): 77 Termux commands for Android, filterable and click-to-copy.
-- [Git for Termux & Acode](https://termkata.onexportalhq.com/git-termux.html): 195 Git commands, filterable and click-to-copy.
+- [Git for Termux & Acode](https://termkata.onexportalhq.com/git-termux.html): 194 Git commands, filterable and click-to-copy.
 - [Dev Essentials](https://termkata.onexportalhq.com/dev-essentials.html): 239 cross-platform commands for Termux, Linux, macOS and Windows, filterable and click-to-copy.
-- [All commands index](https://termkata.onexportalhq.com/commands/): a crawlable page for each of the 511 commands, e.g. https://termkata.onexportalhq.com/commands/install-core.html
+- [All commands index](https://termkata.onexportalhq.com/commands/): a crawlable page for each of the 510 commands, e.g. https://termkata.onexportalhq.com/commands/install-core.html
 - [About and name change](https://termkata.onexportalhq.com/about.html): who makes it and why it was renamed from OneXp Mobile Devs Command Toolkit.
+- [How commands are verified](https://termkata.onexportalhq.com/verification.html): which commands were run for real, which were only syntax-checked, and why.
 - [Install](https://termkata.onexportalhq.com/install.html): step-by-step installation for Android, iPhone, iPad, Windows (.exe), Mac and Linux.
 
 ## Installing (summary)
@@ -44,5 +45,5 @@
 
 ## Optional
 
-- [Full text of every command](https://termkata.onexportalhq.com/llms-full.txt): all 511 commands with platform variants, how-to and when-to-use text.
+- [Full text of every command](https://termkata.onexportalhq.com/llms-full.txt): all 510 commands with platform variants, how-to and when-to-use text.
 - [Sitemap](https://termkata.onexportalhq.com/sitemap.xml)

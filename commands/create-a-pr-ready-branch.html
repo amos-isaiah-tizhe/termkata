@@ -76,10 +76,32 @@
       "name": "Create a PR-ready branch",
       "codeSampleType": "snippet",
       "programmingLanguage": "Shell",
-      "text": "git switch -c fix/issue-42 && # make changes && git add . && git commit -m \"fix: resolve issue #42\" && git push -u origin HEAD",
+      "text": "git switch -c fix/issue-42\n# ...make your changes, then:\ngit add .\ngit commit -m \"fix: resolve issue #42\"\ngit push -u origin HEAD",
       "isPartOf": {
         "@id": "https://termkata.onexportalhq.com/commands/create-a-pr-ready-branch.html#article"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/create-a-pr-ready-branch.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"fatal: a branch named already exists\" when using Create a PR-ready branch?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Choose a different branch name."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"The push is refused: permission denied\" when using Create a PR-ready branch?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Fork the repository and push to your fork."
+          }
+        }
+      ]
     },
     {
       "@type": "BreadcrumbList",
@@ -139,12 +161,37 @@
     <p class="lead">Creates a branch, commits your work, and pushes it to the remote repository.</p>
     <div class="tk-badges"><span class="tk-badge intermediate">Intermediate</span><span class="tk-badge">Any platform</span></div>
     <h2>Command</h2>
-<figure class="cmd-block"><figcaption>Any platform</figcaption><pre><code>git switch -c fix/issue-42 &amp;&amp; # make changes &amp;&amp; git add . &amp;&amp; git commit -m &quot;fix: resolve issue #42&quot; &amp;&amp; git push -u origin HEAD</code></pre><button class="copy" type="button">Copy</button></figure>
+<figure class="cmd-block"><figcaption>Any platform</figcaption><pre><code>git switch -c fix/issue-42
+# ...make your changes, then:
+git add .
+git commit -m &quot;fix: resolve issue #42&quot;
+git push -u origin HEAD</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Replace the branch name and commit message, make your changes, then run the remaining commands from the project directory.</p>
+    <h2>What you will see</h2>
+    <figure class="cmd-block"><figcaption>Real output from a test run on Linux, 12 Dec 2026</figcaption><pre><code>[fix/issue-42 fa03ef5] fix: resolve issue #42
+ 34 files changed, 92 insertions(+)
+ create mode 100644 Main.java
+ create mode 100644 Makefile
+ create mode 100644 backup.tar.gz
+ create mode 100644 backup.zip
+ create mode 100644 component.jsx
+ create mode 100644 config.json
+ create mode 100644 data.csv
+ create mode 100644 data.json
+ create mode 100644 file.iso
+ create mode 100644 file.txt
+ create mode 100644 file1.txt
+ create mode 100644 file2.txt
+…</code></pre></figure><p><small>Test runs use example files, so your own output will differ.</small></p>
     <h2>When to use it</h2>
     <p>When preparing a bug fix or feature for a Pull Request.</p>
     <h2>Tip</h2><p>Use descriptive branch names and commit messages to make reviews easier.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>fatal: a branch named already exists</code></dt><dd>Choose a different branch name.</dd><dt><code>The push is refused: permission denied</code></dt><dd>Fork the repository and push to your fork.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Linux:</strong> Ran on Linux on 12 Dec 2026 (git version 2.43.0)</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../git-termux.html#cmd-create-a-pr-ready-branch">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="delete-a-file.html">Delete a file</a></li><li><a href="search-text-inside-files-grep.html">Search text inside files (grep)</a></li><li><a href="count-lines-words-bytes.html">Count lines / words / bytes</a></li><li><a href="verify-git-installation.html">Verify Git installation</a></li><li><a href="set-your-name.html">Set your name</a></li><li><a href="set-your-email.html">Set your email</a></li><li><a href="set-default-text-editor.html">Set default text editor</a></li><li><a href="view-all-your-git-config.html">View all your Git config</a></li></ul>
@@ -161,7 +208,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

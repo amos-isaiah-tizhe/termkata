@@ -82,6 +82,20 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/list-all-your-config.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"fatal: unable to read config file\" when using List all your config?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check the permissions of ~/.gitconfig."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +156,28 @@
 <figure class="cmd-block"><figcaption>Any platform</figcaption><pre><code>git config --list --show-origin</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run the command to see all Git configs and where they are defined.</p>
+    <h2>What you will see</h2>
+    <figure class="cmd-block"><figcaption>Real output from a test run on Linux, 12 Dec 2026</figcaption><pre><code>file:/home/user/.gitconfig	user.name=Demo User
+file:/home/user/.gitconfig	user.email=demo@example.com
+file:/home/user/.gitconfig	init.defaultbranch=main
+file:.git/config	core.repositoryformatversion=0
+file:.git/config	core.filemode=true
+file:.git/config	core.bare=false
+file:.git/config	core.logallrefupdates=true
+file:.git/config	user.name=Demo User
+file:.git/config	user.email=demo@example.com
+file:.git/config	remote.origin.url=../remote.git
+file:.git/config	remote.origin.fetch=+refs/heads/*:refs/remotes/origin/*
+file:.git/config	branch.main.remote=origin
+file:.git/config	branch.main.merge=refs/heads/main</code></pre></figure><p><small>Test runs use example files, so your own output will differ.</small></p>
     <h2>When to use it</h2>
     <p>Use when debugging configuration issues or verifying setup hierarchy.</p>
     <h2>Tip</h2><p>💡 Helps identify whether settings come from global or local config.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>fatal: unable to read config file</code></dt><dd>Check the permissions of ~/.gitconfig.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Linux:</strong> Ran on Linux on 12 Dec 2026 (git version 2.43.0)</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../git-termux.html#cmd-list-all-your-config">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="delete-a-file.html">Delete a file</a></li><li><a href="search-text-inside-files-grep.html">Search text inside files (grep)</a></li><li><a href="count-lines-words-bytes.html">Count lines / words / bytes</a></li><li><a href="verify-git-installation.html">Verify Git installation</a></li><li><a href="set-your-name.html">Set your name</a></li><li><a href="set-your-email.html">Set your email</a></li><li><a href="set-default-text-editor.html">Set default text editor</a></li><li><a href="view-all-your-git-config.html">View all your Git config</a></li></ul>
@@ -161,7 +194,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

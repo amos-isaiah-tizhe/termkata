@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/proot-ubuntu.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"proot-distro: command not found\" when using Ubuntu on Android (no root)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The package did not install. Run pkg update and try again."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"distribution is already installed\" when using Ubuntu on Android (no root)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Log in with proot-distro login ubuntu instead."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +164,16 @@
 <figure class="cmd-block"><figcaption>Termux</figcaption><pre><code>pkg install proot-distro -y &amp;&amp; proot-distro install ubuntu &amp;&amp; proot-distro login ubuntu</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run it once; the first part downloads Ubuntu and the last part logs you in. Use it as a Linux environment on your phone, and exit to return to Termux.</p>
+    <h2>What you will see</h2>
+    <p>A long download and extraction of Ubuntu, then your prompt changes to root@localhost:~#. Type exit to return to Termux.</p>
     <h2>When to use it</h2>
     <p>Run Linux tools on a phone.</p>
     <h2>Tip</h2><p>💡 Use this instead of Docker on Termux.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>proot-distro: command not found</code></dt><dd>The package did not install. Run pkg update and try again.</dd><dt><code>distribution is already installed</code></dt><dd>Log in with proot-distro login ubuntu instead.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-proot-ubuntu">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="docker-build.html">Build an image</a></li><li><a href="docker-exec.html">Open a shell in a running container</a></li><li><a href="docker-images.html">List and remove images</a></li><li><a href="docker-stats.html">Live container resource use</a></li><li><a href="docker-cp.html">Copy files in or out</a></li><li><a href="docker-volume.html">Manage volumes</a></li><li><a href="compose-logs.html">Compose logs</a></li></ul>
@@ -161,7 +190,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

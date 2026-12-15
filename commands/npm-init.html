@@ -82,6 +82,20 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/npm-init.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"npm: command not found\" when using Start a Node project?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Install Node.js."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +156,30 @@
 <figure class="cmd-block"><figcaption>Termux, Linux, macOS, Windows</figcaption><pre><code>npm init -y</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run it in an empty project folder. -y accepts all defaults. Then add packages with npm install package-name.</p>
+    <h2>What you will see</h2>
+    <figure class="cmd-block"><figcaption>Real output from a test run on Linux, 12 Dec 2026</figcaption><pre><code>Wrote to /home/user/demo/package.json:
+
+{
+  &quot;name&quot;: &quot;demo&quot;,
+  &quot;version&quot;: &quot;1.0.0&quot;,
+  &quot;scripts&quot;: {
+    &quot;dev&quot;: &quot;echo dev server started&quot;,
+    &quot;build&quot;: &quot;echo build ok&quot;,
+    &quot;test&quot;: &quot;echo tests passed&quot;,
+    &quot;start&quot;: &quot;node server.js&quot;
+  },
+  &quot;description&quot;: &quot;&quot;,
+  &quot;main&quot;: &quot;app.js&quot;,
+  &quot;keywords&quot;: [],
+…</code></pre></figure><p><small>Test runs use example files, so your own output will differ.</small></p>
     <h2>When to use it</h2>
     <p>New JavaScript project.</p>
     <h2>Tip</h2><p>💡 Then npm install express etc.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>npm: command not found</code></dt><dd>Install Node.js.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Ran on Linux (same command on Termux) on 12 Dec 2026 (10.9.9)</li><li><strong>Linux:</strong> Ran on Linux on 12 Dec 2026 (10.9.9)</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-npm-init">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="npm-ci.html">Clean install from lockfile</a></li><li><a href="npm-outdated.html">See outdated packages</a></li><li><a href="npm-audit.html">Audit dependencies</a></li><li><a href="pip-install-req.html">Install Python requirements</a></li><li><a href="pip-freeze.html">Save installed Python packages</a></li></ul>
@@ -161,7 +196,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

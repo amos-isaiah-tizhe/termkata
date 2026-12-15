@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/sqlite.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Error: unable to open database file\" when using Open a SQLite database?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The folder is not writable."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"near: syntax error\" when using Open a SQLite database?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A typo in the SQL. End each statement with a semicolon."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -144,9 +166,16 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>winget install SQLite.SQLite</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Replace app.db with your file (it is created if missing). Type .tables to list tables, SQL statements ending with a semicolon to query, and .quit to exit.</p>
+    <h2>What you will see</h2>
+    <p>A version banner and an sqlite&gt; prompt. Type .tables, SQL statements ending with a semicolon, and .quit to exit.</p>
     <h2>When to use it</h2>
     <p>Light local data.</p>
     <h2>Tip</h2><p>💡 .tables lists tables, .quit exits.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>Error: unable to open database file</code></dt><dd>The folder is not writable.</dd><dt><code>near: syntax error</code></dt><dd>A typo in the SQL. End each statement with a semicolon.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it is interactive or long-running</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-sqlite">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="psql.html">Connect to PostgreSQL</a></li><li><a href="pg-dump.html">Back up a PostgreSQL database</a></li><li><a href="mysql.html">Connect to MySQL</a></li><li><a href="redis.html">Test Redis</a></li><li><a href="mongosh.html">Connect to MongoDB</a></li></ul>
@@ -163,7 +192,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

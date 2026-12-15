@@ -82,6 +82,20 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/lsblk.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"The list is empty or short inside a container\" when using List disks and partitions?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Containers and some virtual machines hide disks. This is normal."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -144,9 +158,22 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>Get-Disk</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run it before mounting or formatting a drive to see the device names and sizes. Linux only; macOS uses diskutil list and Windows uses Get-Disk.</p>
+    <h2>What you will see</h2>
+    <figure class="cmd-block"><figcaption>Real output from a test run on Linux, 12 Dec 2026</figcaption><pre><code>NAME  MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS
+zram0 253:0    0    0B  0 disk
+vda   254:0    0  256G  0 disk /
+vdb   254:16   0  9.8M  1 disk /opt/rclone
+vdc   254:32   0  772K  1 disk /mnt/skills/public
+vdd   254:48   0  7.2M  1 disk /mnt/skills/examples
+vde   254:64   0  9.8M  1 disk</code></pre></figure><p><small>Test runs use example files, so your own output will differ.</small></p>
     <h2>When to use it</h2>
     <p>Before mounting or formatting.</p>
     <h2>Tip</h2><p>💡 Not available in Termux.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>The list is empty or short inside a container</code></dt><dd>Containers and some virtual machines hide disks. This is normal.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Linux:</strong> Ran on Linux on 12 Dec 2026 (lsblk from util-linux 2.39.3)</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-lsblk">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="uname.html">OS and kernel info</a></li><li><a href="whoami.html">Current user</a></li><li><a href="uptime.html">How long the system has run</a></li><li><a href="free-mem.html">Memory usage</a></li><li><a href="cpu-info.html">CPU details</a></li><li><a href="htop.html">Interactive process viewer</a></li><li><a href="systemctl.html">Check or restart a service</a></li><li><a href="journalctl.html">Read system logs</a></li></ul>
@@ -163,7 +190,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

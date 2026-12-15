@@ -82,6 +82,20 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/docker-cp.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Error: No such container:path\" when using Copy files in or out?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The container name or the file path is wrong."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +156,16 @@
 <figure class="cmd-block"><figcaption>Linux, macOS, Windows</figcaption><pre><code>docker cp NAME:/app/config.json .</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Replace NAME with the container and the path with the file to copy out. Reverse the two arguments to copy a file in.</p>
+    <h2>What you will see</h2>
+    <p>No output. config.json appears in your current folder.</p>
     <h2>When to use it</h2>
     <p>Grab a config file.</p>
     <h2>Tip</h2><p>💡 Reverse the arguments to copy in.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>Error: No such container:path</code></dt><dd>The container name or the file path is wrong.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs Docker</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-docker-cp">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="docker-build.html">Build an image</a></li><li><a href="docker-exec.html">Open a shell in a running container</a></li><li><a href="docker-images.html">List and remove images</a></li><li><a href="docker-stats.html">Live container resource use</a></li><li><a href="docker-volume.html">Manage volumes</a></li><li><a href="compose-logs.html">Compose logs</a></li><li><a href="proot-ubuntu.html">Ubuntu on Android (no root)</a></li></ul>
@@ -161,7 +182,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

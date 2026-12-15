@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/rm-rf.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"rm: cannot remove 'folder-name': No such file or directory\" when using Remove a folder and all contents?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wrong name or path. Check with ls. Add -f to ignore missing items."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"The wrong folder was deleted\" when using Remove a folder and all contents?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is no recycle bin. Check pwd and ls first, and use rm -ri to confirm each file."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -144,9 +166,16 @@
     <div class="tk-callout warn"><p><strong>Careful:</strong> this command can delete data or change a live system. Read it, replace every placeholder and check the target first.</p></div>
     <h2>How to use</h2>
     <p>Always confirm with pwd and ls first. Never run rm -rf ~ or rm -rf /</p>
+    <h2>What you will see</h2>
+    <p>It prints nothing when it works.</p>
     <h2>When to use it</h2>
     <p>Deleting node_modules, old build dirs, or entire project folders you no longer need.</p>
     <h2>Tip</h2><p>⚠️ Double-check the name before pressing Enter. This permanently deletes everything inside.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>rm: cannot remove &#x27;folder-name&#x27;: No such file or directory</code></dt><dd>Wrong name or path. Check with ls. Add -f to ignore missing items.</dd><dt><code>The wrong folder was deleted</code></dt><dd>There is no recycle bin. Check pwd and ls first, and use rm -ri to confirm each file.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Ran on Linux (same command on Termux) on 12 Dec 2026 (rm (GNU coreutils) 9.4)</li><li><strong>Linux:</strong> Ran on Linux on 12 Dec 2026 (rm (GNU coreutils) 9.4)</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../termux-ops.html#cmd-rm-rf">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="cd-home.html">Go to home directory</a></li><li><a href="ls-detailed.html">List files with full details</a></li><li><a href="pwd.html">Print current directory path</a></li><li><a href="mkdir-nested.html">Create nested project structure</a></li></ul>
@@ -163,7 +192,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

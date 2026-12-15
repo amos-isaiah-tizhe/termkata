@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/jq.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"parse error: Invalid numeric literal\" when using Query JSON?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The input is not valid JSON (maybe an HTML error page)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"jq: command not found\" when using Query JSON?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Install jq."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -145,9 +167,17 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>Get-Content data.json | ConvertFrom-Json | Select-Object -ExpandProperty items</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Replace the filter in quotes with your own path. .items[].name prints the name of every item. Try jq . data.json to pretty-print the whole file.</p>
+    <h2>What you will see</h2>
+    <figure class="cmd-block"><figcaption>Real output from a test run on Linux, 12 Dec 2026</figcaption><pre><code>&quot;alpha&quot;
+&quot;beta&quot;</code></pre></figure><p><small>Test runs use example files, so your own output will differ.</small></p>
     <h2>When to use it</h2>
     <p>Read API output.</p>
     <h2>Tip</h2><p>💡 jq . pretty-prints any JSON.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>parse error: Invalid numeric literal</code></dt><dd>The input is not valid JSON (maybe an HTML error page).</dd><dt><code>jq: command not found</code></dt><dd>Install jq.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Ran on Linux on 12 Dec 2026 (jq-1.7)</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-jq">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="tree.html">Show a folder as a tree</a></li><li><a href="ln-s.html">Create a symbolic link</a></li><li><a href="diff.html">Compare two files</a></li><li><a href="sort-uniq.html">Count duplicate lines</a></li><li><a href="sed-replace.html">Replace text in a file</a></li><li><a href="awk-column.html">Print one column</a></li><li><a href="cut-fields.html">Cut fields from a CSV</a></li><li><a href="xargs.html">Run a command on each result</a></li></ul>
@@ -164,7 +194,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/ssh-tunnel.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"bind: Address already in use\" when using Forward a remote port to local?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your local port is taken. Use another, such as -L 5433:localhost:5432."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"channel open failed: connect failed: Connection refused\" when using Forward a remote port to local?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nothing is listening on that port on the server."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +164,16 @@
 <figure class="cmd-block"><figcaption>Termux, Linux, macOS, Windows</figcaption><pre><code>ssh -L 5432:localhost:5432 user@host</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run it, keep the terminal open, then connect your tool to localhost:5432. Replace the ports and user@host. Close the terminal or press Ctrl+C to end the tunnel.</p>
+    <h2>What you will see</h2>
+    <p>No output. The terminal stays connected to the server. While it is open, localhost:5432 on your machine reaches the server&#x27;s port 5432.</p>
     <h2>When to use it</h2>
     <p>Reach a private database.</p>
     <h2>Tip</h2><p>💡 Then connect to localhost:5432.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>bind: Address already in use</code></dt><dd>Your local port is taken. Use another, such as -L 5433:localhost:5432.</dd><dt><code>channel open failed: connect failed: Connection refused</code></dt><dd>Nothing is listening on that port on the server.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs internet</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-ssh-tunnel">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="scp.html">Copy a file over SSH</a></li><li><a href="ssh-copy-id.html">Install your key on a server</a></li><li><a href="ss-ports.html">List listening ports</a></li><li><a href="traceroute.html">Trace the network path</a></li><li><a href="test-port.html">Test if a port is open</a></li><li><a href="curl-timing.html">Measure request timing</a></li><li><a href="openssl-cert.html">Inspect a site TLS certificate</a></li><li><a href="nmap.html">Scan your own network</a></li></ul>
@@ -161,7 +190,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

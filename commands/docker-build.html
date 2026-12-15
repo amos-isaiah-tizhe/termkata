@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/docker-build.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"failed to read dockerfile: no such file or directory\" when using Build an image?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run it in the folder with the Dockerfile."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Cannot connect to the Docker daemon\" when using Build an image?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Start Docker."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +164,16 @@
 <figure class="cmd-block"><figcaption>Linux, macOS, Windows</figcaption><pre><code>docker build -t myapp:latest .</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run it in the folder that has the Dockerfile. -t names the image (myapp:latest) and the dot is the build folder. A .dockerignore file keeps junk out of the image.</p>
+    <h2>What you will see</h2>
+    <p>Build steps such as &quot;[1/4] FROM ...&quot; and &quot;=&gt; exporting to image&quot;, ending with the image name.</p>
     <h2>When to use it</h2>
     <p>Package your app.</p>
     <h2>Tip</h2><p>💡 Use a .dockerignore file.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>failed to read dockerfile: no such file or directory</code></dt><dd>Run it in the folder with the Dockerfile.</dd><dt><code>Cannot connect to the Docker daemon</code></dt><dd>Start Docker.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs Docker</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-docker-build">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="docker-exec.html">Open a shell in a running container</a></li><li><a href="docker-images.html">List and remove images</a></li><li><a href="docker-stats.html">Live container resource use</a></li><li><a href="docker-cp.html">Copy files in or out</a></li><li><a href="docker-volume.html">Manage volumes</a></li><li><a href="compose-logs.html">Compose logs</a></li><li><a href="proot-ubuntu.html">Ubuntu on Android (no root)</a></li></ul>
@@ -161,7 +190,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

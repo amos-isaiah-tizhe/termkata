@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/pkg-uninstall.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"E: Unable to locate package\" when using Remove a package?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is not installed or the name is wrong. Check pkg list-installed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Other packages are removed as well\" when using Remove a package?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Packages that depend on it go too. Read the list before typing y."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -145,8 +167,15 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>winget uninstall package-name</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Replace package-name with the real name (find it with pkg list-installed), run it and answer y. Your own files in the home folder are not deleted.</p>
+    <h2>What you will see</h2>
+    <p>A list of packages to remove and &quot;Do you want to continue? [Y/n]&quot;. Afterwards the program is gone.</p>
     <h2>When to use it</h2>
     <p>When you no longer need a tool — especially useful on phones with limited storage.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>E: Unable to locate package</code></dt><dd>It is not installed or the name is wrong. Check pkg list-installed.</dd><dt><code>Other packages are removed as well</code></dt><dd>Packages that depend on it go too. Read the list before typing y.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it changes the system</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../termux-ops.html#cmd-pkg-uninstall">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="pkg-install.html">Install a package</a></li><li><a href="pkg-search.html">Search for a package</a></li></ul>
@@ -163,7 +192,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

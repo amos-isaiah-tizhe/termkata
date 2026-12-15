@@ -82,6 +82,36 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/psql.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"connection to server at localhost port 5432 failed: Connection refused\" when using Connect to PostgreSQL?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "PostgreSQL is not running."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"FATAL: password authentication failed\" when using Connect to PostgreSQL?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wrong user or password."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"FATAL: database does not exist\" when using Connect to PostgreSQL?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check names with \\l."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +172,16 @@
 <figure class="cmd-block"><figcaption>Termux, Linux, macOS, Windows</figcaption><pre><code>psql -h localhost -U user -d dbname</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Replace localhost, user and dbname with yours and enter the password. Type \dt to list tables and \q to quit.</p>
+    <h2>What you will see</h2>
+    <p>A password prompt, then a prompt such as dbname=#.</p>
     <h2>When to use it</h2>
     <p>Query Postgres.</p>
     <h2>Tip</h2><p>💡 \dt lists tables.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>connection to server at localhost port 5432 failed: Connection refused</code></dt><dd>PostgreSQL is not running.</dd><dt><code>FATAL: password authentication failed</code></dt><dd>Wrong user or password.</dd><dt><code>FATAL: database does not exist</code></dt><dd>Check names with \l.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs a database server</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-psql">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="sqlite.html">Open a SQLite database</a></li><li><a href="pg-dump.html">Back up a PostgreSQL database</a></li><li><a href="mysql.html">Connect to MySQL</a></li><li><a href="redis.html">Test Redis</a></li><li><a href="mongosh.html">Connect to MongoDB</a></li></ul>
@@ -161,7 +198,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/tail-log.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"tail: cannot open 'app.log': No such file or directory\" when using Follow a log file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check the path."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"It looks frozen\" when using Follow a log file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nothing new has been written yet. It is waiting."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -143,9 +165,16 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>Get-Content app.log -Wait -Tail 50</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Replace app.log with your file and press Ctrl+C to stop. On Windows PowerShell it is Get-Content app.log -Wait -Tail 50.</p>
+    <h2>What you will see</h2>
+    <p>The last lines of the file appear, then the terminal waits for new lines. Press Ctrl+C to stop.</p>
     <h2>When to use it</h2>
     <p>Watching live output.</p>
     <h2>Tip</h2><p>💡 Ctrl+C to stop.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>tail: cannot open &#x27;app.log&#x27;: No such file or directory</code></dt><dd>Check the path.</dd><dt><code>It looks frozen</code></dt><dd>Nothing new has been written yet. It is waiting.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it is interactive or long-running</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-tail-log">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="find-files.html">Find files by name</a></li><li><a href="grep-text.html">Search inside files</a></li><li><a href="chmod-x.html">Make a script executable</a></li><li><a href="disk-usage.html">See what uses disk space</a></li><li><a href="proc-list.html">List and stop processes</a></li><li><a href="rm-folder.html">Delete a folder recursively</a></li></ul>
@@ -162,7 +191,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

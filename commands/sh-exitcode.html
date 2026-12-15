@@ -82,6 +82,20 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/sh-exitcode.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"\"tests failed\" always appears\" when using Check the last exit code?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The command returned a non-zero code. Read its own error message first."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -145,9 +159,17 @@ echo &quot;status: $?&quot;</code></pre><button class="copy" type="button">Copy<
 if ($LASTEXITCODE -ne 0) { exit 1 }</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>|| runs the part after it only when the command fails. $? holds the last exit code, and 0 means success. PowerShell checks $LASTEXITCODE.</p>
+    <h2>What you will see</h2>
+    <figure class="cmd-block"><figcaption>Real output from a test run on Linux, 12 Dec 2026</figcaption><pre><code>all tests passed
+status: 0</code></pre></figure><p><small>Test runs use example files, so your own output will differ.</small></p>
     <h2>When to use it</h2>
     <p>React to failures.</p>
     <h2>Tip</h2><p>💡 0 means success.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>&quot;tests failed&quot; always appears</code></dt><dd>The command returned a non-zero code. Read its own error message first.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Ran on Linux (same command on Termux) on 12 Dec 2026 (GNU Make 4.3)</li><li><strong>Linux:</strong> Ran on Linux on 12 Dec 2026 (GNU Make 4.3)</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-sh-exitcode">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="sh-shebang.html">Safe script header</a></li><li><a href="sh-if-file.html">if: check a file exists</a></li><li><a href="sh-if-compare.html">if: compare strings and numbers</a></li><li><a href="sh-case.html">case: handle multiple options</a></li><li><a href="sh-for.html">for: loop a list</a></li><li><a href="sh-while-read.html">while read: process lines</a></li><li><a href="sh-function.html">Define a function</a></li><li><a href="sh-args.html">Read script arguments</a></li></ul>
@@ -164,7 +186,7 @@ if ($LASTEXITCODE -ne 0) { exit 1 }</code></pre><button class="copy" type="butto
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

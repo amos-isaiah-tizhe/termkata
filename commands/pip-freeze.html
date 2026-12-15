@@ -82,6 +82,20 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/pip-freeze.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"requirements.txt lists packages you do not need\" when using Save installed Python packages?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "freeze lists everything in the environment. Use a clean virtual environment per project."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +156,16 @@
 <figure class="cmd-block"><figcaption>Termux, Linux, macOS, Windows</figcaption><pre><code>pip freeze &gt; requirements.txt</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run it inside your active virtual environment. Open requirements.txt before committing and remove anything you do not need.</p>
+    <h2>What you will see</h2>
+    <p>It prints nothing when it works.</p>
     <h2>When to use it</h2>
     <p>Share your environment.</p>
     <h2>Tip</h2><p>💡 Review the file before committing.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>requirements.txt lists packages you do not need</code></dt><dd>freeze lists everything in the environment. Use a clean virtual environment per project.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Ran on Linux (same command on Termux) on 12 Dec 2026 (pip 24.0 from /usr/lib/python3/dist-packages/pip (python 3.12))</li><li><strong>Linux:</strong> Ran on Linux on 12 Dec 2026 (pip 24.0 from /usr/lib/python3/dist-packages/pip (python 3.12))</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-pip-freeze">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="npm-init.html">Start a Node project</a></li><li><a href="npm-ci.html">Clean install from lockfile</a></li><li><a href="npm-outdated.html">See outdated packages</a></li><li><a href="npm-audit.html">Audit dependencies</a></li><li><a href="pip-install-req.html">Install Python requirements</a></li></ul>
@@ -161,7 +182,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

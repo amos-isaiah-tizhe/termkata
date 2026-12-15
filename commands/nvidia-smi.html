@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/nvidia-smi.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"nvidia-smi: command not found\" when using Show GPU usage?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No NVIDIA driver is installed, or there is no NVIDIA GPU."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"has failed because it couldn't communicate with the NVIDIA driver\" when using Show GPU usage?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The driver is not loaded. Reboot or reinstall it."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +164,16 @@
 <figure class="cmd-block"><figcaption>Linux, Windows</figcaption><pre><code>nvidia-smi</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run it while training a model to see load and memory. Add watch -n 1 in front on Linux for a live view.</p>
+    <h2>What you will see</h2>
+    <p>A table with the driver and CUDA versions, GPU name, temperature, memory used and total, and running processes.</p>
     <h2>When to use it</h2>
     <p>Monitor training.</p>
     <h2>Tip</h2><p>💡 watch -n 1 nvidia-smi for live view.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>nvidia-smi: command not found</code></dt><dd>No NVIDIA driver is installed, or there is no NVIDIA GPU.</dd><dt><code>has failed because it couldn&#x27;t communicate with the NVIDIA driver</code></dt><dd>The driver is not loaded. Reboot or reinstall it.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: the tool is not installed on the test machine</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-nvidia-smi">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="jupyter-lab.html">Start JupyterLab</a></li><li><a href="nbconvert.html">Convert a notebook</a></li><li><a href="conda-create.html">Create a conda environment</a></li><li><a href="conda-export.html">Export an environment</a></li><li><a href="ds-install.html">Install the core data stack</a></li><li><a href="pandas-peek.html">Describe a CSV in one line</a></li><li><a href="streamlit.html">Run a Streamlit data app</a></li><li><a href="torch-check.html">Check GPU availability in PyTorch</a></li></ul>
@@ -161,7 +190,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

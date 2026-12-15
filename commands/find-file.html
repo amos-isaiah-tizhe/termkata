@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/find-file.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"find: './dir': Permission denied\" when using Find files by name?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Harmless for folders you cannot read. Add 2>/dev/null to hide these lines."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"find: missing argument to -name\" when using Find files by name?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Put the pattern in quotes: -name \"*.js\"."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -143,8 +165,21 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>Get-ChildItem -Recurse -Filter *.js</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Replace *.js with any filename or extension pattern.</p>
+    <h2>What you will see</h2>
+    <figure class="cmd-block"><figcaption>Real output from a test run on Linux, 12 Dec 2026</figcaption><pre><code>./old-name.js
+./src/app.js
+./src/utils.js
+./app.js
+./filename.js
+./source.js
+./server.js</code></pre></figure><p><small>Test runs use example files, so your own output will differ.</small></p>
     <h2>When to use it</h2>
     <p>Locating configuration files, scripts, logs, or assets inside large projects.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>find: &#x27;./dir&#x27;: Permission denied</code></dt><dd>Harmless for folders you cannot read. Add 2&gt;/dev/null to hide these lines.</dd><dt><code>find: missing argument to -name</code></dt><dd>Put the pattern in quotes: -name &quot;*.js&quot;.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Ran on Linux (same command on Termux) on 12 Dec 2026 (find (GNU findutils) 4.9.0)</li><li><strong>Linux:</strong> Ran on Linux on 12 Dec 2026 (find (GNU findutils) 4.9.0)</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../termux-ops.html#cmd-find-file">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="cat.html">Print full file contents</a></li><li><a href="head.html">View first N lines</a></li><li><a href="tail.html">View last N lines + follow mode</a></li><li><a href="grep.html">Search text inside files (grep)</a></li><li><a href="df-storage.html">Show storage usage</a></li><li><a href="du-folder-size.html">Show folder size</a></li><li><a href="which-command.html">Locate installed command</a></li><li><a href="ps-processes.html">Show running processes</a></li></ul>
@@ -161,7 +196,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

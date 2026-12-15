@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/gp-bisect.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"You are already bisecting\" when using Find the commit that broke things?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run git bisect reset first."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"fatal: bad revision v1.0.0\" when using Find the commit that broke things?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "That tag does not exist. Use a real commit hash."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -143,9 +165,19 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>git bisect start; git bisect bad; git bisect good v1.0.0</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run it, then Git checks out a middle commit. Test your project and type git bisect good or git bisect bad. Repeat until Git names the first bad commit, then run git bisect reset. Replace v1.0.0 with a commit or tag you know was fine.</p>
+    <h2>What you will see</h2>
+    <figure class="cmd-block"><figcaption>Real output from a test run on Linux, 12 Dec 2026</figcaption><pre><code>status: waiting for both good and bad commits
+status: waiting for good commit(s), bad commit known
+Bisecting: 0 revisions left to test after this (roughly 1 step)
+[6c081de29190673d9d315bce250327d1f3a6a15f] Add about route</code></pre></figure><p><small>Test runs use example files, so your own output will differ.</small></p>
     <h2>When to use it</h2>
     <p>A bug appeared and you do not know when.</p>
     <h2>Tip</h2><p>💡 Mark each result good or bad; git bisect reset ends.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>You are already bisecting</code></dt><dd>Run git bisect reset first.</dd><dt><code>fatal: bad revision v1.0.0</code></dt><dd>That tag does not exist. Use a real commit hash.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Ran on Linux (same command on Termux) on 12 Dec 2026 (git version 2.43.0)</li><li><strong>Linux:</strong> Ran on Linux on 12 Dec 2026 (git version 2.43.0)</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../git-termux.html#cmd-gp-bisect">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="gp-bisect-run.html">Automate bisect with a test</a></li><li><a href="gp-worktree.html">Work on two branches at once</a></li><li><a href="gp-fixup.html">Fix up an earlier commit</a></li><li><a href="gp-cherry.html">Copy one commit to another branch</a></li><li><a href="gp-stash-u.html">Stash including untracked files</a></li><li><a href="gp-graph.html">Pretty branch graph</a></li><li><a href="gp-shortlog.html">Who contributed what</a></li><li><a href="gp-blame-lines.html">Blame a line range</a></li></ul>
@@ -162,7 +194,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/recover-deleted-branch.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"fatal: not a valid object name abc1234\" when using Recover a deleted branch?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The hash is wrong. Copy it from the reflog."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"The commit cannot be found\" when using Recover a deleted branch?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Reflog entries expire after about 90 days."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +164,16 @@
 <figure class="cmd-block"><figcaption>Any platform</figcaption><pre><code>git reflog &amp;&amp; git branch recovered-branch abc1234</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Find commit hash in reflog and recreate branch.</p>
+    <h2>What you will see</h2>
+    <p>The reflog shows lines such as &quot;abc1234 HEAD@{5}: checkout: moving from feature to main&quot;. The second command recreates the branch at the hash you give.</p>
     <h2>When to use it</h2>
     <p>When a branch was accidentally deleted.</p>
     <h2>Tip</h2><p>Reflog is your safety net in Git.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>fatal: not a valid object name abc1234</code></dt><dd>The hash is wrong. Copy it from the reflog.</dd><dt><code>The commit cannot be found</code></dt><dd>Reflog entries expire after about 90 days.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs your own values</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../git-termux.html#cmd-recover-deleted-branch">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="delete-a-file.html">Delete a file</a></li><li><a href="search-text-inside-files-grep.html">Search text inside files (grep)</a></li><li><a href="count-lines-words-bytes.html">Count lines / words / bytes</a></li><li><a href="verify-git-installation.html">Verify Git installation</a></li><li><a href="set-your-name.html">Set your name</a></li><li><a href="set-your-email.html">Set your email</a></li><li><a href="set-default-text-editor.html">Set default text editor</a></li><li><a href="view-all-your-git-config.html">View all your Git config</a></li></ul>
@@ -161,7 +190,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

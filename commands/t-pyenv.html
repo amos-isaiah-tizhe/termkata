@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/t-pyenv.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"error: command clang failed\" when using Fix pip build errors?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A build tool is missing. Install the packages listed here and retry."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Failed building wheel for numpy\" when using Fix pip build errors?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use pkg install python-numpy instead of pip."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +164,16 @@
 <figure class="cmd-block"><figcaption>Termux</figcaption><pre><code>pkg install python-numpy clang make libffi openssl -y</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run it when pip install fails with build errors, then try pip again. For numpy, pkg install python-numpy is easier than pip.</p>
+    <h2>What you will see</h2>
+    <p>A long install of compilers and libraries. Afterwards pip install of packages that need compiling (such as numpy) can succeed.</p>
     <h2>When to use it</h2>
     <p>Native packages fail to build.</p>
     <h2>Tip</h2><p>💡 Prefer pkg python-* packages when available.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>error: command clang failed</code></dt><dd>A build tool is missing. Install the packages listed here and retry.</dd><dt><code>Failed building wheel for numpy</code></dt><dd>Use pkg install python-numpy instead of pip.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../termux-ops.html#cmd-t-pyenv">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="t-wakelock.html">Keep Termux awake</a></li><li><a href="t-changerepo.html">Choose a faster mirror</a></li><li><a href="t-root-repo.html">Enable extra package repos</a></li><li><a href="t-sshd.html">Start an SSH server on your phone</a></li><li><a href="t-reload.html">Reload Termux settings</a></li><li><a href="t-shebang.html">Fix a script shebang</a></li><li><a href="t-backup.html">Back up your Termux environment</a></li><li><a href="t-proot-list.html">List proot Linux distros</a></li></ul>
@@ -161,7 +190,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

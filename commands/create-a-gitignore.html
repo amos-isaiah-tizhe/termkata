@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Create a .gitignore (echo) | TermKata</title>
+  <title>Create a .gitignore (printf) | TermKata</title>
   <meta name="description" content="Creates a .gitignore file to exclude unnecessary or sensitive files from Git tracking. Run inside your project folder to generate a basic .gitignore file.">
   <meta name="author" content="Amos Isaiah Tizhe">
   <meta name="publisher" content="OneXportal">
@@ -13,7 +13,7 @@
   <meta name="application-name" content="TermKata">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="TermKata">
-  <meta property="og:title" content="Create a .gitignore (echo) | TermKata">
+  <meta property="og:title" content="Create a .gitignore (printf) | TermKata">
   <meta property="og:description" content="Creates a .gitignore file to exclude unnecessary or sensitive files from Git tracking. Run inside your project folder to generate a basic .gitignore file.">
   <meta property="og:url" content="https://termkata.onexportalhq.com/commands/create-a-gitignore.html">
   <meta property="og:image" content="https://termkata.onexportalhq.com/img/og-image.png">
@@ -21,7 +21,7 @@
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Create a .gitignore (echo) | TermKata">
+  <meta name="twitter:title" content="Create a .gitignore (printf) | TermKata">
   <meta name="twitter:description" content="Creates a .gitignore file to exclude unnecessary or sensitive files from Git tracking. Run inside your project folder to generate a basic .gitignore file.">
   <meta name="twitter:image" content="https://termkata.onexportalhq.com/img/og-image.png">
   <script type="application/ld+json">
@@ -76,10 +76,32 @@
       "name": "Create a .gitignore",
       "codeSampleType": "snippet",
       "programmingLanguage": "Shell",
-      "text": "echo \"node_modules/\\n.env\\n*.log\\n.DS_Store\" > .gitignore",
+      "text": "printf 'node_modules/\\n.env\\n*.log\\n.DS_Store\\n' > .gitignore",
       "isPartOf": {
         "@id": "https://termkata.onexportalhq.com/commands/create-a-gitignore.html#article"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/create-a-gitignore.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Files are still tracked after adding them to .gitignore\" when using Create a .gitignore?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": ".gitignore only affects untracked files. Run git rm --cached filename."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"The file contains one line with \\n characters\" when using Create a .gitignore?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use printf as shown. Plain echo does not turn \\n into new lines."
+          }
+        }
+      ]
     },
     {
       "@type": "BreadcrumbList",
@@ -139,13 +161,20 @@
     <p class="lead">Creates a .gitignore file to exclude unnecessary or sensitive files from Git tracking.</p>
     <div class="tk-badges"><span class="tk-badge beginner">Beginner</span><span class="tk-badge">Any platform</span><span class="tk-badge pro">Use with care</span></div>
     <h2>Command</h2>
-<figure class="cmd-block"><figcaption>Any platform</figcaption><pre><code>echo &quot;node_modules/\n.env\n*.log\n.DS_Store&quot; &gt; .gitignore</code></pre><button class="copy" type="button">Copy</button></figure>
+<figure class="cmd-block"><figcaption>Any platform</figcaption><pre><code>printf &#x27;node_modules/\n.env\n*.log\n.DS_Store\n&#x27; &gt; .gitignore</code></pre><button class="copy" type="button">Copy</button></figure>
     <div class="tk-callout warn"><p><strong>Careful:</strong> this command can delete data or change a live system. Read it, replace every placeholder and check the target first.</p></div>
     <h2>How to use</h2>
     <p>Run inside your project folder to generate a basic .gitignore file.</p>
+    <h2>What you will see</h2>
+    <p>It prints nothing when it works.</p>
     <h2>When to use it</h2>
     <p>Use at the start of every project before making commits.</p>
     <h2>Tip</h2><p>💡 Prevents clutter and keeps repositories clean and secure.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>Files are still tracked after adding them to .gitignore</code></dt><dd>.gitignore only affects untracked files. Run git rm --cached filename.</dd><dt><code>The file contains one line with \n characters</code></dt><dd>Use printf as shown. Plain echo does not turn \n into new lines.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Linux:</strong> Ran on Linux on 12 Dec 2026 (printf (GNU coreutils) 9.4)</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../git-termux.html#cmd-create-a-gitignore">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="delete-a-file.html">Delete a file</a></li><li><a href="search-text-inside-files-grep.html">Search text inside files (grep)</a></li><li><a href="count-lines-words-bytes.html">Count lines / words / bytes</a></li><li><a href="verify-git-installation.html">Verify Git installation</a></li><li><a href="set-your-name.html">Set your name</a></li><li><a href="set-your-email.html">Set your email</a></li><li><a href="set-default-text-editor.html">Set default text editor</a></li><li><a href="view-all-your-git-config.html">View all your Git config</a></li></ul>
@@ -162,7 +191,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

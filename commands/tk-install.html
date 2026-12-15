@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/tk-install.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"curl: (6) Could not resolve host\" when using One-command dev setup?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You are offline."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"It asks for your password on Linux\" when using One-command dev setup?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Package installs need sudo there. Termux needs none."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -143,9 +165,16 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>&amp; ([scriptblock]::Create((irm https://termkata.onexportalhq.com/scripts/setup.ps1))) -Profile web</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run it on a new machine. --profile chooses the tools: base, web, python or full. It installs them with your system&#x27;s package manager. Preview first with the dry-run command.</p>
+    <h2>What you will see</h2>
+    <p>The script prints each step, installs the tools for the chosen profile, then runs a check.</p>
     <h2>When to use it</h2>
     <p>Fresh machine or fresh Termux.</p>
     <h2>Tip</h2><p>💡 Profiles: base, web, python, full. Add --dry-run first.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>curl: (6) Could not resolve host</code></dt><dd>You are offline.</dd><dt><code>It asks for your password on Linux</code></dt><dd>Package installs need sudo there. Termux needs none.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs internet</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-tk-install">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="tk-dry-run.html">Preview what setup would do</a></li><li><a href="tk-doctor.html">Diagnose your dev environment</a></li><li><a href="tk-verify.html">Verify the installer checksum</a></li></ul>
@@ -162,7 +191,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

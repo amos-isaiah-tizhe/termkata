@@ -27,6 +27,9 @@ RULES = {
   (r'(<strong>)\d+(?: \+)?(</strong>\s*<span>Commands</span>)', lambda m: m.group(1) + str(G) + m.group(2)),
   (r'\d+ commands · Click to copy', f'{G} commands · Click to copy'),
  ],
+ 'README.md': [
+  (r'\*\*\d+ click-to-copy commands\*\*', f'**{ALL} click-to-copy commands**'),
+ ],
  'dev-essentials.html': [
   (r'\d+ cross-platform commands', f'{D} cross-platform commands'),
   (r'(<strong>)\d+(?: \+)?(</strong>\s*<span>Commands</span>)', lambda m: m.group(1) + str(D) + m.group(2)),

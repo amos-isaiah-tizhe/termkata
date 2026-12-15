@@ -82,6 +82,20 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/sh-while-read.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"The last line is skipped\" when using while read: process lines?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The file has no trailing newline. Add || [ -n \"$line\" ] to the loop."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -145,9 +159,18 @@ done &lt; input.txt</code></pre><button class="copy" type="button">Copy</button>
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>Get-Content input.txt | ForEach-Object { $_ }</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Replace input.txt with your file and the echo with your command. The IFS= and -r options keep spaces and backslashes safe.</p>
+    <h2>What you will see</h2>
+    <figure class="cmd-block"><figcaption>Real output from a test run on Linux, 12 Dec 2026</figcaption><pre><code>first
+second
+third</code></pre></figure><p><small>Test runs use example files, so your own output will differ.</small></p>
     <h2>When to use it</h2>
     <p>Handle a file line by line.</p>
     <h2>Tip</h2><p>💡 IFS= and -r preserve spaces and backslashes.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>The last line is skipped</code></dt><dd>The file has no trailing newline. Add || [ -n &quot;$line&quot; ] to the loop.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Ran on Linux (same command on Termux) on 12 Dec 2026</li><li><strong>Linux:</strong> Ran on Linux on 12 Dec 2026</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-sh-while-read">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="sh-shebang.html">Safe script header</a></li><li><a href="sh-if-file.html">if: check a file exists</a></li><li><a href="sh-if-compare.html">if: compare strings and numbers</a></li><li><a href="sh-case.html">case: handle multiple options</a></li><li><a href="sh-for.html">for: loop a list</a></li><li><a href="sh-function.html">Define a function</a></li><li><a href="sh-args.html">Read script arguments</a></li><li><a href="sh-default.html">Default and required variables</a></li></ul>
@@ -164,7 +187,7 @@ done &lt; input.txt</code></pre><button class="copy" type="button">Copy</button>
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

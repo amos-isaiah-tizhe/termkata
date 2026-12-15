@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/git-lfs-large-files.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"git: lfs is not a git command\" when using Git LFS (large files)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Install Git LFS first."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Files already committed are not converted\" when using Git LFS (large files)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use git lfs migrate import."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +164,16 @@
 <figure class="cmd-block"><figcaption>Any platform</figcaption><pre><code>git lfs install &amp;&amp; git lfs track &quot;*.psd&quot;</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Install Git LFS, then specify the file patterns you want Git LFS to manage.</p>
+    <h2>What you will see</h2>
+    <p>Git LFS initialized, then Tracking &quot;*.psd&quot;. A .gitattributes file is created, and you must commit it.</p>
     <h2>When to use it</h2>
     <p>When storing large assets such as images, videos, or design files.</p>
     <h2>Tip</h2><p>Using Git LFS prevents large files from bloating repository history.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>git: lfs is not a git command</code></dt><dd>Install Git LFS first.</dd><dt><code>Files already committed are not converted</code></dt><dd>Use git lfs migrate import.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs internet</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../git-termux.html#cmd-git-lfs-large-files">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="delete-a-file.html">Delete a file</a></li><li><a href="search-text-inside-files-grep.html">Search text inside files (grep)</a></li><li><a href="count-lines-words-bytes.html">Count lines / words / bytes</a></li><li><a href="verify-git-installation.html">Verify Git installation</a></li><li><a href="set-your-name.html">Set your name</a></li><li><a href="set-your-email.html">Set your email</a></li><li><a href="set-default-text-editor.html">Set default text editor</a></li><li><a href="view-all-your-git-config.html">View all your Git config</a></li></ul>
@@ -161,7 +190,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

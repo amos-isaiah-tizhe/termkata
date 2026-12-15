@@ -82,6 +82,20 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/gp-bisect-run.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"error: bisect run failed: exit code 254 from npm test is < 0 or >= 128\" when using Automate bisect with a test?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The test command itself crashed, for example package.json is missing in older commits. The test must work on every commit."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +156,30 @@
 <figure class="cmd-block"><figcaption>Termux, Linux, macOS, Windows</figcaption><pre><code>git bisect run npm test</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Start a bisect first (start, bad, good). Then run this with any command that exits 0 for a good commit and non-zero for a bad one. Git tests each step itself and prints the first bad commit.</p>
+    <h2>What you will see</h2>
+    <figure class="cmd-block"><figcaption>Real output from a test run on Linux, 12 Dec 2026</figcaption><pre><code>running &#x27;npm&#x27; &#x27;test&#x27;
+
+&gt; demo@1.0.0 test
+&gt; echo tests passed
+
+tests passed
+72820be32200dfa19525bfb7ff1247191329cbfe is the first bad commit
+commit 72820be32200dfa19525bfb7ff1247191329cbfe
+Author: Demo User &lt;demo@example.com&gt;
+Date:   Sat Dec 12 19:18:24 2026 +0000
+
+    Add sample config
+
+ config.sample | 1 +
+…</code></pre></figure><p><small>Test runs use example files, so your own output will differ.</small></p>
     <h2>When to use it</h2>
     <p>Let Git find the bad commit.</p>
     <h2>Tip</h2><p>💡 The command must exit 0 for good.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>error: bisect run failed: exit code 254 from npm test is &lt; 0 or &gt;= 128</code></dt><dd>The test command itself crashed, for example package.json is missing in older commits. The test must work on every commit.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Ran on Linux (same command on Termux) on 12 Dec 2026 (git version 2.43.0)</li><li><strong>Linux:</strong> Ran on Linux on 12 Dec 2026 (git version 2.43.0)</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../git-termux.html#cmd-gp-bisect-run">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="gp-bisect.html">Find the commit that broke things</a></li><li><a href="gp-worktree.html">Work on two branches at once</a></li><li><a href="gp-fixup.html">Fix up an earlier commit</a></li><li><a href="gp-cherry.html">Copy one commit to another branch</a></li><li><a href="gp-stash-u.html">Stash including untracked files</a></li><li><a href="gp-graph.html">Pretty branch graph</a></li><li><a href="gp-shortlog.html">Who contributed what</a></li><li><a href="gp-blame-lines.html">Blame a line range</a></li></ul>
@@ -161,7 +196,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

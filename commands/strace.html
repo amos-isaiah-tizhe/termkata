@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/strace.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"strace: command not found\" when using Trace system calls?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Install it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Operation not permitted\" when using Trace system calls?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Some systems restrict tracing. Try sudo."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -143,9 +165,16 @@
 <figure class="cmd-block"><figcaption>Linux</figcaption><pre><code>strace -f ./app 2&gt;&amp;1 | head -50</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Replace ./app with your program. Look for failed calls or missing files near the end. head -50 limits the output. On macOS use dtruss instead.</p>
+    <h2>What you will see</h2>
+    <p>Hundreds of lines such as openat(AT_FDCWD, &quot;/etc/ld.so.cache&quot;, O_RDONLY) = 3. head -50 keeps the first 50.</p>
     <h2>When to use it</h2>
     <p>Debug a program that fails silently.</p>
     <h2>Tip</h2><p>💡 macOS uses dtruss.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>strace: command not found</code></dt><dd>Install it.</dd><dt><code>Operation not permitted</code></dt><dd>Some systems restrict tracing. Try sudo.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: the tool is not installed on the test machine</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-strace">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="nohup.html">Run a job that survives logout</a></li><li><a href="jobs.html">Background and foreground jobs</a></li><li><a href="watch.html">Repeat a command every few seconds</a></li><li><a href="timeout.html">Limit how long a command runs</a></li><li><a href="time-cmd.html">Time how long a command takes</a></li><li><a href="ncdu.html">Interactive disk usage</a></li><li><a href="lsof-file.html">Who has a file open</a></li><li><a href="for-loop.html">Loop over files</a></li></ul>
@@ -162,7 +191,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

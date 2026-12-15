@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/aws-whoami.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Unable to locate credentials\" when using Check AWS identity?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run aws configure."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"ExpiredToken\" when using Check AWS identity?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your temporary credentials ran out. Log in again."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +164,16 @@
 <figure class="cmd-block"><figcaption>Termux, Linux, macOS, Windows</figcaption><pre><code>aws sts get-caller-identity</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run it after aws configure to confirm you are in the right account before changing anything.</p>
+    <h2>What you will see</h2>
+    <p>JSON with UserId, Account and Arn.</p>
     <h2>When to use it</h2>
     <p>Confirm which account you use.</p>
     <h2>Tip</h2><p>💡 Set up with aws configure.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>Unable to locate credentials</code></dt><dd>Run aws configure.</dd><dt><code>ExpiredToken</code></dt><dd>Your temporary credentials ran out. Log in again.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs a cloud account</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-aws-whoami">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="gh-auth.html">Log in to GitHub CLI</a></li><li><a href="gh-clone.html">Clone with gh</a></li><li><a href="gh-pr.html">Create a pull request</a></li><li><a href="gcloud-login.html">Log in to Google Cloud</a></li><li><a href="az-login.html">Log in to Azure</a></li><li><a href="terraform-plan.html">Preview infrastructure changes</a></li><li><a href="terraform-apply.html">Apply infrastructure changes</a></li><li><a href="ansible-ping.html">Ping hosts with Ansible</a></li></ul>
@@ -161,7 +190,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

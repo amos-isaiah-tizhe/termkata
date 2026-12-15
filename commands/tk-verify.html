@@ -82,6 +82,20 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/tk-verify.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"The hash differs\" when using Verify the installer checksum?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Do not run the script. Download it again, or report it."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -144,9 +158,16 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>(Invoke-RestMethod https://termkata.onexportalhq.com/scripts/setup.ps1 | Out-String) | % { [BitConverter]::ToString([Security.Cryptography.SHA256]::Create().ComputeHash([Text.Encoding]::UTF8.GetBytes($_))) }</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run it and compare the printed hash with scripts/SHA256SUMS in the repository. If they differ, do not run the installer.</p>
+    <h2>What you will see</h2>
+    <p>A 64-character hash. Compare it with the line for setup.sh in scripts/SHA256SUMS in the repository.</p>
     <h2>When to use it</h2>
     <p>Be sure the script is untampered.</p>
     <h2>Tip</h2><p>💡 Compare with scripts/SHA256SUMS in the repo.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>The hash differs</code></dt><dd>Do not run the script. Download it again, or report it.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs internet</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-tk-verify">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="tk-install.html">One-command dev setup</a></li><li><a href="tk-dry-run.html">Preview what setup would do</a></li><li><a href="tk-doctor.html">Diagnose your dev environment</a></li></ul>
@@ -163,7 +184,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/df-storage.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"The numbers show the whole phone, not just Termux\" when using Show storage usage?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "That is normal on Android. df reports the underlying storage."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"df: command not found\" when using Show storage usage?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Install the core tools: pkg install coreutils."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -143,8 +165,24 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>Get-PSDrive -PSProvider FileSystem</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run it to see how full your storage is. The Use% column shows how much is taken, and -h makes the sizes readable (MB, GB).</p>
+    <h2>What you will see</h2>
+    <figure class="cmd-block"><figcaption>Real output from a test run on Linux, 12 Dec 2026</figcaption><pre><code>Filesystem                                                                         Size  Used Avail Use% Mounted on
+tmpfs                                                                              3.9G  4.0K  3.9G   1% /dev/shm
+/dev/vda                                                                           252G  6.7G  9.6G  41% /
+model_tools_unavailable                                                            4.0K     0  4.0K   0% /mnt/sandboxi
+tmpfs                                                                              2.0G     0  2.0G   0% /sys/fs/cgrou
+tmpfs                                                                              1.0M     0  1.0M   0% /run/sandbox-
+rclone-filestore:claude_chat_01ATJeYR3xHSmr1ZkNnYkKb4:/mnt/user-data/tool_results  1.0P     0  1.0P   0% /mnt/user-dat
+rclone-filestore:claude_chat_01ATJeYR3xHSmr1ZkNnYkKb4:/mnt/user-data/outputs       1.0P     0  1.0P   0% /mnt/user-dat
+rclone-filestore:claude_chat_01ATJeYR3xHSmr1ZkNnYkKb4:/mnt/user-data/uploads       1.0P     0  1.0P   0% /mnt/user-dat
+rclone-filestore:claude_chat_01ATJeYR3xHSmr1ZkNnY</code></pre></figure><p><small>Test runs use example files, so your own output will differ.</small></p>
     <h2>When to use it</h2>
     <p>When checking available storage space before installing packages, cloning repositories, or downloading large files.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>The numbers show the whole phone, not just Termux</code></dt><dd>That is normal on Android. df reports the underlying storage.</dd><dt><code>df: command not found</code></dt><dd>Install the core tools: pkg install coreutils.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Ran on Linux (same command on Termux) on 12 Dec 2026 (df (GNU coreutils) 9.4)</li><li><strong>Linux:</strong> Ran on Linux on 12 Dec 2026 (df (GNU coreutils) 9.4)</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../termux-ops.html#cmd-df-storage">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="cat.html">Print full file contents</a></li><li><a href="head.html">View first N lines</a></li><li><a href="tail.html">View last N lines + follow mode</a></li><li><a href="grep.html">Search text inside files (grep)</a></li><li><a href="du-folder-size.html">Show folder size</a></li><li><a href="find-file.html">Find files by name</a></li><li><a href="which-command.html">Locate installed command</a></li><li><a href="ps-processes.html">Show running processes</a></li></ul>
@@ -161,7 +199,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

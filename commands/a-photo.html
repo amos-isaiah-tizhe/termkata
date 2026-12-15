@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/a-photo.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"No file appears or permission denied\" when using Take a photo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Allow Camera permission for Termux:API."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"The wrong camera is used\" when using Take a photo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use -c 1 for the front camera."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +164,16 @@
 <figure class="cmd-block"><figcaption>Termux</figcaption><pre><code>termux-camera-photo -c 0 photo.jpg</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>-c 0 uses the back camera and -c 1 the front one. photo.jpg is the file to save to. Allow the camera permission first.</p>
+    <h2>What you will see</h2>
+    <p>No output. photo.jpg is saved in the current folder.</p>
     <h2>When to use it</h2>
     <p>Camera automation.</p>
     <h2>Tip</h2><p>💡 Needs camera permission.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>No file appears or permission denied</code></dt><dd>Allow Camera permission for Termux:API.</dd><dt><code>The wrong camera is used</code></dt><dd>Use -c 1 for the front camera.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../termux-ops.html#cmd-a-photo">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="a-install.html">Install Termux:API</a></li><li><a href="a-notify.html">Send a notification</a></li><li><a href="a-toast.html">Show a toast message</a></li><li><a href="a-vibrate.html">Vibrate the phone</a></li><li><a href="a-tts.html">Speak text aloud</a></li><li><a href="a-location.html">Get GPS location</a></li><li><a href="a-wifi.html">Show Wi-Fi info</a></li><li><a href="a-torch.html">Toggle the flashlight</a></li></ul>
@@ -161,7 +190,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

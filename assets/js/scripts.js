@@ -30,6 +30,7 @@ class ToolkitRenderer {
             this.setupEventListeners();
             this.updateCommandCount();
             this.setupFeatures();
+            this.loadVerification();
             this.gotoHash();
             window.addEventListener('hashchange', () => this.gotoHash());
         } catch (error) {
@@ -199,6 +200,7 @@ class ToolkitRenderer {
 
         codeBlock.appendChild(actions);
         card.appendChild(codeBlock);
+        const verifyRow = document.createElement('div'); verifyRow.className = 'verify-row'; card.appendChild(verifyRow);
 
         // Description
         if (cmd.description) {
@@ -220,6 +222,16 @@ class ToolkitRenderer {
             p.innerHTML = cmd.howToUse.replace(/\n/g, '<br>');
             howTo.appendChild(p);
             card.appendChild(howTo);
+        }
+
+        // What you'll see (written text, plus real captured output when this command was actually run) and common errors
+        const seeBox = document.createElement('div'); seeBox.className = 'see-box'; seeBox.hidden = true; card.appendChild(seeBox);
+        if (Array.isArray(cmd.commonErrors) && cmd.commonErrors.length) {
+            const det = document.createElement('details'); det.className = 'errors-box';
+            const sum = document.createElement('summary'); sum.textContent = `Common errors (${cmd.commonErrors.length})`; det.appendChild(sum);
+            const ul = document.createElement('ul');
+            cmd.commonErrors.forEach(e => { const li = document.createElement('li'); const c = document.createElement('code'); c.textContent = e.error; const f = document.createElement('span'); f.textContent = e.fix; li.append(c, f); ul.appendChild(li); });
+            det.appendChild(ul); card.appendChild(det);
         }
 
         // Tip box
@@ -246,6 +258,7 @@ class ToolkitRenderer {
             card.appendChild(whenTo);
         }
 
+        this.renderEvidence(card, cmd);
         return card;
     }
 
@@ -644,6 +657,7 @@ Object.assign(ToolkitRenderer.prototype, {
             const cb = card.querySelector('.code-block'); if (cb) cb.dataset.size = this.sizeFor(code.textContent);
         });
         this.applyFilters();
+        document.querySelectorAll('.command-card').forEach(c => c._cmd && this.renderEvidence(c, c._cmd));
     },
     setLevel(l) {
         this.level = l; store.set('level', l);
@@ -746,5 +760,48 @@ Object.assign(ToolkitRenderer.prototype, {
         if (t.classList.contains('plat-hidden')) { this.setLevel('all'); if (t.classList.contains('plat-hidden')) this.setPlatform('all'); }
         t.scrollIntoView({ block: 'center' });
         t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); setTimeout(() => t.classList.remove('flash'), 2200);
+    }
+});
+
+/* ---- Verification evidence: badge + "what you'll see", driven by assets/data/verification.json ---- */
+const REASONS = { 'needs-the-network': 'it needs internet', 'needs-your-own-input': 'it needs your own values', 'changes-the-system': 'it changes the system', 'needs-a-mobile-toolchain': 'it needs the Android or iOS toolchain', 'interactive-or-long-running': 'it is interactive or long-running', 'needs-a-cloud-account': 'it needs a cloud account', 'needs-docker': 'it needs Docker', 'needs-a-cluster': 'it needs a Kubernetes cluster', 'needs-an-engine-or-gui': 'it needs a game engine or GUI app', 'needs-a-database-server': 'it needs a database server', 'needs-a-device-or-root': 'it needs a device or root access', 'needs-termux': 'it needs Termux', 'needs-a-python-package': 'it needs a large Python package', 'the tool is not installed on this runner': 'the tool is not installed on the test machine' };
+const PLATNAME = { termux: 'Termux', linux: 'Linux', macos: 'macOS', windows: 'Windows' };
+const fmtDate = (d) => { try { return new Date(d + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }); } catch (e) { return d; } };
+Object.assign(ToolkitRenderer.prototype, {
+    loadVerification() {
+        const base = (location.pathname.indexOf('/commands/') !== -1) ? '../' : '';
+        fetch(base + 'assets/data/verification.json').then(r => r.ok ? r.json() : null).then(j => {
+            if (!j) return; this.verify = j.commands || {}; this.verifyMeta = j;
+            document.querySelectorAll('.command-card').forEach(c => c._cmd && this.renderEvidence(c, c._cmd));
+        }).catch(() => { /* offline or missing: cards simply show no badge */ });
+    },
+    evidenceFor(cmd) {
+        const recs = this.verify && this.verify[cmd.id]; if (!recs) return null;
+        const p = !this.platform || this.platform === 'all' ? (cmd.platforms ? Object.keys(cmd.platforms)[0] : 'linux') : this.platform;
+        let r = recs[p], via = p, same = '';
+        if (p === 'termux' && (!r || r.tier !== 'ran') && recs.linux && recs.linux.tier === 'ran' && cmd.platforms && cmd.platforms.termux === cmd.platforms.linux) { r = recs.linux; via = 'linux'; same = 'termux'; }
+        return { p, via, same, r };
+    },
+    renderEvidence(card, cmd) {
+        const row = card.querySelector('.verify-row'), see = card.querySelector('.see-box'); if (!row || !see) return;
+        const ev = this.evidenceFor(cmd); row.textContent = ''; row.className = 'verify-row';
+        let out = '';
+        if (ev) {
+            const r = ev.r, name = PLATNAME[ev.via] || ev.via, b = document.createElement('span'); b.className = 'verify-badge';
+            if (!r) { b.classList.add('none'); b.textContent = `○ Not yet checked on ${PLATNAME[ev.p] || ev.p}`; }
+            else if (r.tier === 'ran') { b.classList.add('ran'); b.textContent = `✓ Ran on ${name}${ev.same ? ' (same command on Termux)' : ''} · ${fmtDate(r.date)}`; b.title = [r.tool, r.note].filter(Boolean).join(' · '); out = r.output || ''; }
+            else if (r.tier === 'keys') { b.classList.add('none'); b.textContent = 'Keyboard shortcut, not a shell command'; }
+            else { b.classList.add('syntax'); b.textContent = `◐ Syntax-checked on ${name}, not run${REASONS[r.reason] ? ': ' + REASONS[r.reason] : ''} · ${fmtDate(r.date)}`; }
+            const a = document.createElement('a'); a.href = (location.pathname.indexOf('/commands/') !== -1 ? '../' : '') + 'verification.html'; a.textContent = 'How we verify'; a.className = 'verify-link';
+            row.append(b, a);
+        }
+        // "What you'll see": written text first, then the real captured output (only for the platform it was run on)
+        see.textContent = '';
+        const label = document.createElement('span'); label.className = 'label'; label.textContent = "What you'll see"; see.appendChild(label);
+        let any = false;
+        if (cmd.whatYoullSee) { const p = document.createElement('p'); p.textContent = cmd.whatYoullSee; see.appendChild(p); any = true; }
+        if (out) { const pre = document.createElement('pre'); pre.className = 'see-out'; pre.textContent = out; const cap = document.createElement('small'); cap.textContent = 'Real output from a test run (example files, so your output will differ).'; see.append(pre, cap); any = true; }
+        else if (ev && ev.r && ev.r.tier === 'ran' && !cmd.whatYoullSee) { const p = document.createElement('p'); p.textContent = 'It prints nothing when it works.'; see.appendChild(p); any = true; }
+        see.hidden = !any;
     }
 });

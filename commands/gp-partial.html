@@ -82,6 +82,20 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/gp-partial.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"fatal: filtering not recognized by server\" when using Partial clone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The host does not support partial clones. Use a normal clone."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +156,16 @@
 <figure class="cmd-block"><figcaption>Termux, Linux, macOS, Windows</figcaption><pre><code>git clone --filter=blob:none URL</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Replace URL with the repository address. Big files are fetched as you open them. The server must support it, and GitHub does.</p>
+    <h2>What you will see</h2>
+    <p>The clone finishes quickly without file contents. Big files download the first time you open or check them out.</p>
     <h2>When to use it</h2>
     <p>Huge repos without all file contents.</p>
     <h2>Tip</h2><p>💡 Blobs download on demand.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>fatal: filtering not recognized by server</code></dt><dd>The host does not support partial clones. Use a normal clone.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs internet</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../git-termux.html#cmd-gp-partial">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="gp-bisect.html">Find the commit that broke things</a></li><li><a href="gp-bisect-run.html">Automate bisect with a test</a></li><li><a href="gp-worktree.html">Work on two branches at once</a></li><li><a href="gp-fixup.html">Fix up an earlier commit</a></li><li><a href="gp-cherry.html">Copy one commit to another branch</a></li><li><a href="gp-stash-u.html">Stash including untracked files</a></li><li><a href="gp-graph.html">Pretty branch graph</a></li><li><a href="gp-shortlog.html">Who contributed what</a></li></ul>
@@ -161,7 +182,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/rsync.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"rsync: command not found\" when using Sync folders efficiently?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Install rsync."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Files land in dest/src instead of dest\" when using Sync folders efficiently?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Keep the trailing slash on src/ to copy its contents."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +164,30 @@
 <figure class="cmd-block"><figcaption>Termux, Linux, macOS</figcaption><pre><code>rsync -avh --progress src/ dest/</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Replace src/ and dest/ with your folders. The trailing slash on src/ means copy its contents. Preview first with --dry-run. It also works over SSH.</p>
+    <h2>What you will see</h2>
+    <figure class="cmd-block"><figcaption>Real output from a test run on Linux, 12 Dec 2026</figcaption><pre><code>sending incremental file list
+created directory dest
+./
+app.js
+
+             23 100%    0.00kB/s    0:00:00
+             23 100%    0.00kB/s    0:00:00 (xfr#1, to-chk=2/4)
+utils.js
+
+             21 100%   20.51kB/s    0:00:00
+             21 100%   20.51kB/s    0:00:00 (xfr#2, to-chk=1/4)
+components/
+
+sent 261 bytes  received 88 bytes  698.00 bytes/sec
+…</code></pre></figure><p><small>Test runs use example files, so your own output will differ.</small></p>
     <h2>When to use it</h2>
     <p>Backups and deploys.</p>
     <h2>Tip</h2><p>💡 Trailing slash matters. Add --dry-run first.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>rsync: command not found</code></dt><dd>Install rsync.</dd><dt><code>Files land in dest/src instead of dest</code></dt><dd>Keep the trailing slash on src/ to copy its contents.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Ran on Linux (same command on Termux) on 12 Dec 2026 (rsync  version 3.2.8  protocol version 31)</li><li><strong>Linux:</strong> Ran on Linux on 12 Dec 2026 (rsync  version 3.2.8  protocol version 31)</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-rsync">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="tree.html">Show a folder as a tree</a></li><li><a href="ln-s.html">Create a symbolic link</a></li><li><a href="diff.html">Compare two files</a></li><li><a href="sort-uniq.html">Count duplicate lines</a></li><li><a href="sed-replace.html">Replace text in a file</a></li><li><a href="awk-column.html">Print one column</a></li><li><a href="cut-fields.html">Cut fields from a CSV</a></li><li><a href="xargs.html">Run a command on each result</a></li></ul>
@@ -161,7 +204,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

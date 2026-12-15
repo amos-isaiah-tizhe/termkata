@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/reload-bashrc.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"bash: syntax error near unexpected token\" when using Reload shell configuration?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A line in ~/.bashrc has a typo. Open it with nano and fix the line named in the message."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"A new alias is not found\" when using Reload shell configuration?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The line was not saved. Check the file with cat ~/.bashrc."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -144,8 +166,15 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>. $PROFILE</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run it after editing ~/.bashrc so the changes apply to the current session without restarting Termux.</p>
+    <h2>What you will see</h2>
+    <p>No output. Aliases and variables from the file work straight away.</p>
     <h2>When to use it</h2>
     <p>After editing .bashrc or adding aliases.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>bash: syntax error near unexpected token</code></dt><dd>A line in ~/.bashrc has a typo. Open it with nano and fix the line named in the message.</dd><dt><code>A new alias is not found</code></dt><dd>The line was not saved. Check the file with cat ~/.bashrc.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: the tool is not installed on the test machine</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../termux-ops.html#cmd-reload-bashrc">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="cat.html">Print full file contents</a></li><li><a href="head.html">View first N lines</a></li><li><a href="tail.html">View last N lines + follow mode</a></li><li><a href="grep.html">Search text inside files (grep)</a></li><li><a href="df-storage.html">Show storage usage</a></li><li><a href="du-folder-size.html">Show folder size</a></li><li><a href="find-file.html">Find files by name</a></li><li><a href="which-command.html">Locate installed command</a></li></ul>
@@ -162,7 +191,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

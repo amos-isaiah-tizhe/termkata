@@ -82,6 +82,20 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/termux-clipboard-get.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"The command hangs\" when using Read Android clipboard?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Termux:API app is missing. Install it and run pkg install termux-api."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -145,8 +159,15 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>Get-Clipboard</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Prints whatever is on the Android clipboard. Send it into a file with termux-clipboard-get &gt; note.txt. Needs the Termux:API app and package.</p>
+    <h2>What you will see</h2>
+    <p>Prints whatever is on the Android clipboard, or nothing if it is empty.</p>
     <h2>When to use it</h2>
     <p>Quickly pasting copied text into scripts or terminal commands.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>The command hangs</code></dt><dd>The Termux:API app is missing. Install it and run pkg install termux-api.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs a device or root access</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../termux-ops.html#cmd-termux-clipboard-get">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="cat.html">Print full file contents</a></li><li><a href="head.html">View first N lines</a></li><li><a href="tail.html">View last N lines + follow mode</a></li><li><a href="grep.html">Search text inside files (grep)</a></li><li><a href="df-storage.html">Show storage usage</a></li><li><a href="du-folder-size.html">Show folder size</a></li><li><a href="find-file.html">Find files by name</a></li><li><a href="which-command.html">Locate installed command</a></li></ul>
@@ -163,7 +184,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

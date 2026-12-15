@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/gp-worktree.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"fatal: hotfix-branch is already checked out\" when using Work on two branches at once?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A branch can be open in only one worktree at a time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"fatal: the folder already exists\" when using Work on two branches at once?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Choose a new folder name."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +164,18 @@
 <figure class="cmd-block"><figcaption>Termux, Linux, macOS, Windows</figcaption><pre><code>git worktree add ../hotfix hotfix-branch</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run it inside your repo. ../hotfix is the new folder and hotfix-branch an existing branch (add -b new-name to create one). Work there as normal, and remove it with git worktree remove ../hotfix.</p>
+    <h2>What you will see</h2>
+    <figure class="cmd-block"><figcaption>Real output from a test run on Linux, 12 Dec 2026</figcaption><pre><code>HEAD is now at 72820be Add sample config
+
+Preparing worktree (checking out &#x27;hotfix-branch&#x27;)</code></pre></figure><p><small>Test runs use example files, so your own output will differ.</small></p>
     <h2>When to use it</h2>
     <p>Avoid stashing to switch.</p>
     <h2>Tip</h2><p>💡 List: git worktree list. Remove: git worktree remove ../hotfix.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>fatal: hotfix-branch is already checked out</code></dt><dd>A branch can be open in only one worktree at a time.</dd><dt><code>fatal: the folder already exists</code></dt><dd>Choose a new folder name.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Ran on Linux (same command on Termux) on 12 Dec 2026 (git version 2.43.0)</li><li><strong>Linux:</strong> Ran on Linux on 12 Dec 2026 (git version 2.43.0)</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../git-termux.html#cmd-gp-worktree">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="gp-bisect.html">Find the commit that broke things</a></li><li><a href="gp-bisect-run.html">Automate bisect with a test</a></li><li><a href="gp-fixup.html">Fix up an earlier commit</a></li><li><a href="gp-cherry.html">Copy one commit to another branch</a></li><li><a href="gp-stash-u.html">Stash including untracked files</a></li><li><a href="gp-graph.html">Pretty branch graph</a></li><li><a href="gp-shortlog.html">Who contributed what</a></li><li><a href="gp-blame-lines.html">Blame a line range</a></li></ul>
@@ -161,7 +192,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/ssh-copy-id.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Permission denied\" when using Install your key on a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wrong password, or password login is disabled."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"No identities found\" when using Install your key on a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You have no key yet. Run ssh-keygen first."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -143,9 +165,16 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>type $env:USERPROFILE\.ssh\id_ed25519.pub | ssh user@host &quot;cat &gt;&gt; ~/.ssh/authorized_keys&quot;</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Replace user@host with your login and run it once, entering the server password when asked. Then ssh user@host should not ask for a password. On Windows the line sends the key manually.</p>
+    <h2>What you will see</h2>
+    <p>It prints the number of keys added and: Now try logging into the machine, with ssh &#x27;user@host&#x27;.</p>
     <h2>When to use it</h2>
     <p>Passwordless login.</p>
     <h2>Tip</h2><p>💡 Then disable password login on the server.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>Permission denied</code></dt><dd>Wrong password, or password login is disabled.</dd><dt><code>No identities found</code></dt><dd>You have no key yet. Run ssh-keygen first.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs internet</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-ssh-copy-id">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="scp.html">Copy a file over SSH</a></li><li><a href="ssh-tunnel.html">Forward a remote port to local</a></li><li><a href="ss-ports.html">List listening ports</a></li><li><a href="traceroute.html">Trace the network path</a></li><li><a href="test-port.html">Test if a port is open</a></li><li><a href="curl-timing.html">Measure request timing</a></li><li><a href="openssl-cert.html">Inspect a site TLS certificate</a></li><li><a href="nmap.html">Scan your own network</a></li></ul>
@@ -162,7 +191,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

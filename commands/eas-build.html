@@ -82,6 +82,20 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/eas-build.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"You must be logged in\" when using Expo: cloud build?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run eas login."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -143,9 +157,16 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>npm i -g eas-cli; eas build -p android</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>You need an Expo account. Run eas login first. The build link and download appear when it finishes.</p>
+    <h2>What you will see</h2>
+    <p>A login check, project questions, then a link to follow the build in the cloud.</p>
     <h2>When to use it</h2>
     <p>Build without local SDKs.</p>
     <h2>Tip</h2><p>💡 Needs an Expo account.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>You must be logged in</code></dt><dd>Run eas login.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs the Android or iOS toolchain</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-eas-build">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="adb-install-tools.html">Install adb</a></li><li><a href="adb-devices.html">List connected devices</a></li><li><a href="adb-wireless.html">Connect adb over Wi-Fi</a></li><li><a href="adb-install.html">Install an APK</a></li><li><a href="adb-uninstall.html">Uninstall an app</a></li><li><a href="adb-logcat.html">Read device logs</a></li><li><a href="adb-shell.html">Open a device shell</a></li><li><a href="adb-push-pull.html">Copy files to or from a device</a></li></ul>
@@ -162,7 +183,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

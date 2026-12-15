@@ -76,10 +76,32 @@
       "name": "New feature workflow",
       "codeSampleType": "snippet",
       "programmingLanguage": "Shell",
-      "text": "git switch -c feature/name && # code && git add . && git commit -m \"feat: description\" && git push -u origin HEAD",
+      "text": "git switch -c feature/name\n# ...write your code, then:\ngit add .\ngit commit -m \"feat: description\"\ngit push -u origin HEAD",
       "isPartOf": {
         "@id": "https://termkata.onexportalhq.com/commands/new-feature-workflow.html#article"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/new-feature-workflow.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"fatal: a branch named already exists\" when using New feature workflow?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use a unique branch name instead of feature/name."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"The push fails with no origin\" when using New feature workflow?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Add a remote first: git remote add origin URL."
+          }
+        }
+      ]
     },
     {
       "@type": "BreadcrumbList",
@@ -139,12 +161,37 @@
     <p class="lead">Creates a branch and prepares a new feature for collaboration.</p>
     <div class="tk-badges"><span class="tk-badge intermediate">Intermediate</span><span class="tk-badge">Any platform</span></div>
     <h2>Command</h2>
-<figure class="cmd-block"><figcaption>Any platform</figcaption><pre><code>git switch -c feature/name &amp;&amp; # code &amp;&amp; git add . &amp;&amp; git commit -m &quot;feat: description&quot; &amp;&amp; git push -u origin HEAD</code></pre><button class="copy" type="button">Copy</button></figure>
+<figure class="cmd-block"><figcaption>Any platform</figcaption><pre><code>git switch -c feature/name
+# ...write your code, then:
+git add .
+git commit -m &quot;feat: description&quot;
+git push -u origin HEAD</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Replace the branch name and commit message, make your changes, then push the branch to the remote repository.</p>
+    <h2>What you will see</h2>
+    <figure class="cmd-block"><figcaption>Real output from a test run on Linux, 12 Dec 2026</figcaption><pre><code>[feature/name 49b6d2f] feat: description
+ 34 files changed, 92 insertions(+)
+ create mode 100644 Main.java
+ create mode 100644 Makefile
+ create mode 100644 backup.tar.gz
+ create mode 100644 backup.zip
+ create mode 100644 component.jsx
+ create mode 100644 config.json
+ create mode 100644 data.csv
+ create mode 100644 data.json
+ create mode 100644 file.iso
+ create mode 100644 file.txt
+ create mode 100644 file1.txt
+ create mode 100644 file2.txt
+…</code></pre></figure><p><small>Test runs use example files, so your own output will differ.</small></p>
     <h2>When to use it</h2>
     <p>Whenever starting a new feature or enhancement.</p>
     <h2>Tip</h2><p>Creating a dedicated branch keeps feature work isolated from the main branch.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>fatal: a branch named already exists</code></dt><dd>Use a unique branch name instead of feature/name.</dd><dt><code>The push fails with no origin</code></dt><dd>Add a remote first: git remote add origin URL.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Linux:</strong> Ran on Linux on 12 Dec 2026 (git version 2.43.0)</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../git-termux.html#cmd-new-feature-workflow">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="delete-a-file.html">Delete a file</a></li><li><a href="search-text-inside-files-grep.html">Search text inside files (grep)</a></li><li><a href="count-lines-words-bytes.html">Count lines / words / bytes</a></li><li><a href="verify-git-installation.html">Verify Git installation</a></li><li><a href="set-your-name.html">Set your name</a></li><li><a href="set-your-email.html">Set your email</a></li><li><a href="set-default-text-editor.html">Set default text editor</a></li><li><a href="view-all-your-git-config.html">View all your Git config</a></li></ul>
@@ -161,7 +208,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

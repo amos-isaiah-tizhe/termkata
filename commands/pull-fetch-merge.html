@@ -82,6 +82,36 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/pull-fetch-merge.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"error: Your local changes would be overwritten by merge\" when using Pull (fetch + merge)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Commit or stash first, then pull."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"fatal: refusing to merge unrelated histories\" when using Pull (fetch + merge)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The two histories share no start. Only if you intend it, add --allow-unrelated-histories."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"There is no tracking information for the current branch\" when using Pull (fetch + merge)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run git branch --set-upstream-to=origin/main main."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +172,16 @@
 <figure class="cmd-block"><figcaption>Any platform</figcaption><pre><code>git pull</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Ensure you&#x27;re on the correct branch, then run the command.</p>
+    <h2>What you will see</h2>
+    <figure class="cmd-block"><figcaption>Real output from a test run on Linux, 12 Dec 2026</figcaption><pre><code>Already up to date.</code></pre></figure><p><small>Test runs use example files, so your own output will differ.</small></p>
     <h2>When to use it</h2>
     <p>Use to sync your local branch with the latest remote updates.</p>
     <h2>Tip</h2><p>💡 Always commit or stash changes before pulling.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>error: Your local changes would be overwritten by merge</code></dt><dd>Commit or stash first, then pull.</dd><dt><code>fatal: refusing to merge unrelated histories</code></dt><dd>The two histories share no start. Only if you intend it, add --allow-unrelated-histories.</dd><dt><code>There is no tracking information for the current branch</code></dt><dd>Run git branch --set-upstream-to=origin/main main.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Linux:</strong> Ran on Linux on 12 Dec 2026 (git version 2.43.0)</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../git-termux.html#cmd-pull-fetch-merge">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="delete-a-file.html">Delete a file</a></li><li><a href="search-text-inside-files-grep.html">Search text inside files (grep)</a></li><li><a href="count-lines-words-bytes.html">Count lines / words / bytes</a></li><li><a href="verify-git-installation.html">Verify Git installation</a></li><li><a href="set-your-name.html">Set your name</a></li><li><a href="set-your-email.html">Set your email</a></li><li><a href="set-default-text-editor.html">Set default text editor</a></li><li><a href="view-all-your-git-config.html">View all your Git config</a></li></ul>
@@ -161,7 +198,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

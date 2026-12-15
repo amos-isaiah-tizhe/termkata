@@ -82,6 +82,20 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/sh-trap.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"The temp file is still there\" when using Clean up on exit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The script was killed with kill -9, which cannot be trapped."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -144,9 +158,16 @@ trap &#x27;rm -f &quot;$tmp&quot;&#x27; EXIT</code></pre><button class="copy" ty
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>try { # work } finally { Remove-Item $tmp -ErrorAction SilentlyContinue }</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Put these lines at the top of your script. The trap removes the temp file on exit, even after an error. PowerShell uses try and finally.</p>
+    <h2>What you will see</h2>
+    <p>It prints nothing when it works.</p>
     <h2>When to use it</h2>
     <p>Remove temp files.</p>
     <h2>Tip</h2><p>💡 EXIT runs on errors too.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>The temp file is still there</code></dt><dd>The script was killed with kill -9, which cannot be trapped.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Ran on Linux (same command on Termux) on 12 Dec 2026 (mktemp (GNU coreutils) 9.4)</li><li><strong>Linux:</strong> Ran on Linux on 12 Dec 2026 (mktemp (GNU coreutils) 9.4)</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-sh-trap">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="sh-shebang.html">Safe script header</a></li><li><a href="sh-if-file.html">if: check a file exists</a></li><li><a href="sh-if-compare.html">if: compare strings and numbers</a></li><li><a href="sh-case.html">case: handle multiple options</a></li><li><a href="sh-for.html">for: loop a list</a></li><li><a href="sh-while-read.html">while read: process lines</a></li><li><a href="sh-function.html">Define a function</a></li><li><a href="sh-args.html">Read script arguments</a></li></ul>
@@ -163,7 +184,7 @@ trap &#x27;rm -f &quot;$tmp&quot;&#x27; EXIT</code></pre><button class="copy" ty
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

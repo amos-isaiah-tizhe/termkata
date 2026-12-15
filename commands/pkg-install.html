@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/pkg-install.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"E: Unable to locate package NAME\" when using Install a package?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check the spelling with pkg search. Run pkg update if it still fails."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Unable to correct problems, you have held broken packages\" when using Install a package?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run pkg upgrade first, or pkg install -f."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -145,8 +167,15 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>winget install package-name</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Replace package-name: git, nodejs, python, vim, ffmpeg, mariadb, php, etc.</p>
+    <h2>What you will see</h2>
+    <p>pkg shows &quot;Reading package lists... Done&quot;, the packages to install with their sizes, then &quot;Do you want to continue? [Y/n]&quot;. Type y.</p>
     <h2>When to use it</h2>
     <p>Every time you need a new tool, language runtime, or CLI in Termux.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>E: Unable to locate package NAME</code></dt><dd>Check the spelling with pkg search. Run pkg update if it still fails.</dd><dt><code>Unable to correct problems, you have held broken packages</code></dt><dd>Run pkg upgrade first, or pkg install -f.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it changes the system</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../termux-ops.html#cmd-pkg-install">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="pkg-uninstall.html">Remove a package</a></li><li><a href="pkg-search.html">Search for a package</a></li></ul>
@@ -163,7 +192,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

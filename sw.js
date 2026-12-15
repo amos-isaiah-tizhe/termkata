@@ -5,7 +5,7 @@
  *  - CacheFirst for same-origin static assets (css/js/json/img/fonts)
  *  - Falls back to /offline.html if a navigation fails and isn't cached
  */
-const VERSION = 'v1.21.0';
+const VERSION = 'v1.22.0';
 const STATIC_CACHE = `termkata-static-${VERSION}`;
 const RUNTIME_CACHE = `termkata-runtime-${VERSION}`;
 
@@ -33,6 +33,7 @@ const PRECACHE_URLS = [
   '/assets/js/theme.js',
   '/dev-essentials.html',
   '/assets/data/commands-desktop.json',
+  '/assets/data/verification.json',
   '/assets/js/scripts.js',
   '/assets/data/commands-termux.json',
   '/assets/data/commands-git.json',

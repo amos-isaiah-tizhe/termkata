@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/ansible-ping.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"UNREACHABLE! Permission denied (publickey)\" when using Ping hosts with Ansible?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "SSH login failed. Check the user and key in the inventory."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"No hosts matched\" when using Ping hosts with Ansible?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The inventory path or group name is wrong."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +164,16 @@
 <figure class="cmd-block"><figcaption>Termux, Linux, macOS</figcaption><pre><code>ansible all -m ping -i inventory.ini</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Replace inventory.ini with your inventory file. Each host answers pong when SSH and Python work. On Windows run it inside WSL.</p>
+    <h2>What you will see</h2>
+    <p>For each host a line such as &quot;web1 | SUCCESS =&gt; {&quot;ping&quot;: &quot;pong&quot;}&quot;.</p>
     <h2>When to use it</h2>
     <p>Test inventory and SSH.</p>
     <h2>Tip</h2><p>💡 Windows: run in WSL.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>UNREACHABLE! Permission denied (publickey)</code></dt><dd>SSH login failed. Check the user and key in the inventory.</dd><dt><code>No hosts matched</code></dt><dd>The inventory path or group name is wrong.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs a cloud account</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-ansible-ping">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="gh-auth.html">Log in to GitHub CLI</a></li><li><a href="gh-clone.html">Clone with gh</a></li><li><a href="gh-pr.html">Create a pull request</a></li><li><a href="aws-whoami.html">Check AWS identity</a></li><li><a href="gcloud-login.html">Log in to Google Cloud</a></li><li><a href="az-login.html">Log in to Azure</a></li><li><a href="terraform-plan.html">Preview infrastructure changes</a></li><li><a href="terraform-apply.html">Apply infrastructure changes</a></li></ul>
@@ -161,7 +190,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

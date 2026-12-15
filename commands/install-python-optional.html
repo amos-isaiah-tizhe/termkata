@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/install-python-optional.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"error: externally-managed-environment when using pip\" when using Install Python (optional)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use a virtual environment: python -m venv .venv then source .venv/bin/activate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"python: command not found\" when using Install Python (optional)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use python3, or reopen Termux after installing."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -145,9 +167,16 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>winget install Python.Python.3.12</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run the command in Termux to install Python.</p>
+    <h2>What you will see</h2>
+    <p>Installs Python and pip. python --version then prints &quot;Python 3.x.y&quot;.</p>
     <h2>When to use it</h2>
     <p>Use when working on automation scripts, data processing, or Python-based projects.</p>
     <h2>Tip</h2><p>💡 Python is great for quick automation scripts and backend prototyping.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>error: externally-managed-environment when using pip</code></dt><dd>Use a virtual environment: python -m venv .venv then source .venv/bin/activate.</dd><dt><code>python: command not found</code></dt><dd>Use python3, or reopen Termux after installing.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it changes the system</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../termux-ops.html#cmd-install-python-optional">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="pkg-update.html">Update &amp; upgrade all packages</a></li><li><a href="setup-storage.html">Grant storage permission</a></li><li><a href="install-toolkit.html">Install the full dev toolkit</a></li><li><a href="create-workspace.html">Create your dev workspace</a></li><li><a href="termux-info.html">Show Termux environment info</a></li><li><a href="list-installed.html">List all installed packages</a></li><li><a href="install-termux.html">Install Termux</a></li><li><a href="install-acode-editor.html">Install Acode Editor</a></li></ul>
@@ -164,7 +193,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

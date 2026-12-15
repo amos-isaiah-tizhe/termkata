@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/unity-build.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Unable to acquire the project lock\" when using Build Unity from CLI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The editor already has the project open. Close it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"No scripts to build\" when using Build Unity from CLI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your project needs a build method for this command to call."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -144,9 +166,16 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>&amp; &quot;C:\Program Files\Unity\Hub\Editor\VERSION\Editor\Unity.exe&quot; -batchmode -quit -projectPath . -buildTarget Android</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Replace the Unity path with your installed editor and the target with your platform. Your project needs a build script for a full build, and the editor must not already have the project open.</p>
+    <h2>What you will see</h2>
+    <p>Log lines such as &quot;Batchmode&quot; and &quot;Compiling scripts&quot;, ending with exit code 0. The build appears where your build script writes it.</p>
     <h2>When to use it</h2>
     <p>CI builds.</p>
     <h2>Tip</h2><p>💡 Needs a build script in the project.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>Unable to acquire the project lock</code></dt><dd>The editor already has the project open. Close it.</dd><dt><code>No scripts to build</code></dt><dd>Your project needs a build method for this command to call.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs a game engine or GUI app</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-unity-build">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="pygame.html">Try Pygame</a></li><li><a href="phaser.html">Start a Phaser web game</a></li><li><a href="love2d.html">Run a LÖVE game</a></li><li><a href="godot-run.html">Run a Godot project</a></li><li><a href="godot-export.html">Export a Godot build</a></li><li><a href="lfs-assets.html">Track game assets in Git LFS</a></li><li><a href="ffmpeg-convert.html">Convert video or audio</a></li><li><a href="imagemagick.html">Resize images in bulk</a></li></ul>
@@ -163,7 +192,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

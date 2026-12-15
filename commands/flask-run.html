@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/flask-run.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Error: Could not locate a Flask application\" when using Run a Flask or FastAPI app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run it in the folder with app.py, or set FLASK_APP."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Address already in use\" when using Run a Flask or FastAPI app?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Another server uses that port. Add --port 5001."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -143,9 +165,16 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>flask run --debug; uvicorn main:app --reload</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Use flask run --debug for Flask or uvicorn main:app --reload for FastAPI, where main is your file name. Open the address it prints. Use debug mode only locally.</p>
+    <h2>What you will see</h2>
+    <p>&quot;Running on http://127.0.0.1:5000&quot; with a debugger PIN and one log line per request. (uvicorn prints &quot;Uvicorn running on http://127.0.0.1:8000&quot;.)</p>
     <h2>When to use it</h2>
     <p>Start a Python web server.</p>
     <h2>Tip</h2><p>💡 Debug mode is for local use only.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>Error: Could not locate a Flask application</code></dt><dd>Run it in the folder with app.py, or set FLASK_APP.</dd><dt><code>Address already in use</code></dt><dd>Another server uses that port. Add --port 5001.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it is interactive or long-running</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-flask-run">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="pip-upgrade.html">Upgrade pip</a></li><li><a href="pip-outdated.html">List outdated Python packages</a></li><li><a href="pytest.html">Run Python tests</a></li><li><a href="black.html">Auto-format Python</a></li><li><a href="pipx.html">Install CLI tools in isolation</a></li><li><a href="uv.html">Fast package and project manager</a></li></ul>
@@ -162,7 +191,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

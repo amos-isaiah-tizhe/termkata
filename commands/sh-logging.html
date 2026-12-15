@@ -82,6 +82,20 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/sh-logging.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"log: command not found\" when using Timestamped log function?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Define the function before calling it."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -145,9 +159,16 @@ log &quot;starting&quot;</code></pre><button class="copy" type="button">Copy</bu
 Log &quot;starting&quot;</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Define the function near the top and call it as log &quot;starting&quot;. Send it to the error output by adding &gt;&amp;2. PowerShell uses a function with Get-Date.</p>
+    <h2>What you will see</h2>
+    <p>Prints [14:30:05] starting with the current time.</p>
     <h2>When to use it</h2>
     <p>Readable script output.</p>
     <h2>Tip</h2><p>💡 Send to stderr with &gt;&amp;2.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>log: command not found</code></dt><dd>Define the function before calling it.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: the tool is not installed on the test machine</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-sh-logging">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="sh-shebang.html">Safe script header</a></li><li><a href="sh-if-file.html">if: check a file exists</a></li><li><a href="sh-if-compare.html">if: compare strings and numbers</a></li><li><a href="sh-case.html">case: handle multiple options</a></li><li><a href="sh-for.html">for: loop a list</a></li><li><a href="sh-while-read.html">while read: process lines</a></li><li><a href="sh-function.html">Define a function</a></li><li><a href="sh-args.html">Read script arguments</a></li></ul>
@@ -164,7 +185,7 @@ Log &quot;starting&quot;</code></pre><button class="copy" type="button">Copy</bu
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

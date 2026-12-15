@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/adb-wireless.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"failed to connect\" when using Connect adb over Wi-Fi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The phone and computer must be on the same Wi-Fi, and you must use the current port shown."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"unknown host service\" when using Connect adb over Wi-Fi?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your adb is too old. Update platform-tools."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -143,9 +165,16 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>adb pair HOST:PAIRPORT; adb connect HOST:PORT</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>On the phone open Developer options, Wireless debugging, Pair device with pairing code. Run adb pair with the pairing address, then adb connect with the main address. Android 11 or newer.</p>
+    <h2>What you will see</h2>
+    <p>&quot;Successfully paired ...&quot;, then &quot;connected to HOST:PORT&quot;.</p>
     <h2>When to use it</h2>
     <p>No cable.</p>
     <h2>Tip</h2><p>💡 Android 11+. Termux can control its own device this way.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>failed to connect</code></dt><dd>The phone and computer must be on the same Wi-Fi, and you must use the current port shown.</dd><dt><code>unknown host service</code></dt><dd>Your adb is too old. Update platform-tools.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs the Android or iOS toolchain</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-adb-wireless">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="adb-install-tools.html">Install adb</a></li><li><a href="adb-devices.html">List connected devices</a></li><li><a href="adb-install.html">Install an APK</a></li><li><a href="adb-uninstall.html">Uninstall an app</a></li><li><a href="adb-logcat.html">Read device logs</a></li><li><a href="adb-shell.html">Open a device shell</a></li><li><a href="adb-push-pull.html">Copy files to or from a device</a></li><li><a href="adb-screenshot.html">Take a device screenshot</a></li></ul>
@@ -162,7 +191,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

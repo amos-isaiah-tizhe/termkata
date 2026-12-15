@@ -82,6 +82,20 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/timeout.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"The exit code is 124\" when using Limit how long a command runs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The command was stopped because it ran longer than the limit."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -143,9 +157,16 @@
 <figure class="cmd-block"><figcaption>macOS</figcaption><pre><code>brew install coreutils &amp;&amp; gtimeout 30 ./script.sh</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Replace 30 with the seconds and ./script.sh with your command. Exit code 124 means it timed out. macOS needs coreutils and uses gtimeout.</p>
+    <h2>What you will see</h2>
+    <figure class="cmd-block"><figcaption>Real output from a test run on Linux, 12 Dec 2026</figcaption><pre><code>script ran</code></pre></figure><p><small>Test runs use example files, so your own output will differ.</small></p>
     <h2>When to use it</h2>
     <p>Stop hung commands.</p>
     <h2>Tip</h2><p>💡 Exit code 124 means it timed out.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>The exit code is 124</code></dt><dd>The command was stopped because it ran longer than the limit.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Ran on Linux (same command on Termux) on 12 Dec 2026 (timeout (GNU coreutils) 9.4)</li><li><strong>Linux:</strong> Ran on Linux on 12 Dec 2026 (timeout (GNU coreutils) 9.4)</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-timeout">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="nohup.html">Run a job that survives logout</a></li><li><a href="jobs.html">Background and foreground jobs</a></li><li><a href="watch.html">Repeat a command every few seconds</a></li><li><a href="time-cmd.html">Time how long a command takes</a></li><li><a href="ncdu.html">Interactive disk usage</a></li><li><a href="lsof-file.html">Who has a file open</a></li><li><a href="strace.html">Trace system calls</a></li><li><a href="for-loop.html">Loop over files</a></li></ul>
@@ -162,7 +183,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

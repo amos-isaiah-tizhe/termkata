@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/ufw.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"ufw: command not found\" when using Basic Linux firewall?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Install it: sudo apt install ufw."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"You locked yourself out of the server\" when using Basic Linux firewall?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Always allow OpenSSH before enabling the firewall, as shown."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +164,16 @@
 <figure class="cmd-block"><figcaption>Linux</figcaption><pre><code>sudo ufw allow OpenSSH &amp;&amp; sudo ufw enable &amp;&amp; sudo ufw status</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run it on a server. It allows SSH first, then enables the firewall. Allowing SSH first is essential or you will lock yourself out. Check with sudo ufw status.</p>
+    <h2>What you will see</h2>
+    <p>&quot;Rules updated&quot;, then &quot;Firewall is active and enabled on system startup&quot; and a status table of allowed ports.</p>
     <h2>When to use it</h2>
     <p>Secure a server.</p>
     <h2>Tip</h2><p>💡 Allow SSH before enabling or you will be locked out.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>ufw: command not found</code></dt><dd>Install it: sudo apt install ufw.</dd><dt><code>You locked yourself out of the server</code></dt><dd>Always allow OpenSSH before enabling the firewall, as shown.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it changes the system</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-ufw">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="openssl-rand.html">Generate a random secret</a></li><li><a href="gpg-gen.html">Create a GPG key</a></li><li><a href="gpg-encrypt.html">Encrypt a file with a password</a></li><li><a href="chmod-ssh.html">Fix key file permissions</a></li><li><a href="last-logins.html">See recent logins</a></li><li><a href="pip-audit.html">Audit Python dependencies</a></li></ul>
@@ -161,7 +190,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

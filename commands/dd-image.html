@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/dd-image.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"dd: failed to open /dev/sdX: Permission denied\" when using Write an ISO to a USB drive?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use sudo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Your disk was erased\" when using Write an ISO to a USB drive?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The of= device was wrong. Check lsblk twice before running dd."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -144,9 +166,16 @@
     <div class="tk-callout warn"><p><strong>Careful:</strong> this command can delete data or change a live system. Read it, replace every placeholder and check the target first.</p></div>
     <h2>How to use</h2>
     <p>Replace image.iso with your file and /dev/sdX with the right device from lsblk. If you choose the wrong device it erases that disk. Double-check before pressing Enter.</p>
+    <h2>What you will see</h2>
+    <p>A progress line with bytes copied, speed and time, ending with records in and records out.</p>
     <h2>When to use it</h2>
     <p>Make a bootable USB.</p>
     <h2>Tip</h2><p>💡 Wrong device wipes your disk. Check lsblk first.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>dd: failed to open /dev/sdX: Permission denied</code></dt><dd>Use sudo.</dd><dt><code>Your disk was erased</code></dt><dd>The of= device was wrong. Check lsblk twice before running dd.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it changes the system</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-dd-image">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="nohup.html">Run a job that survives logout</a></li><li><a href="jobs.html">Background and foreground jobs</a></li><li><a href="watch.html">Repeat a command every few seconds</a></li><li><a href="timeout.html">Limit how long a command runs</a></li><li><a href="time-cmd.html">Time how long a command takes</a></li><li><a href="ncdu.html">Interactive disk usage</a></li><li><a href="lsof-file.html">Who has a file open</a></li><li><a href="strace.html">Trace system calls</a></li></ul>
@@ -163,7 +192,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

@@ -82,6 +82,36 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/pip-install-req.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"error: externally-managed-environment\" when using Install Python requirements?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use a virtual environment: python3 -m venv .venv."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"No such file or directory: requirements.txt\" when using Install Python requirements?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run it in the folder that contains the file."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Could not find a version that satisfies the requirement\" when using Install Python requirements?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The name or version is wrong, or you are offline."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +172,16 @@
 <figure class="cmd-block"><figcaption>Termux, Linux, macOS, Windows</figcaption><pre><code>pip install -r requirements.txt</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Activate your virtual environment first, then run it in the folder that contains requirements.txt.</p>
+    <h2>What you will see</h2>
+    <p>&quot;Collecting package...&quot; lines, then &quot;Successfully installed name-1.2.3 ...&quot;.</p>
     <h2>When to use it</h2>
     <p>Setting up a Python project.</p>
     <h2>Tip</h2><p>💡 Activate your venv first.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>error: externally-managed-environment</code></dt><dd>Use a virtual environment: python3 -m venv .venv.</dd><dt><code>No such file or directory: requirements.txt</code></dt><dd>Run it in the folder that contains the file.</dd><dt><code>Could not find a version that satisfies the requirement</code></dt><dd>The name or version is wrong, or you are offline.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs internet</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-pip-install-req">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="npm-init.html">Start a Node project</a></li><li><a href="npm-ci.html">Clean install from lockfile</a></li><li><a href="npm-outdated.html">See outdated packages</a></li><li><a href="npm-audit.html">Audit dependencies</a></li><li><a href="pip-freeze.html">Save installed Python packages</a></li></ul>
@@ -161,7 +198,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

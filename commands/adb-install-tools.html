@@ -82,6 +82,20 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/adb-install-tools.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"E: Unable to locate package adb\" when using Install adb?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run sudo apt update first."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -145,9 +159,16 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>winget install Google.PlatformTools</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run the line for your system. Then enable USB debugging on the phone under Developer options. Termux installs android-tools.</p>
+    <h2>What you will see</h2>
+    <p>Package install lines. adb version then prints &quot;Android Debug Bridge version 1.0.41&quot;.</p>
     <h2>When to use it</h2>
     <p>Talk to Android devices.</p>
     <h2>Tip</h2><p>💡 Enable USB debugging in Developer options.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>E: Unable to locate package adb</code></dt><dd>Run sudo apt update first.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it changes the system</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-adb-install-tools">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="adb-devices.html">List connected devices</a></li><li><a href="adb-wireless.html">Connect adb over Wi-Fi</a></li><li><a href="adb-install.html">Install an APK</a></li><li><a href="adb-uninstall.html">Uninstall an app</a></li><li><a href="adb-logcat.html">Read device logs</a></li><li><a href="adb-shell.html">Open a device shell</a></li><li><a href="adb-push-pull.html">Copy files to or from a device</a></li><li><a href="adb-screenshot.html">Take a device screenshot</a></li></ul>
@@ -164,7 +185,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

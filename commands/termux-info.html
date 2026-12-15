@@ -82,6 +82,20 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/termux-info.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"termux-info: command not found\" when using Show Termux environment info?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Install it with pkg install termux-tools."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,8 +156,15 @@
 <figure class="cmd-block"><figcaption>Termux</figcaption><pre><code>termux-info</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run it and copy the output when you ask for help or report a bug. It lists your Termux version, Android version, CPU architecture and package sources.</p>
+    <h2>What you will see</h2>
+    <p>A block of text with the Termux version, Android and kernel versions, CPU architecture, package sources and a few settings. It is safe to paste when asking for help.</p>
     <h2>When to use it</h2>
     <p>Troubleshooting, reporting bugs, or verifying your environment before starting a project.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>termux-info: command not found</code></dt><dd>Install it with pkg install termux-tools.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../termux-ops.html#cmd-termux-info">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="pkg-update.html">Update &amp; upgrade all packages</a></li><li><a href="setup-storage.html">Grant storage permission</a></li><li><a href="install-toolkit.html">Install the full dev toolkit</a></li><li><a href="create-workspace.html">Create your dev workspace</a></li><li><a href="list-installed.html">List all installed packages</a></li><li><a href="install-termux.html">Install Termux</a></li><li><a href="install-acode-editor.html">Install Acode Editor</a></li><li><a href="install-git-in-termux.html">Install Git in Termux</a></li></ul>
@@ -160,7 +181,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

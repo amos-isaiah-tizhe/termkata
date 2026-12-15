@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/mv.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"mv: cannot stat 'old-name.js': No such file or directory\" when using Move or rename a file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check the name with ls."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"An existing file was replaced\" when using Move or rename a file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "mv overwrites silently. Add -i to be asked first."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -144,8 +166,15 @@ mv component.jsx src/components/</code></pre><button class="copy" type="button">
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>Move-Item old-name.js new-name.js</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>The first name is the existing file and the second is the new name or folder. mv app.js src/app.js moves it into src. It replaces a file of the same name without asking, so add -i to be asked first.</p>
+    <h2>What you will see</h2>
+    <p>It prints nothing when it works.</p>
     <h2>When to use it</h2>
     <p>Refactoring project structure, renaming components, or reorganizing files during development.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>mv: cannot stat &#x27;old-name.js&#x27;: No such file or directory</code></dt><dd>Check the name with ls.</dd><dt><code>An existing file was replaced</code></dt><dd>mv overwrites silently. Add -i to be asked first.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Ran on Linux (same command on Termux) on 12 Dec 2026 (mv (GNU coreutils) 9.4)</li><li><strong>Linux:</strong> Ran on Linux on 12 Dec 2026 (mv (GNU coreutils) 9.4)</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../termux-ops.html#cmd-mv">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="touch.html">Create empty files</a></li><li><a href="echo-create.html">Create a file with content</a></li><li><a href="cp.html">Copy a file or directory</a></li><li><a href="rm.html">Delete a file</a></li></ul>
@@ -162,7 +191,7 @@ mv component.jsx src/components/</code></pre><button class="copy" type="button">
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

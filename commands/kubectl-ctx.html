@@ -82,6 +82,20 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/kubectl-ctx.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"error: no context exists with the name\" when using Switch cluster context?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The name is wrong. Copy it from the first table."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -143,9 +157,16 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>kubectl config get-contexts; kubectl config use-context NAME</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run the first part to see contexts, then replace NAME with the one to use. Always check your context before applying or deleting anything.</p>
+    <h2>What you will see</h2>
+    <p>A table of contexts with * marking the current one, then &quot;Switched to context NAME&quot;.</p>
     <h2>When to use it</h2>
     <p>Avoid hitting production by mistake.</p>
     <h2>Tip</h2><p>💡 Always check your context first.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>error: no context exists with the name</code></dt><dd>The name is wrong. Copy it from the first table.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs a Kubernetes cluster</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-kubectl-ctx">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="kubectl-pods.html">List pods</a></li><li><a href="kubectl-logs.html">Pod logs</a></li><li><a href="kubectl-describe.html">Describe a resource</a></li><li><a href="kubectl-apply.html">Apply a manifest</a></li><li><a href="kubectl-exec.html">Shell into a pod</a></li><li><a href="kubectl-pf.html">Port-forward a service</a></li><li><a href="kubectl-restart.html">Restart a deployment</a></li><li><a href="kubectl-delete.html">Delete a resource</a></li></ul>
@@ -162,7 +183,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

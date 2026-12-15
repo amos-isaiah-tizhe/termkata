@@ -82,6 +82,20 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/ss-ports.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Process names are missing\" when using List listening ports?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Add sudo to see programs owned by other users."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -144,9 +158,17 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>Get-NetTCPConnection -State Listen</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run it to see which programs accept connections. On Linux add sudo to see program names. macOS uses lsof and Windows uses Get-NetTCPConnection.</p>
+    <h2>What you will see</h2>
+    <figure class="cmd-block"><figcaption>Real output from a test run on Linux, 12 Dec 2026</figcaption><pre><code>Netid State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess
+tcp   LISTEN 0      128          0.0.0.0:2024      0.0.0.0:*</code></pre></figure><p><small>Test runs use example files, so your own output will differ.</small></p>
     <h2>When to use it</h2>
     <p>What is exposed?</p>
     <h2>Tip</h2><p>💡 Add sudo to see process names on Linux.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>Process names are missing</code></dt><dd>Add sudo to see programs owned by other users.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Linux:</strong> Ran on Linux on 12 Dec 2026 (ss utility, iproute2-6.1.0)</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-ss-ports">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="scp.html">Copy a file over SSH</a></li><li><a href="ssh-copy-id.html">Install your key on a server</a></li><li><a href="ssh-tunnel.html">Forward a remote port to local</a></li><li><a href="traceroute.html">Trace the network path</a></li><li><a href="test-port.html">Test if a port is open</a></li><li><a href="curl-timing.html">Measure request timing</a></li><li><a href="openssl-cert.html">Inspect a site TLS certificate</a></li><li><a href="nmap.html">Scan your own network</a></li></ul>
@@ -163,7 +185,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

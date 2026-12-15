@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/mvn.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"mvn: command not found\" when using Maven: build?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Install Maven."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"BUILD FAILURE with compilation errors\" when using Maven: build?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Fix the lines the message points to."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +164,16 @@
 <figure class="cmd-block"><figcaption>Termux, Linux, macOS, Windows</figcaption><pre><code>mvn clean package</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run it in the folder with pom.xml. clean removes old output and package builds the jar in target/. Add -DskipTests to build faster.</p>
+    <h2>What you will see</h2>
+    <p>Many [INFO] lines ending in BUILD SUCCESS, with the jar file in target/.</p>
     <h2>When to use it</h2>
     <p>Java project build.</p>
     <h2>Tip</h2><p>💡 Add -DskipTests to build faster.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>mvn: command not found</code></dt><dd>Install Maven.</dd><dt><code>BUILD FAILURE with compilation errors</code></dt><dd>Fix the lines the message points to.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: the tool is not installed on the test machine</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-mvn">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="go-run.html">Go: start and run a module</a></li><li><a href="cargo-new.html">Rust: create and run</a></li><li><a href="rustup-update.html">Rust: update toolchain</a></li><li><a href="gcc.html">Compile a C program</a></li><li><a href="make.html">Run a Makefile target</a></li><li><a href="java.html">Java: compile and run</a></li><li><a href="php-serve.html">PHP built-in server</a></li><li><a href="dotnet.html">.NET: new console app</a></li></ul>
@@ -161,7 +190,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

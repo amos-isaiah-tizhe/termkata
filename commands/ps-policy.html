@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/ps-policy.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Access to the registry key is denied\" when using Allow local scripts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use -Scope CurrentUser as shown, or run PowerShell as administrator."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"A security prompt appears\" when using Allow local scripts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Type Y to confirm."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +164,16 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run it once in PowerShell. RemoteSigned lets local scripts run and requires downloaded ones to be signed. It only affects your user account.</p>
+    <h2>What you will see</h2>
+    <p>No output on success. Get-ExecutionPolicy then shows RemoteSigned.</p>
     <h2>When to use it</h2>
     <p>Running .ps1 is blocked.</p>
     <h2>Tip</h2><p>💡 Only affects your user account.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>Access to the registry key is denied</code></dt><dd>Use -Scope CurrentUser as shown, or run PowerShell as administrator.</dd><dt><code>A security prompt appears</code></dt><dd>Type Y to confirm.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-ps-policy">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="ps-ls.html">ls / cat / cp / mv / rm</a></li><li><a href="ps-env.html">Set and read env vars</a></li><li><a href="ps-wsl.html">Install WSL (Linux on Windows)</a></li><li><a href="ps-hosts.html">Which program owns a command</a></li></ul>
@@ -161,7 +190,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

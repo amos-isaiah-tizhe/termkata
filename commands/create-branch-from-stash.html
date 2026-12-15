@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/create-branch-from-stash.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"No stash entries found\" when using Create branch from stash?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is no stash. Check git stash list."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"The stash disappears afterwards\" when using Create branch from stash?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "That is expected: the stash is dropped once the branch is created."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +164,30 @@
 <figure class="cmd-block"><figcaption>Any platform</figcaption><pre><code>git stash branch feature-fix stash@{0}</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run with stash reference to restore work safely.</p>
+    <h2>What you will see</h2>
+    <figure class="cmd-block"><figcaption>Real output from a test run on Linux, 12 Dec 2026</figcaption><pre><code>M	app.js
+A	staged.txt
+On branch feature-fix
+Changes to be committed:
+  (use &quot;git restore --staged &lt;file&gt;...&quot; to unstage)
+	new file:   staged.txt
+
+Changes not staged for commit:
+  (use &quot;git add &lt;file&gt;...&quot; to update what will be committed)
+  (use &quot;git restore &lt;file&gt;...&quot; to discard changes in working directory)
+	modified:   app.js
+	modified:   style.css
+
+Untracked files:
+…</code></pre></figure><p><small>Test runs use example files, so your own output will differ.</small></p>
     <h2>When to use it</h2>
     <p>When continuing stashed work in isolation.</p>
     <h2>Tip</h2><p>Safest way to recover complex stashed changes.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>No stash entries found</code></dt><dd>There is no stash. Check git stash list.</dd><dt><code>The stash disappears afterwards</code></dt><dd>That is expected: the stash is dropped once the branch is created.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Linux:</strong> Ran on Linux on 12 Dec 2026 (git version 2.43.0)</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../git-termux.html#cmd-create-branch-from-stash">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="delete-a-file.html">Delete a file</a></li><li><a href="search-text-inside-files-grep.html">Search text inside files (grep)</a></li><li><a href="count-lines-words-bytes.html">Count lines / words / bytes</a></li><li><a href="verify-git-installation.html">Verify Git installation</a></li><li><a href="set-your-name.html">Set your name</a></li><li><a href="set-your-email.html">Set your email</a></li><li><a href="set-default-text-editor.html">Set default text editor</a></li><li><a href="view-all-your-git-config.html">View all your Git config</a></li></ul>
@@ -161,7 +204,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

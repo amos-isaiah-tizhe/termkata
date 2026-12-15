@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/delete-a-file.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"rm: cannot remove 'filename.js': No such file or directory\" when using Delete a file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wrong name, or it is already deleted. Check with ls."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Deleted by mistake\" when using Delete a file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is no recycle bin. In a Git repository you can restore it with git restore filename."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -144,9 +166,16 @@ rm -i filename.js # with confirmation prompt</code></pre><button class="copy" ty
     <div class="tk-callout warn"><p><strong>Careful:</strong> this command can delete data or change a live system. Read it, replace every placeholder and check the target first.</p></div>
     <h2>How to use</h2>
     <p>Use &#x27;rm filename.js&#x27; to delete a file immediately. Use &#x27;rm -i filename.js&#x27; to display a confirmation prompt before deletion. Replace the example filename with the file you want to remove.</p>
+    <h2>What you will see</h2>
+    <p>It prints nothing when it works.</p>
     <h2>When to use it</h2>
     <p>Use when removing obsolete files, generated build artifacts, temporary files, logs, or other project files that are no longer needed.</p>
     <h2>Tip</h2><p>💡 Prefer &#x27;rm -i&#x27; when deleting important files to reduce the risk of accidental data loss. Use &#x27;ls -lah&#x27; first if you&#x27;re unsure which file you&#x27;re about to remove.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>rm: cannot remove &#x27;filename.js&#x27;: No such file or directory</code></dt><dd>Wrong name, or it is already deleted. Check with ls.</dd><dt><code>Deleted by mistake</code></dt><dd>There is no recycle bin. In a Git repository you can restore it with git restore filename.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Linux:</strong> Ran on Linux on 12 Dec 2026 (rm (GNU coreutils) 9.4)</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../git-termux.html#cmd-delete-a-file">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="search-text-inside-files-grep.html">Search text inside files (grep)</a></li><li><a href="count-lines-words-bytes.html">Count lines / words / bytes</a></li><li><a href="verify-git-installation.html">Verify Git installation</a></li><li><a href="set-your-name.html">Set your name</a></li><li><a href="set-your-email.html">Set your email</a></li><li><a href="set-default-text-editor.html">Set default text editor</a></li><li><a href="view-all-your-git-config.html">View all your Git config</a></li><li><a href="generate-ssh-key-pair.html">Generate SSH key pair</a></li></ul>
@@ -163,7 +192,7 @@ rm -i filename.js # with confirmation prompt</code></pre><button class="copy" ty
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

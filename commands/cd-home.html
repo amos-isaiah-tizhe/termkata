@@ -82,6 +82,20 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/cd-home.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"bash: cd: /root: No such file or directory\" when using Go to home directory?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "HOME is wrong. Run echo $HOME to check, or close and reopen Termux."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,8 +156,15 @@
 <figure class="cmd-block"><figcaption>Termux, Linux, macOS, Windows</figcaption><pre><code>cd ~</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Type it anywhere to jump back to your home folder. Typing cd on its own does the same thing.</p>
+    <h2>What you will see</h2>
+    <p>No output. The prompt changes to show ~, your home folder.</p>
     <h2>When to use it</h2>
     <p>When lost deep in directories and need to return to your base. Plain &quot;cd&quot; works too.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>bash: cd: /root: No such file or directory</code></dt><dd>HOME is wrong. Run echo $HOME to check, or close and reopen Termux.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: the tool is not installed on the test machine</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../termux-ops.html#cmd-cd-home">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="ls-detailed.html">List files with full details</a></li><li><a href="pwd.html">Print current directory path</a></li><li><a href="mkdir-nested.html">Create nested project structure</a></li><li><a href="rm-rf.html">Remove a folder and all contents</a></li></ul>
@@ -160,7 +181,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

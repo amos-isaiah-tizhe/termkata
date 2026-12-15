@@ -27,7 +27,22 @@
             "macos": "brew update && brew upgrade",
             "windows": "winget upgrade --all"
           },
-          "level": "beginner"
+          "level": "beginner",
+          "whatYoullSee": "Lines like \"Hit:1 https://...\" and \"Get:2 ...\" scroll past, then \"Reading package lists... Done\" and a summary of what was upgraded. It may ask \"Do you want to continue? [Y/n]\" or about a config file; press Enter to keep the defaults.",
+          "commonErrors": [
+            {
+              "error": "Temporary failure resolving or Could not resolve host",
+              "fix": "You are offline or DNS is failing. Check Wi-Fi or mobile data, then retry."
+            },
+            {
+              "error": "E: Failed to fetch ... 404 Not Found (Termux)",
+              "fix": "The mirror is out of date. Run termux-change-repo, pick another mirror, then pkg update."
+            },
+            {
+              "error": "dpkg was interrupted, you must manually run dpkg --configure -a",
+              "fix": "Run dpkg --configure -a, then pkg install -f (Termux) or sudo apt install -f (Linux)."
+            }
+          ]
         },
         {
           "id": "setup-storage",
@@ -39,7 +54,18 @@
           "platforms": {
             "termux": "termux-setup-storage"
           },
-          "level": "beginner"
+          "level": "beginner",
+          "whatYoullSee": "An Android pop-up asks to let Termux access photos, media and files. After you tap Allow, a ~/storage folder appears containing shared, downloads, dcim and more.",
+          "commonErrors": [
+            {
+              "error": "The pop-up never appears",
+              "fix": "Open Android Settings, Apps, Termux, Permissions and allow Storage (or Files and media), then run the command again."
+            },
+            {
+              "error": "ls ~/storage says No such file or directory",
+              "fix": "Permission was not granted. Run termux-setup-storage again and tap Allow."
+            }
+          ]
         },
         {
           "id": "install-toolkit",
@@ -54,7 +80,18 @@
             "windows": "winget install Git.Git OpenJS.NodeJS Python.Python.3.12 cURL.cURL"
           },
           "level": "beginner",
-          "howToUse": "Run it once on a fresh Termux and answer y if asked. It installs Git, Node.js, Python, OpenSSH, curl, wget, nano, zip and unzip together. Check it worked with git --version and node -v."
+          "howToUse": "Run it once on a fresh Termux and answer y if asked. It installs Git, Node.js, Python, OpenSSH, curl, wget, nano, zip and unzip together. Check it worked with git --version and node -v.",
+          "whatYoullSee": "A list of packages to install with their sizes, then \"Do you want to continue? [Y/n]\". When it finishes, git --version, node -v and python --version each print a version number.",
+          "commonErrors": [
+            {
+              "error": "E: Unable to locate package",
+              "fix": "Run pkg update first (or termux-change-repo if it still fails), then repeat."
+            },
+            {
+              "error": "sudo: command not found",
+              "fix": "Termux has no sudo and does not need it. Run the command without sudo."
+            }
+          ]
         },
         {
           "id": "create-workspace",
@@ -69,7 +106,17 @@
             "windows": "mkdir ~\\dev\\projects -Force; cd ~\\dev\\projects"
           },
           "level": "beginner",
-          "howToUse": "Paste it once. It creates ~/dev/projects (with any missing parent folders) and moves you into it. Keep every project under this folder so it is easy to find and back up."
+          "howToUse": "Paste it once. It creates ~/dev/projects (with any missing parent folders) and moves you into it. Keep every project under this folder so it is easy to find and back up.",
+          "commonErrors": [
+            {
+              "error": "mkdir: cannot create directory: Permission denied",
+              "fix": "You ran it from a read-only place. Run cd ~ first, then repeat."
+            },
+            {
+              "error": "cd: no such file or directory afterwards",
+              "fix": "mkdir failed above it. Fix that error first."
+            }
+          ]
         },
         {
           "id": "termux-info",
@@ -81,7 +128,14 @@
             "termux": "termux-info"
           },
           "level": "beginner",
-          "howToUse": "Run it and copy the output when you ask for help or report a bug. It lists your Termux version, Android version, CPU architecture and package sources."
+          "howToUse": "Run it and copy the output when you ask for help or report a bug. It lists your Termux version, Android version, CPU architecture and package sources.",
+          "whatYoullSee": "A block of text with the Termux version, Android and kernel versions, CPU architecture, package sources and a few settings. It is safe to paste when asking for help.",
+          "commonErrors": [
+            {
+              "error": "termux-info: command not found",
+              "fix": "Install it with pkg install termux-tools."
+            }
+          ]
         },
         {
           "id": "list-installed",
@@ -96,7 +150,18 @@
             "windows": "winget list"
           },
           "level": "beginner",
-          "howToUse": "Run it to see every installed package. To check one, add a filter: pkg list-installed | grep node. No match means it is not installed."
+          "howToUse": "Run it to see every installed package. To check one, add a filter: pkg list-installed | grep node. No match means it is not installed.",
+          "whatYoullSee": "A long alphabetical list, one package per line, such as \"bash/stable,now 5.2.37 aarch64 [installed]\". Pipe it into grep to look for one package.",
+          "commonErrors": [
+            {
+              "error": "WARNING: apt does not have a stable CLI interface",
+              "fix": "Harmless notice. Scripts should use dpkg -l instead."
+            },
+            {
+              "error": "The list is too long to read",
+              "fix": "Filter it: pkg list-installed | grep node."
+            }
+          ]
         },
         {
           "id": "install-termux",
@@ -110,7 +175,18 @@
           "platforms": {
             "termux": "# Download Termux from F-Droid (NOT Google Play)"
           },
-          "level": "beginner"
+          "level": "beginner",
+          "whatYoullSee": "No terminal output. You download an APK from F-Droid, open it and allow installs from that source. The Termux app then appears in your app list and opens to a dollar-sign prompt.",
+          "commonErrors": [
+            {
+              "error": "App not installed as package conflicts with an existing package",
+              "fix": "A Termux from Google Play or another source is installed. Uninstall it first, then install the F-Droid version."
+            },
+            {
+              "error": "pkg update fails with repository errors on the Play Store build",
+              "fix": "That build is outdated. Use the F-Droid version, which still receives updates."
+            }
+          ]
         },
         {
           "id": "install-acode-editor",
@@ -123,7 +199,18 @@
           "platforms": {
             "termux": "# Download Acode from Google Play Store"
           },
-          "level": "beginner"
+          "level": "beginner",
+          "whatYoullSee": "No terminal output. After installing from the Play Store, Acode opens as a code editor with a file explorer and tabs.",
+          "commonErrors": [
+            {
+              "error": "Acode cannot see your Termux files",
+              "fix": "Run termux-setup-storage in Termux first, then open folders under ~/storage in Acode."
+            },
+            {
+              "error": "Cannot save files in the Termux home folder",
+              "fix": "Android blocks other apps from it. Keep projects in shared storage or use Acode's Termux integration."
+            }
+          ]
         },
         {
           "id": "install-git-in-termux",
@@ -140,7 +227,18 @@
             "macos": "brew install git",
             "windows": "winget install Git.Git"
           },
-          "level": "beginner"
+          "level": "beginner",
+          "whatYoullSee": "Package download lines, then \"Setting up git ...\". Afterwards git --version prints \"git version 2.x.y\".",
+          "commonErrors": [
+            {
+              "error": "E: Unable to locate package git",
+              "fix": "Run pkg update, or termux-change-repo if mirrors are broken."
+            },
+            {
+              "error": "git: command not found afterwards",
+              "fix": "Close and reopen Termux so the shell reloads, then try again."
+            }
+          ]
         },
         {
           "id": "install-essential-tools",
@@ -157,7 +255,18 @@
             "macos": "brew install curl wget nano",
             "windows": "winget install cURL.cURL"
           },
-          "level": "beginner"
+          "level": "beginner",
+          "whatYoullSee": "Installs OpenSSH, curl, wget and nano; each package prints \"Setting up ...\". Check with ssh -V and curl --version.",
+          "commonErrors": [
+            {
+              "error": "E: Unable to locate package",
+              "fix": "Run pkg update first."
+            },
+            {
+              "error": "Could not resolve host",
+              "fix": "Check your internet connection."
+            }
+          ]
         },
         {
           "id": "install-node-js-optional",
@@ -174,7 +283,18 @@
             "macos": "brew install node",
             "windows": "winget install OpenJS.NodeJS.LTS"
           },
-          "level": "beginner"
+          "level": "beginner",
+          "whatYoullSee": "Downloads Node.js and npm. Afterwards node -v prints a version such as v22.x.x.",
+          "commonErrors": [
+            {
+              "error": "E: Unable to locate package nodejs",
+              "fix": "Run pkg update. Termux also offers nodejs-lts."
+            },
+            {
+              "error": "node: command not found",
+              "fix": "Close and reopen Termux."
+            }
+          ]
         },
         {
           "id": "install-python-optional",
@@ -191,7 +311,18 @@
             "macos": "brew install python",
             "windows": "winget install Python.Python.3.12"
           },
-          "level": "beginner"
+          "level": "beginner",
+          "whatYoullSee": "Installs Python and pip. python --version then prints \"Python 3.x.y\".",
+          "commonErrors": [
+            {
+              "error": "error: externally-managed-environment when using pip",
+              "fix": "Use a virtual environment: python -m venv .venv then source .venv/bin/activate."
+            },
+            {
+              "error": "python: command not found",
+              "fix": "Use python3, or reopen Termux after installing."
+            }
+          ]
         },
         {
           "id": "create-a-projects-folder",
@@ -208,7 +339,17 @@
             "macos": "mkdir -p ~/projects && cd ~/projects",
             "windows": "mkdir ~\\projects -Force; cd ~\\projects"
           },
-          "level": "beginner"
+          "level": "beginner",
+          "commonErrors": [
+            {
+              "error": "mkdir: cannot create directory: Permission denied",
+              "fix": "Use your home folder (~) as shown, not a read-only location."
+            },
+            {
+              "error": "cd: no such file or directory",
+              "fix": "The mkdir above it failed. Read that error first."
+            }
+          ]
         },
         {
           "id": "set-termux-as-acode-terminal",
@@ -222,7 +363,14 @@
           "platforms": {
             "termux": "# In Acode: Settings → App → Terminal → Choose Termux"
           },
-          "level": "beginner"
+          "level": "beginner",
+          "whatYoullSee": "No terminal output. In Acode's terminal settings you pick Termux; opening the terminal in Acode then shows the Termux prompt.",
+          "commonErrors": [
+            {
+              "error": "Acode's terminal does nothing",
+              "fix": "Install Termux from F-Droid, open it once, and set allow-external-apps = true in ~/.termux/termux.properties, then run termux-reload-settings."
+            }
+          ]
         }
       ]
     },
@@ -245,7 +393,18 @@
             "macos": "brew install package-name",
             "windows": "winget install package-name"
           },
-          "level": "beginner"
+          "level": "beginner",
+          "whatYoullSee": "pkg shows \"Reading package lists... Done\", the packages to install with their sizes, then \"Do you want to continue? [Y/n]\". Type y.",
+          "commonErrors": [
+            {
+              "error": "E: Unable to locate package NAME",
+              "fix": "Check the spelling with pkg search. Run pkg update if it still fails."
+            },
+            {
+              "error": "Unable to correct problems, you have held broken packages",
+              "fix": "Run pkg upgrade first, or pkg install -f."
+            }
+          ]
         },
         {
           "id": "pkg-uninstall",
@@ -260,7 +419,18 @@
             "windows": "winget uninstall package-name"
           },
           "level": "beginner",
-          "howToUse": "Replace package-name with the real name (find it with pkg list-installed), run it and answer y. Your own files in the home folder are not deleted."
+          "howToUse": "Replace package-name with the real name (find it with pkg list-installed), run it and answer y. Your own files in the home folder are not deleted.",
+          "whatYoullSee": "A list of packages to remove and \"Do you want to continue? [Y/n]\". Afterwards the program is gone.",
+          "commonErrors": [
+            {
+              "error": "E: Unable to locate package",
+              "fix": "It is not installed or the name is wrong. Check pkg list-installed."
+            },
+            {
+              "error": "Other packages are removed as well",
+              "fix": "Packages that depend on it go too. Read the list before typing y."
+            }
+          ]
         },
         {
           "id": "pkg-search",
@@ -275,7 +445,18 @@
             "macos": "brew search keyword",
             "windows": "winget search keyword"
           },
-          "level": "beginner"
+          "level": "beginner",
+          "whatYoullSee": "A list of matching packages, each followed by a one-line description, such as \"nodejs/stable 22.x aarch64\".",
+          "commonErrors": [
+            {
+              "error": "Nothing is listed",
+              "fix": "No match. Try a shorter or different keyword."
+            },
+            {
+              "error": "Could not resolve host",
+              "fix": "Check your internet connection and run pkg update."
+            }
+          ]
         }
       ]
     },
@@ -298,7 +479,14 @@
             "windows": "cd ~"
           },
           "level": "beginner",
-          "howToUse": "Type it anywhere to jump back to your home folder. Typing cd on its own does the same thing."
+          "howToUse": "Type it anywhere to jump back to your home folder. Typing cd on its own does the same thing.",
+          "whatYoullSee": "No output. The prompt changes to show ~, your home folder.",
+          "commonErrors": [
+            {
+              "error": "bash: cd: /root: No such file or directory",
+              "fix": "HOME is wrong. Run echo $HOME to check, or close and reopen Termux."
+            }
+          ]
         },
         {
           "id": "ls-detailed",
@@ -313,7 +501,17 @@
             "macos": "ls -lah",
             "windows": "Get-ChildItem -Force"
           },
-          "level": "beginner"
+          "level": "beginner",
+          "commonErrors": [
+            {
+              "error": "ls: cannot access 'x': No such file or directory",
+              "fix": "Check the name or folder with ls."
+            },
+            {
+              "error": "Permission denied",
+              "fix": "You do not own that folder. On Android, files outside Termux need termux-setup-storage."
+            }
+          ]
         },
         {
           "id": "pwd",
@@ -328,7 +526,13 @@
             "windows": "pwd"
           },
           "level": "beginner",
-          "howToUse": "Run it to print the full path of the folder you are in. Check it before deleting or moving anything so you know where you are."
+          "howToUse": "Run it to print the full path of the folder you are in. Check it before deleting or moving anything so you know where you are.",
+          "commonErrors": [
+            {
+              "error": "The path looks strange: /data/data/com.termux/files/home",
+              "fix": "That is normal. It is Termux's home folder, not a mistake."
+            }
+          ]
         },
         {
           "id": "mkdir-nested",
@@ -343,7 +547,17 @@
             "windows": "New-Item -ItemType Directory -Force my-app\\src,my-app\\public,my-app\\config,my-app\\tests,my-app\\scripts"
           },
           "level": "beginner",
-          "howToUse": "Run it from anywhere. The braces create every listed subfolder inside my-app in one step. Replace my-app with your project name first, then cd into it."
+          "howToUse": "Run it from anywhere. The braces create every listed subfolder inside my-app in one step. Replace my-app with your project name first, then cd into it.",
+          "commonErrors": [
+            {
+              "error": "mkdir: cannot create directory: Permission denied",
+              "fix": "You are in a read-only place. Run cd ~ first."
+            },
+            {
+              "error": "A single folder literally named {src,public,...} is created",
+              "fix": "Brace expansion needs bash. Run bash first, or write each folder out in full."
+            }
+          ]
         },
         {
           "id": "rm-rf",
@@ -360,7 +574,17 @@
             "macos": "rm -rf folder-name",
             "windows": "Remove-Item -Recurse -Force folder-name"
           },
-          "level": "beginner"
+          "level": "beginner",
+          "commonErrors": [
+            {
+              "error": "rm: cannot remove 'folder-name': No such file or directory",
+              "fix": "Wrong name or path. Check with ls. Add -f to ignore missing items."
+            },
+            {
+              "error": "The wrong folder was deleted",
+              "fix": "There is no recycle bin. Check pwd and ls first, and use rm -ri to confirm each file."
+            }
+          ]
         }
       ]
     },
@@ -383,7 +607,17 @@
             "windows": "New-Item index.html, style.css, app.js"
           },
           "level": "beginner",
-          "howToUse": "List the file names after the command, separated by spaces. Missing files are created empty; existing files are left alone. Open one afterwards with nano index.html."
+          "howToUse": "List the file names after the command, separated by spaces. Missing files are created empty; existing files are left alone. Open one afterwards with nano index.html.",
+          "commonErrors": [
+            {
+              "error": "touch: cannot touch 'x': No such file or directory",
+              "fix": "The folder does not exist. Create it with mkdir -p first."
+            },
+            {
+              "error": "Permission denied",
+              "fix": "You cannot write in that folder. Use your home folder."
+            }
+          ]
         },
         {
           "id": "echo-create",
@@ -398,7 +632,18 @@
             "macos": "echo \"console.log('Hello World')\" > app.js",
             "windows": "Set-Content app.js \"console.log('Hello World')\""
           },
-          "level": "intermediate"
+          "level": "intermediate",
+          "whatYoullSee": "No output. The file app.js now contains the text. Check it with cat app.js.",
+          "commonErrors": [
+            {
+              "error": "Quotes look wrong inside the file",
+              "fix": "Use double quotes outside and single quotes inside, as shown, or escape with a backslash."
+            },
+            {
+              "error": "An existing file was overwritten",
+              "fix": "A single > replaces the file. Use >> to append instead."
+            }
+          ]
         },
         {
           "id": "cp",
@@ -413,7 +658,17 @@
             "macos": "cp source.js destination.js\ncp -r src/ src-backup/",
             "windows": "Copy-Item source.js destination.js"
           },
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "cp: cannot stat 'source.js': No such file or directory",
+              "fix": "The source name is wrong. Check with ls."
+            },
+            {
+              "error": "cp: -r not specified; omitting directory",
+              "fix": "To copy a folder add -r: cp -r folder copy."
+            }
+          ]
         },
         {
           "id": "mv",
@@ -428,7 +683,17 @@
             "windows": "Move-Item old-name.js new-name.js"
           },
           "level": "intermediate",
-          "howToUse": "The first name is the existing file and the second is the new name or folder. mv app.js src/app.js moves it into src. It replaces a file of the same name without asking, so add -i to be asked first."
+          "howToUse": "The first name is the existing file and the second is the new name or folder. mv app.js src/app.js moves it into src. It replaces a file of the same name without asking, so add -i to be asked first.",
+          "commonErrors": [
+            {
+              "error": "mv: cannot stat 'old-name.js': No such file or directory",
+              "fix": "Check the name with ls."
+            },
+            {
+              "error": "An existing file was replaced",
+              "fix": "mv overwrites silently. Add -i to be asked first."
+            }
+          ]
         },
         {
           "id": "rm",
@@ -444,7 +709,17 @@
             "windows": "Remove-Item filename.js"
           },
           "level": "intermediate",
-          "howToUse": "Replace filename.js with the file to delete. There is no recycle bin, so check the name with ls first. Add -i to confirm each file."
+          "howToUse": "Replace filename.js with the file to delete. There is no recycle bin, so check the name with ls first. Add -i to confirm each file.",
+          "commonErrors": [
+            {
+              "error": "rm: cannot remove 'filename.js': No such file or directory",
+              "fix": "Wrong name, or it is already deleted."
+            },
+            {
+              "error": "rm: cannot remove 'folder': Is a directory",
+              "fix": "Use rm -r for folders."
+            }
+          ]
         }
       ]
     },
@@ -467,7 +742,17 @@
             "windows": "Get-Content filename.js"
           },
           "level": "beginner",
-          "howToUse": "Prints the whole file in the terminal. Use it for short files; for long ones use head, tail or less so the text does not scroll past."
+          "howToUse": "Prints the whole file in the terminal. Use it for short files; for long ones use head, tail or less so the text does not scroll past.",
+          "commonErrors": [
+            {
+              "error": "cat: filename.js: No such file or directory",
+              "fix": "Check the name with ls."
+            },
+            {
+              "error": "A huge or binary file floods the screen",
+              "fix": "Press Ctrl+C and use head or less instead."
+            }
+          ]
         },
         {
           "id": "head",
@@ -482,7 +767,17 @@
             "windows": "Get-Content server.js -TotalCount 20"
           },
           "level": "beginner",
-          "howToUse": "Shows the first 20 lines of server.js. Change the number after the dash to see more or fewer lines, and swap in your file name."
+          "howToUse": "Shows the first 20 lines of server.js. Change the number after the dash to see more or fewer lines, and swap in your file name.",
+          "commonErrors": [
+            {
+              "error": "head: cannot open 'server.js' for reading: No such file or directory",
+              "fix": "Wrong name or folder."
+            },
+            {
+              "error": "head: invalid number of lines",
+              "fix": "Write the option as -20 or -n 20."
+            }
+          ]
         },
         {
           "id": "tail",
@@ -497,7 +792,18 @@
             "windows": "Get-Content app.log -Tail 50"
           },
           "level": "beginner",
-          "howToUse": "Shows the last 50 lines of app.log. Add -f (tail -f app.log) to keep watching new lines as they arrive, and press Ctrl+C to stop."
+          "howToUse": "Shows the last 50 lines of app.log. Add -f (tail -f app.log) to keep watching new lines as they arrive, and press Ctrl+C to stop.",
+          "whatYoullSee": "The last lines of the file appear at once. With -f the command keeps running and new lines appear as they are written; press Ctrl+C to stop.",
+          "commonErrors": [
+            {
+              "error": "tail: cannot open 'app.log' for reading: No such file or directory",
+              "fix": "Check the path; logs are often in a logs folder."
+            },
+            {
+              "error": "tail -f looks frozen",
+              "fix": "Nothing new has been written yet. It is waiting. Press Ctrl+C to stop."
+            }
+          ]
         },
         {
           "id": "grep",
@@ -512,7 +818,17 @@
             "windows": "Select-String -Path .\\src -Pattern TODO -Recurse"
           },
           "level": "intermediate",
-          "howToUse": "Searches every file under ./src for the text TODO and prints the file, line number and line. Change TODO and ./src to what you need, and add -i to ignore upper and lower case."
+          "howToUse": "Searches every file under ./src for the text TODO and prints the file, line number and line. Change TODO and ./src to what you need, and add -i to ignore upper and lower case.",
+          "commonErrors": [
+            {
+              "error": "grep: ./src: No such file or directory",
+              "fix": "The folder does not exist. Use a dot to search the current folder."
+            },
+            {
+              "error": "No output at all",
+              "fix": "There is no match. Try -i to ignore case, or a shorter word."
+            }
+          ]
         },
         {
           "id": "df-storage",
@@ -527,7 +843,17 @@
             "windows": "Get-PSDrive -PSProvider FileSystem"
           },
           "level": "intermediate",
-          "howToUse": "Run it to see how full your storage is. The Use% column shows how much is taken, and -h makes the sizes readable (MB, GB)."
+          "howToUse": "Run it to see how full your storage is. The Use% column shows how much is taken, and -h makes the sizes readable (MB, GB).",
+          "commonErrors": [
+            {
+              "error": "The numbers show the whole phone, not just Termux",
+              "fix": "That is normal on Android. df reports the underlying storage."
+            },
+            {
+              "error": "df: command not found",
+              "fix": "Install the core tools: pkg install coreutils."
+            }
+          ]
         },
         {
           "id": "du-folder-size",
@@ -542,7 +868,17 @@
             "macos": "du -sh folder-name",
             "windows": "\"{0:N1} MB\" -f ((Get-ChildItem folder-name -Recurse -File | Measure-Object Length -Sum).Sum/1MB)"
           },
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "du: cannot access 'folder-name': No such file or directory",
+              "fix": "Check the name with ls."
+            },
+            {
+              "error": "It runs for a very long time",
+              "fix": "The folder is huge. Press Ctrl+C or point it at a smaller folder."
+            }
+          ]
         },
         {
           "id": "find-file",
@@ -557,7 +893,17 @@
             "macos": "find . -name \"*.js\"",
             "windows": "Get-ChildItem -Recurse -Filter *.js"
           },
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "find: './dir': Permission denied",
+              "fix": "Harmless for folders you cannot read. Add 2>/dev/null to hide these lines."
+            },
+            {
+              "error": "find: missing argument to -name",
+              "fix": "Put the pattern in quotes: -name \"*.js\"."
+            }
+          ]
         },
         {
           "id": "which-command",
@@ -572,7 +918,13 @@
             "windows": "Get-Command node"
           },
           "level": "beginner",
-          "howToUse": "Prints the full path of the program that runs when you type node. No output means it is not installed or not on your PATH. Swap node for any command."
+          "howToUse": "Prints the full path of the program that runs when you type node. No output means it is not installed or not on your PATH. Swap node for any command.",
+          "commonErrors": [
+            {
+              "error": "Nothing is printed",
+              "fix": "The program is not installed or not on your PATH. Install it or check the spelling."
+            }
+          ]
         },
         {
           "id": "ps-processes",
@@ -587,7 +939,17 @@
             "windows": "Get-Process"
           },
           "level": "intermediate",
-          "howToUse": "Lists running processes; the PID is in the second column. Narrow it with ps aux | grep node, then stop one with kill followed by its PID."
+          "howToUse": "Lists running processes; the PID is in the second column. Narrow it with ps aux | grep node, then stop one with kill followed by its PID.",
+          "commonErrors": [
+            {
+              "error": "ps: command not found",
+              "fix": "Install it: pkg install procps."
+            },
+            {
+              "error": "The output is cut off or too long",
+              "fix": "Pipe it: ps aux | less, or filter with grep."
+            }
+          ]
         },
         {
           "id": "kill-process",
@@ -603,7 +965,18 @@
             "macos": "kill PID",
             "windows": "Stop-Process -Id PID"
           },
-          "level": "intermediate"
+          "level": "intermediate",
+          "whatYoullSee": "No output when it works; the program disappears from ps. If it fails you see an error.",
+          "commonErrors": [
+            {
+              "error": "bash: kill: (1234) - No such process",
+              "fix": "The PID is wrong or the program already ended. Find it with ps aux | grep name."
+            },
+            {
+              "error": "kill: (1234) - Operation not permitted",
+              "fix": "You may not stop that process; it belongs to the system or another user."
+            }
+          ]
         },
         {
           "id": "kill-process-force",
@@ -620,7 +993,18 @@
             "macos": "kill -9 PID",
             "windows": "Stop-Process -Id PID -Force"
           },
-          "level": "intermediate"
+          "level": "intermediate",
+          "whatYoullSee": "No output. The process ends immediately without any cleanup.",
+          "commonErrors": [
+            {
+              "error": "bash: kill: (1234) - No such process",
+              "fix": "Check the PID with ps aux first."
+            },
+            {
+              "error": "Unsaved data lost or lock files left behind",
+              "fix": "-9 gives the program no chance to clean up. Try plain kill first."
+            }
+          ]
         },
         {
           "id": "top",
@@ -635,7 +1019,18 @@
             "windows": "Get-Process | Sort-Object CPU -Descending | Select-Object -First 15"
           },
           "level": "intermediate",
-          "howToUse": "Opens a live list of processes sorted by CPU use. Press q to quit. Use it to find an app that is slowing the phone down."
+          "howToUse": "Opens a live list of processes sorted by CPU use. Press q to quit. Use it to find an app that is slowing the phone down.",
+          "whatYoullSee": "A full-screen table of running programs with CPU and memory use, refreshed every few seconds. Press q to quit.",
+          "commonErrors": [
+            {
+              "error": "top: failed tty get",
+              "fix": "Run it in a real terminal, not through a script or a redirect."
+            },
+            {
+              "error": "The screen looks garbled",
+              "fix": "Press q, resize the window and run it again."
+            }
+          ]
         },
         {
           "id": "ping",
@@ -650,7 +1045,18 @@
             "windows": "ping -n 4 google.com"
           },
           "level": "intermediate",
-          "howToUse": "Sends 4 test packets to google.com and shows how long each took. Replies mean you are online. Without -c 4 it runs until you press Ctrl+C."
+          "howToUse": "Sends 4 test packets to google.com and shows how long each took. Replies mean you are online. Without -c 4 it runs until you press Ctrl+C.",
+          "whatYoullSee": "Four lines such as \"64 bytes from ...: icmp_seq=1 ttl=117 time=24.1 ms\", then a summary with packet loss and average time.",
+          "commonErrors": [
+            {
+              "error": "ping: unknown host google.com (or Temporary failure in name resolution)",
+              "fix": "No internet or DNS problem. Check Wi-Fi or mobile data."
+            },
+            {
+              "error": "100% packet loss",
+              "fix": "The host is unreachable or blocks ping. Try another address such as 1.1.1.1."
+            }
+          ]
         },
         {
           "id": "curl-head",
@@ -665,7 +1071,18 @@
             "windows": "curl.exe -I https://example.com"
           },
           "level": "intermediate",
-          "howToUse": "Fetches only the response headers of the address, such as status code, server and content type. Replace https://example.com with your own URL."
+          "howToUse": "Fetches only the response headers of the address, such as status code, server and content type. Replace https://example.com with your own URL.",
+          "whatYoullSee": "An HTTP status line such as \"HTTP/2 200\", followed by headers like content-type, server and date.",
+          "commonErrors": [
+            {
+              "error": "curl: (6) Could not resolve host: example.com",
+              "fix": "No internet, or the address has a typo."
+            },
+            {
+              "error": "curl: (60) SSL certificate problem",
+              "fix": "Your phone's date or time is wrong, or the site's certificate is invalid. Fix the clock."
+            }
+          ]
         },
         {
           "id": "download-file",
@@ -680,7 +1097,18 @@
             "windows": "Invoke-WebRequest https://example.com/file.zip -OutFile file.zip"
           },
           "level": "intermediate",
-          "howToUse": "Replace the URL with a direct link to the file. It is saved in the current folder under the same name. Check with ls when it finishes."
+          "howToUse": "Replace the URL with a direct link to the file. It is saved in the current folder under the same name. Check with ls when it finishes.",
+          "whatYoullSee": "A progress bar with speed and percentage, ending with \"saved\". The file appears in the current folder.",
+          "commonErrors": [
+            {
+              "error": "wget: command not found",
+              "fix": "Install it: pkg install wget."
+            },
+            {
+              "error": "404 Not Found",
+              "fix": "The link is wrong or expired. Open it in a browser to check."
+            }
+          ]
         },
         {
           "id": "download-custom-name",
@@ -695,7 +1123,18 @@
             "windows": "Invoke-WebRequest https://example.com/file.zip -OutFile backup.zip"
           },
           "level": "intermediate",
-          "howToUse": "The -O option sets the file name you want (backup.zip) instead of the name in the link. Change both the name and the URL."
+          "howToUse": "The -O option sets the file name you want (backup.zip) instead of the name in the link. Change both the name and the URL.",
+          "whatYoullSee": "A progress bar, then the file is saved under the name you gave with -O.",
+          "commonErrors": [
+            {
+              "error": "A file with the same name was overwritten",
+              "fix": "-O replaces existing files. Choose a different name."
+            },
+            {
+              "error": "wget: unable to resolve host address",
+              "fix": "No internet, or the address has a typo."
+            }
+          ]
         },
         {
           "id": "zip-folder",
@@ -710,7 +1149,17 @@
             "windows": "Compress-Archive project-folder backup.zip"
           },
           "level": "intermediate",
-          "howToUse": "Replace project-folder with your folder name. -r includes everything inside it. backup.zip appears in the current folder."
+          "howToUse": "Replace project-folder with your folder name. -r includes everything inside it. backup.zip appears in the current folder.",
+          "commonErrors": [
+            {
+              "error": "zip: command not found",
+              "fix": "pkg install zip."
+            },
+            {
+              "error": "zip warning: name not matched followed by Nothing to do",
+              "fix": "The folder name is wrong. Check with ls."
+            }
+          ]
         },
         {
           "id": "unzip-file",
@@ -725,7 +1174,17 @@
             "windows": "Expand-Archive backup.zip"
           },
           "level": "intermediate",
-          "howToUse": "Run it in the folder that contains backup.zip. Files are extracted into the current folder. Add -d folder-name to extract somewhere else."
+          "howToUse": "Run it in the folder that contains backup.zip. Files are extracted into the current folder. Add -d folder-name to extract somewhere else.",
+          "commonErrors": [
+            {
+              "error": "unzip: command not found",
+              "fix": "pkg install unzip."
+            },
+            {
+              "error": "cannot find or open backup.zip",
+              "fix": "You are in the wrong folder, or the name is wrong. Check with ls."
+            }
+          ]
         },
         {
           "id": "tar-create",
@@ -740,7 +1199,17 @@
             "windows": "tar -czvf backup.tar.gz project-folder"
           },
           "level": "intermediate",
-          "howToUse": "Packs and compresses project-folder into backup.tar.gz. The flags mean c create, z gzip, v list files, f file name. Change both names for your own."
+          "howToUse": "Packs and compresses project-folder into backup.tar.gz. The flags mean c create, z gzip, v list files, f file name. Change both names for your own.",
+          "commonErrors": [
+            {
+              "error": "tar: project-folder: Cannot stat: No such file or directory",
+              "fix": "Wrong folder name. Check with ls."
+            },
+            {
+              "error": "tar: Removing leading / from member names",
+              "fix": "Harmless notice when you used an absolute path."
+            }
+          ]
         },
         {
           "id": "tar-extract",
@@ -755,7 +1224,17 @@
             "windows": "tar -xzvf backup.tar.gz"
           },
           "level": "intermediate",
-          "howToUse": "Unpacks backup.tar.gz into the current folder (x means extract). Add -C /some/folder to unpack somewhere else."
+          "howToUse": "Unpacks backup.tar.gz into the current folder (x means extract). Add -C /some/folder to unpack somewhere else.",
+          "commonErrors": [
+            {
+              "error": "gzip: stdin: not in gzip format",
+              "fix": "The file is not really a .tar.gz, or the download is incomplete. Download it again."
+            },
+            {
+              "error": "tar: backup.tar.gz: Cannot open: No such file or directory",
+              "fix": "Check the name and folder with ls."
+            }
+          ]
         },
         {
           "id": "show-environment-vars",
@@ -770,7 +1249,17 @@
             "windows": "Get-ChildItem Env:"
           },
           "level": "intermediate",
-          "howToUse": "Prints every environment variable. Look for one with env | grep PATH. Variables you set with export last only for the current session unless you add them to ~/.bashrc."
+          "howToUse": "Prints every environment variable. Look for one with env | grep PATH. Variables you set with export last only for the current session unless you add them to ~/.bashrc.",
+          "commonErrors": [
+            {
+              "error": "The list scrolls past too fast",
+              "fix": "Filter it: env | grep PATH, or page it with env | less."
+            },
+            {
+              "error": "A variable you set is missing",
+              "fix": "export only lasts for that session. Put it in ~/.bashrc."
+            }
+          ]
         },
         {
           "id": "edit-bashrc",
@@ -785,7 +1274,18 @@
             "windows": "notepad $PROFILE"
           },
           "level": "intermediate",
-          "howToUse": "Opens your startup file in nano. Add aliases or export lines at the bottom, save with Ctrl+O then Enter, leave with Ctrl+X, then reload with source ~/.bashrc."
+          "howToUse": "Opens your startup file in nano. Add aliases or export lines at the bottom, save with Ctrl+O then Enter, leave with Ctrl+X, then reload with source ~/.bashrc.",
+          "whatYoullSee": "The nano editor opens with your startup file. Add lines at the bottom, press Ctrl+O then Enter to save and Ctrl+X to leave.",
+          "commonErrors": [
+            {
+              "error": "Your changes do not take effect",
+              "fix": "Run source ~/.bashrc or open a new session."
+            },
+            {
+              "error": "nano: command not found",
+              "fix": "Install it: pkg install nano."
+            }
+          ]
         },
         {
           "id": "reload-bashrc",
@@ -800,7 +1300,18 @@
             "windows": ". $PROFILE"
           },
           "level": "intermediate",
-          "howToUse": "Run it after editing ~/.bashrc so the changes apply to the current session without restarting Termux."
+          "howToUse": "Run it after editing ~/.bashrc so the changes apply to the current session without restarting Termux.",
+          "whatYoullSee": "No output. Aliases and variables from the file work straight away.",
+          "commonErrors": [
+            {
+              "error": "bash: syntax error near unexpected token",
+              "fix": "A line in ~/.bashrc has a typo. Open it with nano and fix the line named in the message."
+            },
+            {
+              "error": "A new alias is not found",
+              "fix": "The line was not saved. Check the file with cat ~/.bashrc."
+            }
+          ]
         },
         {
           "id": "create-alias",
@@ -815,7 +1326,17 @@
             "windows": "Add-Content $PROFILE \"function ll { Get-ChildItem -Force }\""
           },
           "level": "intermediate",
-          "howToUse": "Adds a shortcut called ll that runs ls -lah and saves it to ~/.bashrc. Run source ~/.bashrc, then type ll. Change the name and the command inside the quotes."
+          "howToUse": "Adds a shortcut called ll that runs ls -lah and saves it to ~/.bashrc. Run source ~/.bashrc, then type ll. Change the name and the command inside the quotes.",
+          "commonErrors": [
+            {
+              "error": "ll: command not found",
+              "fix": "You did not reload. Run source ~/.bashrc."
+            },
+            {
+              "error": "The alias disappears after closing Termux",
+              "fix": "It was not saved. Make sure you used >> and the path ~/.bashrc."
+            }
+          ]
         },
         {
           "id": "termux-open",
@@ -830,7 +1351,18 @@
             "windows": "Invoke-Item filename.pdf"
           },
           "level": "intermediate",
-          "howToUse": "Replace filename.pdf with your file. Android opens it with the app that handles that file type. Add --chooser to pick the app yourself."
+          "howToUse": "Replace filename.pdf with your file. Android opens it with the app that handles that file type. Add --chooser to pick the app yourself.",
+          "whatYoullSee": "No terminal output. Android opens a chooser or the default app for that file type.",
+          "commonErrors": [
+            {
+              "error": "No app found to open this type",
+              "fix": "Install a viewer for that file type."
+            },
+            {
+              "error": "Cannot access the file",
+              "fix": "Files outside Termux need termux-setup-storage first."
+            }
+          ]
         },
         {
           "id": "termux-share",
@@ -842,7 +1374,18 @@
             "termux": "termux-share report.pdf"
           },
           "level": "intermediate",
-          "howToUse": "Replace report.pdf with your file. Android shows its share sheet so you can send it through WhatsApp, email, Drive and so on."
+          "howToUse": "Replace report.pdf with your file. Android shows its share sheet so you can send it through WhatsApp, email, Drive and so on.",
+          "whatYoullSee": "No terminal output. The Android share sheet opens with apps you can send the file to.",
+          "commonErrors": [
+            {
+              "error": "File not found",
+              "fix": "Give the full path, or cd to the file's folder first."
+            },
+            {
+              "error": "The share sheet cannot read the file",
+              "fix": "Move it to shared storage (see termux-setup-storage) and try again."
+            }
+          ]
         },
         {
           "id": "termux-battery",
@@ -854,7 +1397,18 @@
             "termux": "termux-battery-status"
           },
           "level": "intermediate",
-          "howToUse": "Needs the Termux:API app plus pkg install termux-api. It prints battery level, charging status and temperature as JSON."
+          "howToUse": "Needs the Termux:API app plus pkg install termux-api. It prints battery level, charging status and temperature as JSON.",
+          "whatYoullSee": "A JSON block such as {\"health\": \"GOOD\", \"percentage\": 87, \"plugged\": \"UNPLUGGED\", \"status\": \"DISCHARGING\", \"temperature\": 29.5}.",
+          "commonErrors": [
+            {
+              "error": "The command hangs or prints nothing",
+              "fix": "The Termux:API app is missing or not allowed to run in the background. Install it and open it once."
+            },
+            {
+              "error": "command not found",
+              "fix": "Run pkg install termux-api."
+            }
+          ]
         },
         {
           "id": "termux-clipboard-get",
@@ -869,7 +1423,14 @@
             "windows": "Get-Clipboard"
           },
           "level": "intermediate",
-          "howToUse": "Prints whatever is on the Android clipboard. Send it into a file with termux-clipboard-get > note.txt. Needs the Termux:API app and package."
+          "howToUse": "Prints whatever is on the Android clipboard. Send it into a file with termux-clipboard-get > note.txt. Needs the Termux:API app and package.",
+          "whatYoullSee": "Prints whatever is on the Android clipboard, or nothing if it is empty.",
+          "commonErrors": [
+            {
+              "error": "The command hangs",
+              "fix": "The Termux:API app is missing. Install it and run pkg install termux-api."
+            }
+          ]
         },
         {
           "id": "termux-clipboard-set",
@@ -884,7 +1445,14 @@
             "windows": "Set-Clipboard \"Hello World\""
           },
           "level": "intermediate",
-          "howToUse": "Puts the quoted text on the Android clipboard so you can paste it into any app. Change Hello World to your own text. Needs the Termux:API app and package."
+          "howToUse": "Puts the quoted text on the Android clipboard so you can paste it into any app. Change Hello World to your own text. Needs the Termux:API app and package.",
+          "whatYoullSee": "No output. Paste anywhere in Android to see the text.",
+          "commonErrors": [
+            {
+              "error": "The command hangs",
+              "fix": "The Termux:API app is missing. Install it and run pkg install termux-api."
+            }
+          ]
         },
         {
           "id": "wc",
@@ -899,7 +1467,17 @@
             "windows": "(Get-Content filename.js).Count"
           },
           "level": "beginner",
-          "howToUse": "Counts the lines in filename.js (-l). Use -w for words or -c for bytes, and name several files to also get a total."
+          "howToUse": "Counts the lines in filename.js (-l). Use -w for words or -c for bytes, and name several files to also get a total.",
+          "commonErrors": [
+            {
+              "error": "wc: filename.js: No such file or directory",
+              "fix": "Check the name with ls."
+            },
+            {
+              "error": "The count looks one short",
+              "fix": "wc -l counts newline characters, so a last line without a newline is not counted."
+            }
+          ]
         }
       ]
     },
@@ -920,6 +1498,17 @@
           "howToUse": "Run it before long builds or servers. When you are finished, run termux-wake-unlock or tap Release wakelock in the notification. It uses extra battery while active.",
           "whenToUse": "Long builds and servers.",
           "tip": "💡 Release with termux-wake-unlock.",
+          "whatYoullSee": "No terminal output. A Termux notification shows that the wake lock is held.",
+          "commonErrors": [
+            {
+              "error": "The battery drains faster",
+              "fix": "Release it when you are done: termux-wake-unlock."
+            },
+            {
+              "error": "Termux is still killed in the background",
+              "fix": "Some phones also need battery optimisation turned off for Termux in Android settings."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -933,6 +1522,17 @@
           "howToUse": "Run it, move with the arrow keys, pick a mirror near your country with Space, press OK, then run pkg update.",
           "whenToUse": "pkg is slow or failing.",
           "tip": "💡 Pick a mirror close to your country.",
+          "whatYoullSee": "A text menu to choose a repository group and mirror. Move with the arrow keys, select with Space and confirm with Enter.",
+          "commonErrors": [
+            {
+              "error": "pkg still fails after changing",
+              "fix": "Pick a mirror close to your country and run pkg update."
+            },
+            {
+              "error": "command not found",
+              "fix": "Run pkg install termux-tools."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -946,6 +1546,13 @@
           "howToUse": "Run it once, then run pkg update. More packages, including X11 tools, then appear in pkg search.",
           "whenToUse": "More packages.",
           "tip": "💡 Then pkg update.",
+          "whatYoullSee": "pkg installs the repository packages, then you run pkg update to refresh the package lists.",
+          "commonErrors": [
+            {
+              "error": "E: Unable to locate package root-repo",
+              "fix": "Run pkg update first."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -959,6 +1566,17 @@
           "howToUse": "Run it and choose a password when asked. From the computer use ssh -p 8022 USER@PHONE-IP, where USER comes from whoami and the IP from ifconfig. Stop the server with pkill sshd.",
           "whenToUse": "Control Termux from a PC.",
           "tip": "💡 Connect: ssh -p 8022 USER@PHONE-IP. Find the user with whoami.",
+          "whatYoullSee": "It asks you to type a new password twice (nothing is shown as you type), then returns to the prompt. The server keeps running quietly on port 8022.",
+          "commonErrors": [
+            {
+              "error": "ssh: connect to host ... port 8022: Connection refused",
+              "fix": "sshd is not running. Run sshd again in Termux."
+            },
+            {
+              "error": "Permission denied, please try again",
+              "fix": "Wrong user or password. Run whoami for the user name and passwd to set a new password."
+            }
+          ],
           "level": "pro"
         },
         {
@@ -972,6 +1590,13 @@
           "howToUse": "After editing ~/.termux/termux.properties, for example to change the extra keys row, run it. No restart is needed.",
           "whenToUse": "After editing termux.properties.",
           "tip": "💡 Config lives in ~/.termux/.",
+          "whatYoullSee": "No output. New settings such as extra keys apply straight away.",
+          "commonErrors": [
+            {
+              "error": "Settings do not change",
+              "fix": "Check the file is ~/.termux/termux.properties and the setting name is spelled exactly."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -985,6 +1610,17 @@
           "howToUse": "Run it on scripts that start with #!/bin/bash or #!/usr/bin/env python. Then make it executable with chmod +x script.sh and run it with ./script.sh.",
           "whenToUse": "Script fails with bad interpreter.",
           "tip": "💡 Android has no /bin/bash.",
+          "whatYoullSee": "No output. The first line of script.sh now points at Termux's interpreter, for example #!/data/data/com.termux/files/usr/bin/bash.",
+          "commonErrors": [
+            {
+              "error": "bad interpreter: No such file or directory",
+              "fix": "That is the problem this command fixes. Run termux-fix-shebang script.sh."
+            },
+            {
+              "error": "Permission denied when running it",
+              "fix": "Also run chmod +x script.sh."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -998,6 +1634,17 @@
           "howToUse": "Run termux-setup-storage first so /sdcard is writable. The archive appears at /sdcard/termux-backup.tar.gz. Restore it with tar -zxf /sdcard/termux-backup.tar.gz -C /data/data/com.termux/files --recursive-unlink --preserve-permissions.",
           "whenToUse": "Before reinstalling.",
           "tip": "💡 Needs storage permission. Restore with tar -xzf.",
+          "whatYoullSee": "Quiet for a few minutes while tar works, then no output. termux-backup.tar.gz appears in /sdcard and can be hundreds of megabytes.",
+          "commonErrors": [
+            {
+              "error": "tar: Cannot open: Permission denied",
+              "fix": "Run termux-setup-storage and allow access first."
+            },
+            {
+              "error": "No space left on device",
+              "fix": "Free space on the phone or write the archive to another folder."
+            }
+          ],
           "level": "pro"
         },
         {
@@ -1011,6 +1658,13 @@
           "howToUse": "Run it to see names such as ubuntu and debian. Install one with proot-distro install NAME and enter it with proot-distro login NAME.",
           "whenToUse": "Pick a distro.",
           "tip": "💡 Install one with proot-distro install NAME.",
+          "whatYoullSee": "A list of distribution names with short descriptions, such as ubuntu, debian and alpine. Installed ones are marked.",
+          "commonErrors": [
+            {
+              "error": "proot-distro: command not found",
+              "fix": "Run pkg install proot-distro."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -1024,6 +1678,13 @@
           "howToUse": "Hold Volume Up and press Q. Volume Up with W, A, S and D works as the arrow keys, which helps in nano and vim.",
           "whenToUse": "Type Ctrl, Tab and arrows.",
           "tip": "💡 Volume Up + W/A/S/D acts as arrows.",
+          "whatYoullSee": "A row of extra keys (ESC, TAB, CTRL, arrows) appears or disappears above the keyboard.",
+          "commonErrors": [
+            {
+              "error": "Nothing changes",
+              "fix": "Hold Volume Up while you press Q. If it still does nothing, your keyboard app may be taking the volume keys."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -1037,6 +1698,17 @@
           "howToUse": "Run it when pip install fails with build errors, then try pip again. For numpy, pkg install python-numpy is easier than pip.",
           "whenToUse": "Native packages fail to build.",
           "tip": "💡 Prefer pkg python-* packages when available.",
+          "whatYoullSee": "A long install of compilers and libraries. Afterwards pip install of packages that need compiling (such as numpy) can succeed.",
+          "commonErrors": [
+            {
+              "error": "error: command clang failed",
+              "fix": "A build tool is missing. Install the packages listed here and retry."
+            },
+            {
+              "error": "Failed building wheel for numpy",
+              "fix": "Use pkg install python-numpy instead of pip."
+            }
+          ],
           "level": "intermediate"
         }
       ]
@@ -1058,6 +1730,17 @@
           "howToUse": "Run it, then also install the Termux:API app from the same source as Termux (for example F-Droid). Both are needed. Allow the permissions each command asks for.",
           "whenToUse": "Enable device commands.",
           "tip": "💡 Also install the Termux:API app from F-Droid.",
+          "whatYoullSee": "Package download lines for termux-api. After you also install the Termux:API Android app, commands like termux-toast start working.",
+          "commonErrors": [
+            {
+              "error": "A termux-* command hangs without output",
+              "fix": "The Termux:API app is not installed or lacks permission."
+            },
+            {
+              "error": "E: Unable to locate package termux-api",
+              "fix": "Run pkg update."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -1071,6 +1754,17 @@
           "howToUse": "Change the title and the content text. Add it after a long job so you get pinged when it ends, for example npm run build; termux-notification --title Done.",
           "whenToUse": "Alert when a job ends.",
           "tip": "💡 Chain after a command with ;.",
+          "whatYoullSee": "No terminal output. A notification titled Done appears in the Android notification shade.",
+          "commonErrors": [
+            {
+              "error": "No notification appears",
+              "fix": "Allow notifications for Termux:API in Android settings."
+            },
+            {
+              "error": "The command hangs",
+              "fix": "The Termux:API app is not installed."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -1084,6 +1778,13 @@
           "howToUse": "Put your message in quotes. It is handy at the end of scripts. Needs the Termux:API app and package.",
           "whenToUse": "Quick feedback.",
           "tip": "💡 Works from scripts.",
+          "whatYoullSee": "A small grey message appears briefly near the bottom of the screen.",
+          "commonErrors": [
+            {
+              "error": "Nothing appears",
+              "fix": "The Termux:API app is missing, or Android blocked the pop-up. Check its permissions."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -1097,6 +1798,13 @@
           "howToUse": "-d sets the length in milliseconds, so 300 is about a third of a second. Use it to signal that a job has finished.",
           "whenToUse": "Signal completion.",
           "tip": "💡 Duration is in milliseconds.",
+          "whatYoullSee": "The phone vibrates for the length you set.",
+          "commonErrors": [
+            {
+              "error": "No vibration",
+              "fix": "Check that the phone is not in a mode that disables vibration and that Termux:API is installed."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -1110,6 +1818,13 @@
           "howToUse": "Put the sentence in quotes and make sure the phone volume is up.",
           "whenToUse": "Hands-free alerts.",
           "tip": "💡 Uses Android text-to-speech.",
+          "whatYoullSee": "The phone speaks the sentence aloud.",
+          "commonErrors": [
+            {
+              "error": "Silence",
+              "fix": "Raise the volume and check that Android text-to-speech is installed and selected in Settings."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -1123,6 +1838,17 @@
           "howToUse": "Run it and allow the location permission for Termux:API. It can take a few seconds. Add -p network for a faster, rougher position.",
           "whenToUse": "Location-aware scripts.",
           "tip": "💡 Needs location permission.",
+          "whatYoullSee": "After a few seconds, JSON such as {\"latitude\": 9.07, \"longitude\": 7.49, \"accuracy\": 12, \"provider\": \"gps\"}.",
+          "commonErrors": [
+            {
+              "error": "It prints nothing or an empty result",
+              "fix": "Allow Location for Termux:API and turn on GPS. A first fix can take a minute outdoors."
+            },
+            {
+              "error": "It takes very long",
+              "fix": "Use -p network for a faster, rougher position."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -1136,6 +1862,17 @@
           "howToUse": "-c 0 uses the back camera and -c 1 the front one. photo.jpg is the file to save to. Allow the camera permission first.",
           "whenToUse": "Camera automation.",
           "tip": "💡 Needs camera permission.",
+          "whatYoullSee": "No output. photo.jpg is saved in the current folder.",
+          "commonErrors": [
+            {
+              "error": "No file appears or permission denied",
+              "fix": "Allow Camera permission for Termux:API."
+            },
+            {
+              "error": "The wrong camera is used",
+              "fix": "Use -c 1 for the front camera."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -1149,6 +1886,13 @@
           "howToUse": "Run it for JSON with the network name, signal strength and IP. Pick one field with jq, for example termux-wifi-connectioninfo | jq .ip.",
           "whenToUse": "Check connection.",
           "tip": "💡 Outputs JSON; pipe to jq.",
+          "whatYoullSee": "JSON with your network name, signal strength and IP, for example {\"ssid\": \"HomeWiFi\", \"rssi\": -52, \"ip\": \"192.168.1.10\"}.",
+          "commonErrors": [
+            {
+              "error": "Values are null or missing",
+              "fix": "Turn on Wi-Fi and allow Location permission; Android needs it to read Wi-Fi details."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -1162,6 +1906,13 @@
           "howToUse": "Use on to switch it on and off to switch it off.",
           "whenToUse": "Quick utility.",
           "tip": "💡 Use off to turn it off.",
+          "whatYoullSee": "The flashlight turns on. Use off to turn it off.",
+          "commonErrors": [
+            {
+              "error": "Nothing happens",
+              "fix": "Camera permission is needed for Termux:API, and some phones block the torch while the camera is in use."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -1175,6 +1926,17 @@
           "howToUse": "Run it, type in the box and tap OK. Your answer is printed as JSON, which scripts can read into a variable.",
           "whenToUse": "Interactive scripts.",
           "tip": "💡 Returns JSON.",
+          "whatYoullSee": "A pop-up asks for input. After you tap OK, JSON such as {\"code\": -1, \"text\": \"your answer\"} is printed.",
+          "commonErrors": [
+            {
+              "error": "code -2 in the result",
+              "fix": "You cancelled the dialog."
+            },
+            {
+              "error": "The dialog does not appear",
+              "fix": "Keep the Termux:API app allowed to run in the background."
+            }
+          ],
           "level": "intermediate"
         }
       ]

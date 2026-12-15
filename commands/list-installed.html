@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/list-installed.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"WARNING: apt does not have a stable CLI interface\" when using List all installed packages?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Harmless notice. Scripts should use dpkg -l instead."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"The list is too long to read\" when using List all installed packages?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Filter it: pkg list-installed | grep node."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -145,8 +167,15 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>winget list</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run it to see every installed package. To check one, add a filter: pkg list-installed | grep node. No match means it is not installed.</p>
+    <h2>What you will see</h2>
+    <p>A long alphabetical list, one package per line, such as &quot;bash/stable,now 5.2.37 aarch64 [installed]&quot;. Pipe it into grep to look for one package.</p>
     <h2>When to use it</h2>
     <p>Auditing your environment or checking if a specific tool is already installed before reinstalling.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>WARNING: apt does not have a stable CLI interface</code></dt><dd>Harmless notice. Scripts should use dpkg -l instead.</dd><dt><code>The list is too long to read</code></dt><dd>Filter it: pkg list-installed | grep node.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it changes the system</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../termux-ops.html#cmd-list-installed">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="pkg-update.html">Update &amp; upgrade all packages</a></li><li><a href="setup-storage.html">Grant storage permission</a></li><li><a href="install-toolkit.html">Install the full dev toolkit</a></li><li><a href="create-workspace.html">Create your dev workspace</a></li><li><a href="termux-info.html">Show Termux environment info</a></li><li><a href="install-termux.html">Install Termux</a></li><li><a href="install-acode-editor.html">Install Acode Editor</a></li><li><a href="install-git-in-termux.html">Install Git in Termux</a></li></ul>
@@ -163,7 +192,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/stop-tracking-ignored-file.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"fatal: pathspec did not match any files\" when using Stop tracking ignored file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The file is not tracked, or the path is wrong."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Teammates lose their copy after pulling\" when using Stop tracking ignored file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Git deletes it for them. Warn them first."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -143,9 +165,16 @@
     <div class="tk-callout warn"><p><strong>Careful:</strong> this command can delete data or change a live system. Read it, replace every placeholder and check the target first.</p></div>
     <h2>How to use</h2>
     <p>Replace &#x27;path/to/file&#x27; with the target file and ensure it is already listed in .gitignore before running the command.</p>
+    <h2>What you will see</h2>
+    <p>rm &#x27;path/to/file&#x27; is printed, then the commit summary. The file stays on disk but Git stops tracking it.</p>
     <h2>When to use it</h2>
     <p>When a file that should be ignored has already been committed.</p>
     <h2>Tip</h2><p>The file remains on your device but will no longer be tracked by Git.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>fatal: pathspec did not match any files</code></dt><dd>The file is not tracked, or the path is wrong.</dd><dt><code>Teammates lose their copy after pulling</code></dt><dd>Git deletes it for them. Warn them first.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs your own values</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../git-termux.html#cmd-stop-tracking-ignored-file">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="delete-a-file.html">Delete a file</a></li><li><a href="search-text-inside-files-grep.html">Search text inside files (grep)</a></li><li><a href="count-lines-words-bytes.html">Count lines / words / bytes</a></li><li><a href="verify-git-installation.html">Verify Git installation</a></li><li><a href="set-your-name.html">Set your name</a></li><li><a href="set-your-email.html">Set your email</a></li><li><a href="set-default-text-editor.html">Set default text editor</a></li><li><a href="view-all-your-git-config.html">View all your Git config</a></li></ul>
@@ -162,7 +191,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

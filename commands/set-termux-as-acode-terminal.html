@@ -82,6 +82,20 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/set-termux-as-acode-terminal.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Acode's terminal does nothing\" when using Set Termux as Acode terminal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Install Termux from F-Droid, open it once, and set allow-external-apps = true in ~/.termux/termux.properties, then run termux-reload-settings."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +156,16 @@
 <figure class="cmd-block"><figcaption>Termux</figcaption><pre><code># In Acode: Settings → App → Terminal → Choose Termux</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Open Acode, go to Settings, find Terminal settings, and select Termux as the default terminal app.</p>
+    <h2>What you will see</h2>
+    <p>No terminal output. In Acode&#x27;s terminal settings you pick Termux; opening the terminal in Acode then shows the Termux prompt.</p>
     <h2>When to use it</h2>
     <p>Use after installing both Acode and Termux to streamline development workflow.</p>
     <h2>Tip</h2><p>💡 This integration makes mobile development feel closer to a desktop VS Code setup.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>Acode&#x27;s terminal does nothing</code></dt><dd>Install Termux from F-Droid, open it once, and set allow-external-apps = true in ~/.termux/termux.properties, then run termux-reload-settings.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../termux-ops.html#cmd-set-termux-as-acode-terminal">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="pkg-update.html">Update &amp; upgrade all packages</a></li><li><a href="setup-storage.html">Grant storage permission</a></li><li><a href="install-toolkit.html">Install the full dev toolkit</a></li><li><a href="create-workspace.html">Create your dev workspace</a></li><li><a href="termux-info.html">Show Termux environment info</a></li><li><a href="list-installed.html">List all installed packages</a></li><li><a href="install-termux.html">Install Termux</a></li><li><a href="install-acode-editor.html">Install Acode Editor</a></li></ul>
@@ -161,7 +182,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/ollama.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"could not connect to ollama app\" when using Run a local LLM with Ollama?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Start the Ollama app, or run ollama serve."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"model requires more system memory\" when using Run a local LLM with Ollama?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Choose a smaller model."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +164,16 @@
 <figure class="cmd-block"><figcaption>Linux, macOS, Windows</figcaption><pre><code>ollama run llama3.2</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Install Ollama from ollama.com, then run it. The first run downloads the model. Type your question and use /bye to exit. It needs several gigabytes of RAM.</p>
+    <h2>What you will see</h2>
+    <p>On the first run, &quot;pulling manifest&quot; and a download progress bar, then &quot;&gt;&gt;&gt; Send a message (/? for help)&quot;. Type a question; /bye exits.</p>
     <h2>When to use it</h2>
     <p>Private on-device AI.</p>
     <h2>Tip</h2><p>💡 Install from ollama.com. Needs several GB of RAM.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>could not connect to ollama app</code></dt><dd>Start the Ollama app, or run ollama serve.</dd><dt><code>model requires more system memory</code></dt><dd>Choose a smaller model.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs a cloud account</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-ollama">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="jupyter-lab.html">Start JupyterLab</a></li><li><a href="nbconvert.html">Convert a notebook</a></li><li><a href="conda-create.html">Create a conda environment</a></li><li><a href="conda-export.html">Export an environment</a></li><li><a href="ds-install.html">Install the core data stack</a></li><li><a href="pandas-peek.html">Describe a CSV in one line</a></li><li><a href="streamlit.html">Run a Streamlit data app</a></li><li><a href="torch-check.html">Check GPU availability in PyTorch</a></li></ul>
@@ -161,7 +190,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

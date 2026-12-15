@@ -82,6 +82,20 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/termux-storage.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"The pop-up never appears\" when using Grant Termux storage access?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Allow Storage for Termux in Android Settings, Apps, Termux, Permissions."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +156,16 @@
 <figure class="cmd-block"><figcaption>Termux</figcaption><pre><code>termux-setup-storage</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run it and tap Allow in the Android permission pop-up. Your files then appear under ~/storage/shared and ~/storage/downloads.</p>
+    <h2>What you will see</h2>
+    <p>An Android permission pop-up appears. After you allow it, a ~/storage folder shows up.</p>
     <h2>When to use it</h2>
     <p>Cannot see phone files.</p>
     <h2>Tip</h2><p>💡 Files appear under ~/storage.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>The pop-up never appears</code></dt><dd>Allow Storage for Termux in Android Settings, Apps, Termux, Permissions.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-termux-storage">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="dpkg-fix.html">Fix an interrupted package install</a></li><li><a href="secrets.html">Scan history for committed secrets</a></li><li><a href="git-undo.html">Undo the last commit (keep changes)</a></li></ul>
@@ -161,7 +182,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

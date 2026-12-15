@@ -82,6 +82,20 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/base64.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"base64: invalid input (when decoding)\" when using Encode and decode base64?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The text is not valid base64."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -143,9 +157,16 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes(&quot;hello&quot;))</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Replace hello with your text; -n stops an extra new line being added. To decode, pipe the result into base64 -d (macOS uses -D). On Windows the PowerShell line does the same.</p>
+    <h2>What you will see</h2>
+    <figure class="cmd-block"><figcaption>Real output from a test run on Linux, 12 Dec 2026</figcaption><pre><code>aGVsbG8=</code></pre></figure><p><small>Test runs use example files, so your own output will differ.</small></p>
     <h2>When to use it</h2>
     <p>Inspect tokens and blobs.</p>
     <h2>Tip</h2><p>💡 Decode with base64 -d (macOS: -D).</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>base64: invalid input (when decoding)</code></dt><dd>The text is not valid base64.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Ran on Linux (same command on Termux) on 12 Dec 2026 (echo (GNU coreutils) 9.4)</li><li><strong>Linux:</strong> Ran on Linux on 12 Dec 2026 (echo (GNU coreutils) 9.4)</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-base64">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="gzip.html">Compress a file</a></li><li><a href="7z.html">Create or extract 7z</a></li><li><a href="curl-download.html">Download and follow redirects</a></li><li><a href="wget-resume.html">Resume an interrupted download</a></li><li><a href="sha256.html">Verify a file checksum</a></li></ul>
@@ -162,7 +183,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

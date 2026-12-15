@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/gp-cherry.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"fatal: bad revision\" when using Copy one commit to another branch?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The hash is wrong."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"CONFLICT\" when using Copy one commit to another branch?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Fix it, git add the file, then git cherry-pick --continue."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +164,16 @@
 <figure class="cmd-block"><figcaption>Termux, Linux, macOS, Windows</figcaption><pre><code>git cherry-pick -x abc1234</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Switch to the target branch, then run it with the commit hash from git log. -x adds a note saying where it came from. If Git stops on a conflict, fix it and run git cherry-pick --continue.</p>
+    <h2>What you will see</h2>
+    <p>A new commit appears with the same message plus a line &quot;(cherry picked from commit ...)&quot;.</p>
     <h2>When to use it</h2>
     <p>Backport a fix.</p>
     <h2>Tip</h2><p>💡 -x records the source commit.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>fatal: bad revision</code></dt><dd>The hash is wrong.</dd><dt><code>CONFLICT</code></dt><dd>Fix it, git add the file, then git cherry-pick --continue.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs your own values</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../git-termux.html#cmd-gp-cherry">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="gp-bisect.html">Find the commit that broke things</a></li><li><a href="gp-bisect-run.html">Automate bisect with a test</a></li><li><a href="gp-worktree.html">Work on two branches at once</a></li><li><a href="gp-fixup.html">Fix up an earlier commit</a></li><li><a href="gp-stash-u.html">Stash including untracked files</a></li><li><a href="gp-graph.html">Pretty branch graph</a></li><li><a href="gp-shortlog.html">Who contributed what</a></li><li><a href="gp-blame-lines.html">Blame a line range</a></li></ul>
@@ -161,7 +190,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

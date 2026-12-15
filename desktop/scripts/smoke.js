@@ -22,12 +22,17 @@ app.whenReady().then(async () => {
         await load(win, 'dev-essentials.html');
         const cards = await waitFor(wc, "document.querySelectorAll('.command-card').length>200", 12000);
         ok('dev-essentials: command cards rendered from bundled JSON', cards, await wc.executeJavaScript("document.querySelectorAll('.command-card').length"));
+        ok('dev-essentials: verification badges rendered from verification.json', await waitFor(wc, "document.querySelectorAll('.verify-badge').length>150", 12000), await wc.executeJavaScript("document.querySelectorAll('.verify-badge').length"));
+        ok('dev-essentials: common-errors lists present', await wc.executeJavaScript("document.querySelectorAll('.errors-box').length>150"));
+        ok('dev-essentials: real captured output shown for run commands', await wc.executeJavaScript("document.querySelectorAll('.see-out').length>30"));
         ok('dev-essentials: platform filter bar present', await wc.executeJavaScript("document.querySelectorAll('.plat-btn').length===5"));
         await wc.executeJavaScript("(()=>{const i=document.getElementById('siteSearch');i.focus();i.value='docker';i.dispatchEvent(new Event('input'))})()");
         ok('search dropdown shows results', await waitFor(wc, "document.querySelectorAll('.tk-item').length>3", 6000), await wc.executeJavaScript("document.querySelectorAll('.tk-item').length"));
         await load(win, 'commands/port-in-use.html');
         ok('command page loads from a subfolder (header + assets)', await waitFor(wc, "!!document.querySelector('header.header') && document.querySelector('h1').textContent==='Find what is using a port'"));
         ok('command page: header links resolve to the app origin', await wc.executeJavaScript("[...document.querySelectorAll('.nav-link')].every(a=>a.href.startsWith('termkata://app/') && !a.href.includes('commands/index'))"));
+        await load(win, 'verification.html');
+        ok('verification page loads', await waitFor(wc, "document.querySelector('h1') && /verifies commands/.test(document.querySelector('h1').textContent)"));
         await load(win, 'about.html');
         ok('about page explains the name change', await waitFor(wc, "document.body.innerText.includes('formerly the OneXp Mobile Devs Command Toolkit')"));
         await load(win, 'commands/');

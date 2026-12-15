@@ -82,6 +82,20 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/time-cmd.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"time does nothing useful in PowerShell\" when using Time how long a command takes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use Measure-Command { your-command } there."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -143,9 +157,16 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>Measure-Command { .\script.ps1 }</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Put time in front of any command. real is the total elapsed time. On Windows use Measure-Command { your-command }.</p>
+    <h2>What you will see</h2>
+    <p>After the command&#x27;s own output, three lines: real, user and sys times, for example real 0m0.004s.</p>
     <h2>When to use it</h2>
     <p>Compare performance.</p>
     <h2>Tip</h2><p>💡 Real is wall-clock time.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>time does nothing useful in PowerShell</code></dt><dd>Use Measure-Command { your-command } there.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: the tool is not installed on the test machine</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-time-cmd">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="nohup.html">Run a job that survives logout</a></li><li><a href="jobs.html">Background and foreground jobs</a></li><li><a href="watch.html">Repeat a command every few seconds</a></li><li><a href="timeout.html">Limit how long a command runs</a></li><li><a href="ncdu.html">Interactive disk usage</a></li><li><a href="lsof-file.html">Who has a file open</a></li><li><a href="strace.html">Trace system calls</a></li><li><a href="for-loop.html">Loop over files</a></li></ul>
@@ -162,7 +183,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

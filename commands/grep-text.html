@@ -82,6 +82,20 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/grep-text.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Too many results\" when using Search inside files?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Narrow it: grep -rn \"TODO\" src, or add --include=\"*.js\"."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -143,9 +157,24 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>Select-String -Path . -Pattern TODO -Recurse</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Replace &quot;TODO&quot; with your text. -r searches folders, -n shows line numbers and the dot means the current folder. Add -i to ignore upper and lower case.</p>
+    <h2>What you will see</h2>
+    <figure class="cmd-block"><figcaption>Real output from a test run on Linux, 12 Dec 2026</figcaption><pre><code>./old-name.js:2:// TODO: add routes
+./src/app.js:1:// TODO: handle errors
+./app.js:2:// TODO: add routes
+./filename.js:2:// TODO: add routes
+./.git/hooks/sendemail-validate.sample:22:# Replace the TODO placeholders with appropriate checks according to your
+./.git/hooks/sendemail-validate.sample:27:	# TODO: Replace with appropriate checks (e.g. spell checking).
+./.git/hooks/sendemail-validate.sample:35:	# TODO: Replace with appropriate checks for this patch
+./.git/hooks/sendemail-validate.sample:41:	# TODO: Replace with appropriate checks for the whole series
+./source.js:2:// TODO: add routes</code></pre></figure><p><small>Test runs use example files, so your own output will differ.</small></p>
     <h2>When to use it</h2>
     <p>Find where something is used.</p>
     <h2>Tip</h2><p>💡 Use rg for faster searching if installed.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>Too many results</code></dt><dd>Narrow it: grep -rn &quot;TODO&quot; src, or add --include=&quot;*.js&quot;.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Ran on Linux (same command on Termux) on 12 Dec 2026 (grep (GNU grep) 3.11)</li><li><strong>Linux:</strong> Ran on Linux on 12 Dec 2026 (grep (GNU grep) 3.11)</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-grep-text">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="find-files.html">Find files by name</a></li><li><a href="chmod-x.html">Make a script executable</a></li><li><a href="disk-usage.html">See what uses disk space</a></li><li><a href="proc-list.html">List and stop processes</a></li><li><a href="tail-log.html">Follow a log file</a></li><li><a href="rm-folder.html">Delete a folder recursively</a></li></ul>
@@ -162,7 +191,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

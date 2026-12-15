@@ -1,0 +1,15 @@
+jq
+tree
+sqlite3
+lsof
+iproute2
+less
+shellcheck
+openssh-client
+rsync
+procps
+nano
+vim-tiny
+htop
+ncdu
+tmux

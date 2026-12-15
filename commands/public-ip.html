@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/public-ip.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"curl: (6) Could not resolve host\" when using Show your public IP?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You are offline."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"The IP is not what you expected\" when using Show your public IP?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You are behind a VPN, proxy or mobile network."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -143,9 +165,16 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>(Invoke-RestMethod ifconfig.me)</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run it to see your public IP, which is useful for checking a VPN. It contacts an outside website, so it needs internet.</p>
+    <h2>What you will see</h2>
+    <p>A single line with your public IP address, for example 203.0.113.25.</p>
     <h2>When to use it</h2>
     <p>Checking VPN or network.</p>
     <h2>Tip</h2><p>💡 Contacts an external service.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>curl: (6) Could not resolve host</code></dt><dd>You are offline.</dd><dt><code>The IP is not what you expected</code></dt><dd>You are behind a VPN, proxy or mobile network.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs internet</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-public-ip">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="http-server.html">Serve this folder over HTTP</a></li><li><a href="local-ip.html">Find your local IP</a></li><li><a href="port-in-use.html">Find what is using a port</a></li><li><a href="curl-json.html">POST JSON with curl</a></li><li><a href="dns-check.html">Check DNS for a domain</a></li></ul>
@@ -162,7 +191,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

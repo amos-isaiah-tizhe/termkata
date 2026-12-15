@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/npx.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"npm error 404 Not Found\" when using Run a package without installing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The package name is wrong."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"EACCES permission denied\" when using Run a package without installing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Avoid sudo. Fix npm permissions or use nvm."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +164,16 @@
 <figure class="cmd-block"><figcaption>Termux, Linux, macOS, Windows</figcaption><pre><code>npx create-vite@latest my-app</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Replace create-vite@latest and my-app with the tool and project name, then answer the questions. Node.js must be installed.</p>
+    <h2>What you will see</h2>
+    <p>npx downloads create-vite the first time, asks &quot;Ok to proceed? (y)&quot;, then asks a few questions and creates my-app.</p>
     <h2>When to use it</h2>
     <p>Try a tool once.</p>
     <h2>Tip</h2><p>💡 Also try npx serve to preview a build.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>npm error 404 Not Found</code></dt><dd>The package name is wrong.</dd><dt><code>EACCES permission denied</code></dt><dd>Avoid sudo. Fix npm permissions or use nvm.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs internet</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-npx">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="npm-run.html">Run a package script</a></li><li><a href="npm-ls.html">See the dependency tree</a></li><li><a href="node-watch.html">Restart Node on file changes</a></li><li><a href="pnpm.html">Use pnpm</a></li><li><a href="npm-global.html">List global packages</a></li><li><a href="http-server-node.html">Serve a folder with Node</a></li></ul>
@@ -161,7 +190,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

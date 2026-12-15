@@ -82,6 +82,36 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/scp.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Permission denied (publickey,password)\" when using Copy a file over SSH?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wrong user or key."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"scp: /remote/path/: No such file or directory\" when using Copy a file over SSH?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "That folder does not exist on the server."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Connection refused\" when using Copy a file over SSH?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "SSH is not running or the port differs. Add -P port."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +172,16 @@
 <figure class="cmd-block"><figcaption>Termux, Linux, macOS, Windows</figcaption><pre><code>scp file.txt user@host:/remote/path/</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Replace file.txt, user, host and the remote path with yours. Add -r for folders and -P port for a non-standard port. Swap the two paths to download instead.</p>
+    <h2>What you will see</h2>
+    <p>A progress line with the file name, size, speed and 100% when finished.</p>
     <h2>When to use it</h2>
     <p>Send files to a server.</p>
     <h2>Tip</h2><p>💡 Add -r for folders, -P for a custom port.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>Permission denied (publickey,password)</code></dt><dd>Wrong user or key.</dd><dt><code>scp: /remote/path/: No such file or directory</code></dt><dd>That folder does not exist on the server.</dd><dt><code>Connection refused</code></dt><dd>SSH is not running or the port differs. Add -P port.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs internet</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-scp">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="ssh-copy-id.html">Install your key on a server</a></li><li><a href="ssh-tunnel.html">Forward a remote port to local</a></li><li><a href="ss-ports.html">List listening ports</a></li><li><a href="traceroute.html">Trace the network path</a></li><li><a href="test-port.html">Test if a port is open</a></li><li><a href="curl-timing.html">Measure request timing</a></li><li><a href="openssl-cert.html">Inspect a site TLS certificate</a></li><li><a href="nmap.html">Scan your own network</a></li></ul>
@@ -161,7 +198,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

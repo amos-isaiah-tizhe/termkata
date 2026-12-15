@@ -1,6 +1,6 @@
 # TermKata
 
-**Commands for every terminal.** A free, offline-first command reference for Termux, Linux, macOS and Windows: **511 click-to-copy commands** with beginner, intermediate and pro levels, a platform filter, search, favorites, a printable cheat-sheet and dark and light themes.
+**Commands for every terminal.** A free, offline-first command reference for Termux, Linux, macOS and Windows: **510 click-to-copy commands** with beginner, intermediate and pro levels, a platform filter, search, favorites, a printable cheat-sheet and dark and light themes.
 
 Website: **https://termkata.onexportalhq.com** · Made by [Amos Isaiah Tizhe](https://onexportalhq.com/) at **OneXportal**
 
@@ -17,6 +17,9 @@ Website: **https://termkata.onexportalhq.com** · Made by [Amos Isaiah Tizhe](ht
 | **Mac or Linux** | Open the site in Chrome or Edge and click the install icon in the address bar. |
 
 Step-by-step instructions with a QR code: [docs/INSTALL.md](docs/INSTALL.md) and the [install page](https://termkata.onexportalhq.com/install.html).
+
+## Trust
+Every command shows how it was checked: **ran for real** in a sandbox (with the real output and the date), or **syntax-checked** with the reason it was not run. See [how we verify](https://termkata.onexportalhq.com/verification.html). Each command also lists the common errors you may hit and how to fix them.
 
 ## What is inside
 - **Termux Operations**: Termux and Android essentials, Termux:API, proot.
@@ -47,6 +50,7 @@ Edit the data or text, then regenerate what is derived from it:
 | Check everything (also run in CI) | `python3 tools/check_counts.py && python3 tools/sync_counts.py --check && python3 tools/build_seo.py --check && python3 tools/audit.py` |
 | Change the name, domain or repo | edit `tools/site_config.py`, then `python3 tools/build_seo.py` |
 | Rebuild logo and icons | `python3 tools/brand.py` |
+| Re-run the command tests | `python3 tools/verify/run.py --platform linux --out verify-linux.json && python3 tools/verify/merge.py verify-linux.json` (see [docs/VERIFICATION.md](docs/VERIFICATION.md)) |
 | Refresh installer checksums | `python3 tools/gen_checksums.py` |
 
 Serve locally: `python3 -m http.server 8000`, then open http://localhost:8000.

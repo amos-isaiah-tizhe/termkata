@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/ffmpeg-convert.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"in.mov: No such file or directory\" when using Convert video or audio?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The input name is wrong."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"File out.mp4 already exists. Overwrite?\" when using Convert video or audio?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Type y, or add -y to overwrite without asking."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -145,9 +167,16 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>winget install Gyan.FFmpeg</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Replace in.mov and out.mp4 with your files. The output format follows the file extension. Add -vn to keep only the audio. The Windows line installs ffmpeg.</p>
+    <h2>What you will see</h2>
+    <p>ffmpeg&#x27;s version banner, details of the input streams and a progress line such as frame=, fps=, time= and speed=. out.mp4 appears.</p>
     <h2>When to use it</h2>
     <p>Prepare media assets.</p>
     <h2>Tip</h2><p>💡 Add -vn to extract audio.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>in.mov: No such file or directory</code></dt><dd>The input name is wrong.</dd><dt><code>File out.mp4 already exists. Overwrite?</code></dt><dd>Type y, or add -y to overwrite without asking.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs a game engine or GUI app</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-ffmpeg-convert">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="pygame.html">Try Pygame</a></li><li><a href="phaser.html">Start a Phaser web game</a></li><li><a href="love2d.html">Run a LÖVE game</a></li><li><a href="godot-run.html">Run a Godot project</a></li><li><a href="godot-export.html">Export a Godot build</a></li><li><a href="unity-build.html">Build Unity from CLI</a></li><li><a href="lfs-assets.html">Track game assets in Git LFS</a></li><li><a href="imagemagick.html">Resize images in bulk</a></li></ul>
@@ -164,7 +193,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

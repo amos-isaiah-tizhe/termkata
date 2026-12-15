@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/rm-folder.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"rm: cannot remove FOLDER: No such file or directory\" when using Delete a folder recursively?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The name is wrong. Check with ls."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"The wrong folder was deleted\" when using Delete a folder recursively?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is no undo. Check the path with ls and pwd before pressing Enter."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -144,9 +166,16 @@
     <div class="tk-callout warn"><p><strong>Careful:</strong> this command can delete data or change a live system. Read it, replace every placeholder and check the target first.</p></div>
     <h2>How to use</h2>
     <p>Replace FOLDER with the exact name. It cannot be undone, so run ls first to check the path and never run it with a path you have not read.</p>
+    <h2>What you will see</h2>
+    <p>No output when it works. The folder and everything inside it is gone.</p>
     <h2>When to use it</h2>
     <p>Remove a project or cache.</p>
     <h2>Tip</h2><p>💡 Double-check the path. This cannot be undone.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>rm: cannot remove FOLDER: No such file or directory</code></dt><dd>The name is wrong. Check with ls.</dd><dt><code>The wrong folder was deleted</code></dt><dd>There is no undo. Check the path with ls and pwd before pressing Enter.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs your own values</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-rm-folder">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="find-files.html">Find files by name</a></li><li><a href="grep-text.html">Search inside files</a></li><li><a href="chmod-x.html">Make a script executable</a></li><li><a href="disk-usage.html">See what uses disk space</a></li><li><a href="proc-list.html">List and stop processes</a></li><li><a href="tail-log.html">Follow a log file</a></li></ul>
@@ -163,7 +192,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

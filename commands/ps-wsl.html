@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/ps-wsl.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"WSL 2 requires an update to its kernel component\" when using Install WSL (Linux on Windows)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run wsl --update."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Virtualization must be enabled\" when using Install WSL (Linux on Windows)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Turn on virtualization in your PC's BIOS or UEFI settings."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +164,16 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>wsl --install</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run it in an administrator PowerShell and restart when asked. Afterwards open Ubuntu from the Start menu to use Linux tools on Windows.</p>
+    <h2>What you will see</h2>
+    <p>Windows downloads Ubuntu with progress lines and asks you to restart. After the restart Ubuntu opens and asks you to create a user name and password.</p>
     <h2>When to use it</h2>
     <p>Use Linux tools on Windows.</p>
     <h2>Tip</h2><p>💡 Restart when asked.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>WSL 2 requires an update to its kernel component</code></dt><dd>Run wsl --update.</dd><dt><code>Virtualization must be enabled</code></dt><dd>Turn on virtualization in your PC&#x27;s BIOS or UEFI settings.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-ps-wsl">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="ps-ls.html">ls / cat / cp / mv / rm</a></li><li><a href="ps-env.html">Set and read env vars</a></li><li><a href="ps-policy.html">Allow local scripts</a></li><li><a href="ps-hosts.html">Which program owns a command</a></li></ul>
@@ -161,7 +190,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/ps-processes.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"ps: command not found\" when using Show running processes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Install it: pkg install procps."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"The output is cut off or too long\" when using Show running processes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pipe it: ps aux | less, or filter with grep."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -143,8 +165,27 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>Get-Process</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Lists running processes; the PID is in the second column. Narrow it with ps aux | grep node, then stop one with kill followed by its PID.</p>
+    <h2>What you will see</h2>
+    <figure class="cmd-block"><figcaption>Real output from a test run on Linux, 12 Dec 2026</figcaption><pre><code>USER       PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root         1  1.1  0.1  55444  7988 ?        SLl  19:18   0:00 /process_api --firecracker-init --addr 0.0.0.0:2024 -
+root         2  0.0  0.0      0     0 ?        S    19:18   0:00 [kthreadd]
+root         3  0.0  0.0      0     0 ?        S    19:18   0:00 [pool_workqueue_release]
+root         4  0.0  0.0      0     0 ?        I&lt;   19:18   0:00 [kworker/R-rcu_gp]
+root         5  0.0  0.0      0     0 ?        I&lt;   19:18   0:00 [kworker/R-sync_wq]
+root         6  0.0  0.0      0     0 ?        I&lt;   19:18   0:00 [kworker/R-kvfree_rcu_reclaim]
+root         7  0.0  0.0      0     0 ?        I&lt;   19:18   0:00 [kworker/R-slub_flushwq]
+root         8  0.0  0.0      0     0 ?        I&lt;   19:18   0:00 [kworker/R-netns]
+root         9  0.0  0.0      0     0 ?        I    19:18   0:00 [kworker/0:0-events]
+root        10  0.0  0.0      0     0 ?        I&lt;   19:18   0:00 [kworker/0:0H-events_highpri]
+root        11  0.0  0.0      0     0 ?        I    19:18   0:00 [kworker/0:1-events]
+root        12  0.0  0.0      0     0</code></pre></figure><p><small>Test runs use example files, so your own output will differ.</small></p>
     <h2>When to use it</h2>
     <p>Troubleshooting performance issues or finding background processes.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>ps: command not found</code></dt><dd>Install it: pkg install procps.</dd><dt><code>The output is cut off or too long</code></dt><dd>Pipe it: ps aux | less, or filter with grep.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Ran on Linux (same command on Termux) on 12 Dec 2026 (ps from procps-ng 4.0.4)</li><li><strong>Linux:</strong> Ran on Linux on 12 Dec 2026 (ps from procps-ng 4.0.4)</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../termux-ops.html#cmd-ps-processes">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="cat.html">Print full file contents</a></li><li><a href="head.html">View first N lines</a></li><li><a href="tail.html">View last N lines + follow mode</a></li><li><a href="grep.html">Search text inside files (grep)</a></li><li><a href="df-storage.html">Show storage usage</a></li><li><a href="du-folder-size.html">Show folder size</a></li><li><a href="find-file.html">Find files by name</a></li><li><a href="which-command.html">Locate installed command</a></li></ul>
@@ -161,7 +202,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

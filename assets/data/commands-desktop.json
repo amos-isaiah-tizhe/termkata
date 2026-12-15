@@ -27,6 +27,21 @@
           "howToUse": "Use the line for your platform (pkg on Termux, apt on Linux, brew on macOS, winget on Windows). Run it and confirm if asked, then check with git --version, node -v and python3 --version. On Windows, open PowerShell as administrator if winget asks for it.",
           "whenToUse": "Setting up a new phone or laptop.",
           "tip": "💡 Never use sudo inside Termux.",
+          "whatYoullSee": "Package lists are read, then the packages to install are listed with their sizes. Afterwards git --version, node -v and python3 --version each print a version.",
+          "commonErrors": [
+            {
+              "error": "E: Unable to locate package nodejs",
+              "fix": "Run sudo apt update first."
+            },
+            {
+              "error": "E: Could not get lock /var/lib/dpkg/lock-frontend",
+              "fix": "Another installer is running. Wait for it or close it."
+            },
+            {
+              "error": "winget: command not found (Windows)",
+              "fix": "Install App Installer from the Microsoft Store."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -43,6 +58,17 @@
           "howToUse": "Run it regularly. On Linux it asks for your password because of sudo. Wait for it to finish and reopen the terminal if core tools were updated. On Fedora use dnf upgrade and on Arch pacman -Syu.",
           "whenToUse": "Keep tools current and secure.",
           "tip": "💡 Fedora: sudo dnf upgrade. Arch: sudo pacman -Syu.",
+          "whatYoullSee": "A list of packages being upgraded and a prompt \"Do you want to continue? [Y/n]\" (answered for you by -y), ending with a line like \"5 upgraded, 0 newly installed\".",
+          "commonErrors": [
+            {
+              "error": "Could not get lock",
+              "fix": "Another update is running. Wait for it to finish."
+            },
+            {
+              "error": "Some packages have been kept back",
+              "fix": "Run sudo apt full-upgrade, or leave them."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -59,6 +85,12 @@
           "howToUse": "Run it after setup. A line saying command not found means that tool is missing or not on your PATH, so reopen the terminal and try again. On Windows PowerShell the line uses python instead of python3.",
           "whenToUse": "After setup, or when a build says a tool is missing.",
           "tip": "💡 Reopen the terminal if a new tool is not found.",
+          "commonErrors": [
+            {
+              "error": "bash: node: command not found",
+              "fix": "Node is not installed or not on your PATH. Install it, then reopen the terminal."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -75,6 +107,17 @@
           "howToUse": "Run it, close and reopen the terminal, then run nvm install --lts for the latest stable Node. Switch later with nvm use 20 (or any version). Windows users install nvm-windows instead.",
           "whenToUse": "Projects that need different Node versions.",
           "tip": "💡 Read any script before piping it to bash.",
+          "whatYoullSee": "nvm downloads and installs itself, then installs the latest LTS version of Node. After you reopen the terminal, nvm --version prints a number.",
+          "commonErrors": [
+            {
+              "error": "nvm: command not found",
+              "fix": "Close and reopen the terminal, or run source ~/.bashrc."
+            },
+            {
+              "error": "curl: (6) Could not resolve host",
+              "fix": "You are offline."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -91,6 +134,16 @@
           "howToUse": "Run it inside the project folder. The prompt shows (.venv) once it is active, and pip install then affects only this project. Leave with deactivate. On Windows the activate script is .venv\\Scripts\\Activate.ps1.",
           "whenToUse": "Start of every Python project.",
           "tip": "💡 Add .venv/ to .gitignore.",
+          "commonErrors": [
+            {
+              "error": "The virtual environment could not be created (ensurepip is not available)",
+              "fix": "Install python3-venv: sudo apt install python3-venv."
+            },
+            {
+              "error": "source: .venv/bin/activate: No such file or directory",
+              "fix": "Creation failed, or you are in a different folder."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -107,6 +160,12 @@
           "howToUse": "Replace node with any command name. It prints the path of the program that runs; no output means it is missing or not on PATH. PowerShell uses Get-Command.",
           "whenToUse": "Debugging PATH problems.",
           "tip": "💡 Use type -a node to see every match.",
+          "commonErrors": [
+            {
+              "error": "Nothing is printed",
+              "fix": "The program is not installed or not on your PATH."
+            }
+          ],
           "level": "beginner"
         }
       ]
@@ -131,6 +190,17 @@
           "howToUse": "Replace the email with yours, press Enter to accept the default file and choose a passphrase. Paste the contents of ~/.ssh/id_ed25519.pub into GitHub under Settings, SSH keys. Test with ssh -T git@github.com.",
           "whenToUse": "Before your first push over SSH.",
           "tip": "💡 Add the .pub file to GitHub, then test: ssh -T git@github.com.",
+          "whatYoullSee": "It asks where to save the key (press Enter for the default) and for a passphrase, then prints the key fingerprint and a small randomart picture.",
+          "commonErrors": [
+            {
+              "error": "id_ed25519 already exists. Overwrite (y/n)?",
+              "fix": "A key already exists. Answer n unless you want to replace it."
+            },
+            {
+              "error": "ssh-keygen: command not found",
+              "fix": "Install OpenSSH."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -147,6 +217,12 @@
           "howToUse": "Replace the quoted values with yours and run it once per computer. Check with git config --list. Use the email address linked to your GitHub account.",
           "whenToUse": "Once per machine.",
           "tip": "💡 On PowerShell replace && with ;",
+          "commonErrors": [
+            {
+              "error": "error: could not lock config file",
+              "fix": "A leftover lock. Delete ~/.gitconfig.lock and retry."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -163,6 +239,17 @@
           "howToUse": "Run it after creating a key. It starts the agent and adds ~/.ssh/id_ed25519; ssh-add -l lists loaded keys. On Windows it starts the ssh-agent service first, which may need an administrator PowerShell the first time.",
           "whenToUse": "Avoid typing the passphrase repeatedly.",
           "tip": "💡 On Windows run PowerShell as admin once to enable the service.",
+          "whatYoullSee": "Something like \"Agent pid 12345\", then \"Identity added: /home/you/.ssh/id_ed25519 (you@example.com)\".",
+          "commonErrors": [
+            {
+              "error": "Could not open a connection to your authentication agent",
+              "fix": "The agent is not running in this shell. Run eval $(ssh-agent -s) first."
+            },
+            {
+              "error": "Unable to start ssh-agent service, error :1058 (Windows)",
+              "fix": "Enable the service from an administrator PowerShell: Get-Service ssh-agent | Set-Service -StartupType Manual."
+            }
+          ],
           "level": "intermediate"
         }
       ]
@@ -187,6 +274,17 @@
           "howToUse": "Run it inside the folder that has your index.html, then open http://localhost:8000. From another device on the same Wi-Fi use http://YOUR-IP:8000. Stop it with Ctrl+C.",
           "whenToUse": "Previewing a static site.",
           "tip": "💡 Open http://YOUR-IP:8000 from another device on the same Wi-Fi.",
+          "whatYoullSee": "Serving HTTP on 0.0.0.0 port 8000, then one line per request such as \"127.0.0.1 - - \"GET / HTTP/1.1\" 200 -\". It keeps running until you press Ctrl+C.",
+          "commonErrors": [
+            {
+              "error": "OSError: [Errno 98] Address already in use",
+              "fix": "Another program uses port 8000. Pick another port: python3 -m http.server 8080."
+            },
+            {
+              "error": "404 File not found for your page",
+              "fix": "Run it in the folder that contains index.html."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -203,6 +301,16 @@
           "howToUse": "Run the line for your system and look for an address starting with 192.168 or 10. Use it to open your dev server from a phone on the same Wi-Fi.",
           "whenToUse": "Testing on another device.",
           "tip": "💡 Look for 192.168.x.x or 10.x.x.x.",
+          "commonErrors": [
+            {
+              "error": "ip: command not found",
+              "fix": "Install iproute2, or use ifconfig."
+            },
+            {
+              "error": "Many addresses are listed",
+              "fix": "Look for 192.168.x.x or 10.x.x.x, not 127.0.0.1."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -219,6 +327,16 @@
           "howToUse": "Change 3000 to your port number. The output gives a PID. Stop that process with kill PID (Windows: taskkill /PID PID /F), after checking the process name so you do not close the wrong program.",
           "whenToUse": "Error: address already in use.",
           "tip": "💡 Then stop it: kill PID (Windows: taskkill /PID PID /F).",
+          "commonErrors": [
+            {
+              "error": "No output",
+              "fix": "Nothing is using that port."
+            },
+            {
+              "error": "Process names are missing",
+              "fix": "Add sudo to see processes owned by other users."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -235,6 +353,21 @@
           "howToUse": "Replace the URL and the JSON body, then run it. The reply prints in the terminal. Add -i to curl to see headers, or -H \"Authorization: Bearer TOKEN\" for protected APIs. On Windows PowerShell it uses Invoke-RestMethod instead.",
           "whenToUse": "Debugging an API.",
           "tip": "💡 Add -i to curl to see headers.",
+          "whatYoullSee": "The server's JSON reply is printed. With -i you also see the HTTP status line and headers.",
+          "commonErrors": [
+            {
+              "error": "curl: (7) Failed to connect",
+              "fix": "The server is not running, or the port is wrong."
+            },
+            {
+              "error": "HTTP 400 or 415",
+              "fix": "The server rejected the body or the Content-Type. Check the JSON is valid."
+            },
+            {
+              "error": "curl: (6) Could not resolve host",
+              "fix": "No internet, or a typo in the address."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -251,6 +384,17 @@
           "howToUse": "Run it to see your public IP, which is useful for checking a VPN. It contacts an outside website, so it needs internet.",
           "whenToUse": "Checking VPN or network.",
           "tip": "💡 Contacts an external service.",
+          "whatYoullSee": "A single line with your public IP address, for example 203.0.113.25.",
+          "commonErrors": [
+            {
+              "error": "curl: (6) Could not resolve host",
+              "fix": "You are offline."
+            },
+            {
+              "error": "The IP is not what you expected",
+              "fix": "You are behind a VPN, proxy or mobile network."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -267,6 +411,17 @@
           "howToUse": "Replace example.com with your domain. The answer shows which IP the name points to. If it fails, the domain has no DNS record or your DNS is down.",
           "whenToUse": "Domain not resolving.",
           "tip": "💡 Try dig +short example.com when installed.",
+          "whatYoullSee": "Server and Address lines, then \"Non-authoritative answer: Name: example.com Address: ...\" with the IP the name points to.",
+          "commonErrors": [
+            {
+              "error": "server can't find example.com: NXDOMAIN",
+              "fix": "The domain does not exist, or you mistyped it."
+            },
+            {
+              "error": "connection timed out; no servers could be reached",
+              "fix": "Your DNS server is unreachable. Check your internet."
+            }
+          ],
           "level": "intermediate"
         }
       ]
@@ -290,6 +445,21 @@
           "howToUse": "Docker must be running. --rm deletes the container when you exit and -it gives you an interactive terminal. Replace ubuntu with any image name, and type exit to leave.",
           "whenToUse": "Try a tool without installing it.",
           "tip": "💡 Termux: use proot-distro instead.",
+          "whatYoullSee": "Docker pulls the image the first time (lines like \"Pulling fs layer\"), then you get a root prompt such as root@3f2a1b9c0d4e:/# inside the container. Type exit to leave.",
+          "commonErrors": [
+            {
+              "error": "Cannot connect to the Docker daemon",
+              "fix": "Start Docker Desktop or the docker service."
+            },
+            {
+              "error": "permission denied while trying to connect to the Docker daemon socket",
+              "fix": "Add your user to the docker group, or use sudo."
+            },
+            {
+              "error": "pull access denied",
+              "fix": "The image name is wrong or private."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -305,6 +475,17 @@
           "howToUse": "Run it to see container names and IDs. Remove -a to show only running containers. Use the name or ID in other Docker commands.",
           "whenToUse": "See what is running.",
           "tip": "💡 Drop -a to show only running ones.",
+          "whatYoullSee": "A table with CONTAINER ID, IMAGE, COMMAND, CREATED, STATUS, PORTS and NAMES, one row per container. Stopped ones show Exited.",
+          "commonErrors": [
+            {
+              "error": "Cannot connect to the Docker daemon",
+              "fix": "Docker is not running."
+            },
+            {
+              "error": "The table is empty",
+              "fix": "No containers exist yet."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -320,6 +501,21 @@
           "howToUse": "Run it in the folder that holds docker-compose.yml. -d runs it in the background and --build rebuilds the images first. Stop everything with docker compose down.",
           "whenToUse": "Run an app with its database.",
           "tip": "💡 Stop with docker compose down.",
+          "whatYoullSee": "Image build or pull lines, then \"Container name Started\" for each service. It returns to the prompt because of -d.",
+          "commonErrors": [
+            {
+              "error": "no configuration file provided: not found",
+              "fix": "Run it in the folder with docker-compose.yml (or compose.yaml)."
+            },
+            {
+              "error": "port is already allocated",
+              "fix": "Another container or program uses that port. Change the port mapping."
+            },
+            {
+              "error": "docker: compose is not a docker command",
+              "fix": "Your Docker is old. Update it, or use docker-compose."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -335,6 +531,13 @@
           "howToUse": "Replace NAME with the container name from docker ps. -f follows new lines and --tail 100 starts from the last 100. Press Ctrl+C to stop watching.",
           "whenToUse": "Debugging a running service.",
           "tip": "💡 Get NAME from docker ps.",
+          "whatYoullSee": "The last 100 log lines appear, then new lines stream in. Press Ctrl+C to stop.",
+          "commonErrors": [
+            {
+              "error": "Error: No such container",
+              "fix": "The name is wrong. List containers with docker ps -a."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -351,6 +554,13 @@
           "whenToUse": "Disk is full.",
           "tip": "💡 Removes unused images and stopped containers.",
           "isDanger": true,
+          "whatYoullSee": "\"WARNING! This will remove ... Are you sure you want to continue? [y/N]\". After y it lists what was deleted and \"Total reclaimed space\".",
+          "commonErrors": [
+            {
+              "error": "You deleted images you still needed",
+              "fix": "Prune removes every unused image. They download again when needed."
+            }
+          ],
           "level": "intermediate"
         }
       ]
@@ -375,6 +585,12 @@
           "howToUse": "Run it in an empty project folder. -y accepts all defaults. Then add packages with npm install package-name.",
           "whenToUse": "New JavaScript project.",
           "tip": "💡 Then npm install express etc.",
+          "commonErrors": [
+            {
+              "error": "npm: command not found",
+              "fix": "Install Node.js."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -391,6 +607,17 @@
           "howToUse": "Run it in a project that has a lockfile, such as in CI or after pulling changes. It deletes node_modules first, so it is slower than npm install but gives repeatable results.",
           "whenToUse": "CI or fixing weird dependency state.",
           "tip": "💡 Deletes node_modules first and follows package-lock.json.",
+          "whatYoullSee": "Ends with \"added N packages in Xs\". node_modules is deleted and recreated exactly from package-lock.json.",
+          "commonErrors": [
+            {
+              "error": "npm ci can only install with an existing package-lock.json",
+              "fix": "Run npm install once to create the lockfile."
+            },
+            {
+              "error": "package.json and package-lock.json are not in sync",
+              "fix": "Run npm install and commit the updated lockfile."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -407,6 +634,13 @@
           "howToUse": "Run it inside a project. The Current, Wanted and Latest columns show what is installed, allowed and newest. Update one with npm install package-name@latest.",
           "whenToUse": "Before upgrading.",
           "tip": "💡 Upgrade one with npm install pkg@latest.",
+          "whatYoullSee": "A table with Package, Current, Wanted, Latest and Location columns. No output means everything is up to date.",
+          "commonErrors": [
+            {
+              "error": "The command exits with code 1 even though it worked",
+              "fix": "npm outdated returns 1 when something is outdated. That is normal."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -423,6 +657,17 @@
           "howToUse": "Run it inside a project and read the severity levels. npm audit fix applies safe upgrades automatically; changes that could break things need your decision.",
           "whenToUse": "Check for known vulnerabilities.",
           "tip": "💡 npm audit fix applies safe fixes.",
+          "whatYoullSee": "A summary such as \"3 vulnerabilities (1 moderate, 2 high)\" with package names and fix advice, or \"found 0 vulnerabilities\".",
+          "commonErrors": [
+            {
+              "error": "audit endpoint returned an error",
+              "fix": "It needs internet."
+            },
+            {
+              "error": "npm audit fix --force broke things",
+              "fix": "--force upgrades major versions. Try plain npm audit fix first."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -439,6 +684,21 @@
           "howToUse": "Activate your virtual environment first, then run it in the folder that contains requirements.txt.",
           "whenToUse": "Setting up a Python project.",
           "tip": "💡 Activate your venv first.",
+          "whatYoullSee": "\"Collecting package...\" lines, then \"Successfully installed name-1.2.3 ...\".",
+          "commonErrors": [
+            {
+              "error": "error: externally-managed-environment",
+              "fix": "Use a virtual environment: python3 -m venv .venv."
+            },
+            {
+              "error": "No such file or directory: requirements.txt",
+              "fix": "Run it in the folder that contains the file."
+            },
+            {
+              "error": "Could not find a version that satisfies the requirement",
+              "fix": "The name or version is wrong, or you are offline."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -455,6 +715,12 @@
           "howToUse": "Run it inside your active virtual environment. Open requirements.txt before committing and remove anything you do not need.",
           "whenToUse": "Share your environment.",
           "tip": "💡 Review the file before committing.",
+          "commonErrors": [
+            {
+              "error": "requirements.txt lists packages you do not need",
+              "fix": "freeze lists everything in the environment. Use a clean virtual environment per project."
+            }
+          ],
           "level": "beginner"
         }
       ]
@@ -479,6 +745,17 @@
           "howToUse": "Press Ctrl+O to write the file, Enter to confirm the name, then Ctrl+X to exit. Ctrl means hold the Control key; on Termux use the extra keys row.",
           "whenToUse": "Editing a file with nano.",
           "tip": "💡 Termux: install with pkg install nano.",
+          "whatYoullSee": "Nothing is printed. At the bottom of the editor Ctrl+O asks \"File Name to Write\", Enter confirms, and Ctrl+X closes nano and returns you to the prompt.",
+          "commonErrors": [
+            {
+              "error": "Ctrl+O does nothing in Termux",
+              "fix": "Tap the CTRL button on the extra keys row, then tap O."
+            },
+            {
+              "error": "Save modified buffer?",
+              "fix": "Press Y to save or N to discard."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -495,6 +772,17 @@
           "howToUse": "Press Esc to be sure you are in normal mode, type :wq and press Enter. Use :q! instead to quit without saving.",
           "whenToUse": "Stuck inside vim.",
           "tip": "💡 :q! quits without saving.",
+          "whatYoullSee": "Nothing is printed. Typing :wq at the bottom writes the file and returns you to the prompt.",
+          "commonErrors": [
+            {
+              "error": "E37: No write since last change",
+              "fix": "Use :wq to save, or :q! to quit without saving."
+            },
+            {
+              "error": "E45: readonly option is set",
+              "fix": "Use :w! or reopen the file with write permission."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -511,6 +799,13 @@
           "howToUse": "Press Esc, type the command and press Enter. old is what to find, new is the replacement, and g changes every match on each line. Add c at the end (/gc) to confirm each change.",
           "whenToUse": "Rename text in a file.",
           "tip": "💡 Add c at the end to confirm each change.",
+          "whatYoullSee": "Vim replaces every match and reports something like \"3 substitutions on 3 lines\" at the bottom.",
+          "commonErrors": [
+            {
+              "error": "E486: Pattern not found",
+              "fix": "The text is not in the file. Check spelling and case."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -527,6 +822,13 @@
           "howToUse": "Replace 42 with the line number and app.js with your file. Useful for jumping to a line mentioned in an error message.",
           "whenToUse": "Jump to an error.",
           "tip": "💡 nano +42 app.js works too.",
+          "whatYoullSee": "Vim opens the file with the cursor on line 42.",
+          "commonErrors": [
+            {
+              "error": "The cursor stays on line 1",
+              "fix": "The file has fewer than 42 lines."
+            }
+          ],
           "level": "beginner"
         }
       ]
@@ -550,6 +852,17 @@
           "howToUse": "Run it and work as usual. If your connection drops the session keeps running; return with tmux attach -t dev. The Termux and macOS lines install tmux first.",
           "whenToUse": "Long-running work.",
           "tip": "💡 Not available natively on Windows; use WSL.",
+          "whatYoullSee": "The screen clears and a green status bar appears at the bottom showing [dev] 0:bash. You are now inside the session.",
+          "commonErrors": [
+            {
+              "error": "duplicate session: dev",
+              "fix": "A session with that name exists. Attach with tmux attach -t dev."
+            },
+            {
+              "error": "tmux: command not found",
+              "fix": "Install tmux."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -565,6 +878,17 @@
           "howToUse": "Press Ctrl+B, release, then D to detach. Run tmux attach -t dev later to return, and tmux ls to list sessions.",
           "whenToUse": "Leave a job running.",
           "tip": "💡 List sessions with tmux ls.",
+          "whatYoullSee": "After Ctrl+B then D you see \"[detached (from session dev)]\". tmux attach -t dev brings it back.",
+          "commonErrors": [
+            {
+              "error": "no sessions",
+              "fix": "The session ended. Start one with tmux new -s dev."
+            },
+            {
+              "error": "Nothing happens",
+              "fix": "Press Ctrl+B, release it, then press D. Do not hold both at once."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -580,6 +904,13 @@
           "howToUse": "Press Ctrl+B, release, then % for side-by-side panes or \" for top and bottom. Move between panes with Ctrl+B and an arrow key.",
           "whenToUse": "Run a server and a shell together.",
           "tip": "💡 Switch panes with Ctrl+B then arrow keys.",
+          "whatYoullSee": "The window divides into two panes, each with its own shell, separated by a line.",
+          "commonErrors": [
+            {
+              "error": "Nothing happens",
+              "fix": "Press Ctrl+B, release it, then press the next key. Do not hold them together."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -596,6 +927,13 @@
           "whenToUse": "Clean up.",
           "tip": "💡 tmux kill-server stops all sessions.",
           "isDanger": true,
+          "whatYoullSee": "No output. The session and everything running in it is closed.",
+          "commonErrors": [
+            {
+              "error": "can't find session: dev",
+              "fix": "There is no such session. List them with tmux ls."
+            }
+          ],
           "level": "pro"
         }
       ]
@@ -620,6 +958,16 @@
           "howToUse": "Run it in the folder to search. Change \"*.js\" to your pattern. The path after -not -path is excluded from the search. The Windows line searches subfolders too.",
           "whenToUse": "Locate a file.",
           "tip": "💡 Fast text search: grep -rn \"text\" .",
+          "commonErrors": [
+            {
+              "error": "Permission denied lines mixed into the output",
+              "fix": "Add 2>/dev/null to hide them."
+            },
+            {
+              "error": "find: paths must precede expression",
+              "fix": "Put the pattern in quotes: -name \"*.js\"."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -636,6 +984,12 @@
           "howToUse": "Replace \"TODO\" with your text. -r searches folders, -n shows line numbers and the dot means the current folder. Add -i to ignore upper and lower case.",
           "whenToUse": "Find where something is used.",
           "tip": "💡 Use rg for faster searching if installed.",
+          "commonErrors": [
+            {
+              "error": "Too many results",
+              "fix": "Narrow it: grep -rn \"TODO\" src, or add --include=\"*.js\"."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -651,6 +1005,16 @@
           "howToUse": "Replace script.sh with your file. chmod +x allows it to run and ./script.sh runs it from the current folder. Windows does not need this step.",
           "whenToUse": "Permission denied on a script.",
           "tip": "💡 Windows does not need this.",
+          "commonErrors": [
+            {
+              "error": "bash: ./script.sh: Permission denied",
+              "fix": "You have not run chmod +x yet."
+            },
+            {
+              "error": "bad interpreter: No such file or directory",
+              "fix": "The first line (#!) points to a program that is missing. Fix the path."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -667,6 +1031,12 @@
           "howToUse": "Run it inside the folder you want to check. Sizes are sorted with the biggest last, and node_modules is often the largest. On Windows the PowerShell line prints folder sizes in MB.",
           "whenToUse": "Storage is full.",
           "tip": "💡 node_modules is usually the culprit.",
+          "commonErrors": [
+            {
+              "error": "du: cannot read directory: Permission denied",
+              "fix": "Harmless for protected folders."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -683,6 +1053,12 @@
           "howToUse": "Replace node with the program name. The second column is the PID. Stop one with kill PID (Windows: Stop-Process -Id PID).",
           "whenToUse": "Something is hanging.",
           "tip": "💡 Stop with kill PID / Stop-Process -Id PID.",
+          "commonErrors": [
+            {
+              "error": "The grep process itself appears in the list",
+              "fix": "grep matches its own command line. Use pgrep -a node instead."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -699,6 +1075,17 @@
           "howToUse": "Replace app.log with your file and press Ctrl+C to stop. On Windows PowerShell it is Get-Content app.log -Wait -Tail 50.",
           "whenToUse": "Watching live output.",
           "tip": "💡 Ctrl+C to stop.",
+          "whatYoullSee": "The last lines of the file appear, then the terminal waits for new lines. Press Ctrl+C to stop.",
+          "commonErrors": [
+            {
+              "error": "tail: cannot open 'app.log': No such file or directory",
+              "fix": "Check the path."
+            },
+            {
+              "error": "It looks frozen",
+              "fix": "Nothing new has been written yet. It is waiting."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -716,6 +1103,17 @@
           "whenToUse": "Remove a project or cache.",
           "tip": "💡 Double-check the path. This cannot be undone.",
           "isDanger": true,
+          "whatYoullSee": "No output when it works. The folder and everything inside it is gone.",
+          "commonErrors": [
+            {
+              "error": "rm: cannot remove FOLDER: No such file or directory",
+              "fix": "The name is wrong. Check with ls."
+            },
+            {
+              "error": "The wrong folder was deleted",
+              "fix": "There is no undo. Check the path with ls and pwd before pressing Enter."
+            }
+          ],
           "level": "pro"
         }
       ]
@@ -737,6 +1135,13 @@
           "howToUse": "Replace f, a and b with your own names. PowerShell also accepts the short Linux-style aliases ls, cat, cp, mv and rm.",
           "whenToUse": "Moving from Linux to Windows.",
           "tip": "💡 PowerShell also accepts ls, cat, cp, mv, rm as aliases.",
+          "whatYoullSee": "Get-ChildItem lists files with Mode, LastWriteTime, Length and Name columns. Get-Content prints a file's text.",
+          "commonErrors": [
+            {
+              "error": "Cannot find path because it does not exist",
+              "fix": "The name is wrong. Check Get-ChildItem."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -750,6 +1155,13 @@
           "howToUse": "The first part sets API_KEY for this window only and the second prints it. For a permanent value run setx API_KEY abc and reopen the terminal.",
           "whenToUse": "Configuring a tool.",
           "tip": "💡 Permanent: setx API_KEY abc (restart terminal).",
+          "whatYoullSee": "The second command prints abc. Close the window and the variable is gone.",
+          "commonErrors": [
+            {
+              "error": "The variable is empty in another window",
+              "fix": "$env: values last only for the current session. Use setx for a permanent value."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -763,6 +1175,17 @@
           "howToUse": "Run it once in PowerShell. RemoteSigned lets local scripts run and requires downloaded ones to be signed. It only affects your user account.",
           "whenToUse": "Running .ps1 is blocked.",
           "tip": "💡 Only affects your user account.",
+          "whatYoullSee": "No output on success. Get-ExecutionPolicy then shows RemoteSigned.",
+          "commonErrors": [
+            {
+              "error": "Access to the registry key is denied",
+              "fix": "Use -Scope CurrentUser as shown, or run PowerShell as administrator."
+            },
+            {
+              "error": "A security prompt appears",
+              "fix": "Type Y to confirm."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -776,6 +1199,17 @@
           "howToUse": "Run it in an administrator PowerShell and restart when asked. Afterwards open Ubuntu from the Start menu to use Linux tools on Windows.",
           "whenToUse": "Use Linux tools on Windows.",
           "tip": "💡 Restart when asked.",
+          "whatYoullSee": "Windows downloads Ubuntu with progress lines and asks you to restart. After the restart Ubuntu opens and asks you to create a user name and password.",
+          "commonErrors": [
+            {
+              "error": "WSL 2 requires an update to its kernel component",
+              "fix": "Run wsl --update."
+            },
+            {
+              "error": "Virtualization must be enabled",
+              "fix": "Turn on virtualization in your PC's BIOS or UEFI settings."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -789,6 +1223,13 @@
           "howToUse": "Replace git with any command. It prints the path and type. where.exe git works too.",
           "whenToUse": "Debugging PATH.",
           "tip": "💡 where.exe git also works.",
+          "whatYoullSee": "A list with CommandType, Name, Version and Source, where Source is the path to the program.",
+          "commonErrors": [
+            {
+              "error": "The term git is not recognized",
+              "fix": "Git is not installed or not on your PATH."
+            }
+          ],
           "level": "beginner"
         }
       ]
@@ -811,6 +1252,17 @@
           "howToUse": "Run it when apt or pkg says dpkg was interrupted. The first part finishes half-installed packages and the second repairs broken dependencies. On Termux run it without sudo.",
           "whenToUse": "pkg/apt says dpkg was interrupted.",
           "tip": "💡 Bad mirrors in Termux: run termux-change-repo.",
+          "whatYoullSee": "dpkg finishes configuring half-installed packages (\"Setting up ...\" lines), then apt repairs missing dependencies.",
+          "commonErrors": [
+            {
+              "error": "dpkg frontend lock is locked by another process",
+              "fix": "Another package manager is running. Wait for it."
+            },
+            {
+              "error": "Could not get lock",
+              "fix": "Close other installers and retry."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -824,6 +1276,13 @@
           "howToUse": "Run it and tap Allow in the Android permission pop-up. Your files then appear under ~/storage/shared and ~/storage/downloads.",
           "whenToUse": "Cannot see phone files.",
           "tip": "💡 Files appear under ~/storage.",
+          "whatYoullSee": "An Android permission pop-up appears. After you allow it, a ~/storage folder shows up.",
+          "commonErrors": [
+            {
+              "error": "The pop-up never appears",
+              "fix": "Allow Storage for Termux in Android Settings, Apps, Termux, Permissions."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -840,6 +1299,16 @@
           "howToUse": "Run it at the root of the repository. Matches show lines containing words like secret or token. If you find a real key, change it at the provider right away because deleting the commit is not enough.",
           "whenToUse": "Before making a repo public.",
           "tip": "💡 If a secret leaked, rotate it. Deleting the commit is not enough.",
+          "commonErrors": [
+            {
+              "error": "No output",
+              "fix": "Nothing matched. That is good, but it cannot catch every kind of secret."
+            },
+            {
+              "error": "Too many false matches",
+              "fix": "Words like token appear in normal code. Read each hit."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -856,6 +1325,12 @@
           "howToUse": "Run it right after a commit you want to redo. Your files stay and the changes are staged again, so fix them and commit again. Do not use it on commits you already pushed.",
           "whenToUse": "Committed too early.",
           "tip": "💡 Use --hard only if you want to lose changes.",
+          "commonErrors": [
+            {
+              "error": "fatal: ambiguous argument HEAD~1",
+              "fix": "There is only one commit."
+            }
+          ],
           "level": "beginner"
         }
       ]
@@ -880,6 +1355,12 @@
           "howToUse": "Run it inside a project folder. -L 2 limits the depth to two levels. If tree is missing, the Termux and macOS lines install it first.",
           "whenToUse": "Understand a project layout.",
           "tip": "💡 Add -I node_modules to hide a folder.",
+          "commonErrors": [
+            {
+              "error": "tree: command not found",
+              "fix": "Install it: sudo apt install tree, brew install tree or pkg install tree."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -896,6 +1377,17 @@
           "howToUse": "Replace /path/to/target with the real item and linkname with the shortcut name. Opening the link opens the target. On Windows it needs administrator rights or Developer Mode.",
           "whenToUse": "Point one path at another.",
           "tip": "💡 Windows needs admin or Developer Mode.",
+          "whatYoullSee": "No output. ls -l then shows linkname -> /path/to/target.",
+          "commonErrors": [
+            {
+              "error": "ln: failed to create symbolic link: File exists",
+              "fix": "That name is already taken. Choose another."
+            },
+            {
+              "error": "The link is broken (shown in red)",
+              "fix": "The target path is wrong or the target was moved."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -912,6 +1404,12 @@
           "howToUse": "Replace old.txt and new.txt with your files. Lines starting with - were removed and lines starting with + were added. Add -r to compare folders.",
           "whenToUse": "See what changed.",
           "tip": "💡 git diff --no-index also works anywhere.",
+          "commonErrors": [
+            {
+              "error": "The output is empty",
+              "fix": "The two files are identical."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -928,6 +1426,12 @@
           "howToUse": "Replace file.txt with your file. It sorts the lines, counts duplicates and shows the most common first. head limits the output to ten lines.",
           "whenToUse": "Summarize a log.",
           "tip": "💡 sort must come before uniq.",
+          "commonErrors": [
+            {
+              "error": "The counts look wrong",
+              "fix": "uniq only counts neighbouring lines, so sort first, as shown."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -944,6 +1448,16 @@
           "howToUse": "Replace old and new with your words; g changes every match on each line. It edits the file directly, so keep a backup. On macOS the command needs an empty \"\" after -i.",
           "whenToUse": "Bulk rename a word.",
           "tip": "💡 macOS sed needs the empty \"\" after -i.",
+          "commonErrors": [
+            {
+              "error": "sed: unterminated s command",
+              "fix": "A slash inside your text breaks it. Use another delimiter: s|old|new|g."
+            },
+            {
+              "error": "sed: 1: invalid command code (macOS)",
+              "fix": "macOS needs an empty extension: sed -i \"\" ..."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -959,6 +1473,12 @@
           "howToUse": "Replace $1 with the column number you want and file.txt with your file. Columns are split on spaces by default; add -F, for comma-separated data.",
           "whenToUse": "Pull a field from output.",
           "tip": "💡 Use -F, for CSV files.",
+          "commonErrors": [
+            {
+              "error": "Empty output",
+              "fix": "The file has fewer columns, or a different separator. Add -F, for CSV."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -974,6 +1494,12 @@
           "howToUse": "-d, means comma-separated and -f1,3 selects the first and third columns. Replace data.csv with your file. It does not handle commas inside quotes.",
           "whenToUse": "Quick column extraction.",
           "tip": "💡 Does not handle quoted commas.",
+          "commonErrors": [
+            {
+              "error": "Wrong columns appear",
+              "fix": "cut does not understand quoted commas. Use a CSV tool such as awk or csvkit."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -990,6 +1516,12 @@
           "whenToUse": "Chain find with another tool.",
           "tip": "💡 Use -print0 and xargs -0 for names with spaces.",
           "isDanger": true,
+          "commonErrors": [
+            {
+              "error": "rm: cannot remove: No such file or directory",
+              "fix": "File names with spaces break xargs. Use find -print0 | xargs -0."
+            }
+          ],
           "level": "pro"
         },
         {
@@ -1005,6 +1537,13 @@
           "howToUse": "Use the arrow keys to scroll, / to search and q to quit. The +F option follows new lines like tail -f; press Ctrl+C to stop following.",
           "whenToUse": "Read big files.",
           "tip": "💡 Press q to quit, / to search.",
+          "whatYoullSee": "The file opens in a scrollable viewer. With +F it follows new lines like tail -f. Press Ctrl+C to stop following and q to quit.",
+          "commonErrors": [
+            {
+              "error": "The screen looks frozen",
+              "fix": "You are in follow mode. Press Ctrl+C, then q."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -1021,6 +1560,16 @@
           "howToUse": "Replace the filter in quotes with your own path. .items[].name prints the name of every item. Try jq . data.json to pretty-print the whole file.",
           "whenToUse": "Read API output.",
           "tip": "💡 jq . pretty-prints any JSON.",
+          "commonErrors": [
+            {
+              "error": "parse error: Invalid numeric literal",
+              "fix": "The input is not valid JSON (maybe an HTML error page)."
+            },
+            {
+              "error": "jq: command not found",
+              "fix": "Install jq."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -1037,6 +1586,12 @@
           "howToUse": "Replace file.txt with your file. Use it to check permissions or when a file last changed. On Windows the PowerShell line lists the same properties.",
           "whenToUse": "Size, owner, modified time.",
           "tip": "💡 file name.bin tells you the type.",
+          "commonErrors": [
+            {
+              "error": "stat: cannot statx: No such file or directory",
+              "fix": "The file name is wrong."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -1052,6 +1607,16 @@
           "howToUse": "Replace src/ and dest/ with your folders. The trailing slash on src/ means copy its contents. Preview first with --dry-run. It also works over SSH.",
           "whenToUse": "Backups and deploys.",
           "tip": "💡 Trailing slash matters. Add --dry-run first.",
+          "commonErrors": [
+            {
+              "error": "rsync: command not found",
+              "fix": "Install rsync."
+            },
+            {
+              "error": "Files land in dest/src instead of dest",
+              "fix": "Keep the trailing slash on src/ to copy its contents."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -1068,6 +1633,12 @@
           "howToUse": "-l counts lines in each matching file and prints a total. Swap *.js for your files, and use -w for words.",
           "whenToUse": "Measure a file.",
           "tip": "💡 Shows a total for multiple files.",
+          "commonErrors": [
+            {
+              "error": "wc: No such file or directory",
+              "fix": "No file matches the pattern in this folder."
+            }
+          ],
           "level": "beginner"
         }
       ]
@@ -1091,6 +1662,12 @@
           "howToUse": "Replace big.log with your file. -k keeps the original; without it the original is replaced by big.log.gz. Undo with gunzip big.log.gz.",
           "whenToUse": "Shrink logs.",
           "tip": "💡 -k keeps the original. gunzip reverses it.",
+          "commonErrors": [
+            {
+              "error": "gzip: big.log.gz already exists; do you wish to overwrite",
+              "fix": "A compressed copy is already there. Answer n or delete it first."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -1107,6 +1684,17 @@
           "howToUse": "Install p7zip first (the line does it on Linux, Termux and macOS; Windows uses the 7-Zip installer). 7z a out.7z folder/ packs a folder, and 7z x out.7z extracts it.",
           "whenToUse": "Strong compression.",
           "tip": "💡 Extract with 7z x out.7z.",
+          "whatYoullSee": "7-Zip prints its version, then \"Creating archive: out.7z\" and \"Everything is Ok\".",
+          "commonErrors": [
+            {
+              "error": "7z: command not found",
+              "fix": "Install p7zip (or 7-Zip on Windows)."
+            },
+            {
+              "error": "Command Line Error: Incorrect command line",
+              "fix": "The folder name is missing or wrong."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -1123,6 +1711,17 @@
           "howToUse": "Replace the URL with the file link and file.zip with the name to save as. -L follows redirects and -o sets the output name. Resume a broken download by adding -C -.",
           "whenToUse": "Fetch a file by URL.",
           "tip": "💡 Resume a download with -C -.",
+          "whatYoullSee": "A progress meter with percentage, speed and time left. The file appears in the current folder.",
+          "commonErrors": [
+            {
+              "error": "curl: (6) Could not resolve host",
+              "fix": "You are offline, or the address has a typo."
+            },
+            {
+              "error": "The file contains HTML instead of your download",
+              "fix": "The link went to a web page. Check the URL and keep -L."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -1139,6 +1738,17 @@
           "howToUse": "Replace URL with the same link you used before and run it in the same folder. -c picks up where the partial file stopped. Very useful on mobile data.",
           "whenToUse": "Large files on bad networks.",
           "tip": "💡 Great on mobile data.",
+          "whatYoullSee": "\"Resuming...\" then \"206 Partial Content\" and a progress bar that continues from where it stopped.",
+          "commonErrors": [
+            {
+              "error": "416 Requested Range Not Satisfiable",
+              "fix": "The file is already complete."
+            },
+            {
+              "error": "wget: command not found",
+              "fix": "Install wget."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -1155,6 +1765,16 @@
           "howToUse": "Run it on the downloaded file and compare the result with the checksum the publisher lists. If they differ, delete the file and download it again.",
           "whenToUse": "Check a download.",
           "tip": "💡 Compare with the publisher value.",
+          "commonErrors": [
+            {
+              "error": "sha256sum: file.iso: No such file or directory",
+              "fix": "Wrong name or folder."
+            },
+            {
+              "error": "The checksum does not match the published one",
+              "fix": "The download is damaged or not the real file. Download it again."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -1171,6 +1791,12 @@
           "howToUse": "Replace hello with your text; -n stops an extra new line being added. To decode, pipe the result into base64 -d (macOS uses -D). On Windows the PowerShell line does the same.",
           "whenToUse": "Inspect tokens and blobs.",
           "tip": "💡 Decode with base64 -d (macOS: -D).",
+          "commonErrors": [
+            {
+              "error": "base64: invalid input (when decoding)",
+              "fix": "The text is not valid base64."
+            }
+          ],
           "level": "beginner"
         }
       ]
@@ -1195,6 +1821,12 @@
           "howToUse": "Run it when reporting a bug or choosing the right download. On Termux it reports Linux on Android. On Windows the PowerShell line shows OS information from systeminfo.",
           "whenToUse": "Report a bug or pick a download.",
           "tip": "💡 Termux shows Android Linux.",
+          "commonErrors": [
+            {
+              "error": "The output is long and confusing",
+              "fix": "The first word is the system (Linux), then the host name and kernel version."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -1211,6 +1843,12 @@
           "howToUse": "Run it to check which account a command will run under, for example before using sudo. id shows the groups as well.",
           "whenToUse": "Check permissions.",
           "tip": "💡 id shows groups on Unix.",
+          "commonErrors": [
+            {
+              "error": "It prints root",
+              "fix": "You are logged in as the administrator. Take extra care with destructive commands."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -1227,6 +1865,12 @@
           "howToUse": "The three load numbers are averages over 1, 5 and 15 minutes. A load above your CPU core count means the machine is busy.",
           "whenToUse": "Check load average.",
           "tip": "💡 Load above core count means busy.",
+          "commonErrors": [
+            {
+              "error": "uptime: command not found",
+              "fix": "Install procps (pkg install procps on Termux)."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -1243,6 +1887,12 @@
           "howToUse": "Run it when an app is slow or gets killed. -h prints readable sizes. On macOS use vm_stat, and on Windows the PowerShell line reads the memory numbers.",
           "whenToUse": "App is slow or killed.",
           "tip": "💡 macOS: Activity Monitor is easier.",
+          "commonErrors": [
+            {
+              "error": "free: command not found (macOS)",
+              "fix": "macOS has no free. Use vm_stat."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -1259,6 +1909,12 @@
           "howToUse": "Run it to check your architecture and cores. On Linux nproc prints just the core count. macOS and Windows have their own lines.",
           "whenToUse": "Check cores and architecture.",
           "tip": "💡 nproc prints the core count.",
+          "commonErrors": [
+            {
+              "error": "lscpu: command not found",
+              "fix": "Install util-linux."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -1275,6 +1931,17 @@
           "howToUse": "Install it first (the line does) and run htop. Use the arrow keys to select a process, F9 to kill it and q to quit.",
           "whenToUse": "Find resource hogs.",
           "tip": "💡 F9 kills a process, q quits.",
+          "whatYoullSee": "A colourful full-screen view with CPU bars at the top and a process list below. F9 kills the selected process and q quits.",
+          "commonErrors": [
+            {
+              "error": "htop: command not found",
+              "fix": "Install it first."
+            },
+            {
+              "error": "Cannot kill a process",
+              "fix": "System processes need sudo."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -1290,6 +1957,12 @@
           "howToUse": "Run it before mounting or formatting a drive to see the device names and sizes. Linux only; macOS uses diskutil list and Windows uses Get-Disk.",
           "whenToUse": "Before mounting or formatting.",
           "tip": "💡 Not available in Termux.",
+          "commonErrors": [
+            {
+              "error": "The list is empty or short inside a container",
+              "fix": "Containers and some virtual machines hide disks. This is normal."
+            }
+          ],
           "level": "pro"
         },
         {
@@ -1304,6 +1977,17 @@
           "howToUse": "Replace nginx with the service name. It shows whether it is running and the latest log lines. Restart with sudo systemctl restart nginx. On Windows use Get-Service.",
           "whenToUse": "Server service is down.",
           "tip": "💡 sudo systemctl restart nginx to restart.",
+          "whatYoullSee": "A block starting with \"nginx.service - ...\" and \"Active: active (running) since ...\", followed by the latest log lines.",
+          "commonErrors": [
+            {
+              "error": "Unit nginx.service could not be found",
+              "fix": "The service is not installed or has another name."
+            },
+            {
+              "error": "System has not been booted with systemd",
+              "fix": "You are in a container or an old WSL. systemctl will not work there."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -1318,6 +2002,13 @@
           "howToUse": "Replace nginx with the service name. -n 100 shows the last 100 lines and --no-pager prints directly. Add -f to follow live. On Windows use Get-EventLog.",
           "whenToUse": "Why did a service fail?",
           "tip": "💡 Add -f to follow live.",
+          "whatYoullSee": "The last 100 log lines for that service with time stamps, printed without a pager.",
+          "commonErrors": [
+            {
+              "error": "No journal files were found",
+              "fix": "Use sudo, or the service logs elsewhere."
+            }
+          ],
           "level": "pro"
         },
         {
@@ -1334,6 +2025,17 @@
           "howToUse": "Run it to edit your schedule, then add a line like 0 2 * * * /path/to/backup.sh (minute, hour, day, month, weekday, command). Save and exit. On Termux install cronie first. Windows uses schtasks.",
           "whenToUse": "Run a backup every night.",
           "tip": "💡 Format: min hour day month weekday command. Termux needs pkg install cronie.",
+          "whatYoullSee": "Your schedule opens in an editor (the first time you pick one). Add a line such as 0 2 * * * /path/script.sh, save and exit; it prints \"crontab: installing new crontab\".",
+          "commonErrors": [
+            {
+              "error": "crontab: command not found",
+              "fix": "Install cron (cronie on Termux)."
+            },
+            {
+              "error": "The job never runs",
+              "fix": "Use full paths for programs and scripts. cron has a very short PATH."
+            }
+          ],
           "level": "pro"
         },
         {
@@ -1350,6 +2052,13 @@
           "howToUse": "Replace docker with a word you remember. Press Ctrl+R in the terminal to search interactively. On PowerShell the line uses Get-History.",
           "whenToUse": "Find a command you ran before.",
           "tip": "💡 Ctrl+R searches interactively.",
+          "whatYoullSee": "A numbered list of earlier commands that contain the word docker.",
+          "commonErrors": [
+            {
+              "error": "No output",
+              "fix": "History is empty in scripts, or that word never appeared."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -1366,6 +2075,12 @@
           "howToUse": "Run it to get a name like 2026-12-05_14-30. Use it inside file names for backups, for example backup_$(date +%Y-%m-%d).tar.gz.",
           "whenToUse": "Name backups.",
           "tip": "💡 Use in file names.",
+          "commonErrors": [
+            {
+              "error": "The format prints literally",
+              "fix": "Put a + before the format string, as shown."
+            }
+          ],
           "level": "beginner"
         }
       ]
@@ -1390,6 +2105,21 @@
           "howToUse": "Replace file.txt, user, host and the remote path with yours. Add -r for folders and -P port for a non-standard port. Swap the two paths to download instead.",
           "whenToUse": "Send files to a server.",
           "tip": "💡 Add -r for folders, -P for a custom port.",
+          "whatYoullSee": "A progress line with the file name, size, speed and 100% when finished.",
+          "commonErrors": [
+            {
+              "error": "Permission denied (publickey,password)",
+              "fix": "Wrong user or key."
+            },
+            {
+              "error": "scp: /remote/path/: No such file or directory",
+              "fix": "That folder does not exist on the server."
+            },
+            {
+              "error": "Connection refused",
+              "fix": "SSH is not running or the port differs. Add -P port."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -1406,6 +2136,17 @@
           "howToUse": "Replace user@host with your login and run it once, entering the server password when asked. Then ssh user@host should not ask for a password. On Windows the line sends the key manually.",
           "whenToUse": "Passwordless login.",
           "tip": "💡 Then disable password login on the server.",
+          "whatYoullSee": "It prints the number of keys added and: Now try logging into the machine, with ssh 'user@host'.",
+          "commonErrors": [
+            {
+              "error": "Permission denied",
+              "fix": "Wrong password, or password login is disabled."
+            },
+            {
+              "error": "No identities found",
+              "fix": "You have no key yet. Run ssh-keygen first."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -1422,6 +2163,17 @@
           "howToUse": "Run it, keep the terminal open, then connect your tool to localhost:5432. Replace the ports and user@host. Close the terminal or press Ctrl+C to end the tunnel.",
           "whenToUse": "Reach a private database.",
           "tip": "💡 Then connect to localhost:5432.",
+          "whatYoullSee": "No output. The terminal stays connected to the server. While it is open, localhost:5432 on your machine reaches the server's port 5432.",
+          "commonErrors": [
+            {
+              "error": "bind: Address already in use",
+              "fix": "Your local port is taken. Use another, such as -L 5433:localhost:5432."
+            },
+            {
+              "error": "channel open failed: connect failed: Connection refused",
+              "fix": "Nothing is listening on that port on the server."
+            }
+          ],
           "level": "pro"
         },
         {
@@ -1437,6 +2189,12 @@
           "howToUse": "Run it to see which programs accept connections. On Linux add sudo to see program names. macOS uses lsof and Windows uses Get-NetTCPConnection.",
           "whenToUse": "What is exposed?",
           "tip": "💡 Add sudo to see process names on Linux.",
+          "commonErrors": [
+            {
+              "error": "Process names are missing",
+              "fix": "Add sudo to see programs owned by other users."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -1453,6 +2211,17 @@
           "howToUse": "Replace google.com with the host. Each line is one hop with its response time; a row of stars means that hop does not answer. On Windows it is tracert.",
           "whenToUse": "Find where traffic is slow.",
           "tip": "💡 Stars mean a hop does not reply.",
+          "whatYoullSee": "Numbered lines, one per hop, each with a router name or IP and three response times. Lines of * mean that hop did not reply.",
+          "commonErrors": [
+            {
+              "error": "traceroute: command not found",
+              "fix": "Install it."
+            },
+            {
+              "error": "Only stars",
+              "fix": "The path blocks the probes. Try a different target."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -1469,6 +2238,17 @@
           "howToUse": "Replace host and 443 with yours. A success message means the port is open. On Windows PowerShell use Test-NetConnection. Only test servers you own or have permission to test.",
           "whenToUse": "Is the server reachable?",
           "tip": "💡 Only test hosts you own or may test.",
+          "whatYoullSee": "On success: \"Connection to host 443 port [tcp/https] succeeded!\". On failure: \"connect to host port 443 (tcp) failed: Connection refused\" or a timeout.",
+          "commonErrors": [
+            {
+              "error": "Connection timed out",
+              "fix": "A firewall drops the traffic, or the host is down."
+            },
+            {
+              "error": "Connection refused",
+              "fix": "The host is reachable but nothing listens on that port."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -1484,6 +2264,17 @@
           "howToUse": "Replace the URL and run it. It prints the DNS lookup time and the total time in seconds. Use it to see whether slowness comes from DNS or from the server.",
           "whenToUse": "Debug a slow API.",
           "tip": "💡 Windows: use curl.exe and NUL.",
+          "whatYoullSee": "One line such as \"dns:0.012 total:0.184\" with times in seconds.",
+          "commonErrors": [
+            {
+              "error": "curl: (6) Could not resolve host",
+              "fix": "You are offline, or the address is wrong."
+            },
+            {
+              "error": "total is large but dns is small",
+              "fix": "The server is slow, not DNS."
+            }
+          ],
           "level": "pro"
         },
         {
@@ -1499,6 +2290,13 @@
           "howToUse": "Replace example.com with the domain. The output gives notBefore and notAfter dates. On Windows run it inside WSL.",
           "whenToUse": "Check expiry.",
           "tip": "💡 Works in WSL on Windows.",
+          "whatYoullSee": "Two lines: notBefore=... and notAfter=... showing when the certificate is valid.",
+          "commonErrors": [
+            {
+              "error": "connect: Connection refused or unable to load certificate",
+              "fix": "The host or port is wrong."
+            }
+          ],
           "level": "pro"
         },
         {
@@ -1515,6 +2313,17 @@
           "howToUse": "Replace 192.168.1.0/24 with your network range (see your local IP). -sn only checks which hosts respond. Scan only networks you own or have permission to test.",
           "whenToUse": "Find devices on your LAN.",
           "tip": "💡 Only scan networks you own or have permission to test.",
+          "whatYoullSee": "\"Starting Nmap...\", then \"Nmap scan report\" for each device with \"Host is up\", and a final line such as \"256 IP addresses (7 hosts up) scanned\".",
+          "commonErrors": [
+            {
+              "error": "Hosts up: 0",
+              "fix": "The subnet is wrong, or devices ignore pings."
+            },
+            {
+              "error": "You requested a scan type which requires root privileges",
+              "fix": "Some options need sudo. -sn usually works without it."
+            }
+          ],
           "level": "pro"
         },
         {
@@ -1530,6 +2339,17 @@
           "howToUse": "Run the line for your system. Linux lists networks with signal strength, macOS shows the current connection and Windows shows the interface state. The macOS path can change between versions.",
           "whenToUse": "Check signal and network.",
           "tip": "💡 macOS path may differ by version.",
+          "whatYoullSee": "On Linux, a table of nearby networks with SSID, signal strength and security. Other systems print different details.",
+          "commonErrors": [
+            {
+              "error": "nmcli: command not found",
+              "fix": "Install NetworkManager's command-line tool."
+            },
+            {
+              "error": "Wi-Fi is disabled",
+              "fix": "Turn Wi-Fi on."
+            }
+          ],
           "level": "intermediate"
         }
       ]
@@ -1554,6 +2374,17 @@
           "howToUse": "Run it when installs fail with odd errors or warnings about an old pip. On Termux prefer pkg for big packages like numpy.",
           "whenToUse": "Fix install errors.",
           "tip": "💡 Termux: use pkg for numpy/scipy when pip fails.",
+          "whatYoullSee": "\"Requirement already satisfied\" or \"Successfully installed pip-25.x\".",
+          "commonErrors": [
+            {
+              "error": "error: externally-managed-environment",
+              "fix": "Use a virtual environment."
+            },
+            {
+              "error": "Permission denied",
+              "fix": "Use a virtual environment instead of sudo."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -1570,6 +2401,13 @@
           "howToUse": "Run it in your active virtual environment. Upgrade one with pip install -U package-name.",
           "whenToUse": "Plan upgrades.",
           "tip": "💡 Upgrade one with pip install -U name.",
+          "whatYoullSee": "A table with Package, Version, Latest and Type columns. No output means everything is current.",
+          "commonErrors": [
+            {
+              "error": "It is very slow",
+              "fix": "It checks the package index for every package."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -1586,6 +2424,16 @@
           "howToUse": "Run it in the project folder after installing pytest. -q keeps the output short. Run one test with -k test_name.",
           "whenToUse": "Check your code.",
           "tip": "💡 Use -k name to run one test.",
+          "commonErrors": [
+            {
+              "error": "no tests ran",
+              "fix": "No files named test_*.py were found in this folder."
+            },
+            {
+              "error": "ModuleNotFoundError",
+              "fix": "A package your tests import is not installed in this environment."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -1602,6 +2450,17 @@
           "howToUse": "Run it in your project; the dot means every file below the current folder. Black rewrites files in place, so commit first and review the changes afterwards.",
           "whenToUse": "Consistent style.",
           "tip": "💡 ruff is a faster all-in-one alternative.",
+          "whatYoullSee": "\"reformatted file.py ... All done!\" with the number of files changed.",
+          "commonErrors": [
+            {
+              "error": "black: command not found",
+              "fix": "Install it in your environment: pip install black."
+            },
+            {
+              "error": "error: cannot format: Cannot parse",
+              "fix": "That file has a syntax error. Fix it first."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -1618,6 +2477,13 @@
           "howToUse": "Run it once, then pipx install tool-name for each tool. Run pipx ensurepath and reopen the terminal if the command is not found.",
           "whenToUse": "Use tools without polluting venvs.",
           "tip": "💡 Run pipx ensurepath once.",
+          "whatYoullSee": "\"installed package httpie ... These apps are now globally available: - http\".",
+          "commonErrors": [
+            {
+              "error": "command not found: pipx",
+              "fix": "Run python3 -m pipx ensurepath and reopen the terminal."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -1634,6 +2500,17 @@
           "howToUse": "Run it in a project folder. uv venv creates .venv and uv pip install adds packages to it. Activate the environment as usual.",
           "whenToUse": "Replace pip and venv.",
           "tip": "💡 Much faster than pip.",
+          "whatYoullSee": "Lines such as \"Using CPython 3.x\", \"Creating virtual environment at .venv\" and \"Installed 5 packages in 20ms\".",
+          "commonErrors": [
+            {
+              "error": "uv: command not found",
+              "fix": "Install it: pip install uv."
+            },
+            {
+              "error": "No virtual environment found",
+              "fix": "Run uv venv first."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -1650,6 +2527,17 @@
           "howToUse": "Use flask run --debug for Flask or uvicorn main:app --reload for FastAPI, where main is your file name. Open the address it prints. Use debug mode only locally.",
           "whenToUse": "Start a Python web server.",
           "tip": "💡 Debug mode is for local use only.",
+          "whatYoullSee": "\"Running on http://127.0.0.1:5000\" with a debugger PIN and one log line per request. (uvicorn prints \"Uvicorn running on http://127.0.0.1:8000\".)",
+          "commonErrors": [
+            {
+              "error": "Error: Could not locate a Flask application",
+              "fix": "Run it in the folder with app.py, or set FLASK_APP."
+            },
+            {
+              "error": "Address already in use",
+              "fix": "Another server uses that port. Add --port 5001."
+            }
+          ],
           "level": "intermediate"
         }
       ]
@@ -1674,6 +2562,17 @@
           "howToUse": "Replace create-vite@latest and my-app with the tool and project name, then answer the questions. Node.js must be installed.",
           "whenToUse": "Try a tool once.",
           "tip": "💡 Also try npx serve to preview a build.",
+          "whatYoullSee": "npx downloads create-vite the first time, asks \"Ok to proceed? (y)\", then asks a few questions and creates my-app.",
+          "commonErrors": [
+            {
+              "error": "npm error 404 Not Found",
+              "fix": "The package name is wrong."
+            },
+            {
+              "error": "EACCES permission denied",
+              "fix": "Avoid sudo. Fix npm permissions or use nvm."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -1690,6 +2589,12 @@
           "howToUse": "Replace dev with a script name (run npm run alone to list them). Common ones are dev, build and test.",
           "whenToUse": "Start, build or test.",
           "tip": "💡 npm run lists available scripts.",
+          "commonErrors": [
+            {
+              "error": "npm error Missing script: dev",
+              "fix": "The script is not in package.json. Run npm run on its own to list scripts."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -1706,6 +2611,12 @@
           "howToUse": "--depth=0 lists only the packages you installed directly. Use npm ls package-name to see why one is there.",
           "whenToUse": "Debug version conflicts.",
           "tip": "💡 npm why name explains why it is installed.",
+          "commonErrors": [
+            {
+              "error": "npm error missing",
+              "fix": "Dependencies are not installed. Run npm install first."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -1722,6 +2633,13 @@
           "howToUse": "Replace server.js with your entry file. Edit and save a file and Node restarts by itself. Needs Node 18.11 or newer.",
           "whenToUse": "Faster dev loop.",
           "tip": "💡 Requires Node 18.11 or newer.",
+          "whatYoullSee": "Node runs your file and prints its output. When you save a file it prints \"Restarting...\" and runs again. Ctrl+C stops it.",
+          "commonErrors": [
+            {
+              "error": "node: bad option: --watch",
+              "fix": "Your Node is older than 18.11. Update Node."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -1738,6 +2656,13 @@
           "howToUse": "Run it once to install pnpm globally, then use pnpm install in place of npm install. It stores packages once and saves disk space.",
           "whenToUse": "Faster, disk-saving installs.",
           "tip": "💡 Also try corepack enable.",
+          "whatYoullSee": "pnpm is installed globally, then pnpm install shows \"Packages: +N\" and \"Done in 3s\".",
+          "commonErrors": [
+            {
+              "error": "EACCES: permission denied",
+              "fix": "Fix npm global permissions, or use corepack enable."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -1754,6 +2679,13 @@
           "howToUse": "Run it to see global tools. Remove one with npm uninstall -g package-name. Avoid using sudo for global installs.",
           "whenToUse": "See what you installed globally.",
           "tip": "💡 Avoid sudo for global installs.",
+          "whatYoullSee": "A tree starting with the global node_modules path and one line per installed package.",
+          "commonErrors": [
+            {
+              "error": "EACCES when installing globally",
+              "fix": "Avoid sudo. Use nvm or change the npm prefix."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -1770,6 +2702,13 @@
           "howToUse": "Run it inside the folder you want to share. Open http://localhost:8080 and replace the port if needed. Add -c-1 to turn off caching while developing.",
           "whenToUse": "Static preview without Python.",
           "tip": "💡 Add -c-1 to disable caching.",
+          "whatYoullSee": "\"Starting up http-server, serving ./\" and \"Available on: http://127.0.0.1:8080\". Each request is logged. Ctrl+C stops it.",
+          "commonErrors": [
+            {
+              "error": "EADDRINUSE: address already in use :::8080",
+              "fix": "Another program uses that port. Pick another with -p."
+            }
+          ],
           "level": "intermediate"
         }
       ]
@@ -1793,6 +2732,17 @@
           "howToUse": "Run it in the folder that has the Dockerfile. -t names the image (myapp:latest) and the dot is the build folder. A .dockerignore file keeps junk out of the image.",
           "whenToUse": "Package your app.",
           "tip": "💡 Use a .dockerignore file.",
+          "whatYoullSee": "Build steps such as \"[1/4] FROM ...\" and \"=> exporting to image\", ending with the image name.",
+          "commonErrors": [
+            {
+              "error": "failed to read dockerfile: no such file or directory",
+              "fix": "Run it in the folder with the Dockerfile."
+            },
+            {
+              "error": "Cannot connect to the Docker daemon",
+              "fix": "Start Docker."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -1808,6 +2758,17 @@
           "howToUse": "Replace NAME with the container name from docker ps. Use bash instead of sh if the image has it. Type exit to leave; the container keeps running.",
           "whenToUse": "Debug inside.",
           "tip": "💡 Try bash if sh is minimal.",
+          "whatYoullSee": "A shell prompt such as \"/ #\" inside the running container. Type exit to leave.",
+          "commonErrors": [
+            {
+              "error": "Error: No such container",
+              "fix": "The name is wrong or the container has stopped. Check docker ps."
+            },
+            {
+              "error": "OCI runtime exec failed: sh not found",
+              "fix": "Try bash, or another shell that exists in that image."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -1823,6 +2784,17 @@
           "howToUse": "Run docker images to see names and sizes, then replace IMAGE with a name or ID to delete it. Stop and remove containers that use the image first.",
           "whenToUse": "Free disk space.",
           "tip": "💡 Stop containers using the image first.",
+          "whatYoullSee": "A table with REPOSITORY, TAG, IMAGE ID, CREATED and SIZE. The rmi step prints Untagged and Deleted lines.",
+          "commonErrors": [
+            {
+              "error": "image is being used by running container",
+              "fix": "Stop and remove that container first."
+            },
+            {
+              "error": "No such image",
+              "fix": "The name or ID is wrong."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -1838,6 +2810,13 @@
           "howToUse": "Run it and watch the table update. Press Ctrl+C to exit. Use it to find a heavy container.",
           "whenToUse": "Find a heavy container.",
           "tip": "💡 Ctrl+C to exit.",
+          "whatYoullSee": "A live table with CPU %, memory use and network I/O for each container, refreshing every second. Ctrl+C exits.",
+          "commonErrors": [
+            {
+              "error": "The table is empty",
+              "fix": "No containers are running."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -1853,6 +2832,13 @@
           "howToUse": "Replace NAME with the container and the path with the file to copy out. Reverse the two arguments to copy a file in.",
           "whenToUse": "Grab a config file.",
           "tip": "💡 Reverse the arguments to copy in.",
+          "whatYoullSee": "No output. config.json appears in your current folder.",
+          "commonErrors": [
+            {
+              "error": "Error: No such container:path",
+              "fix": "The container name or the file path is wrong."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -1868,6 +2854,13 @@
           "howToUse": "Run it to see where persistent data lives. docker volume rm NAME deletes one, and its data goes with it.",
           "whenToUse": "Persist data.",
           "tip": "💡 Deleting a volume deletes its data.",
+          "whatYoullSee": "A table with DRIVER and VOLUME NAME, one row per volume.",
+          "commonErrors": [
+            {
+              "error": "The list is empty",
+              "fix": "No volumes exist yet."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -1883,6 +2876,13 @@
           "howToUse": "Run it in the folder with docker-compose.yml. -f follows new lines and --tail 50 starts with the last 50. Add a service name to see only that one.",
           "whenToUse": "Follow all services.",
           "tip": "💡 Name a service to filter.",
+          "whatYoullSee": "Colour-coded log lines prefixed with each service name, then live updates. Ctrl+C stops it.",
+          "commonErrors": [
+            {
+              "error": "no configuration file provided",
+              "fix": "Run it in the folder with docker-compose.yml."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -1896,6 +2896,17 @@
           "howToUse": "Run it once; the first part downloads Ubuntu and the last part logs you in. Use it as a Linux environment on your phone, and exit to return to Termux.",
           "whenToUse": "Run Linux tools on a phone.",
           "tip": "💡 Use this instead of Docker on Termux.",
+          "whatYoullSee": "A long download and extraction of Ubuntu, then your prompt changes to root@localhost:~#. Type exit to return to Termux.",
+          "commonErrors": [
+            {
+              "error": "proot-distro: command not found",
+              "fix": "The package did not install. Run pkg update and try again."
+            },
+            {
+              "error": "distribution is already installed",
+              "fix": "Log in with proot-distro login ubuntu instead."
+            }
+          ],
           "level": "intermediate"
         }
       ]
@@ -1920,6 +2931,17 @@
           "howToUse": "Run it to check which pods are running. -A means all namespaces; replace it with -n name for one. Add -o wide to see node and IP.",
           "whenToUse": "See workloads.",
           "tip": "💡 Add -o wide for node and IP.",
+          "whatYoullSee": "A table with NAMESPACE, NAME, READY, STATUS, RESTARTS and AGE for every pod.",
+          "commonErrors": [
+            {
+              "error": "The connection to the server localhost:8080 was refused",
+              "fix": "No cluster is configured. Check kubectl config current-context."
+            },
+            {
+              "error": "Unable to connect to the server: i/o timeout",
+              "fix": "The cluster is unreachable. Check your VPN and context."
+            }
+          ],
           "level": "pro"
         },
         {
@@ -1936,6 +2958,17 @@
           "howToUse": "Replace POD with the name from kubectl get pods. -f follows and --tail=100 starts at the last 100 lines. Add -p to see the previous container after a crash.",
           "whenToUse": "Debug a crash.",
           "tip": "💡 Add -p for the previous container.",
+          "whatYoullSee": "Log lines from the pod, then new ones as they arrive. Ctrl+C stops it.",
+          "commonErrors": [
+            {
+              "error": "Error from server (NotFound): pods not found",
+              "fix": "The pod name or namespace is wrong. Add -n NAMESPACE."
+            },
+            {
+              "error": "container is waiting to start",
+              "fix": "The pod is still starting. Try again in a moment."
+            }
+          ],
           "level": "pro"
         },
         {
@@ -1952,6 +2985,13 @@
           "howToUse": "Replace POD with the pod name and read the Events section at the bottom to see why it is pending or crashing.",
           "whenToUse": "Why is it pending?",
           "tip": "💡 Check Events at the bottom.",
+          "whatYoullSee": "A long block with Name, Namespace, Status, Containers and, at the end, an Events list that shows why a pod is pending or restarting.",
+          "commonErrors": [
+            {
+              "error": "Error from server (NotFound)",
+              "fix": "The pod name or namespace is wrong."
+            }
+          ],
           "level": "pro"
         },
         {
@@ -1968,6 +3008,17 @@
           "howToUse": "Replace deployment.yaml with your file. Preview first with --dry-run=client. Check the current context before applying.",
           "whenToUse": "Deploy a change.",
           "tip": "💡 Preview with --dry-run=client.",
+          "whatYoullSee": "A line such as \"deployment.apps/web configured\" or \"created\" for each resource in the file.",
+          "commonErrors": [
+            {
+              "error": "error: the path deployment.yaml does not exist",
+              "fix": "The file name is wrong."
+            },
+            {
+              "error": "error validating data",
+              "fix": "The YAML has a mistake. Check indentation and field names."
+            }
+          ],
           "level": "pro"
         },
         {
@@ -1984,6 +3035,13 @@
           "howToUse": "Replace POD with the pod name. Add -c name to choose a container. Type exit to leave.",
           "whenToUse": "Inspect a running app.",
           "tip": "💡 Use -c for a specific container.",
+          "whatYoullSee": "A shell prompt inside the pod. Type exit to leave.",
+          "commonErrors": [
+            {
+              "error": "error: unable to upgrade connection or container not found",
+              "fix": "The pod or container name is wrong. Add -c CONTAINER."
+            }
+          ],
           "level": "pro"
         },
         {
@@ -2000,6 +3058,17 @@
           "howToUse": "Replace NAME with the service. Open http://localhost:8080 to reach port 80 of the service. Press Ctrl+C to stop.",
           "whenToUse": "Reach a cluster app locally.",
           "tip": "💡 Open http://localhost:8080.",
+          "whatYoullSee": "\"Forwarding from 127.0.0.1:8080 -> 80\", then a line for each connection. It keeps running; open http://localhost:8080 and press Ctrl+C to stop.",
+          "commonErrors": [
+            {
+              "error": "error: unable to forward port because pod is not running",
+              "fix": "The service has no running pod. Check kubectl get pods."
+            },
+            {
+              "error": "Unable to listen on port 8080: address already in use",
+              "fix": "Use another local port, for example 8081:80."
+            }
+          ],
           "level": "pro"
         },
         {
@@ -2016,6 +3085,13 @@
           "howToUse": "Run the first part to see contexts, then replace NAME with the one to use. Always check your context before applying or deleting anything.",
           "whenToUse": "Avoid hitting production by mistake.",
           "tip": "💡 Always check your context first.",
+          "whatYoullSee": "A table of contexts with * marking the current one, then \"Switched to context NAME\".",
+          "commonErrors": [
+            {
+              "error": "error: no context exists with the name",
+              "fix": "The name is wrong. Copy it from the first table."
+            }
+          ],
           "level": "pro"
         },
         {
@@ -2032,6 +3108,13 @@
           "howToUse": "Replace NAME with the deployment. Watch progress with kubectl rollout status deployment/NAME.",
           "whenToUse": "Reload config.",
           "tip": "💡 Watch: kubectl rollout status deployment/NAME.",
+          "whatYoullSee": "\"deployment.apps/NAME restarted\". kubectl rollout status then reports \"successfully rolled out\".",
+          "commonErrors": [
+            {
+              "error": "Error from server (NotFound): deployments.apps not found",
+              "fix": "Wrong name or namespace. Add -n NAMESPACE."
+            }
+          ],
           "level": "pro"
         },
         {
@@ -2049,6 +3132,17 @@
           "whenToUse": "Remove a broken workload.",
           "tip": "💡 Confirm the context first.",
           "isDanger": true,
+          "whatYoullSee": "A line such as \"deployment.apps NAME deleted\" for each resource in the file.",
+          "commonErrors": [
+            {
+              "error": "Error from server (NotFound)",
+              "fix": "It is already deleted, or you are in the wrong context."
+            },
+            {
+              "error": "You deleted in the wrong cluster",
+              "fix": "Always run kubectl config current-context first."
+            }
+          ],
           "level": "pro"
         },
         {
@@ -2065,6 +3159,17 @@
           "howToUse": "Run it with your cluster selected. my-db is the release name you choose. List releases with helm list and remove one with helm uninstall my-db.",
           "whenToUse": "Deploy packaged apps.",
           "tip": "💡 helm list shows releases.",
+          "whatYoullSee": "\"bitnami has been added to your repositories\", then NAME: my-db, STATUS: deployed and notes about connecting.",
+          "commonErrors": [
+            {
+              "error": "INSTALLATION FAILED: cannot re-use a name that is still in use",
+              "fix": "Choose a new release name, or helm uninstall the old one."
+            },
+            {
+              "error": "Kubernetes cluster unreachable",
+              "fix": "Check your kubectl context."
+            }
+          ],
           "level": "pro"
         }
       ]
@@ -2089,6 +3194,17 @@
           "howToUse": "Run it, choose GitHub.com, pick SSH or HTTPS and finish in the browser. Check with gh auth status. On Termux and macOS the line installs gh first.",
           "whenToUse": "Use GitHub from the terminal.",
           "tip": "💡 Choose SSH or a browser login.",
+          "whatYoullSee": "A menu asks which host and whether to use HTTPS or SSH, then shows a one-time code to enter in the browser. It ends with \"Logged in as USERNAME\".",
+          "commonErrors": [
+            {
+              "error": "gh: command not found",
+              "fix": "Install the GitHub CLI."
+            },
+            {
+              "error": "authentication failed",
+              "fix": "Run gh auth logout, then log in again."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -2105,6 +3221,13 @@
           "howToUse": "Replace owner/repo with the account and repository, for example octocat/Hello-World. You do not need to copy the full URL.",
           "whenToUse": "Skip copying URLs.",
           "tip": "💡 gh repo create makes a new repo.",
+          "whatYoullSee": "\"Cloning into repo...\" with progress lines, the same as git clone.",
+          "commonErrors": [
+            {
+              "error": "Could not resolve to a Repository",
+              "fix": "The owner or repository name is wrong, or it is private. Log in with gh auth login."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -2121,6 +3244,17 @@
           "howToUse": "Push your branch first, then run it. --fill uses your commit messages for the title and description. gh pr checkout 123 tests someone's PR locally.",
           "whenToUse": "Open a PR from your branch.",
           "tip": "💡 gh pr checkout 123 tests a PR locally.",
+          "whatYoullSee": "It prints the pull request address, such as https://github.com/owner/repo/pull/12.",
+          "commonErrors": [
+            {
+              "error": "must first push the current branch",
+              "fix": "Run git push -u origin HEAD first."
+            },
+            {
+              "error": "No commits between main and your branch",
+              "fix": "Nothing to compare. Make a commit first."
+            }
+          ],
           "level": "pro"
         },
         {
@@ -2137,6 +3271,17 @@
           "howToUse": "Run it after aws configure to confirm you are in the right account before changing anything.",
           "whenToUse": "Confirm which account you use.",
           "tip": "💡 Set up with aws configure.",
+          "whatYoullSee": "JSON with UserId, Account and Arn.",
+          "commonErrors": [
+            {
+              "error": "Unable to locate credentials",
+              "fix": "Run aws configure."
+            },
+            {
+              "error": "ExpiredToken",
+              "fix": "Your temporary credentials ran out. Log in again."
+            }
+          ],
           "level": "pro"
         },
         {
@@ -2153,6 +3298,13 @@
           "howToUse": "Run it, finish the login in the browser and replace PROJECT_ID with your project. gcloud projects list shows the IDs.",
           "whenToUse": "Authenticate gcloud.",
           "tip": "💡 gcloud projects list shows projects.",
+          "whatYoullSee": "A browser opens to sign in, then \"You are now logged in as ...\" and \"Updated property [core/project]\".",
+          "commonErrors": [
+            {
+              "error": "The project does not exist or you lack access",
+              "fix": "Check the ID with gcloud projects list."
+            }
+          ],
           "level": "pro"
         },
         {
@@ -2169,6 +3321,13 @@
           "howToUse": "Run it and finish the sign-in in the browser. az account show confirms the active subscription.",
           "whenToUse": "Authenticate az.",
           "tip": "💡 az account show confirms the subscription.",
+          "whatYoullSee": "A browser sign-in, then JSON listing your subscriptions.",
+          "commonErrors": [
+            {
+              "error": "No subscriptions found",
+              "fix": "Your account has no active subscription."
+            }
+          ],
           "level": "pro"
         },
         {
@@ -2185,6 +3344,17 @@
           "howToUse": "Run it in the folder with your .tf files. Read the plan carefully; nothing is created or removed until you apply.",
           "whenToUse": "Before applying.",
           "tip": "💡 Read the plan before apply.",
+          "whatYoullSee": "Terraform initializes providers, then prints a plan such as \"Plan: 2 to add, 0 to change, 0 to destroy\". Nothing is changed.",
+          "commonErrors": [
+            {
+              "error": "Error: No configuration files",
+              "fix": "Run it in the folder that contains your .tf files."
+            },
+            {
+              "error": "Failed to query available provider packages",
+              "fix": "You are offline, or the provider name is wrong."
+            }
+          ],
           "level": "pro"
         },
         {
@@ -2202,6 +3372,17 @@
           "whenToUse": "Create or change cloud resources.",
           "tip": "💡 This can cost money and delete resources.",
           "isDanger": true,
+          "whatYoullSee": "The plan is shown again, then \"Do you want to perform these actions? Enter a value:\". After yes it creates resources and ends with \"Apply complete! Resources: N added\".",
+          "commonErrors": [
+            {
+              "error": "Error: Invalid or Unsupported argument",
+              "fix": "Fix the line in your .tf file that the message points to."
+            },
+            {
+              "error": "You applied to the wrong account",
+              "fix": "Check your credentials and terraform workspace show first."
+            }
+          ],
           "level": "pro"
         },
         {
@@ -2217,6 +3398,17 @@
           "howToUse": "Replace inventory.ini with your inventory file. Each host answers pong when SSH and Python work. On Windows run it inside WSL.",
           "whenToUse": "Test inventory and SSH.",
           "tip": "💡 Windows: run in WSL.",
+          "whatYoullSee": "For each host a line such as \"web1 | SUCCESS => {\"ping\": \"pong\"}\".",
+          "commonErrors": [
+            {
+              "error": "UNREACHABLE! Permission denied (publickey)",
+              "fix": "SSH login failed. Check the user and key in the inventory."
+            },
+            {
+              "error": "No hosts matched",
+              "fix": "The inventory path or group name is wrong."
+            }
+          ],
           "level": "pro"
         },
         {
@@ -2233,6 +3425,17 @@
           "howToUse": "Run netlify login once, then run this in your project. --dir . deploys the current folder and --prod publishes to your live site. Leave out --prod for a preview.",
           "whenToUse": "Publish your toolkit.",
           "tip": "💡 Run netlify login once.",
+          "whatYoullSee": "Deploy path, \"Deploying to main site URL\", \"Finished hashing\", and \"Website URL\" when it is live.",
+          "commonErrors": [
+            {
+              "error": "Not logged in",
+              "fix": "Run npx netlify-cli login."
+            },
+            {
+              "error": "No site id found",
+              "fix": "Run netlify link or netlify init first."
+            }
+          ],
           "level": "intermediate"
         }
       ]
@@ -2257,6 +3460,17 @@
           "howToUse": "Replace app.db with your file (it is created if missing). Type .tables to list tables, SQL statements ending with a semicolon to query, and .quit to exit.",
           "whenToUse": "Light local data.",
           "tip": "💡 .tables lists tables, .quit exits.",
+          "whatYoullSee": "A version banner and an sqlite> prompt. Type .tables, SQL statements ending with a semicolon, and .quit to exit.",
+          "commonErrors": [
+            {
+              "error": "Error: unable to open database file",
+              "fix": "The folder is not writable."
+            },
+            {
+              "error": "near: syntax error",
+              "fix": "A typo in the SQL. End each statement with a semicolon."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -2273,6 +3487,21 @@
           "howToUse": "Replace localhost, user and dbname with yours and enter the password. Type \\dt to list tables and \\q to quit.",
           "whenToUse": "Query Postgres.",
           "tip": "💡 \\dt lists tables.",
+          "whatYoullSee": "A password prompt, then a prompt such as dbname=#.",
+          "commonErrors": [
+            {
+              "error": "connection to server at localhost port 5432 failed: Connection refused",
+              "fix": "PostgreSQL is not running."
+            },
+            {
+              "error": "FATAL: password authentication failed",
+              "fix": "Wrong user or password."
+            },
+            {
+              "error": "FATAL: database does not exist",
+              "fix": "Check names with \\l."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -2289,6 +3518,17 @@
           "howToUse": "Replace user and dbname with yours. The file backup.sql is created in the current folder. Restore it with psql dbname < backup.sql.",
           "whenToUse": "Before risky changes.",
           "tip": "💡 Restore with psql dbname < backup.sql.",
+          "whatYoullSee": "No output. backup.sql appears in the current folder.",
+          "commonErrors": [
+            {
+              "error": "pg_dump: error: connection failed",
+              "fix": "The server is not running, or the user or password is wrong."
+            },
+            {
+              "error": "server version mismatch",
+              "fix": "Use a pg_dump of the same major version."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -2305,6 +3545,17 @@
           "howToUse": "Replace user, host and dbname with yours. -p asks for the password. Type SHOW TABLES; to list tables and exit to leave.",
           "whenToUse": "Query MySQL.",
           "tip": "💡 SHOW TABLES; lists tables.",
+          "whatYoullSee": "A password prompt, then a mysql> prompt.",
+          "commonErrors": [
+            {
+              "error": "ERROR 1045 Access denied for user",
+              "fix": "Wrong user or password."
+            },
+            {
+              "error": "ERROR 2002 Can't connect to local MySQL server",
+              "fix": "The server is not running."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -2321,6 +3572,13 @@
           "howToUse": "Run it; PONG means the server answered. Add -h host -p port for a remote server.",
           "whenToUse": "Check cache connectivity.",
           "tip": "💡 Expect PONG.",
+          "whatYoullSee": "PONG.",
+          "commonErrors": [
+            {
+              "error": "Could not connect to Redis at 127.0.0.1:6379: Connection refused",
+              "fix": "Redis is not running. Start it first."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -2337,6 +3595,13 @@
           "howToUse": "Replace the connection string with yours. Type show dbs to list databases and exit to leave.",
           "whenToUse": "Query Mongo.",
           "tip": "💡 show dbs lists databases.",
+          "whatYoullSee": "A connection line, then a prompt such as test>.",
+          "commonErrors": [
+            {
+              "error": "MongoNetworkError: connect ECONNREFUSED",
+              "fix": "MongoDB is not running, or the address or port is wrong."
+            }
+          ],
           "level": "intermediate"
         }
       ]
@@ -2361,6 +3626,12 @@
           "howToUse": "Run it and copy the result into your .env file or password manager. Never reuse one secret across projects. The Windows line produces a similar random hex string.",
           "whenToUse": "API keys and salts.",
           "tip": "💡 Never reuse secrets across projects.",
+          "commonErrors": [
+            {
+              "error": "openssl: command not found",
+              "fix": "Install OpenSSL."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -2377,6 +3648,17 @@
           "howToUse": "Run it, choose the defaults, enter your name and email and set a passphrase. gpg --list-secret-keys shows your key afterwards. Use it to sign commits or encrypt files.",
           "whenToUse": "Sign commits and encrypt.",
           "tip": "💡 gpg --list-secret-keys shows your key.",
+          "whatYoullSee": "A series of questions (key type, size, expiry, name, email, passphrase), then the key details with a fingerprint.",
+          "commonErrors": [
+            {
+              "error": "gpg: command not found",
+              "fix": "Install gnupg."
+            },
+            {
+              "error": "Not enough random bytes available",
+              "fix": "Move the mouse or type for a moment while it gathers randomness."
+            }
+          ],
           "level": "pro"
         },
         {
@@ -2392,6 +3674,17 @@
           "howToUse": "Replace secret.txt with your file. A new secret.txt.gpg is created; delete the original if you no longer need it. Decrypt with gpg secret.txt.gpg.",
           "whenToUse": "Share something safely.",
           "tip": "💡 Decrypt with gpg secret.txt.gpg.",
+          "whatYoullSee": "A passphrase prompt (twice). secret.txt.gpg is created next to the original.",
+          "commonErrors": [
+            {
+              "error": "gpg: command not found",
+              "fix": "Install gnupg."
+            },
+            {
+              "error": "You forgot the passphrase",
+              "fix": "There is no recovery. Keep it safe."
+            }
+          ],
           "level": "pro"
         },
         {
@@ -2407,6 +3700,17 @@
           "howToUse": "Run it when SSH says the key permissions are too open. 600 means only you can read it. The folder ~/.ssh should be 700.",
           "whenToUse": "SSH says permissions are too open.",
           "tip": "💡 Folder should be 700.",
+          "whatYoullSee": "No output. ls -l now shows -rw------- for the key.",
+          "commonErrors": [
+            {
+              "error": "chmod: cannot access",
+              "fix": "The path is wrong. Check ls ~/.ssh."
+            },
+            {
+              "error": "The warning about open permissions remains",
+              "fix": "The ~/.ssh folder itself should be 700."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -2420,6 +3724,17 @@
           "howToUse": "Run it on a server. It allows SSH first, then enables the firewall. Allowing SSH first is essential or you will lock yourself out. Check with sudo ufw status.",
           "whenToUse": "Secure a server.",
           "tip": "💡 Allow SSH before enabling or you will be locked out.",
+          "whatYoullSee": "\"Rules updated\", then \"Firewall is active and enabled on system startup\" and a status table of allowed ports.",
+          "commonErrors": [
+            {
+              "error": "ufw: command not found",
+              "fix": "Install it: sudo apt install ufw."
+            },
+            {
+              "error": "You locked yourself out of the server",
+              "fix": "Always allow OpenSSH before enabling the firewall, as shown."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -2435,6 +3750,12 @@
           "howToUse": "Run it to spot logins you do not recognize. On Windows it reads security events and needs an administrator PowerShell.",
           "whenToUse": "Spot unknown access.",
           "tip": "💡 Windows needs admin.",
+          "commonErrors": [
+            {
+              "error": "last: cannot open /var/log/wtmp",
+              "fix": "There are no login records here (common in containers), or you need sudo."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -2451,6 +3772,17 @@
           "howToUse": "Run it inside your project's environment before a release. Upgrade any package it flags.",
           "whenToUse": "Find vulnerable packages.",
           "tip": "💡 Run before releasing.",
+          "whatYoullSee": "\"No known vulnerabilities found\", or a table of packages with the vulnerability ID and the fixed version.",
+          "commonErrors": [
+            {
+              "error": "error: externally-managed-environment",
+              "fix": "Use a virtual environment."
+            },
+            {
+              "error": "A network error appears",
+              "fix": "It needs internet to check the vulnerability database."
+            }
+          ],
           "level": "intermediate"
         }
       ]
@@ -2475,6 +3807,17 @@
           "howToUse": "Run it in an empty folder that has a main.go. Replace example.com/app with your module name. go build creates an executable instead.",
           "whenToUse": "New Go project.",
           "tip": "💡 go build creates a binary.",
+          "whatYoullSee": "\"go: creating new go.mod: module example.com/app\", then your program's output.",
+          "commonErrors": [
+            {
+              "error": "go: command not found",
+              "fix": "Install Go."
+            },
+            {
+              "error": "no Go files in the folder",
+              "fix": "Create a main.go that starts with package main."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -2491,6 +3834,17 @@
           "howToUse": "Run it where you want the project folder. cargo run builds and starts it. Use cargo build --release for the optimized version.",
           "whenToUse": "New Rust project.",
           "tip": "💡 cargo build --release for production.",
+          "whatYoullSee": "Created binary (application) app package, then Compiling app, Finished, Running target/debug/app and Hello, world!.",
+          "commonErrors": [
+            {
+              "error": "cargo: command not found",
+              "fix": "Install Rust with rustup."
+            },
+            {
+              "error": "destination already exists",
+              "fix": "A folder called app already exists. Pick another name."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -2507,6 +3861,13 @@
           "howToUse": "Run it to get the latest stable Rust. Check with rustc --version. On Termux install Rust with pkg install rust instead.",
           "whenToUse": "Stay current.",
           "tip": "💡 Termux: pkg install rust.",
+          "whatYoullSee": "Syncing channel updates, then \"stable updated - rustc 1.xx\" or \"unchanged\".",
+          "commonErrors": [
+            {
+              "error": "rustup: command not found",
+              "fix": "Rust was not installed with rustup."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -2523,6 +3884,16 @@
           "howToUse": "Replace main.c with your file. -o app names the program, and ./app runs it. Add -Wall to see warnings. Termux and macOS use clang with the same options.",
           "whenToUse": "Build native code.",
           "tip": "💡 Add -Wall to see warnings.",
+          "commonErrors": [
+            {
+              "error": "main.c: No such file or directory",
+              "fix": "Run it in the folder that contains main.c."
+            },
+            {
+              "error": "undefined reference to main",
+              "fix": "The file has no main function."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -2539,6 +3910,16 @@
           "howToUse": "Run it in the folder with the Makefile and replace build with a target name. make -n shows the steps without running them. On Windows install make first.",
           "whenToUse": "Build or test with make.",
           "tip": "💡 make -n shows steps without running.",
+          "commonErrors": [
+            {
+              "error": "No rule to make target build",
+              "fix": "The Makefile has no target with that name."
+            },
+            {
+              "error": "missing separator",
+              "fix": "Lines under a target must start with a tab, not spaces."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -2555,6 +3936,21 @@
           "howToUse": "Replace Main with your class name; the file must be called Main.java. javac creates Main.class and java runs it. Check java -version first.",
           "whenToUse": "Build a Java file.",
           "tip": "💡 Check java -version first.",
+          "whatYoullSee": "javac prints nothing when it works, then java prints your program's output.",
+          "commonErrors": [
+            {
+              "error": "javac: command not found",
+              "fix": "Install a JDK, not only a JRE."
+            },
+            {
+              "error": "class Main is public, should be declared in a file named Main.java",
+              "fix": "The file name must match the class name."
+            },
+            {
+              "error": "Could not find or load main class Main",
+              "fix": "Run java in the folder that contains Main.class."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -2571,6 +3967,17 @@
           "howToUse": "Run it in the folder with pom.xml. clean removes old output and package builds the jar in target/. Add -DskipTests to build faster.",
           "whenToUse": "Java project build.",
           "tip": "💡 Add -DskipTests to build faster.",
+          "whatYoullSee": "Many [INFO] lines ending in BUILD SUCCESS, with the jar file in target/.",
+          "commonErrors": [
+            {
+              "error": "mvn: command not found",
+              "fix": "Install Maven."
+            },
+            {
+              "error": "BUILD FAILURE with compilation errors",
+              "fix": "Fix the lines the message points to."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -2587,6 +3994,13 @@
           "howToUse": "Run it in your project folder and open http://localhost:8000. Stop with Ctrl+C. Use it for development only.",
           "whenToUse": "Quick PHP test.",
           "tip": "💡 Not for production.",
+          "whatYoullSee": "\"PHP x.y Development Server (http://localhost:8000) started\", then a line for each request.",
+          "commonErrors": [
+            {
+              "error": "Failed to listen on localhost:8000: Address already in use",
+              "fix": "Choose another port, such as 8001."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -2603,6 +4017,17 @@
           "howToUse": "Run it where you want the project. -n App names the project, and dotnet run builds and starts it. dotnet --list-sdks shows your versions.",
           "whenToUse": "Start a C# project.",
           "tip": "💡 dotnet --list-sdks shows versions.",
+          "whatYoullSee": "\"The template Console App was created successfully\", then your program prints Hello, World!.",
+          "commonErrors": [
+            {
+              "error": "dotnet: command not found",
+              "fix": "Install the .NET SDK."
+            },
+            {
+              "error": "The folder already contains a project",
+              "fix": "Use an empty folder."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -2618,6 +4043,17 @@
           "howToUse": "Run it and fix each item marked with an X or exclamation mark by following its message. Run it again until the items you need are green.",
           "whenToUse": "Mobile dev setup.",
           "tip": "💡 Fix each item it reports.",
+          "whatYoullSee": "A checklist with [✓] for working parts and [!] or [✗] for problems, each with advice, ending with a count of issues.",
+          "commonErrors": [
+            {
+              "error": "flutter: command not found",
+              "fix": "Add Flutter's bin folder to your PATH."
+            },
+            {
+              "error": "Android license status unknown",
+              "fix": "Run flutter doctor --android-licenses."
+            }
+          ],
           "level": "intermediate"
         }
       ]
@@ -2641,6 +4077,17 @@
           "howToUse": "Replace ./script.sh with your command. Output goes to out.log and the ampersand puts it in the background. Find it later with ps aux | grep script.",
           "whenToUse": "Long tasks.",
           "tip": "💡 Find it later with ps aux | grep script.",
+          "whatYoullSee": "nohup prints nothing (output goes to out.log). The shell prints something like [1] 12345 and gives the prompt back.",
+          "commonErrors": [
+            {
+              "error": "nohup: ignoring input",
+              "fix": "Harmless notice."
+            },
+            {
+              "error": "The job still stopped",
+              "fix": "Make sure the command ends with & and check it with ps."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -2656,6 +4103,13 @@
           "howToUse": "jobs shows what is running in this terminal, bg %1 continues job 1 in the background and fg %1 brings it back. Press Ctrl+Z to pause the current command first.",
           "whenToUse": "Manage a running task.",
           "tip": "💡 Ctrl+Z suspends the current job.",
+          "whatYoullSee": "jobs lists lines such as \"[1]+ Stopped ...\". bg resumes the job in the background and fg brings it to the front.",
+          "commonErrors": [
+            {
+              "error": "bash: bg: %1: no such job",
+              "fix": "There is no job 1. Press Ctrl+Z on a running command first."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -2672,6 +4126,13 @@
           "howToUse": "Replace \"df -h\" with your command and 2 with the seconds. Press Ctrl+C to stop. On Windows the PowerShell loop does the same.",
           "whenToUse": "Monitor something.",
           "tip": "💡 Ctrl+C stops it.",
+          "whatYoullSee": "\"Every 2.0s: df -h\" at the top, then the output refreshes every 2 seconds. Ctrl+C exits.",
+          "commonErrors": [
+            {
+              "error": "watch: command not found",
+              "fix": "Install it (procps, or brew install watch)."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -2687,6 +4148,12 @@
           "howToUse": "Replace 30 with the seconds and ./script.sh with your command. Exit code 124 means it timed out. macOS needs coreutils and uses gtimeout.",
           "whenToUse": "Stop hung commands.",
           "tip": "💡 Exit code 124 means it timed out.",
+          "commonErrors": [
+            {
+              "error": "The exit code is 124",
+              "fix": "The command was stopped because it ran longer than the limit."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -2703,6 +4170,13 @@
           "howToUse": "Put time in front of any command. real is the total elapsed time. On Windows use Measure-Command { your-command }.",
           "whenToUse": "Compare performance.",
           "tip": "💡 Real is wall-clock time.",
+          "whatYoullSee": "After the command's own output, three lines: real, user and sys times, for example real 0m0.004s.",
+          "commonErrors": [
+            {
+              "error": "time does nothing useful in PowerShell",
+              "fix": "Use Measure-Command { your-command } there."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -2718,6 +4192,17 @@
           "howToUse": "Install it (the line does), run ncdu in a folder and use arrow keys to open folders. Press d to delete a selected item and q to quit.",
           "whenToUse": "Find large folders quickly.",
           "tip": "💡 Press d to delete a selected item.",
+          "whatYoullSee": "A full-screen list of folders sorted by size, with bars. Arrow keys move, Enter opens a folder, d deletes and q quits.",
+          "commonErrors": [
+            {
+              "error": "ncdu: command not found",
+              "fix": "Install it first."
+            },
+            {
+              "error": "You deleted something by mistake",
+              "fix": "d asks for confirmation. Read it before you confirm."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -2732,6 +4217,17 @@
           "howToUse": "Replace path/to/file with the file. Use it when a file cannot be deleted or a drive will not unmount. On Windows use Resource Monitor.",
           "whenToUse": "Cannot delete or unmount.",
           "tip": "💡 Windows: Resource Monitor.",
+          "whatYoullSee": "A table with COMMAND, PID, USER and NAME for each process using the file. No output means nothing has it open.",
+          "commonErrors": [
+            {
+              "error": "lsof: command not found",
+              "fix": "Install it."
+            },
+            {
+              "error": "Nothing is listed although the file cannot be deleted",
+              "fix": "Try again with sudo."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -2746,6 +4242,17 @@
           "howToUse": "Replace ./app with your program. Look for failed calls or missing files near the end. head -50 limits the output. On macOS use dtruss instead.",
           "whenToUse": "Debug a program that fails silently.",
           "tip": "💡 macOS uses dtruss.",
+          "whatYoullSee": "Hundreds of lines such as openat(AT_FDCWD, \"/etc/ld.so.cache\", O_RDONLY) = 3. head -50 keeps the first 50.",
+          "commonErrors": [
+            {
+              "error": "strace: command not found",
+              "fix": "Install it."
+            },
+            {
+              "error": "Operation not permitted",
+              "fix": "Some systems restrict tracing. Try sudo."
+            }
+          ],
           "level": "pro"
         },
         {
@@ -2762,6 +4269,13 @@
           "howToUse": "Replace *.png with your pattern and the echo with your command. Quote \"$f\" so names with spaces work. The Windows version uses ForEach-Object.",
           "whenToUse": "Batch operations.",
           "tip": "💡 Quote variables to handle spaces.",
+          "whatYoullSee": "One file name per line. If nothing matches, it prints the pattern itself (*.png).",
+          "commonErrors": [
+            {
+              "error": "It prints *.png literally",
+              "fix": "No file matches. Check the pattern, or add shopt -s nullglob."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -2777,6 +4291,17 @@
           "whenToUse": "Make a bootable USB.",
           "tip": "💡 Wrong device wipes your disk. Check lsblk first.",
           "isDanger": true,
+          "whatYoullSee": "A progress line with bytes copied, speed and time, ending with records in and records out.",
+          "commonErrors": [
+            {
+              "error": "dd: failed to open /dev/sdX: Permission denied",
+              "fix": "Use sudo."
+            },
+            {
+              "error": "Your disk was erased",
+              "fix": "The of= device was wrong. Check lsblk twice before running dd."
+            }
+          ],
           "level": "pro"
         }
       ]
@@ -2801,6 +4326,17 @@
           "howToUse": "Run it in your project folder; a browser tab opens with the notebook interface. Stop the server with Ctrl+C. On Termux the install can be heavy and may need proot-distro.",
           "whenToUse": "Explore data in notebooks.",
           "tip": "💡 Termux: install numpy via pkg first; Jupyter may need proot-distro.",
+          "whatYoullSee": "Server lines ending with a link such as http://localhost:8888/lab?token=..., and the browser opens.",
+          "commonErrors": [
+            {
+              "error": "jupyter: command not found",
+              "fix": "Activate the virtual environment where you installed it."
+            },
+            {
+              "error": "error: externally-managed-environment",
+              "fix": "Use a virtual environment."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -2817,6 +4353,17 @@
           "howToUse": "Replace notebook.ipynb with your file. --to html makes a web page; use pdf or script for other formats.",
           "whenToUse": "Share results as HTML or PDF.",
           "tip": "💡 Use --to script for a .py file.",
+          "whatYoullSee": "\"Converting notebook notebook.ipynb to html\", then \"Writing N bytes to notebook.html\".",
+          "commonErrors": [
+            {
+              "error": "No such file or directory",
+              "fix": "The notebook name is wrong."
+            },
+            {
+              "error": "Pandoc or LaTeX missing for PDF",
+              "fix": "Install them, or convert to HTML instead."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -2832,6 +4379,17 @@
           "howToUse": "Run it with conda installed. ds is the environment name and 3.12 the Python version. Leave it with conda deactivate. Termux does not support conda, so use venv.",
           "whenToUse": "Isolate data-science packages.",
           "tip": "💡 Install Miniforge; Termux is not supported, use venv.",
+          "whatYoullSee": "\"Solving environment\", a package plan, a download, then \"To activate this environment, use conda activate ds\".",
+          "commonErrors": [
+            {
+              "error": "conda: command not found",
+              "fix": "Install Miniforge or Miniconda and reopen the terminal."
+            },
+            {
+              "error": "Run conda init before conda activate",
+              "fix": "Run conda init bash, then reopen the terminal."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -2847,6 +4405,13 @@
           "howToUse": "Run it with the environment active. Recreate it elsewhere with conda env create -f environment.yml.",
           "whenToUse": "Reproduce it elsewhere.",
           "tip": "💡 Recreate: conda env create -f environment.yml.",
+          "whatYoullSee": "No output. environment.yml is created with the environment name, channels and packages.",
+          "commonErrors": [
+            {
+              "error": "EnvironmentLocationNotFound",
+              "fix": "Activate the environment first."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -2863,6 +4428,17 @@
           "howToUse": "Run it inside a virtual environment. On Termux install python-numpy and matplotlib with pkg first, because building them with pip is slow.",
           "whenToUse": "Start analysis.",
           "tip": "💡 Termux: pkg install python-numpy matplotlib first.",
+          "whatYoullSee": "\"Collecting ...\" lines, then \"Successfully installed pandas ... matplotlib ... scikit-learn ...\".",
+          "commonErrors": [
+            {
+              "error": "error: externally-managed-environment",
+              "fix": "Use a virtual environment."
+            },
+            {
+              "error": "Failed building wheel (Termux)",
+              "fix": "Install prebuilt ones: pkg install python-numpy."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -2879,6 +4455,16 @@
           "howToUse": "Replace data.csv with your file name and run it in the same folder. Swap describe() for head() to see the first rows.",
           "whenToUse": "Quick data check.",
           "tip": "💡 Replace describe() with head().",
+          "commonErrors": [
+            {
+              "error": "ModuleNotFoundError: No module named pandas",
+              "fix": "Install it in your environment: pip install pandas."
+            },
+            {
+              "error": "FileNotFoundError: data.csv",
+              "fix": "Run it in the folder that contains the file."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -2895,6 +4481,17 @@
           "howToUse": "Replace app.py with your script. A browser tab opens at http://localhost:8501. Stop with Ctrl+C.",
           "whenToUse": "Turn a script into a dashboard.",
           "tip": "💡 Opens on port 8501.",
+          "whatYoullSee": "\"You can now view your Streamlit app in your browser. Local URL: http://localhost:8501\", and a browser tab opens.",
+          "commonErrors": [
+            {
+              "error": "streamlit: command not found",
+              "fix": "Install it in the active environment."
+            },
+            {
+              "error": "Port 8501 is not available",
+              "fix": "Another Streamlit app is running. Use --server.port 8502."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -2910,6 +4507,17 @@
           "howToUse": "Run it after installing torch. True means a GPU is available. macOS checks MPS instead of CUDA.",
           "whenToUse": "Confirm CUDA works.",
           "tip": "💡 macOS uses MPS instead of CUDA.",
+          "whatYoullSee": "Prints True if a CUDA graphics card is usable, otherwise False.",
+          "commonErrors": [
+            {
+              "error": "ModuleNotFoundError: No module named torch",
+              "fix": "Install PyTorch first."
+            },
+            {
+              "error": "False on a machine with a GPU",
+              "fix": "You have a CPU-only build, or the driver is missing."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -2924,6 +4532,17 @@
           "howToUse": "Run it while training a model to see load and memory. Add watch -n 1 in front on Linux for a live view.",
           "whenToUse": "Monitor training.",
           "tip": "💡 watch -n 1 nvidia-smi for live view.",
+          "whatYoullSee": "A table with the driver and CUDA versions, GPU name, temperature, memory used and total, and running processes.",
+          "commonErrors": [
+            {
+              "error": "nvidia-smi: command not found",
+              "fix": "No NVIDIA driver is installed, or there is no NVIDIA GPU."
+            },
+            {
+              "error": "has failed because it couldn't communicate with the NVIDIA driver",
+              "fix": "The driver is not loaded. Reboot or reinstall it."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -2940,6 +4559,17 @@
           "howToUse": "First create an API token on Kaggle and put kaggle.json in ~/.kaggle. Replace owner/dataset with the dataset name from its URL. The file arrives as a zip.",
           "whenToUse": "Get practice data.",
           "tip": "💡 Needs an API token in ~/.kaggle.",
+          "whatYoullSee": "The dataset address and \"Downloading data.zip to ...\" with progress.",
+          "commonErrors": [
+            {
+              "error": "Could not find kaggle.json",
+              "fix": "Create an API token on Kaggle and save it as ~/.kaggle/kaggle.json."
+            },
+            {
+              "error": "403 Forbidden",
+              "fix": "Accept the dataset's rules on the Kaggle website first."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -2956,6 +4586,17 @@
           "howToUse": "Replace org/model with the model name from its page. Models can be many gigabytes, so check your storage and data first.",
           "whenToUse": "Fetch models offline.",
           "tip": "💡 Models can be many GB.",
+          "whatYoullSee": "Progress bars for each file, ending with the local cache path.",
+          "commonErrors": [
+            {
+              "error": "huggingface-cli: command not found",
+              "fix": "Install huggingface_hub in your environment."
+            },
+            {
+              "error": "401 or Repository not found",
+              "fix": "The model is gated or private. Log in with huggingface-cli login."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -2971,6 +4612,17 @@
           "howToUse": "Install Ollama from ollama.com, then run it. The first run downloads the model. Type your question and use /bye to exit. It needs several gigabytes of RAM.",
           "whenToUse": "Private on-device AI.",
           "tip": "💡 Install from ollama.com. Needs several GB of RAM.",
+          "whatYoullSee": "On the first run, \"pulling manifest\" and a download progress bar, then \">>> Send a message (/? for help)\". Type a question; /bye exits.",
+          "commonErrors": [
+            {
+              "error": "could not connect to ollama app",
+              "fix": "Start the Ollama app, or run ollama serve."
+            },
+            {
+              "error": "model requires more system memory",
+              "fix": "Choose a smaller model."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -2987,6 +4639,13 @@
           "howToUse": "Run it in your project folder and open http://localhost:5000. Stop with Ctrl+C.",
           "whenToUse": "Track experiments.",
           "tip": "💡 Open http://localhost:5000.",
+          "whatYoullSee": "\"Starting MLflow server\" and \"Listening at: http://127.0.0.1:5000\".",
+          "commonErrors": [
+            {
+              "error": "Port 5000 is already in use",
+              "fix": "Add --port 5001 (macOS often uses 5000 for AirPlay)."
+            }
+          ],
           "level": "intermediate"
         }
       ]
@@ -3011,6 +4670,17 @@
           "howToUse": "Run it on a desktop with a display. Termux has no display for it. The examples show how Pygame is used.",
           "whenToUse": "First 2D game in Python.",
           "tip": "💡 Termux has no display; use a desktop.",
+          "whatYoullSee": "A window opens with a small game. Close the window to stop it.",
+          "commonErrors": [
+            {
+              "error": "pygame.error: No available video device",
+              "fix": "There is no display (Termux or a server). Use a desktop session."
+            },
+            {
+              "error": "ModuleNotFoundError: No module named pygame",
+              "fix": "Install it in the same environment you run Python from."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -3027,6 +4697,17 @@
           "howToUse": "Run it, then open the local address Vite prints. Edit the files in the game folder and the page reloads. Works well with a phone browser on Termux.",
           "whenToUse": "HTML5 games.",
           "tip": "💡 Works well on Termux with a phone browser.",
+          "whatYoullSee": "Vite starts and prints Local: http://localhost:5173/. Open it in a browser.",
+          "commonErrors": [
+            {
+              "error": "npm: command not found",
+              "fix": "Install Node.js."
+            },
+            {
+              "error": "The port is busy",
+              "fix": "Vite automatically picks the next free port. Use the address it prints."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -3042,6 +4723,13 @@
           "howToUse": "Run it in the game folder that contains main.lua. Install LÖVE first.",
           "whenToUse": "Lua 2D games.",
           "tip": "💡 Folder needs a main.lua.",
+          "whatYoullSee": "A window opens and runs your game. Close it to exit.",
+          "commonErrors": [
+            {
+              "error": "Error: No code to run",
+              "fix": "The folder has no main.lua. Run love from the game folder."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -3057,6 +4745,17 @@
           "howToUse": "Run it in the folder that holds project.godot. Add --headless to run without a window, for servers.",
           "whenToUse": "Launch from the terminal.",
           "tip": "💡 Add --headless for servers.",
+          "whatYoullSee": "The Godot window for your project opens.",
+          "commonErrors": [
+            {
+              "error": "godot: command not found",
+              "fix": "Add the Godot program to your PATH, or use its full path."
+            },
+            {
+              "error": "Couldn't open project",
+              "fix": "Run it in the folder that contains project.godot."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -3072,6 +4771,17 @@
           "howToUse": "Replace \"Linux\" with an export preset name from Project, Export in the editor and build/game with the output path. Export templates must be installed.",
           "whenToUse": "Ship the game.",
           "tip": "💡 Preset names come from export_presets.cfg.",
+          "whatYoullSee": "Export log lines, ending with the exported file inside build/.",
+          "commonErrors": [
+            {
+              "error": "No export template found",
+              "fix": "Install the export templates in the Godot editor."
+            },
+            {
+              "error": "Invalid export preset name",
+              "fix": "Use the exact preset name from Project, Export."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -3087,6 +4797,17 @@
           "howToUse": "Replace the Unity path with your installed editor and the target with your platform. Your project needs a build script for a full build, and the editor must not already have the project open.",
           "whenToUse": "CI builds.",
           "tip": "💡 Needs a build script in the project.",
+          "whatYoullSee": "Log lines such as \"Batchmode\" and \"Compiling scripts\", ending with exit code 0. The build appears where your build script writes it.",
+          "commonErrors": [
+            {
+              "error": "Unable to acquire the project lock",
+              "fix": "The editor already has the project open. Close it."
+            },
+            {
+              "error": "No scripts to build",
+              "fix": "Your project needs a build method for this command to call."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -3103,6 +4824,13 @@
           "howToUse": "Run it once per repo, then commit the new .gitattributes file. Add the file types you use. Install Git LFS first.",
           "whenToUse": "Large art and audio files.",
           "tip": "💡 Commit .gitattributes.",
+          "whatYoullSee": "\"Updated Git hooks. Git LFS initialized.\", then Tracking \"*.png\" and the other patterns. A .gitattributes file appears.",
+          "commonErrors": [
+            {
+              "error": "git: lfs is not a git command",
+              "fix": "Install Git LFS first."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -3119,6 +4847,17 @@
           "howToUse": "Replace in.mov and out.mp4 with your files. The output format follows the file extension. Add -vn to keep only the audio. The Windows line installs ffmpeg.",
           "whenToUse": "Prepare media assets.",
           "tip": "💡 Add -vn to extract audio.",
+          "whatYoullSee": "ffmpeg's version banner, details of the input streams and a progress line such as frame=, fps=, time= and speed=. out.mp4 appears.",
+          "commonErrors": [
+            {
+              "error": "in.mov: No such file or directory",
+              "fix": "The input name is wrong."
+            },
+            {
+              "error": "File out.mp4 already exists. Overwrite?",
+              "fix": "Type y, or add -y to overwrite without asking."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -3136,6 +4875,17 @@
           "whenToUse": "Make sprites and thumbnails.",
           "tip": "💡 mogrify overwrites originals. Copy first.",
           "isDanger": true,
+          "whatYoullSee": "No output. Each .png is replaced by a smaller version.",
+          "commonErrors": [
+            {
+              "error": "magick: command not found",
+              "fix": "Install ImageMagick (older versions use mogrify directly)."
+            },
+            {
+              "error": "The originals are lost",
+              "fix": "mogrify overwrites the files. Copy them first."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -3151,6 +4901,17 @@
           "howToUse": "Replace scene.blend with your file. -b means background mode and -a renders every frame. Set the output location with -o.",
           "whenToUse": "Batch render animations.",
           "tip": "💡 Use -o //out_#### for output.",
+          "whatYoullSee": "A version line, then \"Fra:1 Mem:...\" lines and \"Saved: path\" for each frame.",
+          "commonErrors": [
+            {
+              "error": "blender: command not found",
+              "fix": "Add Blender to your PATH."
+            },
+            {
+              "error": "Error: Cannot read file",
+              "fix": "The path to scene.blend is wrong."
+            }
+          ],
           "level": "intermediate"
         }
       ]
@@ -3175,6 +4936,13 @@
           "howToUse": "Run the line for your system. Then enable USB debugging on the phone under Developer options. Termux installs android-tools.",
           "whenToUse": "Talk to Android devices.",
           "tip": "💡 Enable USB debugging in Developer options.",
+          "whatYoullSee": "Package install lines. adb version then prints \"Android Debug Bridge version 1.0.41\".",
+          "commonErrors": [
+            {
+              "error": "E: Unable to locate package adb",
+              "fix": "Run sudo apt update first."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -3191,6 +4959,17 @@
           "howToUse": "Plug in the phone and accept the Allow USB debugging prompt. Your device appears with the word device. unauthorized means you have not accepted the prompt.",
           "whenToUse": "Check the connection.",
           "tip": "💡 Approve the prompt on the phone.",
+          "whatYoullSee": "\"List of devices attached\", then a serial number followed by device.",
+          "commonErrors": [
+            {
+              "error": "unauthorized",
+              "fix": "Tap Allow on the phone's USB debugging prompt."
+            },
+            {
+              "error": "The list is empty",
+              "fix": "Enable USB debugging, use a data cable, and set the phone to File transfer mode."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -3207,6 +4986,17 @@
           "howToUse": "On the phone open Developer options, Wireless debugging, Pair device with pairing code. Run adb pair with the pairing address, then adb connect with the main address. Android 11 or newer.",
           "whenToUse": "No cable.",
           "tip": "💡 Android 11+. Termux can control its own device this way.",
+          "whatYoullSee": "\"Successfully paired ...\", then \"connected to HOST:PORT\".",
+          "commonErrors": [
+            {
+              "error": "failed to connect",
+              "fix": "The phone and computer must be on the same Wi-Fi, and you must use the current port shown."
+            },
+            {
+              "error": "unknown host service",
+              "fix": "Your adb is too old. Update platform-tools."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -3223,6 +5013,17 @@
           "howToUse": "Replace app-debug.apk with your file. -r replaces the app if it is already installed and keeps its data.",
           "whenToUse": "Test a build.",
           "tip": "💡 -r replaces an existing install.",
+          "whatYoullSee": "\"Performing Streamed Install\", then Success.",
+          "commonErrors": [
+            {
+              "error": "INSTALL_FAILED_UPDATE_INCOMPATIBLE",
+              "fix": "The installed app was signed with a different key. Uninstall it first."
+            },
+            {
+              "error": "INSTALL_FAILED_VERSION_DOWNGRADE",
+              "fix": "Add -d to allow installing an older version."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -3239,6 +5040,13 @@
           "howToUse": "Replace com.example.app with the package name; adb shell pm list packages finds it. Add -k to keep the app data.",
           "whenToUse": "Clean test devices.",
           "tip": "💡 Add -k to keep data.",
+          "whatYoullSee": "Success.",
+          "commonErrors": [
+            {
+              "error": "Failure [DELETE_FAILED_INTERNAL_ERROR]",
+              "fix": "The package name is wrong."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -3255,6 +5063,13 @@
           "howToUse": "Replace MyTag with your log tag. MyTag:D shows debug and above for that tag, and *:E shows errors from everything else. Clear the log with adb logcat -c.",
           "whenToUse": "Debug crashes.",
           "tip": "💡 adb logcat -c clears the buffer.",
+          "whatYoullSee": "A live stream of log lines, filtered to your tag at debug level plus errors from everything else. Ctrl+C stops it.",
+          "commonErrors": [
+            {
+              "error": "waiting for device",
+              "fix": "No device is connected."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -3271,6 +5086,13 @@
           "howToUse": "Run it, then use Linux commands such as ls /sdcard. Type exit to leave. You can also run one command directly, like adb shell ls /sdcard.",
           "whenToUse": "Inspect the device.",
           "tip": "💡 Run one command: adb shell ls /sdcard.",
+          "whatYoullSee": "A shell prompt such as phone:/ $. Type exit to leave.",
+          "commonErrors": [
+            {
+              "error": "error: no devices/emulators found",
+              "fix": "Connect a device or start an emulator."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -3287,6 +5109,13 @@
           "howToUse": "push sends local.txt to /sdcard/ and pull brings /sdcard/log.txt to the current folder. Put paths with spaces in quotes.",
           "whenToUse": "Move test data.",
           "tip": "💡 Quote paths with spaces.",
+          "whatYoullSee": "Progress lines such as \"[100%] /sdcard/local.txt\" and \"1 file pushed\" or \"1 file pulled\".",
+          "commonErrors": [
+            {
+              "error": "adb: error: failed to copy",
+              "fix": "The path is wrong, or the folder is not writable."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -3303,6 +5132,13 @@
           "howToUse": "Run it with the screen showing what you want. shot.png appears in the current folder. On Windows PowerShell the line saves on the device and then pulls it.",
           "whenToUse": "Bug reports.",
           "tip": "💡 PowerShell corrupts binary pipes, so use pull.",
+          "whatYoullSee": "No output. shot.png appears in the current folder.",
+          "commonErrors": [
+            {
+              "error": "The image is corrupt (Windows PowerShell)",
+              "fix": "PowerShell damages binary pipes. Use the screencap and pull version."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -3319,6 +5155,13 @@
           "howToUse": "Run it while the server runs on port 8081. The phone can then open localhost:8081. Useful for React Native and web testing.",
           "whenToUse": "Test React Native or web.",
           "tip": "💡 Device then reaches localhost:8081.",
+          "whatYoullSee": "It prints the port number (8081) when it works.",
+          "commonErrors": [
+            {
+              "error": "error: closed",
+              "fix": "The device disconnected. Reconnect it and run the command again."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -3335,6 +5178,13 @@
           "howToUse": "Replace keyword with part of the app name. Add -3 to show only apps you installed. Use the package name in other adb commands.",
           "whenToUse": "Find a package name.",
           "tip": "💡 Add -3 for user apps only.",
+          "whatYoullSee": "Lines such as package:com.example.app. The filter keeps only names containing your keyword.",
+          "commonErrors": [
+            {
+              "error": "No lines appear",
+              "fix": "The keyword is not in any package name. Run it without the filter."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -3351,6 +5201,13 @@
           "howToUse": "Replace com.example.app/.MainActivity with your package and activity. Use it in scripts to open an app.",
           "whenToUse": "Open an app from scripts.",
           "tip": "💡 Use monkey -p PKG 1 for the default launcher.",
+          "whatYoullSee": "\"Starting: Intent { cmp=com.example.app/.MainActivity }\" and the app opens on the phone.",
+          "commonErrors": [
+            {
+              "error": "Error type 3: Activity class does not exist",
+              "fix": "The package or activity name is wrong."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -3367,6 +5224,17 @@
           "howToUse": "Run it from the SDK command-line tools folder. Change the versions as needed. sdkmanager --licenses accepts the licenses.",
           "whenToUse": "Set up build tools.",
           "tip": "💡 sdkmanager --licenses accepts licenses.",
+          "whatYoullSee": "Download progress for each package, then the command ends.",
+          "commonErrors": [
+            {
+              "error": "Could not create settings",
+              "fix": "Java is missing, or JAVA_HOME is wrong."
+            },
+            {
+              "error": "License not accepted",
+              "fix": "Run sdkmanager --licenses."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -3383,6 +5251,17 @@
           "howToUse": "Replace Pixel_7_API_34 with a name from emulator -list-avds. Create one first in Android Studio or with avdmanager.",
           "whenToUse": "Test without a phone.",
           "tip": "💡 List: emulator -list-avds.",
+          "whatYoullSee": "An emulator window opens and Android boots.",
+          "commonErrors": [
+            {
+              "error": "PANIC: Unknown AVD name",
+              "fix": "List valid names with emulator -list-avds."
+            },
+            {
+              "error": "Could not initialize KVM or HAXM",
+              "fix": "Turn on virtualization in your BIOS."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -3399,6 +5278,17 @@
           "howToUse": "Run it in the Android project folder. The file appears in app/build/outputs/apk/debug. On Windows use gradlew.bat.",
           "whenToUse": "Compile an Android app.",
           "tip": "💡 Output: app/build/outputs/apk/debug.",
+          "whatYoullSee": "Task lines such as \"> Task :app:assembleDebug\", ending with \"BUILD SUCCESSFUL\".",
+          "commonErrors": [
+            {
+              "error": "gradlew: Permission denied",
+              "fix": "Run chmod +x gradlew."
+            },
+            {
+              "error": "SDK location not found",
+              "fix": "Set sdk.dir in local.properties, or set ANDROID_HOME."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -3415,6 +5305,17 @@
           "howToUse": "Run it in the Android project folder. You need a signing config set up. The bundle appears in app/build/outputs/bundle/release.",
           "whenToUse": "Publish to Play Store.",
           "tip": "💡 Needs a signing config.",
+          "whatYoullSee": "Task lines, ending with \"BUILD SUCCESSFUL\". The bundle is in app/build/outputs/bundle/release.",
+          "commonErrors": [
+            {
+              "error": "Keystore file not found",
+              "fix": "Configure signingConfigs in your build file."
+            },
+            {
+              "error": "SDK location not found",
+              "fix": "Set ANDROID_HOME or sdk.dir."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -3431,6 +5332,13 @@
           "howToUse": "Run it when builds fail for no clear reason. It deletes old build output and downloads dependencies again, which needs internet.",
           "whenToUse": "Fix odd build errors.",
           "tip": "💡 Deletes build outputs only.",
+          "whatYoullSee": "Gradle deletes old build output and re-downloads dependencies, ending with \"BUILD SUCCESSFUL\".",
+          "commonErrors": [
+            {
+              "error": "Could not resolve dependencies",
+              "fix": "You are offline, or a repository is unreachable."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -3447,6 +5355,17 @@
           "howToUse": "Run it, then enter a password and your details when asked. release.jks is created in the current folder. Back it up safely, because losing it stops you from updating your app.",
           "whenToUse": "Sign Android releases.",
           "tip": "💡 Back it up. Losing it blocks updates.",
+          "whatYoullSee": "It asks for a keystore password and your name, organisation and country, then \"Generating 2,048 bit RSA key pair\". release.jks is created.",
+          "commonErrors": [
+            {
+              "error": "keytool: command not found",
+              "fix": "Install a JDK."
+            },
+            {
+              "error": "You forgot the key password",
+              "fix": "It cannot be recovered, and you could not update your app. Keep backups."
+            }
+          ],
           "level": "pro"
         },
         {
@@ -3462,6 +5381,13 @@
           "howToUse": "Connect a phone or start an emulator, then run it in the project folder. Press r for hot reload and q to quit. flutter build apk --release makes an APK.",
           "whenToUse": "Cross-platform apps.",
           "tip": "💡 flutter build apk --release makes an APK.",
+          "whatYoullSee": "Devices are listed, then \"Launching lib/main.dart\", the build, and the app opens. Press r for hot reload and q to quit.",
+          "commonErrors": [
+            {
+              "error": "No supported devices connected",
+              "fix": "Start an emulator or plug in a phone with USB debugging."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -3478,6 +5404,13 @@
           "howToUse": "Run it, then scan the QR code with the Expo Go app on your phone. Replace my-app with your project name.",
           "whenToUse": "Fast RN development.",
           "tip": "💡 Scan the QR code with Expo Go.",
+          "whatYoullSee": "Project questions, then a QR code and \"Metro waiting on exp://...\".",
+          "commonErrors": [
+            {
+              "error": "Expo Go cannot connect",
+              "fix": "The phone and computer must share the same Wi-Fi, or use tunnel mode."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -3494,6 +5427,13 @@
           "howToUse": "You need an Expo account. Run eas login first. The build link and download appear when it finishes.",
           "whenToUse": "Build without local SDKs.",
           "tip": "💡 Needs an Expo account.",
+          "whatYoullSee": "A login check, project questions, then a link to follow the build in the cloud.",
+          "commonErrors": [
+            {
+              "error": "You must be logged in",
+              "fix": "Run eas login."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -3510,6 +5450,17 @@
           "howToUse": "Start an emulator or connect a phone with USB debugging. Run it in the project folder. Metro starts automatically.",
           "whenToUse": "Classic RN workflow.",
           "tip": "💡 Start Metro with npx react-native start.",
+          "whatYoullSee": "The Metro bundler starts, Gradle builds, then the app installs and opens.",
+          "commonErrors": [
+            {
+              "error": "No emulators found",
+              "fix": "Start an emulator or connect a phone."
+            },
+            {
+              "error": "SDK location not found",
+              "fix": "Set ANDROID_HOME."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -3523,6 +5474,17 @@
           "howToUse": "macOS with Xcode only. Replace App and the simulator name with yours. Run it in the folder with the Xcode project.",
           "whenToUse": "macOS only.",
           "tip": "💡 Requires Xcode.",
+          "whatYoullSee": "Build steps, ending with ** BUILD SUCCEEDED **.",
+          "commonErrors": [
+            {
+              "error": "Unable to find a destination",
+              "fix": "The simulator name is wrong. List them with xcrun simctl list."
+            },
+            {
+              "error": "xcodebuild requires Xcode",
+              "fix": "Install Xcode (macOS only)."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -3536,6 +5498,13 @@
           "howToUse": "macOS with Xcode only. The first part lists devices and the second boots one by name. Open Simulator.app to see it.",
           "whenToUse": "macOS only.",
           "tip": "💡 Open Simulator.app to see it.",
+          "whatYoullSee": "A list of devices grouped by iOS version with their state, then the named device boots.",
+          "commonErrors": [
+            {
+              "error": "Unable to boot device in current state: Booted",
+              "fix": "It is already running."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -3549,6 +5518,13 @@
           "howToUse": "Run it from the project root after adding native packages. macOS only. Use the .xcworkspace file afterwards.",
           "whenToUse": "iOS native deps.",
           "tip": "💡 Run after adding native packages.",
+          "whatYoullSee": "\"Analyzing dependencies\", \"Downloading dependencies\", \"Installing ...\", ending with \"Pod installation complete!\".",
+          "commonErrors": [
+            {
+              "error": "pod: command not found",
+              "fix": "Install CocoaPods (brew install cocoapods)."
+            }
+          ],
           "level": "intermediate"
         }
       ]
@@ -3573,6 +5549,17 @@
           "howToUse": "Put these as the first lines of a script. The first line picks the shell and set -euo pipefail stops the script on errors. On PowerShell the two lines make errors stop the script.",
           "whenToUse": "Start every script.",
           "tip": "💡 Termux: the shebang is fixed by termux-fix-shebang.",
+          "whatYoullSee": "The header prints nothing. Put it at the top of a script: it stops on the first error and on unset variables.",
+          "commonErrors": [
+            {
+              "error": "bash: ./script.sh: Permission denied",
+              "fix": "Run chmod +x script.sh."
+            },
+            {
+              "error": "unbound variable",
+              "fix": "With set -u every variable needs a value. Use ${VAR:-default}."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -3589,6 +5576,13 @@
           "howToUse": "Put it in a script and replace config.json with your file. Use -d for folders and -e for either. PowerShell uses Test-Path.",
           "whenToUse": "Guard before using a file.",
           "tip": "💡 -d checks folders, -e anything.",
+          "whatYoullSee": "Prints found if the file exists, otherwise missing.",
+          "commonErrors": [
+            {
+              "error": "[: missing ]",
+              "fix": "Keep spaces around [ and ]."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -3605,6 +5599,17 @@
           "howToUse": "Use = for text and -eq, -ne, -lt, -gt for numbers. Keep spaces inside the square brackets and put variables in quotes. PowerShell uses -eq and -gt.",
           "whenToUse": "Branch on values.",
           "tip": "💡 Use -eq -ne -lt -gt for numbers in sh.",
+          "whatYoullSee": "Prints same only when $a equals $b, and big when $n is greater than 5. Otherwise nothing.",
+          "commonErrors": [
+            {
+              "error": "[: integer expression expected",
+              "fix": "-gt works on numbers only."
+            },
+            {
+              "error": "unary operator expected",
+              "fix": "Put variables in quotes: \"$a\"."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -3621,6 +5626,12 @@
           "howToUse": "Save it in a script and run it as ./script.sh start. Each branch ends with two semicolons and the star branch handles anything else. PowerShell uses switch.",
           "whenToUse": "Command dispatchers.",
           "tip": "💡 Each case ends with ;;.",
+          "commonErrors": [
+            {
+              "error": "syntax error: unexpected end of file",
+              "fix": "Every case needs a matching esac, and each branch ends with ;;."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -3637,6 +5648,13 @@
           "howToUse": "Replace the names and the echo line with your own. For files use a pattern such as *.txt. PowerShell uses foreach.",
           "whenToUse": "Process several items.",
           "tip": "💡 Use \"${arr[@]}\" for arrays.",
+          "whatYoullSee": "One line per item: Hello alice, Hello bob, Hello carol.",
+          "commonErrors": [
+            {
+              "error": "syntax error near unexpected token done",
+              "fix": "A do is missing."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -3653,6 +5671,12 @@
           "howToUse": "Replace input.txt with your file and the echo with your command. The IFS= and -r options keep spaces and backslashes safe.",
           "whenToUse": "Handle a file line by line.",
           "tip": "💡 IFS= and -r preserve spaces and backslashes.",
+          "commonErrors": [
+            {
+              "error": "The last line is skipped",
+              "fix": "The file has no trailing newline. Add || [ -n \"$line\" ] to the loop."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -3669,6 +5693,13 @@
           "howToUse": "Define it before you call it. local keeps variables inside the function, and ${1:-world} uses a default when no argument is given. Call it with greet Ada.",
           "whenToUse": "Reuse logic.",
           "tip": "💡 local keeps variables inside the function.",
+          "whatYoullSee": "Prints Hello Ada.",
+          "commonErrors": [
+            {
+              "error": "greet: command not found",
+              "fix": "Define the function before you call it."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -3685,6 +5716,12 @@
           "howToUse": "Run the script as ./script.sh one two. $1 is the first argument, $@ all of them and $# the count. Always put \"$@\" in quotes.",
           "whenToUse": "Make scripts configurable.",
           "tip": "💡 Always quote \"$@\".",
+          "commonErrors": [
+            {
+              "error": "unbound variable",
+              "fix": "With set -u use ${1:-default} for optional arguments."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -3701,6 +5738,13 @@
           "howToUse": "The first line uses 3000 unless PORT is already set. The second stops with a message if TOKEN is missing. Put both near the top of the script.",
           "whenToUse": "Safe config.",
           "tip": "💡 :? aborts with a message if unset.",
+          "whatYoullSee": "Nothing is printed. If TOKEN is not set the script stops with \"TOKEN: TOKEN is required\".",
+          "commonErrors": [
+            {
+              "error": "TOKEN is required",
+              "fix": "Set it first: TOKEN=abc ./script.sh."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -3717,6 +5761,12 @@
           "howToUse": "Wrap a command in $( ). Here today holds the date and can go into file names. PowerShell assigns the output directly.",
           "whenToUse": "Use output as a value.",
           "tip": "💡 Prefer $(...) over backticks.",
+          "commonErrors": [
+            {
+              "error": "today=: command not found",
+              "fix": "There must be no spaces around =."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -3733,6 +5783,12 @@
           "howToUse": "Replace git with the tool you need. command -v prints nothing and fails when it is not installed, so the script prints a message and exits.",
           "whenToUse": "Fail early.",
           "tip": "💡 Use in setup scripts.",
+          "commonErrors": [
+            {
+              "error": "git is required",
+              "fix": "That message is the check working. Install git, then run again."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -3749,6 +5805,12 @@
           "howToUse": "Put these lines at the top of your script. The trap removes the temp file on exit, even after an error. PowerShell uses try and finally.",
           "whenToUse": "Remove temp files.",
           "tip": "💡 EXIT runs on errors too.",
+          "commonErrors": [
+            {
+              "error": "The temp file is still there",
+              "fix": "The script was killed with kill -9, which cannot be trapped."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -3765,6 +5827,12 @@
           "howToUse": "The prompt text appears, the answer is stored in ans, and the script exits unless it is y. Use -s to hide typing for passwords.",
           "whenToUse": "Interactive scripts.",
           "tip": "💡 Use read -s for passwords.",
+          "commonErrors": [
+            {
+              "error": "The script exits immediately",
+              "fix": "There is no keyboard input (for example it is piped). Provide an answer or a default."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -3781,6 +5849,13 @@
           "howToUse": "Everything between the EOF lines goes into .env. Quoting 'EOF' stops variables being replaced. PowerShell uses a here-string.",
           "whenToUse": "Generate configs.",
           "tip": "💡 Quote 'EOF' to stop variable expansion.",
+          "whatYoullSee": "No output. .env now contains PORT=3000 and NODE_ENV=dev.",
+          "commonErrors": [
+            {
+              "error": "warning: here-document delimited by end-of-file",
+              "fix": "The closing EOF is missing, or it is indented."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -3797,6 +5872,13 @@
           "howToUse": "Items go in brackets separated by spaces. += adds one, ${#files[@]} counts them and ${files[0]} reads the first. Works in bash and zsh, not plain sh.",
           "whenToUse": "Hold lists.",
           "tip": "💡 Bash/zsh only, not plain sh.",
+          "whatYoullSee": "Prints 3 a.txt.",
+          "commonErrors": [
+            {
+              "error": "bad substitution",
+              "fix": "Arrays need bash or zsh, not plain sh."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -3813,6 +5895,12 @@
           "howToUse": "% removes a suffix, so photo.png becomes photo and .jpg can be added. # removes a prefix. PowerShell uses ChangeExtension.",
           "whenToUse": "Rename files.",
           "tip": "💡 % strips a suffix, # strips a prefix.",
+          "commonErrors": [
+            {
+              "error": "The name is unchanged",
+              "fix": "The pattern must match the end of the string, for example %.png."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -3829,6 +5917,12 @@
           "howToUse": "|| runs the part after it only when the command fails. $? holds the last exit code, and 0 means success. PowerShell checks $LASTEXITCODE.",
           "whenToUse": "React to failures.",
           "tip": "💡 0 means success.",
+          "commonErrors": [
+            {
+              "error": "\"tests failed\" always appears",
+              "fix": "The command returned a non-zero code. Read its own error message first."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -3845,6 +5939,17 @@
           "howToUse": "> writes output and 2> writes errors. &> writes both to one file. tee shows output on the screen and saves it as well.",
           "whenToUse": "Log or hide output.",
           "tip": "💡 2>&1 merges errors into output.",
+          "whatYoullSee": "Nothing is shown on screen. Output goes to out.log and errors to err.log. With tee you also see the output.",
+          "commonErrors": [
+            {
+              "error": "Permission denied",
+              "fix": "You cannot write in that folder."
+            },
+            {
+              "error": "Errors still appear on screen",
+              "fix": "Add 2>&1 to send them to the same place."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -3861,6 +5966,12 @@
           "howToUse": "Run it as ./script.sh -n Ada -v. Letters followed by a colon take a value, which is available as $OPTARG. PowerShell uses param.",
           "whenToUse": "Scripts with options.",
           "tip": "💡 Letters followed by : take a value.",
+          "commonErrors": [
+            {
+              "error": "Illegal option",
+              "fix": "The flag is not listed in the getopts string."
+            }
+          ],
           "level": "pro"
         },
         {
@@ -3877,6 +5988,13 @@
           "howToUse": "Define the function near the top and call it as log \"starting\". Send it to the error output by adding >&2. PowerShell uses a function with Get-Date.",
           "whenToUse": "Readable script output.",
           "tip": "💡 Send to stderr with >&2.",
+          "whatYoullSee": "Prints [14:30:05] starting with the current time.",
+          "commonErrors": [
+            {
+              "error": "log: command not found",
+              "fix": "Define the function before calling it."
+            }
+          ],
           "level": "pro"
         },
         {
@@ -3893,6 +6011,16 @@
           "howToUse": "Run it on your script and fix the warnings it reports. Each has a code like SC2086 you can look up. Add it to your CI.",
           "whenToUse": "Catch bugs early.",
           "tip": "💡 Add it to CI.",
+          "commonErrors": [
+            {
+              "error": "shellcheck: command not found",
+              "fix": "Install it."
+            },
+            {
+              "error": "SC2086: Double quote to prevent globbing and word splitting",
+              "fix": "Put quotes around the variable: \"$var\"."
+            }
+          ],
           "level": "intermediate"
         }
       ]
@@ -3917,6 +6045,17 @@
           "howToUse": "Run it on a new machine. --profile chooses the tools: base, web, python or full. It installs them with your system's package manager. Preview first with the dry-run command.",
           "whenToUse": "Fresh machine or fresh Termux.",
           "tip": "💡 Profiles: base, web, python, full. Add --dry-run first.",
+          "whatYoullSee": "The script prints each step, installs the tools for the chosen profile, then runs a check.",
+          "commonErrors": [
+            {
+              "error": "curl: (6) Could not resolve host",
+              "fix": "You are offline."
+            },
+            {
+              "error": "It asks for your password on Linux",
+              "fix": "Package installs need sudo there. Termux needs none."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -3933,6 +6072,13 @@
           "howToUse": "Run it first. Every command the installer would run is printed but nothing is installed. Remove --dry-run to do it for real.",
           "whenToUse": "Check before installing.",
           "tip": "💡 Prints every command without running it.",
+          "whatYoullSee": "Every step is printed with [dry-run] in front, and nothing is installed.",
+          "commonErrors": [
+            {
+              "error": "curl: (6) Could not resolve host",
+              "fix": "You are offline."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -3949,6 +6095,13 @@
           "howToUse": "Run it to see which tools, SSH key and Git identity are missing. It changes nothing.",
           "whenToUse": "Something is missing or broken.",
           "tip": "💡 Reports missing tools, SSH key and git identity.",
+          "whatYoullSee": "A list marking each tool as ok or MISSING, plus your SSH key and Git identity.",
+          "commonErrors": [
+            {
+              "error": "curl: (6) Could not resolve host",
+              "fix": "You are offline."
+            }
+          ],
           "level": "beginner"
         },
         {
@@ -3965,6 +6118,13 @@
           "howToUse": "Run it and compare the printed hash with scripts/SHA256SUMS in the repository. If they differ, do not run the installer.",
           "whenToUse": "Be sure the script is untampered.",
           "tip": "💡 Compare with scripts/SHA256SUMS in the repo.",
+          "whatYoullSee": "A 64-character hash. Compare it with the line for setup.sh in scripts/SHA256SUMS in the repository.",
+          "commonErrors": [
+            {
+              "error": "The hash differs",
+              "fix": "Do not run the script. Download it again, or report it."
+            }
+          ],
           "level": "beginner"
         }
       ]

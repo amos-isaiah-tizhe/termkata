@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/vim-save.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"E37: No write since last change\" when using Vim: save and quit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use :wq to save, or :q! to quit without saving."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"E45: readonly option is set\" when using Vim: save and quit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use :w! or reopen the file with write permission."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +164,16 @@
 <figure class="cmd-block"><figcaption>Termux, Linux, macOS, Windows</figcaption><pre><code>Esc, then :wq</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Press Esc to be sure you are in normal mode, type :wq and press Enter. Use :q! instead to quit without saving.</p>
+    <h2>What you will see</h2>
+    <p>Nothing is printed. Typing :wq at the bottom writes the file and returns you to the prompt.</p>
     <h2>When to use it</h2>
     <p>Stuck inside vim.</p>
     <h2>Tip</h2><p>💡 :q! quits without saving.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>E37: No write since last change</code></dt><dd>Use :wq to save, or :q! to quit without saving.</dd><dt><code>E45: readonly option is set</code></dt><dd>Use :w! or reopen the file with write permission.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Keyboard shortcut, not a shell command</li><li><strong>Linux:</strong> Keyboard shortcut, not a shell command</li><li><strong>macOS:</strong> Keyboard shortcut, not a shell command</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-vim-save">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="nano-save.html">Nano: save and exit</a></li><li><a href="vim-search.html">Vim: search and replace</a></li><li><a href="vim-open.html">Open a file at a line</a></li></ul>
@@ -161,7 +190,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

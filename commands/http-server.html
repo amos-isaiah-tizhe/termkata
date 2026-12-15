@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/http-server.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"OSError: [Errno 98] Address already in use\" when using Serve this folder over HTTP?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Another program uses port 8000. Pick another port: python3 -m http.server 8080."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"404 File not found for your page\" when using Serve this folder over HTTP?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run it in the folder that contains index.html."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -143,9 +165,16 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>python -m http.server 8000</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run it inside the folder that has your index.html, then open http://localhost:8000. From another device on the same Wi-Fi use http://YOUR-IP:8000. Stop it with Ctrl+C.</p>
+    <h2>What you will see</h2>
+    <p>Serving HTTP on 0.0.0.0 port 8000, then one line per request such as &quot;127.0.0.1 - - &quot;GET / HTTP/1.1&quot; 200 -&quot;. It keeps running until you press Ctrl+C.</p>
     <h2>When to use it</h2>
     <p>Previewing a static site.</p>
     <h2>Tip</h2><p>💡 Open http://YOUR-IP:8000 from another device on the same Wi-Fi.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>OSError: [Errno 98] Address already in use</code></dt><dd>Another program uses port 8000. Pick another port: python3 -m http.server 8080.</dd><dt><code>404 File not found for your page</code></dt><dd>Run it in the folder that contains index.html.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it is interactive or long-running</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-http-server">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="local-ip.html">Find your local IP</a></li><li><a href="port-in-use.html">Find what is using a port</a></li><li><a href="curl-json.html">POST JSON with curl</a></li><li><a href="public-ip.html">Show your public IP</a></li><li><a href="dns-check.html">Check DNS for a domain</a></li></ul>
@@ -162,7 +191,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

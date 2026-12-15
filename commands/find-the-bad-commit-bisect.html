@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/find-the-bad-commit-bisect.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"You already started a bisect\" when using Find the bad commit (bisect)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run git bisect reset first."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"fatal: bad revision\" when using Find the bad commit (bisect)?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use a real commit hash or tag that you know was good."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +164,16 @@
 <figure class="cmd-block"><figcaption>Any platform</figcaption><pre><code>git bisect start &amp;&amp; git bisect bad &amp;&amp; git bisect good abc1234</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Start the bisect process, mark the current commit as bad, specify a known good commit, test each commit Git checks out, and finish with &#x27;git bisect reset&#x27; when done.</p>
+    <h2>What you will see</h2>
+    <p>Git checks out a middle commit and says something like &quot;Bisecting: 3 revisions left to test after this&quot;. After you mark each result good or bad, it prints the first bad commit.</p>
     <h2>When to use it</h2>
     <p>When a bug appears and you need to determine which commit introduced the problem.</p>
     <h2>Tip</h2><p>The fewer commits between the good and bad states, the faster Git can locate the culprit.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>You already started a bisect</code></dt><dd>Run git bisect reset first.</dd><dt><code>fatal: bad revision</code></dt><dd>Use a real commit hash or tag that you know was good.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs your own values</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../git-termux.html#cmd-find-the-bad-commit-bisect">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="delete-a-file.html">Delete a file</a></li><li><a href="search-text-inside-files-grep.html">Search text inside files (grep)</a></li><li><a href="count-lines-words-bytes.html">Count lines / words / bytes</a></li><li><a href="verify-git-installation.html">Verify Git installation</a></li><li><a href="set-your-name.html">Set your name</a></li><li><a href="set-your-email.html">Set your email</a></li><li><a href="set-default-text-editor.html">Set default text editor</a></li><li><a href="view-all-your-git-config.html">View all your Git config</a></li></ul>
@@ -161,7 +190,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

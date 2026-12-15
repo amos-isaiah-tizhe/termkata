@@ -16,7 +16,7 @@
                 var code = (c.code || c.command || '').trim(); if (!code) return;
                 var variants = c.platforms ? Object.keys(c.platforms).map(function (k) { return c.platforms[k]; }).join('\n') : '';
                 out.push({ src: src, c: c, code: code, title: (c.title || '').trim(),
-                    hay: [c.title, code, variants, c.description, c.whenToUse, c.tip].join(' ').toLowerCase() });
+                    hay: [c.title, code, variants, c.description, c.whenToUse, c.tip, c.whatYoullSee, (c.commonErrors || []).map(function (e) { return e.error + ' ' + e.fix; }).join(' '), (c.keywords || []).join(' ')].join(' ').toLowerCase() });
             });
         });
         return out;

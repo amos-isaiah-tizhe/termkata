@@ -7,6 +7,11 @@ PLAT = {'termux', 'linux', 'macos', 'windows'}
 REQ = ('id', 'title', 'code', 'description')
 LEVELS = {'beginner', 'intermediate', 'pro'}
 errors = []
+_vp = root / 'assets/data/verification.json'
+VERC = json.loads(_vp.read_text(encoding='utf-8')).get('commands', {}) if _vp.exists() else {}
+for _cid, _rec in VERC.items():
+    for _plat, _r in _rec.items():
+        if _r.get('tier') == 'failed': errors.append(f'verification.json: {_cid} FAILED on {_plat} (a command that does not work cannot ship)')
 for f in sorted((root / 'assets/data').glob('commands-*.json')):
     d = json.loads(f.read_text()); seen = set(); n = 0
     for c in d['categories']:
@@ -18,6 +23,9 @@ for f in sorted((root / 'assets/data').glob('commands-*.json')):
             seen.add(m.get('id'))
             if not (m.get('howToUse') or '').strip() or m['howToUse'].startswith('Choose your platform'): errors.append(f'{f.name}: {m.get("id")} has no real howToUse (add a line to tools/command_help.txt)')
             if (m.get('description') or '').strip() == (m.get('whenToUse') or '').strip(): errors.append(f'{f.name}: {m.get("id")} description repeats whenToUse')
+            _ce = m.get('commonErrors')
+            if not isinstance(_ce, list) or not _ce or any(not isinstance(e, dict) or not str(e.get('error', '')).strip() or not str(e.get('fix', '')).strip() for e in _ce): errors.append(f'{f.name}: {m.get("id")} needs commonErrors (add a line to tools/command_extra.txt)')
+            if not (m.get('whatYoullSee') or '').strip() and not any(r.get('tier') == 'ran' for r in VERC.get(m.get('id'), {}).values()): errors.append(f'{f.name}: {m.get("id")} needs whatYoullSee text (it was not run, so there is no captured output)')
             if m.get('level') not in LEVELS: errors.append(f'{f.name}: {m.get("id")} missing level (run tools/assign_levels.py)')
             bad = set(m.get('platforms', {})) - PLAT
             if bad: errors.append(f'{f.name}: {m["id"]} unknown platform {bad}')

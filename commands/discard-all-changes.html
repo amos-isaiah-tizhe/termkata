@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/discard-all-changes.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Your changes are gone for good\" when using Discard ALL changes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "restore . cannot be undone. Use git stash if you might want them back."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Untracked files are still there\" when using Discard ALL changes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "restore only affects tracked files. Use git clean for the rest."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -143,9 +165,16 @@
     <div class="tk-callout warn"><p><strong>Careful:</strong> this command can delete data or change a live system. Read it, replace every placeholder and check the target first.</p></div>
     <h2>How to use</h2>
     <p>Run the command in your project root to reset working directory changes.</p>
+    <h2>What you will see</h2>
+    <p>It prints nothing when it works.</p>
     <h2>When to use it</h2>
     <p>Use when you want to completely discard all uncommitted work.</p>
     <h2>Tip</h2><p>⚠️ This permanently deletes all uncommitted changes.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>Your changes are gone for good</code></dt><dd>restore . cannot be undone. Use git stash if you might want them back.</dd><dt><code>Untracked files are still there</code></dt><dd>restore only affects tracked files. Use git clean for the rest.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Linux:</strong> Ran on Linux on 12 Dec 2026 (git version 2.43.0)</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../git-termux.html#cmd-discard-all-changes">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="delete-a-file.html">Delete a file</a></li><li><a href="search-text-inside-files-grep.html">Search text inside files (grep)</a></li><li><a href="count-lines-words-bytes.html">Count lines / words / bytes</a></li><li><a href="verify-git-installation.html">Verify Git installation</a></li><li><a href="set-your-name.html">Set your name</a></li><li><a href="set-your-email.html">Set your email</a></li><li><a href="set-default-text-editor.html">Set default text editor</a></li><li><a href="view-all-your-git-config.html">View all your Git config</a></li></ul>
@@ -162,7 +191,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

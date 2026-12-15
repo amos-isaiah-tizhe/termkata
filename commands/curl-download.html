@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/curl-download.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"curl: (6) Could not resolve host\" when using Download and follow redirects?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You are offline, or the address has a typo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"The file contains HTML instead of your download\" when using Download and follow redirects?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The link went to a web page. Check the URL and keep -L."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -143,9 +165,16 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>curl.exe -L -o file.zip https://example.com/file.zip</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Replace the URL with the file link and file.zip with the name to save as. -L follows redirects and -o sets the output name. Resume a broken download by adding -C -.</p>
+    <h2>What you will see</h2>
+    <p>A progress meter with percentage, speed and time left. The file appears in the current folder.</p>
     <h2>When to use it</h2>
     <p>Fetch a file by URL.</p>
     <h2>Tip</h2><p>💡 Resume a download with -C -.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>curl: (6) Could not resolve host</code></dt><dd>You are offline, or the address has a typo.</dd><dt><code>The file contains HTML instead of your download</code></dt><dd>The link went to a web page. Check the URL and keep -L.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs internet</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-curl-download">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="gzip.html">Compress a file</a></li><li><a href="7z.html">Create or extract 7z</a></li><li><a href="wget-resume.html">Resume an interrupted download</a></li><li><a href="sha256.html">Verify a file checksum</a></li><li><a href="base64.html">Encode and decode base64</a></li></ul>
@@ -162,7 +191,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

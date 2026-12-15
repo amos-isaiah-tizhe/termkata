@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/kubectl-apply.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"error: the path deployment.yaml does not exist\" when using Apply a manifest?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The file name is wrong."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"error validating data\" when using Apply a manifest?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The YAML has a mistake. Check indentation and field names."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +164,16 @@
 <figure class="cmd-block"><figcaption>Termux, Linux, macOS, Windows</figcaption><pre><code>kubectl apply -f deployment.yaml</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Replace deployment.yaml with your file. Preview first with --dry-run=client. Check the current context before applying.</p>
+    <h2>What you will see</h2>
+    <p>A line such as &quot;deployment.apps/web configured&quot; or &quot;created&quot; for each resource in the file.</p>
     <h2>When to use it</h2>
     <p>Deploy a change.</p>
     <h2>Tip</h2><p>💡 Preview with --dry-run=client.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>error: the path deployment.yaml does not exist</code></dt><dd>The file name is wrong.</dd><dt><code>error validating data</code></dt><dd>The YAML has a mistake. Check indentation and field names.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs a Kubernetes cluster</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-kubectl-apply">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="kubectl-pods.html">List pods</a></li><li><a href="kubectl-logs.html">Pod logs</a></li><li><a href="kubectl-describe.html">Describe a resource</a></li><li><a href="kubectl-exec.html">Shell into a pod</a></li><li><a href="kubectl-pf.html">Port-forward a service</a></li><li><a href="kubectl-ctx.html">Switch cluster context</a></li><li><a href="kubectl-restart.html">Restart a deployment</a></li><li><a href="kubectl-delete.html">Delete a resource</a></li></ul>
@@ -161,7 +190,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

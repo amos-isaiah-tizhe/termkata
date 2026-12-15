@@ -82,6 +82,36 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/curl-json.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"curl: (7) Failed to connect\" when using POST JSON with curl?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The server is not running, or the port is wrong."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"HTTP 400 or 415\" when using POST JSON with curl?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The server rejected the body or the Content-Type. Check the JSON is valid."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"curl: (6) Could not resolve host\" when using POST JSON with curl?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No internet, or a typo in the address."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -143,9 +173,16 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>Invoke-RestMethod -Method Post -Uri https://api.example.com/items -ContentType application/json -Body &#x27;{&quot;name&quot;:&quot;test&quot;}&#x27;</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Replace the URL and the JSON body, then run it. The reply prints in the terminal. Add -i to curl to see headers, or -H &quot;Authorization: Bearer TOKEN&quot; for protected APIs. On Windows PowerShell it uses Invoke-RestMethod instead.</p>
+    <h2>What you will see</h2>
+    <p>The server&#x27;s JSON reply is printed. With -i you also see the HTTP status line and headers.</p>
     <h2>When to use it</h2>
     <p>Debugging an API.</p>
     <h2>Tip</h2><p>💡 Add -i to curl to see headers.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>curl: (7) Failed to connect</code></dt><dd>The server is not running, or the port is wrong.</dd><dt><code>HTTP 400 or 415</code></dt><dd>The server rejected the body or the Content-Type. Check the JSON is valid.</dd><dt><code>curl: (6) Could not resolve host</code></dt><dd>No internet, or a typo in the address.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs internet</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-curl-json">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="http-server.html">Serve this folder over HTTP</a></li><li><a href="local-ip.html">Find your local IP</a></li><li><a href="port-in-use.html">Find what is using a port</a></li><li><a href="public-ip.html">Show your public IP</a></li><li><a href="dns-check.html">Check DNS for a domain</a></li></ul>
@@ -162,7 +199,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

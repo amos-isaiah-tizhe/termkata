@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/sha256.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"sha256sum: file.iso: No such file or directory\" when using Verify a file checksum?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wrong name or folder."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"The checksum does not match the published one\" when using Verify a file checksum?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The download is damaged or not the real file. Download it again."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -144,9 +166,16 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>Get-FileHash file.iso -Algorithm SHA256</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run it on the downloaded file and compare the result with the checksum the publisher lists. If they differ, delete the file and download it again.</p>
+    <h2>What you will see</h2>
+    <figure class="cmd-block"><figcaption>Real output from a test run on Linux, 12 Dec 2026</figcaption><pre><code>51cd4a051382dfa98c0d08e5f4b8f637dd79460ed7e14eadc592c96f1d0f983a  file.iso</code></pre></figure><p><small>Test runs use example files, so your own output will differ.</small></p>
     <h2>When to use it</h2>
     <p>Check a download.</p>
     <h2>Tip</h2><p>💡 Compare with the publisher value.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>sha256sum: file.iso: No such file or directory</code></dt><dd>Wrong name or folder.</dd><dt><code>The checksum does not match the published one</code></dt><dd>The download is damaged or not the real file. Download it again.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Ran on Linux (same command on Termux) on 12 Dec 2026 (sha256sum (GNU coreutils) 9.4)</li><li><strong>Linux:</strong> Ran on Linux on 12 Dec 2026 (sha256sum (GNU coreutils) 9.4)</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-sha256">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="gzip.html">Compress a file</a></li><li><a href="7z.html">Create or extract 7z</a></li><li><a href="curl-download.html">Download and follow redirects</a></li><li><a href="wget-resume.html">Resume an interrupted download</a></li><li><a href="base64.html">Encode and decode base64</a></li></ul>
@@ -163,7 +192,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

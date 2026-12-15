@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/restore-file-from-commit.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"fatal: could not resolve abc1234\" when using Restore file from a commit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The hash is wrong. Copy it from git log."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"error: pathspec did not match\" when using Restore file from a commit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The file did not exist at that commit."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +164,16 @@
 <figure class="cmd-block"><figcaption>Any platform</figcaption><pre><code>git restore --source abc1234 path/to/file.txt</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Replace commit hash and file path.</p>
+    <h2>What you will see</h2>
+    <p>No output. The file now matches how it was at that commit, shown as an unstaged change.</p>
     <h2>When to use it</h2>
     <p>When recovering an older version of a file.</p>
     <h2>Tip</h2><p>Does not affect other project files.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>fatal: could not resolve abc1234</code></dt><dd>The hash is wrong. Copy it from git log.</dd><dt><code>error: pathspec did not match</code></dt><dd>The file did not exist at that commit.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs your own values</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../git-termux.html#cmd-restore-file-from-commit">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="delete-a-file.html">Delete a file</a></li><li><a href="search-text-inside-files-grep.html">Search text inside files (grep)</a></li><li><a href="count-lines-words-bytes.html">Count lines / words / bytes</a></li><li><a href="verify-git-installation.html">Verify Git installation</a></li><li><a href="set-your-name.html">Set your name</a></li><li><a href="set-your-email.html">Set your email</a></li><li><a href="set-default-text-editor.html">Set default text editor</a></li><li><a href="view-all-your-git-config.html">View all your Git config</a></li></ul>
@@ -161,7 +190,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

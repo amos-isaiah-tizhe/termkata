@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/gcc.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"main.c: No such file or directory\" when using Compile a C program?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run it in the folder that contains main.c."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"undefined reference to main\" when using Compile a C program?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The file has no main function."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -145,9 +167,16 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>gcc main.c -o app.exe; .\app.exe</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Replace main.c with your file. -o app names the program, and ./app runs it. Add -Wall to see warnings. Termux and macOS use clang with the same options.</p>
+    <h2>What you will see</h2>
+    <figure class="cmd-block"><figcaption>Real output from a test run on Linux, 12 Dec 2026</figcaption><pre><code>hello from C</code></pre></figure><p><small>Test runs use example files, so your own output will differ.</small></p>
     <h2>When to use it</h2>
     <p>Build native code.</p>
     <h2>Tip</h2><p>💡 Add -Wall to see warnings.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>main.c: No such file or directory</code></dt><dd>Run it in the folder that contains main.c.</dd><dt><code>undefined reference to main</code></dt><dd>The file has no main function.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Ran on Linux on 12 Dec 2026 (gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0)</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-gcc">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="go-run.html">Go: start and run a module</a></li><li><a href="cargo-new.html">Rust: create and run</a></li><li><a href="rustup-update.html">Rust: update toolchain</a></li><li><a href="make.html">Run a Makefile target</a></li><li><a href="java.html">Java: compile and run</a></li><li><a href="mvn.html">Maven: build</a></li><li><a href="php-serve.html">PHP built-in server</a></li><li><a href="dotnet.html">.NET: new console app</a></li></ul>
@@ -164,7 +193,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

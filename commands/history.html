@@ -82,6 +82,20 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/history.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"No output\" when using Search command history?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "History is empty in scripts, or that word never appeared."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -143,9 +157,16 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>Get-History | Select-String docker</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Replace docker with a word you remember. Press Ctrl+R in the terminal to search interactively. On PowerShell the line uses Get-History.</p>
+    <h2>What you will see</h2>
+    <p>A numbered list of earlier commands that contain the word docker.</p>
     <h2>When to use it</h2>
     <p>Find a command you ran before.</p>
     <h2>Tip</h2><p>💡 Ctrl+R searches interactively.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>No output</code></dt><dd>History is empty in scripts, or that word never appeared.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs Docker</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-history">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="uname.html">OS and kernel info</a></li><li><a href="whoami.html">Current user</a></li><li><a href="uptime.html">How long the system has run</a></li><li><a href="free-mem.html">Memory usage</a></li><li><a href="cpu-info.html">CPU details</a></li><li><a href="htop.html">Interactive process viewer</a></li><li><a href="lsblk.html">List disks and partitions</a></li><li><a href="systemctl.html">Check or restart a service</a></li></ul>
@@ -162,7 +183,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

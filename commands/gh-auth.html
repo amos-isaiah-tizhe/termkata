@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/gh-auth.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"gh: command not found\" when using Log in to GitHub CLI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Install the GitHub CLI."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"authentication failed\" when using Log in to GitHub CLI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run gh auth logout, then log in again."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -145,9 +167,16 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>winget install GitHub.cli</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run it, choose GitHub.com, pick SSH or HTTPS and finish in the browser. Check with gh auth status. On Termux and macOS the line installs gh first.</p>
+    <h2>What you will see</h2>
+    <p>A menu asks which host and whether to use HTTPS or SSH, then shows a one-time code to enter in the browser. It ends with &quot;Logged in as USERNAME&quot;.</p>
     <h2>When to use it</h2>
     <p>Use GitHub from the terminal.</p>
     <h2>Tip</h2><p>💡 Choose SSH or a browser login.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>gh: command not found</code></dt><dd>Install the GitHub CLI.</dd><dt><code>authentication failed</code></dt><dd>Run gh auth logout, then log in again.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs a cloud account</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-gh-auth">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="gh-clone.html">Clone with gh</a></li><li><a href="gh-pr.html">Create a pull request</a></li><li><a href="aws-whoami.html">Check AWS identity</a></li><li><a href="gcloud-login.html">Log in to Google Cloud</a></li><li><a href="az-login.html">Log in to Azure</a></li><li><a href="terraform-plan.html">Preview infrastructure changes</a></li><li><a href="terraform-apply.html">Apply infrastructure changes</a></li><li><a href="ansible-ping.html">Ping hosts with Ansible</a></li></ul>
@@ -164,7 +193,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

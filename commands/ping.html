@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/ping.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"ping: unknown host google.com (or Temporary failure in name resolution)\" when using Test internet connection?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No internet or DNS problem. Check Wi-Fi or mobile data."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"100% packet loss\" when using Test internet connection?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The host is unreachable or blocks ping. Try another address such as 1.1.1.1."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -143,8 +165,15 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>ping -n 4 google.com</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Sends 4 test packets to google.com and shows how long each took. Replies mean you are online. Without -c 4 it runs until you press Ctrl+C.</p>
+    <h2>What you will see</h2>
+    <p>Four lines such as &quot;64 bytes from ...: icmp_seq=1 ttl=117 time=24.1 ms&quot;, then a summary with packet loss and average time.</p>
     <h2>When to use it</h2>
     <p>Troubleshooting network issues or verifying connectivity.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>ping: unknown host google.com (or Temporary failure in name resolution)</code></dt><dd>No internet or DNS problem. Check Wi-Fi or mobile data.</dd><dt><code>100% packet loss</code></dt><dd>The host is unreachable or blocks ping. Try another address such as 1.1.1.1.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs internet</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../termux-ops.html#cmd-ping">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="cat.html">Print full file contents</a></li><li><a href="head.html">View first N lines</a></li><li><a href="tail.html">View last N lines + follow mode</a></li><li><a href="grep.html">Search text inside files (grep)</a></li><li><a href="df-storage.html">Show storage usage</a></li><li><a href="du-folder-size.html">Show folder size</a></li><li><a href="find-file.html">Find files by name</a></li><li><a href="which-command.html">Locate installed command</a></li></ul>
@@ -161,7 +190,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

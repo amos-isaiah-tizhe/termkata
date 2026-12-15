@@ -82,6 +82,36 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/docker-compose.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"no configuration file provided: not found\" when using Start a compose project?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run it in the folder with docker-compose.yml (or compose.yaml)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"port is already allocated\" when using Start a compose project?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Another container or program uses that port. Change the port mapping."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"docker: compose is not a docker command\" when using Start a compose project?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your Docker is old. Update it, or use docker-compose."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +172,16 @@
 <figure class="cmd-block"><figcaption>Linux, macOS, Windows</figcaption><pre><code>docker compose up -d --build</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run it in the folder that holds docker-compose.yml. -d runs it in the background and --build rebuilds the images first. Stop everything with docker compose down.</p>
+    <h2>What you will see</h2>
+    <p>Image build or pull lines, then &quot;Container name Started&quot; for each service. It returns to the prompt because of -d.</p>
     <h2>When to use it</h2>
     <p>Run an app with its database.</p>
     <h2>Tip</h2><p>💡 Stop with docker compose down.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>no configuration file provided: not found</code></dt><dd>Run it in the folder with docker-compose.yml (or compose.yaml).</dd><dt><code>port is already allocated</code></dt><dd>Another container or program uses that port. Change the port mapping.</dd><dt><code>docker: compose is not a docker command</code></dt><dd>Your Docker is old. Update it, or use docker-compose.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs Docker</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-docker-compose">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="docker-run.html">Run a container</a></li><li><a href="docker-ps.html">List containers</a></li><li><a href="docker-logs.html">Follow container logs</a></li><li><a href="docker-prune.html">Delete unused Docker data</a></li></ul>
@@ -161,7 +198,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

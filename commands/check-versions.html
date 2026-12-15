@@ -82,6 +82,20 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/check-versions.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"bash: node: command not found\" when using Check tool versions?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Node is not installed or not on your PATH. Install it, then reopen the terminal."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -143,9 +157,18 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>git --version; node -v; python --version</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run it after setup. A line saying command not found means that tool is missing or not on your PATH, so reopen the terminal and try again. On Windows PowerShell the line uses python instead of python3.</p>
+    <h2>What you will see</h2>
+    <figure class="cmd-block"><figcaption>Real output from a test run on Linux, 12 Dec 2026</figcaption><pre><code>git version 2.43.0
+v22.23.5
+Python 3.12.3</code></pre></figure><p><small>Test runs use example files, so your own output will differ.</small></p>
     <h2>When to use it</h2>
     <p>After setup, or when a build says a tool is missing.</p>
     <h2>Tip</h2><p>💡 Reopen the terminal if a new tool is not found.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>bash: node: command not found</code></dt><dd>Node is not installed or not on your PATH. Install it, then reopen the terminal.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Ran on Linux (same command on Termux) on 12 Dec 2026 (git version 2.43.0)</li><li><strong>Linux:</strong> Ran on Linux on 12 Dec 2026 (git version 2.43.0)</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-check-versions">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="install-core.html">Install Git, Node.js and Python</a></li><li><a href="update-all.html">Update all packages</a></li><li><a href="nvm.html">Install Node with nvm</a></li><li><a href="venv.html">Create a Python virtual environment</a></li><li><a href="which-cmd.html">Find where a command lives</a></li></ul>
@@ -162,7 +185,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

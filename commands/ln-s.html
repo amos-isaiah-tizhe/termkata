@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/ln-s.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"ln: failed to create symbolic link: File exists\" when using Create a symbolic link?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "That name is already taken. Choose another."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"The link is broken (shown in red)\" when using Create a symbolic link?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The target path is wrong or the target was moved."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -143,9 +165,16 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>New-Item -ItemType SymbolicLink -Path linkname -Target C:\path\to\target</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Replace /path/to/target with the real item and linkname with the shortcut name. Opening the link opens the target. On Windows it needs administrator rights or Developer Mode.</p>
+    <h2>What you will see</h2>
+    <p>No output. ls -l then shows linkname -&gt; /path/to/target.</p>
     <h2>When to use it</h2>
     <p>Point one path at another.</p>
     <h2>Tip</h2><p>💡 Windows needs admin or Developer Mode.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>ln: failed to create symbolic link: File exists</code></dt><dd>That name is already taken. Choose another.</dd><dt><code>The link is broken (shown in red)</code></dt><dd>The target path is wrong or the target was moved.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs your own values</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-ln-s">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="tree.html">Show a folder as a tree</a></li><li><a href="diff.html">Compare two files</a></li><li><a href="sort-uniq.html">Count duplicate lines</a></li><li><a href="sed-replace.html">Replace text in a file</a></li><li><a href="awk-column.html">Print one column</a></li><li><a href="cut-fields.html">Cut fields from a CSV</a></li><li><a href="xargs.html">Run a command on each result</a></li><li><a href="less.html">Page through a long file</a></li></ul>
@@ -162,7 +191,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

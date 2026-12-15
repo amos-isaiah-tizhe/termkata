@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/sh-redirect.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Permission denied\" when using Redirect output and errors?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You cannot write in that folder."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Errors still appear on screen\" when using Redirect output and errors?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Add 2>&1 to send them to the same place."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -147,9 +169,16 @@ cmd *&gt; all.log
 cmd | Tee-Object run.log</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>&gt; writes output and 2&gt; writes errors. &amp;&gt; writes both to one file. tee shows output on the screen and saves it as well.</p>
+    <h2>What you will see</h2>
+    <p>Nothing is shown on screen. Output goes to out.log and errors to err.log. With tee you also see the output.</p>
     <h2>When to use it</h2>
     <p>Log or hide output.</p>
     <h2>Tip</h2><p>💡 2&gt;&amp;1 merges errors into output.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>Permission denied</code></dt><dd>You cannot write in that folder.</dd><dt><code>Errors still appear on screen</code></dt><dd>Add 2&gt;&amp;1 to send them to the same place.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs your own values</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-sh-redirect">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="sh-shebang.html">Safe script header</a></li><li><a href="sh-if-file.html">if: check a file exists</a></li><li><a href="sh-if-compare.html">if: compare strings and numbers</a></li><li><a href="sh-case.html">case: handle multiple options</a></li><li><a href="sh-for.html">for: loop a list</a></li><li><a href="sh-while-read.html">while read: process lines</a></li><li><a href="sh-function.html">Define a function</a></li><li><a href="sh-args.html">Read script arguments</a></li></ul>
@@ -166,7 +195,7 @@ cmd | Tee-Object run.log</code></pre><button class="copy" type="button">Copy</bu
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

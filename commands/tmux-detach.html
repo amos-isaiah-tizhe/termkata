@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/tmux-detach.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"no sessions\" when using Detach and reattach?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The session ended. Start one with tmux new -s dev."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Nothing happens\" when using Detach and reattach?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Press Ctrl+B, release it, then press D. Do not hold both at once."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +164,16 @@
 <figure class="cmd-block"><figcaption>Termux, Linux, macOS</figcaption><pre><code>Ctrl+B then D   |   tmux attach -t dev</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Press Ctrl+B, release, then D to detach. Run tmux attach -t dev later to return, and tmux ls to list sessions.</p>
+    <h2>What you will see</h2>
+    <p>After Ctrl+B then D you see &quot;[detached (from session dev)]&quot;. tmux attach -t dev brings it back.</p>
     <h2>When to use it</h2>
     <p>Leave a job running.</p>
     <h2>Tip</h2><p>💡 List sessions with tmux ls.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>no sessions</code></dt><dd>The session ended. Start one with tmux new -s dev.</dd><dt><code>Nothing happens</code></dt><dd>Press Ctrl+B, release it, then press D. Do not hold both at once.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Keyboard shortcut, not a shell command</li><li><strong>Linux:</strong> Keyboard shortcut, not a shell command</li><li><strong>macOS:</strong> Keyboard shortcut, not a shell command</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-tmux-detach">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="tmux-new.html">Start a named session</a></li><li><a href="tmux-split.html">Split the window</a></li><li><a href="tmux-kill.html">Kill a session</a></li></ul>
@@ -161,7 +190,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

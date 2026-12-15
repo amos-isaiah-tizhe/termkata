@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/a-location.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"It prints nothing or an empty result\" when using Get GPS location?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Allow Location for Termux:API and turn on GPS. A first fix can take a minute outdoors."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"It takes very long\" when using Get GPS location?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use -p network for a faster, rougher position."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +164,16 @@
 <figure class="cmd-block"><figcaption>Termux</figcaption><pre><code>termux-location</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run it and allow the location permission for Termux:API. It can take a few seconds. Add -p network for a faster, rougher position.</p>
+    <h2>What you will see</h2>
+    <p>After a few seconds, JSON such as {&quot;latitude&quot;: 9.07, &quot;longitude&quot;: 7.49, &quot;accuracy&quot;: 12, &quot;provider&quot;: &quot;gps&quot;}.</p>
     <h2>When to use it</h2>
     <p>Location-aware scripts.</p>
     <h2>Tip</h2><p>💡 Needs location permission.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>It prints nothing or an empty result</code></dt><dd>Allow Location for Termux:API and turn on GPS. A first fix can take a minute outdoors.</dd><dt><code>It takes very long</code></dt><dd>Use -p network for a faster, rougher position.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../termux-ops.html#cmd-a-location">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="a-install.html">Install Termux:API</a></li><li><a href="a-notify.html">Send a notification</a></li><li><a href="a-toast.html">Show a toast message</a></li><li><a href="a-vibrate.html">Vibrate the phone</a></li><li><a href="a-tts.html">Speak text aloud</a></li><li><a href="a-photo.html">Take a photo</a></li><li><a href="a-wifi.html">Show Wi-Fi info</a></li><li><a href="a-torch.html">Toggle the flashlight</a></li></ul>
@@ -161,7 +190,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

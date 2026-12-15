@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/view-all-your-git-config.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"fatal: --local can only be used inside a git repository\" when using View all your Git config?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run it inside a repo, or use --global."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Settings you did not expect\" when using View all your Git config?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Add --show-origin to see which file each one came from."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +164,24 @@
 <figure class="cmd-block"><figcaption>Any platform</figcaption><pre><code>git config --list</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run the command in Termux to view all Git settings in one output.</p>
+    <h2>What you will see</h2>
+    <figure class="cmd-block"><figcaption>Real output from a test run on Linux, 12 Dec 2026</figcaption><pre><code>user.name=Demo User
+user.email=demo@example.com
+init.defaultbranch=main
+core.repositoryformatversion=0
+core.filemode=true
+core.bare=false
+core.logallrefupdates=true
+user.name=Demo User
+user.email=demo@example.com</code></pre></figure><p><small>Test runs use example files, so your own output will differ.</small></p>
     <h2>When to use it</h2>
     <p>Use when troubleshooting Git identity issues, verifying setup, or confirming configuration changes.</p>
     <h2>Tip</h2><p>💡 Helps quickly confirm whether your user.name and user.email are correctly set.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>fatal: --local can only be used inside a git repository</code></dt><dd>Run it inside a repo, or use --global.</dd><dt><code>Settings you did not expect</code></dt><dd>Add --show-origin to see which file each one came from.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Linux:</strong> Ran on Linux on 12 Dec 2026 (git version 2.43.0)</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../git-termux.html#cmd-view-all-your-git-config">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="delete-a-file.html">Delete a file</a></li><li><a href="search-text-inside-files-grep.html">Search text inside files (grep)</a></li><li><a href="count-lines-words-bytes.html">Count lines / words / bytes</a></li><li><a href="verify-git-installation.html">Verify Git installation</a></li><li><a href="set-your-name.html">Set your name</a></li><li><a href="set-your-email.html">Set your email</a></li><li><a href="set-default-text-editor.html">Set default text editor</a></li><li><a href="generate-ssh-key-pair.html">Generate SSH key pair</a></li></ul>
@@ -161,7 +198,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

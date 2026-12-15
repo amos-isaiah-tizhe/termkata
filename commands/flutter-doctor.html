@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/flutter-doctor.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"flutter: command not found\" when using Flutter: check setup?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Add Flutter's bin folder to your PATH."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Android license status unknown\" when using Flutter: check setup?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run flutter doctor --android-licenses."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +164,16 @@
 <figure class="cmd-block"><figcaption>Linux, macOS, Windows</figcaption><pre><code>flutter doctor</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run it and fix each item marked with an X or exclamation mark by following its message. Run it again until the items you need are green.</p>
+    <h2>What you will see</h2>
+    <p>A checklist with [✓] for working parts and [!] or [✗] for problems, each with advice, ending with a count of issues.</p>
     <h2>When to use it</h2>
     <p>Mobile dev setup.</p>
     <h2>Tip</h2><p>💡 Fix each item it reports.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>flutter: command not found</code></dt><dd>Add Flutter&#x27;s bin folder to your PATH.</dd><dt><code>Android license status unknown</code></dt><dd>Run flutter doctor --android-licenses.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs the Android or iOS toolchain</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-flutter-doctor">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="go-run.html">Go: start and run a module</a></li><li><a href="cargo-new.html">Rust: create and run</a></li><li><a href="rustup-update.html">Rust: update toolchain</a></li><li><a href="gcc.html">Compile a C program</a></li><li><a href="make.html">Run a Makefile target</a></li><li><a href="java.html">Java: compile and run</a></li><li><a href="mvn.html">Maven: build</a></li><li><a href="php-serve.html">PHP built-in server</a></li></ul>
@@ -161,7 +190,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

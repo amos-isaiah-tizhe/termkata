@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/ssh-keygen.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"id_ed25519 already exists. Overwrite (y/n)?\" when using Generate an SSH key?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A key already exists. Answer n unless you want to replace it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"ssh-keygen: command not found\" when using Generate an SSH key?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Install OpenSSH."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +164,16 @@
 <figure class="cmd-block"><figcaption>Termux, Linux, macOS, Windows</figcaption><pre><code>ssh-keygen -t ed25519 -C &quot;you@example.com&quot;</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Replace the email with yours, press Enter to accept the default file and choose a passphrase. Paste the contents of ~/.ssh/id_ed25519.pub into GitHub under Settings, SSH keys. Test with ssh -T git@github.com.</p>
+    <h2>What you will see</h2>
+    <p>It asks where to save the key (press Enter for the default) and for a passphrase, then prints the key fingerprint and a small randomart picture.</p>
     <h2>When to use it</h2>
     <p>Before your first push over SSH.</p>
     <h2>Tip</h2><p>💡 Add the .pub file to GitHub, then test: ssh -T git@github.com.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>id_ed25519 already exists. Overwrite (y/n)?</code></dt><dd>A key already exists. Answer n unless you want to replace it.</dd><dt><code>ssh-keygen: command not found</code></dt><dd>Install OpenSSH.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs internet</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-ssh-keygen">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="git-identity.html">Set Git name and email</a></li><li><a href="ssh-agent.html">Load your key into ssh-agent</a></li></ul>
@@ -161,7 +190,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

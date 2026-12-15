@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/install-termux.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"App not installed as package conflicts with an existing package\" when using Install Termux?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A Termux from Google Play or another source is installed. Uninstall it first, then install the F-Droid version."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"pkg update fails with repository errors on the Play Store build\" when using Install Termux?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "That build is outdated. Use the F-Droid version, which still receives updates."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +164,16 @@
 <figure class="cmd-block"><figcaption>Termux</figcaption><pre><code># Download Termux from F-Droid (NOT Google Play)</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Open your browser, go to f-droid.org, search for &#x27;Termux&#x27;, download and install the app, then launch it to automatically initialize the environment setup.</p>
+    <h2>What you will see</h2>
+    <p>No terminal output. You download an APK from F-Droid, open it and allow installs from that source. The Termux app then appears in your app list and opens to a dollar-sign prompt.</p>
     <h2>When to use it</h2>
     <p>Use this as the very first step before any development setup, Git usage, or package installation on Android.</p>
     <h2>Tip</h2><p>💡 Always prefer F-Droid or official GitHub releases to ensure you get the latest secure version of Termux with full package support.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>App not installed as package conflicts with an existing package</code></dt><dd>A Termux from Google Play or another source is installed. Uninstall it first, then install the F-Droid version.</dd><dt><code>pkg update fails with repository errors on the Play Store build</code></dt><dd>That build is outdated. Use the F-Droid version, which still receives updates.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../termux-ops.html#cmd-install-termux">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="pkg-update.html">Update &amp; upgrade all packages</a></li><li><a href="setup-storage.html">Grant storage permission</a></li><li><a href="install-toolkit.html">Install the full dev toolkit</a></li><li><a href="create-workspace.html">Create your dev workspace</a></li><li><a href="termux-info.html">Show Termux environment info</a></li><li><a href="list-installed.html">List all installed packages</a></li><li><a href="install-acode-editor.html">Install Acode Editor</a></li><li><a href="install-git-in-termux.html">Install Git in Termux</a></li></ul>
@@ -161,7 +190,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/setup-storage.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"The pop-up never appears\" when using Grant storage permission?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Open Android Settings, Apps, Termux, Permissions and allow Storage (or Files and media), then run the command again."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"ls ~/storage says No such file or directory\" when using Grant storage permission?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Permission was not granted. Run termux-setup-storage again and tap Allow."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,8 +164,15 @@
 <figure class="cmd-block"><figcaption>Termux</figcaption><pre><code>termux-setup-storage</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run once → tap &quot;Allow&quot; in the popup. Access files at ~/storage/shared/ or ~/storage/downloads/</p>
+    <h2>What you will see</h2>
+    <p>An Android pop-up asks to let Termux access photos, media and files. After you tap Allow, a ~/storage folder appears containing shared, downloads, dcim and more.</p>
     <h2>When to use it</h2>
     <p>Once after fresh install. Required to share files between Termux, Acode, and your file manager.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>The pop-up never appears</code></dt><dd>Open Android Settings, Apps, Termux, Permissions and allow Storage (or Files and media), then run the command again.</dd><dt><code>ls ~/storage says No such file or directory</code></dt><dd>Permission was not granted. Run termux-setup-storage again and tap Allow.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../termux-ops.html#cmd-setup-storage">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="pkg-update.html">Update &amp; upgrade all packages</a></li><li><a href="install-toolkit.html">Install the full dev toolkit</a></li><li><a href="create-workspace.html">Create your dev workspace</a></li><li><a href="termux-info.html">Show Termux environment info</a></li><li><a href="list-installed.html">List all installed packages</a></li><li><a href="install-termux.html">Install Termux</a></li><li><a href="install-acode-editor.html">Install Acode Editor</a></li><li><a href="install-git-in-termux.html">Install Git in Termux</a></li></ul>
@@ -160,7 +189,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

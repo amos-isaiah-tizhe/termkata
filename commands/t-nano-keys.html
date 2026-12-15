@@ -82,6 +82,20 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/t-nano-keys.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Nothing changes\" when using Use extra keys row shortcuts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Hold Volume Up while you press Q. If it still does nothing, your keyboard app may be taking the volume keys."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +156,16 @@
 <figure class="cmd-block"><figcaption>Termux</figcaption><pre><code>Volume Up + Q toggles the extra keys row</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Hold Volume Up and press Q. Volume Up with W, A, S and D works as the arrow keys, which helps in nano and vim.</p>
+    <h2>What you will see</h2>
+    <p>A row of extra keys (ESC, TAB, CTRL, arrows) appears or disappears above the keyboard.</p>
     <h2>When to use it</h2>
     <p>Type Ctrl, Tab and arrows.</p>
     <h2>Tip</h2><p>💡 Volume Up + W/A/S/D acts as arrows.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>Nothing changes</code></dt><dd>Hold Volume Up while you press Q. If it still does nothing, your keyboard app may be taking the volume keys.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Keyboard shortcut, not a shell command</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../termux-ops.html#cmd-t-nano-keys">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="t-wakelock.html">Keep Termux awake</a></li><li><a href="t-changerepo.html">Choose a faster mirror</a></li><li><a href="t-root-repo.html">Enable extra package repos</a></li><li><a href="t-sshd.html">Start an SSH server on your phone</a></li><li><a href="t-reload.html">Reload Termux settings</a></li><li><a href="t-shebang.html">Fix a script shebang</a></li><li><a href="t-backup.html">Back up your Termux environment</a></li><li><a href="t-proot-list.html">List proot Linux distros</a></li></ul>
@@ -161,7 +182,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

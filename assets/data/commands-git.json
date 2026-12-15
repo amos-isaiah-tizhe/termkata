@@ -3,7 +3,7 @@
     "title": "TermKata Git Reference",
     "description": "Git commands for Termux, Acode and desktop.",
     "author": "Amos Isaiah Tizhe — OneXportal",
-    "commandCount": 195,
+    "commandCount": 194,
     "lastUpdated": "2026-06-07"
   },
   "categories": [
@@ -20,7 +20,17 @@
           "whenToUse": "Use when removing obsolete files, generated build artifacts, temporary files, logs, or other project files that are no longer needed.",
           "tip": "💡 Prefer 'rm -i' when deleting important files to reduce the risk of accidental data loss. Use 'ls -lah' first if you're unsure which file you're about to remove.",
           "isDanger": true,
-          "level": "beginner"
+          "level": "beginner",
+          "commonErrors": [
+            {
+              "error": "rm: cannot remove 'filename.js': No such file or directory",
+              "fix": "Wrong name, or it is already deleted. Check with ls."
+            },
+            {
+              "error": "Deleted by mistake",
+              "fix": "There is no recycle bin. In a Git repository you can restore it with git restore filename."
+            }
+          ]
         },
         {
           "id": "search-text-inside-files-grep",
@@ -31,7 +41,17 @@
           "whenToUse": "Use when finding TODO comments, debugging codebases, locating function usage, auditing console.log statements before production, or tracking where specific imports or variables are used.",
           "tip": "💡 Combine grep with specific folders (like ./src) to improve performance and reduce noise in large projects.",
           "isDanger": false,
-          "level": "beginner"
+          "level": "beginner",
+          "commonErrors": [
+            {
+              "error": "grep: ./src: No such file or directory",
+              "fix": "The folder does not exist. Use a dot to search the current folder."
+            },
+            {
+              "error": "No output at all",
+              "fix": "There is no match. Try -i to ignore case."
+            }
+          ]
         },
         {
           "id": "count-lines-words-bytes",
@@ -42,7 +62,17 @@
           "whenToUse": "Use when analyzing codebase size, counting dataset rows, measuring file growth, or getting quick statistics about files in a project.",
           "tip": "💡 Combine with wildcards to quickly evaluate the scale of your entire project folder without opening files manually.",
           "isDanger": false,
-          "level": "beginner"
+          "level": "beginner",
+          "commonErrors": [
+            {
+              "error": "wc: filename.js: No such file or directory",
+              "fix": "Check the name with ls."
+            },
+            {
+              "error": "The count looks one short",
+              "fix": "wc -l counts newline characters, so a last line without a newline is not counted."
+            }
+          ]
         },
         {
           "id": "verify-git-installation",
@@ -53,7 +83,13 @@
           "whenToUse": "Use after installing Git to confirm proper installation.",
           "tip": "💡 If no version appears, Git installation likely failed and should be reinstalled.",
           "isDanger": false,
-          "level": "beginner"
+          "level": "beginner",
+          "commonErrors": [
+            {
+              "error": "git: command not found",
+              "fix": "Git is not installed. Run pkg install git (Termux), sudo apt install git (Linux), brew install git (macOS) or winget install Git.Git (Windows)."
+            }
+          ]
         },
         {
           "id": "set-your-name",
@@ -64,7 +100,17 @@
           "whenToUse": "Use during initial Git configuration before making any commits.",
           "tip": "💡 This name will appear publicly on all your Git commits.",
           "isDanger": false,
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "error: could not lock config file ~/.gitconfig: File exists",
+              "fix": "A leftover lock file. Delete ~/.gitconfig.lock and retry."
+            },
+            {
+              "error": "Commits show the wrong author",
+              "fix": "Run the command again with the right name. It replaces the old value."
+            }
+          ]
         },
         {
           "id": "set-your-email",
@@ -75,7 +121,17 @@
           "whenToUse": "Use immediately after setting your Git username.",
           "tip": "💡 Use the same email linked to your GitHub account for proper commit attribution.",
           "isDanger": false,
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "fatal: unable to auto-detect email address",
+              "fix": "You have not set your email yet. Run this command."
+            },
+            {
+              "error": "Commits do not link to your GitHub profile",
+              "fix": "Use the exact email on your GitHub account, or your GitHub noreply address."
+            }
+          ]
         },
         {
           "id": "set-default-text-editor",
@@ -92,7 +148,18 @@
             "macos": "git config --global core.editor nano",
             "windows": "git config --global core.editor notepad"
           },
-          "level": "intermediate"
+          "level": "intermediate",
+          "whatYoullSee": "No output. Git now opens your chosen editor for commit messages and rebases.",
+          "commonErrors": [
+            {
+              "error": "error: cannot run nano: No such file or directory",
+              "fix": "Install the editor first (pkg install nano or sudo apt install nano)."
+            },
+            {
+              "error": "Git waits forever with a graphical editor",
+              "fix": "Add the wait flag, for example core.editor \"code --wait\"."
+            }
+          ]
         },
         {
           "id": "view-all-your-git-config",
@@ -103,7 +170,17 @@
           "whenToUse": "Use when troubleshooting Git identity issues, verifying setup, or confirming configuration changes.",
           "tip": "💡 Helps quickly confirm whether your user.name and user.email are correctly set.",
           "isDanger": false,
-          "level": "beginner"
+          "level": "beginner",
+          "commonErrors": [
+            {
+              "error": "fatal: --local can only be used inside a git repository",
+              "fix": "Run it inside a repo, or use --global."
+            },
+            {
+              "error": "Settings you did not expect",
+              "fix": "Add --show-origin to see which file each one came from."
+            }
+          ]
         },
         {
           "id": "generate-ssh-key-pair",
@@ -114,7 +191,18 @@
           "whenToUse": "Use once per device when setting up secure GitHub authentication.",
           "tip": "💡 Ed25519 is modern, fast, and more secure than older RSA keys.",
           "isDanger": false,
-          "level": "beginner"
+          "level": "beginner",
+          "whatYoullSee": "It asks where to save the key (press Enter for the default) and for a passphrase, then prints the key fingerprint and a small randomart picture.",
+          "commonErrors": [
+            {
+              "error": "ssh-keygen: command not found",
+              "fix": "Install OpenSSH: pkg install openssh (Termux) or sudo apt install openssh-client."
+            },
+            {
+              "error": "id_ed25519 already exists. Overwrite (y/n)?",
+              "fix": "A key already exists. Answer n unless you really want to replace it."
+            }
+          ]
         },
         {
           "id": "display-your-public-ssh-key",
@@ -131,7 +219,18 @@
             "macos": "cat ~/.ssh/id_ed25519.pub",
             "windows": "Get-Content $env:USERPROFILE\\.ssh\\id_ed25519.pub"
           },
-          "level": "beginner"
+          "level": "beginner",
+          "whatYoullSee": "One long line starting with ssh-ed25519, then random characters and your email. Copy the whole line into GitHub.",
+          "commonErrors": [
+            {
+              "error": "cat: ~/.ssh/id_ed25519.pub: No such file or directory",
+              "fix": "You have no key yet. Run ssh-keygen first."
+            },
+            {
+              "error": "You copied the private key by mistake",
+              "fix": "Only share the file ending in .pub. If the private one leaked, delete it and create a new pair."
+            }
+          ]
         },
         {
           "id": "initialize-a-new-repository",
@@ -142,7 +241,17 @@
           "whenToUse": "Use when starting a brand-new project before making your first commit.",
           "tip": "💡 Always run inside your project folder, not in home or system directories.",
           "isDanger": false,
-          "level": "beginner"
+          "level": "beginner",
+          "commonErrors": [
+            {
+              "error": "Reinitialized existing Git repository",
+              "fix": "A repo is already here. That is safe; nothing was lost."
+            },
+            {
+              "error": "hint: Using master as the name for the initial branch",
+              "fix": "Harmless hint. Run git config --global init.defaultBranch main to silence it."
+            }
+          ]
         },
         {
           "id": "set-default-branch-to-main",
@@ -153,7 +262,13 @@
           "whenToUse": "Use during initial Git setup to align with modern GitHub standards.",
           "tip": "💡 Prevents the old 'master' branch from being created in new repositories.",
           "isDanger": false,
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "New repositories still start on master",
+              "fix": "Your Git is older than 2.28. Update Git or use git init -b main."
+            }
+          ]
         },
         {
           "id": "enable-colorful-output",
@@ -164,7 +279,13 @@
           "whenToUse": "Use during initial Git setup to improve readability of terminal output.",
           "tip": "💡 Makes diffs, branches, and status much easier to read.",
           "isDanger": false,
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "No colors appear",
+              "fix": "Your terminal may not support color, or the output is being piped into a file."
+            }
+          ]
         },
         {
           "id": "set-pull-to-rebase",
@@ -175,7 +296,13 @@
           "whenToUse": "Use when you want a linear commit history without merge commits.",
           "tip": "💡 Helps keep project history clean and easier to read.",
           "isDanger": false,
-          "level": "pro"
+          "level": "pro",
+          "commonErrors": [
+            {
+              "error": "error: cannot pull with rebase: You have unstaged changes",
+              "fix": "Commit or stash your work first, then pull."
+            }
+          ]
         },
         {
           "id": "set-push-to-current-branch",
@@ -186,7 +313,13 @@
           "whenToUse": "Use to avoid manually specifying branch names during pushes.",
           "tip": "💡 Saves time when working with multiple branches.",
           "isDanger": false,
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "fatal: No configured push destination",
+              "fix": "Add a remote first: git remote add origin URL."
+            }
+          ]
         },
         {
           "id": "enable-credential-caching",
@@ -203,7 +336,17 @@
             "macos": "git config --global credential.helper osxkeychain",
             "windows": "git config --global credential.helper manager"
           },
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "git: credential-cache is not a git command",
+              "fix": "Your Git build has no cache helper (common on Windows). Use credential.helper manager instead."
+            },
+            {
+              "error": "You are still asked for a password",
+              "fix": "The cache expires after the timeout. GitHub also needs a personal access token or an SSH key, not your account password."
+            }
+          ]
         },
         {
           "id": "list-all-your-config",
@@ -214,7 +357,13 @@
           "whenToUse": "Use when debugging configuration issues or verifying setup hierarchy.",
           "tip": "💡 Helps identify whether settings come from global or local config.",
           "isDanger": false,
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "fatal: unable to read config file",
+              "fix": "Check the permissions of ~/.gitconfig."
+            }
+          ]
         },
         {
           "id": "check-a-specific-setting",
@@ -225,18 +374,34 @@
           "whenToUse": "Use when verifying a single configuration value.",
           "tip": "💡 Faster than listing all configs when checking one value.",
           "isDanger": false,
-          "level": "beginner"
+          "level": "beginner",
+          "commonErrors": [
+            {
+              "error": "Nothing is printed",
+              "fix": "The setting is not set. Set it with git config --global user.name \"Your Name\"."
+            }
+          ]
         },
         {
           "id": "create-a-gitignore",
           "title": "Create a .gitignore",
-          "code": "echo \"node_modules/\\n.env\\n*.log\\n.DS_Store\" > .gitignore",
+          "code": "printf 'node_modules/\\n.env\\n*.log\\n.DS_Store\\n' > .gitignore",
           "description": "Creates a .gitignore file to exclude unnecessary or sensitive files from Git tracking.",
           "howToUse": "Run inside your project folder to generate a basic .gitignore file.",
           "whenToUse": "Use at the start of every project before making commits.",
           "tip": "💡 Prevents clutter and keeps repositories clean and secure.",
           "isDanger": true,
-          "level": "beginner"
+          "level": "beginner",
+          "commonErrors": [
+            {
+              "error": "Files are still tracked after adding them to .gitignore",
+              "fix": ".gitignore only affects untracked files. Run git rm --cached filename."
+            },
+            {
+              "error": "The file contains one line with \\n characters",
+              "fix": "Use printf as shown. Plain echo does not turn \\n into new lines."
+            }
+          ]
         },
         {
           "id": "generate-ssh-key",
@@ -247,7 +412,18 @@
           "whenToUse": "Use when setting up GitHub SSH authentication.",
           "tip": "💡 Required for passwordless Git operations over SSH.",
           "isDanger": false,
-          "level": "beginner"
+          "level": "beginner",
+          "whatYoullSee": "It asks where to save the key (press Enter for the default) and for a passphrase, then prints the key fingerprint and a small randomart picture.",
+          "commonErrors": [
+            {
+              "error": "id_ed25519 already exists. Overwrite (y/n)?",
+              "fix": "A key already exists. Answer n unless you really want to replace it."
+            },
+            {
+              "error": "ssh-keygen: command not found",
+              "fix": "Install OpenSSH first."
+            }
+          ]
         },
         {
           "id": "start-ssh-agent",
@@ -264,7 +440,18 @@
             "macos": "eval $(ssh-agent -s) && ssh-add ~/.ssh/id_ed25519",
             "windows": "Start-Service ssh-agent; ssh-add $env:USERPROFILE\\.ssh\\id_ed25519"
           },
-          "level": "beginner"
+          "level": "beginner",
+          "whatYoullSee": "It prints something like Agent pid 12345, then Identity added: /home/you/.ssh/id_ed25519 (you@example.com).",
+          "commonErrors": [
+            {
+              "error": "Could not open a connection to your authentication agent",
+              "fix": "The agent is not running in this shell. Run eval $(ssh-agent -s) first."
+            },
+            {
+              "error": "Bad passphrase",
+              "fix": "Type the passphrase you chose when you created the key."
+            }
+          ]
         },
         {
           "id": "test-github-connection",
@@ -275,7 +462,18 @@
           "whenToUse": "Use after adding SSH key to GitHub.",
           "tip": "💡 A successful test confirms your SSH setup is correct.",
           "isDanger": false,
-          "level": "beginner"
+          "level": "beginner",
+          "whatYoullSee": "On success: Hi USERNAME! You've successfully authenticated, but GitHub does not provide shell access.",
+          "commonErrors": [
+            {
+              "error": "Permission denied (publickey)",
+              "fix": "GitHub does not have your public key. Add the .pub file under GitHub Settings, SSH keys."
+            },
+            {
+              "error": "Host key verification failed",
+              "fix": "Check you typed github.com correctly, and type yes to accept GitHub's key the first time."
+            }
+          ]
         },
         {
           "id": "auto-start-ssh-agent",
@@ -292,7 +490,18 @@
             "macos": "echo 'eval $(ssh-agent -s) > /dev/null 2>&1 && ssh-add ~/.ssh/id_ed25519 > /dev/null 2>&1' >> ~/.zshrc",
             "windows": "Get-Service ssh-agent | Set-Service -StartupType Automatic"
           },
-          "level": "beginner"
+          "level": "beginner",
+          "whatYoullSee": "No output. From the next new terminal session the agent starts and your key loads automatically.",
+          "commonErrors": [
+            {
+              "error": "It asks for your passphrase in every new session",
+              "fix": "Normal for a passphrase-protected key."
+            },
+            {
+              "error": "Nothing happens in new sessions",
+              "fix": "Reload your shell file: source ~/.bashrc."
+            }
+          ]
         },
         {
           "id": "fix-ssh-permissions",
@@ -309,7 +518,18 @@
             "macos": "chmod 700 ~/.ssh && chmod 600 ~/.ssh/id_ed25519 && chmod 644 ~/.ssh/id_ed25519.pub",
             "windows": "icacls \"$env:USERPROFILE\\.ssh\\id_ed25519\" /inheritance:r /grant:r \"$env:USERNAME:R\""
           },
-          "level": "beginner"
+          "level": "beginner",
+          "whatYoullSee": "No output. Your .ssh folder and key files now have private permissions.",
+          "commonErrors": [
+            {
+              "error": "WARNING: UNPROTECTED PRIVATE KEY FILE! Permissions are too open",
+              "fix": "This command fixes that. Run it, then try ssh again."
+            },
+            {
+              "error": "chmod: cannot access ... No such file or directory",
+              "fix": "The key is not at that path. Check ls ~/.ssh."
+            }
+          ]
         },
         {
           "id": "init-with-main-branch",
@@ -320,7 +540,13 @@
           "whenToUse": "Use when starting any new project to ensure modern GitHub-compatible branch naming.",
           "tip": "💡 Always prefer this over plain 'git init' to avoid legacy branch naming issues.",
           "isDanger": false,
-          "level": "beginner"
+          "level": "beginner",
+          "commonErrors": [
+            {
+              "error": "error: unknown switch b",
+              "fix": "Your Git is older than 2.28. Update Git, or run git init then git branch -M main."
+            }
+          ]
         },
         {
           "id": "check-status",
@@ -331,7 +557,17 @@
           "whenToUse": "Use before staging, committing, or whenever you're unsure what Git is tracking.",
           "tip": "💡 Red files are untracked or modified, green files are staged and ready to commit.",
           "isDanger": false,
-          "level": "beginner"
+          "level": "beginner",
+          "commonErrors": [
+            {
+              "error": "fatal: not a git repository (or any of the parent directories): .git",
+              "fix": "You are not inside a Git project. cd into it, or run git init."
+            },
+            {
+              "error": "nothing to commit, working tree clean",
+              "fix": "Nothing changed since the last commit. That is normal."
+            }
+          ]
         },
         {
           "id": "short-status",
@@ -342,7 +578,13 @@
           "whenToUse": "Use when you want a quick status check without verbose output.",
           "tip": "💡 Ideal for fast workflow checks in active development.",
           "isDanger": false,
-          "level": "beginner"
+          "level": "beginner",
+          "commonErrors": [
+            {
+              "error": "The output is hard to read",
+              "fix": "The left letter is staged and the right one is unstaged: M modified, A added, ?? untracked."
+            }
+          ]
         },
         {
           "id": "stage-a-specific-file",
@@ -353,7 +595,14 @@
           "whenToUse": "Use when you want to commit only selected changes instead of everything.",
           "tip": "💡 Staging lets you control exactly what goes into each commit.",
           "isDanger": false,
-          "level": "beginner"
+          "level": "beginner",
+          "whatYoullSee": "No output when it works. git status then lists the file under Changes to be committed.",
+          "commonErrors": [
+            {
+              "error": "fatal: pathspec 'path/to/file.txt' did not match any files",
+              "fix": "The path is wrong. Check with git status or ls."
+            }
+          ]
         },
         {
           "id": "stage-multiple-files",
@@ -364,7 +613,13 @@
           "whenToUse": "Use when grouping related changes into a single commit.",
           "tip": "💡 Useful for batching logically related changes.",
           "isDanger": false,
-          "level": "beginner"
+          "level": "beginner",
+          "commonErrors": [
+            {
+              "error": "fatal: pathspec 'file2.txt' did not match any files",
+              "fix": "One name is wrong, so nothing was staged. Check each name."
+            }
+          ]
         },
         {
           "id": "stage-everything",
@@ -375,7 +630,17 @@
           "whenToUse": "Use when all current changes should be included in the next commit.",
           "tip": "💡 Be careful — this includes everything in the directory.",
           "isDanger": false,
-          "level": "beginner"
+          "level": "beginner",
+          "commonErrors": [
+            {
+              "error": "warning: LF will be replaced by CRLF",
+              "fix": "Harmless line-ending notice (mostly Windows). See core.autocrlf."
+            },
+            {
+              "error": "You staged files you did not want, such as node_modules or .env",
+              "fix": "Add them to .gitignore, then run git restore --staged file."
+            }
+          ]
         },
         {
           "id": "stage-all-tracked-files",
@@ -386,7 +651,13 @@
           "whenToUse": "Use when you want to avoid accidentally adding new untracked files.",
           "tip": "💡 Great for controlled commits in large projects.",
           "isDanger": false,
-          "level": "beginner"
+          "level": "beginner",
+          "commonErrors": [
+            {
+              "error": "New files are not staged",
+              "fix": "-u only stages files Git already tracks. Use git add . to include new files."
+            }
+          ]
         },
         {
           "id": "stage-interactively",
@@ -397,7 +668,13 @@
           "whenToUse": "Use when a file contains multiple unrelated changes that should be split into separate commits.",
           "tip": "💡 Helps maintain clean and atomic commits.",
           "isDanger": false,
-          "level": "beginner"
+          "level": "beginner",
+          "commonErrors": [
+            {
+              "error": "You are stuck at a Stage this hunk prompt",
+              "fix": "Type y to stage, n to skip, s to split, or q to quit, then press Enter."
+            }
+          ]
         },
         {
           "id": "commit-with-message",
@@ -408,7 +685,17 @@
           "whenToUse": "Use after staging changes to save a snapshot of your work.",
           "tip": "💡 Use clear commit messages like 'feat:', 'fix:', or 'chore:'.",
           "isDanger": false,
-          "level": "beginner"
+          "level": "beginner",
+          "commonErrors": [
+            {
+              "error": "fatal: unable to auto-detect email address",
+              "fix": "Set your name and email: git config --global user.name and user.email."
+            },
+            {
+              "error": "nothing to commit, working tree clean",
+              "fix": "Nothing is staged. Run git add first."
+            }
+          ]
         },
         {
           "id": "stage-commit-in-one-step",
@@ -419,7 +706,13 @@
           "whenToUse": "Use for fast commits when working with already tracked files.",
           "tip": "💡 Does NOT include new files — only modified tracked ones.",
           "isDanger": false,
-          "level": "beginner"
+          "level": "beginner",
+          "commonErrors": [
+            {
+              "error": "no changes added to commit",
+              "fix": "-a only includes files Git already tracks. New files need git add first."
+            }
+          ]
         },
         {
           "id": "amend-last-commit",
@@ -430,7 +723,13 @@
           "whenToUse": "Use when you forgot to include files in your last commit.",
           "tip": "💡 This rewrites history — avoid using after pushing to remote.",
           "isDanger": true,
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "Updates were rejected after pushing",
+              "fix": "You rewrote a commit that was already pushed. Only amend unpushed commits, or use git push --force-with-lease on your own branch."
+            }
+          ]
         },
         {
           "id": "change-last-commit-message",
@@ -441,7 +740,13 @@
           "whenToUse": "Use when correcting typos or improving commit messages.",
           "tip": "💡 Also rewrites history — use carefully if already pushed.",
           "isDanger": true,
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "Your branch and origin have diverged",
+              "fix": "You changed a pushed commit. Use git push --force-with-lease, and only on your own branch."
+            }
+          ]
         },
         {
           "id": "unstage-a-file",
@@ -452,7 +757,18 @@
           "whenToUse": "Use when you accidentally staged a file you don't want in the next commit.",
           "tip": "💡 Safe operation — does not delete any work.",
           "isDanger": false,
-          "level": "intermediate"
+          "level": "intermediate",
+          "whatYoullSee": "No output. git status then lists the file under Changes not staged for commit.",
+          "commonErrors": [
+            {
+              "error": "error: pathspec did not match any file(s) known to git",
+              "fix": "The path is wrong or the file was never added. Check git status."
+            },
+            {
+              "error": "unknown option staged",
+              "fix": "Your Git is older than 2.23. Use git reset HEAD file instead."
+            }
+          ]
         },
         {
           "id": "discard-file-changes",
@@ -463,7 +779,18 @@
           "whenToUse": "Use when you want to completely undo unwanted edits.",
           "tip": "⚠️ This permanently deletes uncommitted changes.",
           "isDanger": true,
-          "level": "intermediate"
+          "level": "intermediate",
+          "whatYoullSee": "No output. The file goes back to its last committed version and your edits are gone.",
+          "commonErrors": [
+            {
+              "error": "error: pathspec did not match any file(s) known to git",
+              "fix": "Wrong path. Check git status."
+            },
+            {
+              "error": "Your changes are lost for good",
+              "fix": "restore keeps no copy. Use git stash first if you are unsure."
+            }
+          ]
         },
         {
           "id": "see-what-you-changed",
@@ -474,7 +801,17 @@
           "whenToUse": "Use to inspect modifications before adding them to staging.",
           "tip": "💡 Green = additions, red = deletions.",
           "isDanger": false,
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "No output at all",
+              "fix": "No unstaged changes. If everything is staged use git diff --staged."
+            },
+            {
+              "error": "The output seems stuck",
+              "fix": "It opened in a pager. Press q to leave."
+            }
+          ]
         },
         {
           "id": "see-what-s-staged",
@@ -485,7 +822,13 @@
           "whenToUse": "Use before committing to confirm final changes.",
           "tip": "💡 Final checkpoint before committing.",
           "isDanger": false,
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "No output",
+              "fix": "Nothing is staged. Run git add first."
+            }
+          ]
         },
         {
           "id": "list-local-branches",
@@ -496,7 +839,13 @@
           "whenToUse": "Use when checking which branch you're currently working on.",
           "tip": "💡 The active branch is marked with *.",
           "isDanger": false,
-          "level": "beginner"
+          "level": "beginner",
+          "commonErrors": [
+            {
+              "error": "Nothing is listed in a brand-new repo",
+              "fix": "A branch appears after your first commit."
+            }
+          ]
         },
         {
           "id": "list-all-branches",
@@ -507,7 +856,13 @@
           "whenToUse": "Use when inspecting remote branches from GitHub.",
           "tip": "💡 Useful for understanding full repository structure.",
           "isDanger": false,
-          "level": "beginner"
+          "level": "beginner",
+          "commonErrors": [
+            {
+              "error": "Remote branches are missing",
+              "fix": "Run git fetch to download the latest list."
+            }
+          ]
         },
         {
           "id": "create-switch-to-new-branch",
@@ -518,7 +873,17 @@
           "whenToUse": "Use when starting a new feature, bug fix, or experiment that should be isolated from main code.",
           "tip": "💡 Use descriptive branch names like feature/, fix/, or chore/ for better project organization.",
           "isDanger": false,
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "fatal: a branch named 'feature/login' already exists",
+              "fix": "Pick another name, or switch to it with git switch feature/login."
+            },
+            {
+              "error": "fatal: invalid reference",
+              "fix": "The name has spaces or illegal characters. Use letters, numbers, / and -."
+            }
+          ]
         },
         {
           "id": "switch-to-existing-branch",
@@ -529,7 +894,17 @@
           "whenToUse": "Use when moving between different features or returning to main branch.",
           "tip": "💡 Ensure you commit or stash changes before switching branches.",
           "isDanger": false,
-          "level": "beginner"
+          "level": "beginner",
+          "commonErrors": [
+            {
+              "error": "fatal: invalid reference: main",
+              "fix": "The branch does not exist. List branches with git branch -a."
+            },
+            {
+              "error": "error: Your local changes would be overwritten by checkout",
+              "fix": "Commit or stash your changes first."
+            }
+          ]
         },
         {
           "id": "switch-to-previous-branch",
@@ -540,7 +915,13 @@
           "whenToUse": "Use when you temporarily switch branches and want to return quickly.",
           "tip": "💡 Works like a back button between branches.",
           "isDanger": false,
-          "level": "beginner"
+          "level": "beginner",
+          "commonErrors": [
+            {
+              "error": "fatal: invalid reference: @{-1}",
+              "fix": "You have not switched branches yet in this repo, so there is no previous one."
+            }
+          ]
         },
         {
           "id": "create-branch-from-specific-commit",
@@ -551,7 +932,14 @@
           "whenToUse": "Use when fixing issues based on older commits in history.",
           "tip": "💡 Useful for hotfixing production bugs.",
           "isDanger": false,
-          "level": "intermediate"
+          "level": "intermediate",
+          "whatYoullSee": "Switched to a new branch 'hotfix/bug123', starting from that commit.",
+          "commonErrors": [
+            {
+              "error": "fatal: invalid reference: abc1234",
+              "fix": "The hash is wrong or does not exist here. Copy it from git log --oneline."
+            }
+          ]
         },
         {
           "id": "rename-current-branch",
@@ -562,7 +950,17 @@
           "whenToUse": "Use when correcting or improving branch naming.",
           "tip": "💡 Keep branch names meaningful and consistent.",
           "isDanger": false,
-          "level": "beginner"
+          "level": "beginner",
+          "commonErrors": [
+            {
+              "error": "fatal: Invalid branch name",
+              "fix": "The new name has illegal characters."
+            },
+            {
+              "error": "The remote still has the old name",
+              "fix": "Push the new name and delete the old one: git push origin --delete old-name."
+            }
+          ]
         },
         {
           "id": "rename-any-branch",
@@ -573,7 +971,13 @@
           "whenToUse": "Use when refactoring branch names across the project.",
           "tip": "💡 Helps maintain clean and readable branch history.",
           "isDanger": false,
-          "level": "beginner"
+          "level": "beginner",
+          "commonErrors": [
+            {
+              "error": "error: refname refs/heads/old-name not found",
+              "fix": "That branch does not exist. Check git branch."
+            }
+          ]
         },
         {
           "id": "delete-merged-branch",
@@ -584,7 +988,17 @@
           "whenToUse": "Use after merging feature branches into main to clean up.",
           "tip": "💡 Safe deletion — Git prevents accidental loss of unmerged work.",
           "isDanger": false,
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "error: The branch 'feature/login' is not fully merged",
+              "fix": "Merge it first, or use git branch -D to delete it anyway."
+            },
+            {
+              "error": "error: Cannot delete branch checked out",
+              "fix": "Switch to another branch first."
+            }
+          ]
         },
         {
           "id": "force-delete-branch",
@@ -595,7 +1009,13 @@
           "whenToUse": "Use when you are sure the branch and its changes are no longer needed.",
           "tip": "⚠️ This can permanently delete unmerged work.",
           "isDanger": true,
-          "level": "beginner"
+          "level": "beginner",
+          "commonErrors": [
+            {
+              "error": "Work on the deleted branch seems lost",
+              "fix": "Commits that only lived there are hard to find. Recover quickly with git reflog, then git switch -c name hash."
+            }
+          ]
         },
         {
           "id": "delete-remote-branch",
@@ -606,7 +1026,17 @@
           "whenToUse": "Use after merging pull requests to clean up remote branches.",
           "tip": "💡 Does not delete local branch — only affects GitHub.",
           "isDanger": true,
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "error: unable to delete 'feature/login': remote ref does not exist",
+              "fix": "It is already gone, or the name is wrong. Check git branch -r."
+            },
+            {
+              "error": "Permission denied or protected branch",
+              "fix": "You do not have push access, or the branch is protected."
+            }
+          ]
         },
         {
           "id": "check-out-detached-commit",
@@ -617,7 +1047,14 @@
           "whenToUse": "Use when reviewing old versions of the codebase.",
           "tip": "💡 Avoid making changes here unless you create a new branch.",
           "isDanger": false,
-          "level": "beginner"
+          "level": "beginner",
+          "whatYoullSee": "A long note starting with You are in detached HEAD state, followed by the commit you moved to.",
+          "commonErrors": [
+            {
+              "error": "Your new commits disappear later",
+              "fix": "You are not on a branch. Save the work with git switch -c new-branch."
+            }
+          ]
         },
         {
           "id": "add-remote-ssh",
@@ -628,7 +1065,13 @@
           "whenToUse": "Use after initializing a local repo when linking it to GitHub.",
           "tip": "💡 SSH setup allows passwordless Git operations.",
           "isDanger": false,
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "error: remote origin already exists",
+              "fix": "Change it instead with git remote set-url origin URL."
+            }
+          ]
         },
         {
           "id": "add-remote-https",
@@ -639,7 +1082,13 @@
           "whenToUse": "Use when setting up a repository without SSH authentication configured.",
           "tip": "💡 HTTPS requires a personal access token for authentication instead of a password.",
           "isDanger": false,
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "error: remote origin already exists",
+              "fix": "Change it instead with git remote set-url origin URL."
+            }
+          ]
         },
         {
           "id": "list-remotes",
@@ -650,7 +1099,13 @@
           "whenToUse": "Use when verifying which GitHub repository your project is linked to.",
           "tip": "💡 Always check remotes before pushing to avoid wrong repository uploads.",
           "isDanger": false,
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "Nothing is printed",
+              "fix": "No remote is configured. Add one with git remote add origin URL."
+            }
+          ]
         },
         {
           "id": "change-remote-url",
@@ -661,7 +1116,13 @@
           "whenToUse": "Use when switching authentication methods or repository location.",
           "tip": "💡 Common when migrating from HTTPS to SSH.",
           "isDanger": false,
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "error: No such remote 'origin'",
+              "fix": "Add it first with git remote add origin URL."
+            }
+          ]
         },
         {
           "id": "remove-a-remote",
@@ -672,7 +1133,13 @@
           "whenToUse": "Use when changing project repositories or resetting remote configuration.",
           "tip": "💡 Does not delete your local project — only removes the link.",
           "isDanger": false,
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "error: No such remote: 'origin'",
+              "fix": "There is no remote with that name. Check git remote -v."
+            }
+          ]
         },
         {
           "id": "fetch-updates",
@@ -683,7 +1150,17 @@
           "whenToUse": "Use when you want to inspect remote changes before merging.",
           "tip": "💡 Safe operation — it does not change your local code.",
           "isDanger": false,
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "fatal: 'origin' does not appear to be a git repository",
+              "fix": "There is no remote named origin. Check git remote -v."
+            },
+            {
+              "error": "Permission denied (publickey)",
+              "fix": "Your SSH key is not set up with the host. See the SSH commands."
+            }
+          ]
         },
         {
           "id": "fetch-cleanup",
@@ -694,7 +1171,13 @@
           "whenToUse": "Use when remote branches have been deleted on GitHub.",
           "tip": "💡 Keeps your local branch list clean and accurate.",
           "isDanger": false,
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "Nothing is printed",
+              "fix": "Nothing was removed. It lists (deleted) lines only for remote branches that vanished."
+            }
+          ]
         },
         {
           "id": "pull-fetch-merge",
@@ -705,7 +1188,21 @@
           "whenToUse": "Use to sync your local branch with the latest remote updates.",
           "tip": "💡 Always commit or stash changes before pulling.",
           "isDanger": false,
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "error: Your local changes would be overwritten by merge",
+              "fix": "Commit or stash first, then pull."
+            },
+            {
+              "error": "fatal: refusing to merge unrelated histories",
+              "fix": "The two histories share no start. Only if you intend it, add --allow-unrelated-histories."
+            },
+            {
+              "error": "There is no tracking information for the current branch",
+              "fix": "Run git branch --set-upstream-to=origin/main main."
+            }
+          ]
         },
         {
           "id": "pull-with-rebase",
@@ -716,7 +1213,17 @@
           "whenToUse": "Use when you want a linear commit history without merge commits.",
           "tip": "💡 Preferred for teams that enforce clean Git history.",
           "isDanger": false,
-          "level": "pro"
+          "level": "pro",
+          "commonErrors": [
+            {
+              "error": "cannot pull with rebase: You have unstaged changes",
+              "fix": "Commit or stash first."
+            },
+            {
+              "error": "CONFLICT during the rebase",
+              "fix": "Fix the file, git add it, then git rebase --continue."
+            }
+          ]
         },
         {
           "id": "push-current-branch",
@@ -727,7 +1234,17 @@
           "whenToUse": "Use when you want to publish your work to GitHub.",
           "tip": "💡 Only works if the branch is already tracked remotely.",
           "isDanger": false,
-          "level": "beginner"
+          "level": "beginner",
+          "commonErrors": [
+            {
+              "error": "fatal: The current branch has no upstream branch",
+              "fix": "Run git push -u origin HEAD once."
+            },
+            {
+              "error": "rejected, failed to push some refs (non-fast-forward)",
+              "fix": "Someone pushed first. Run git pull --rebase, then push again."
+            }
+          ]
         },
         {
           "id": "push-set-upstream",
@@ -738,7 +1255,17 @@
           "whenToUse": "Use when pushing a new branch to GitHub for the first time.",
           "tip": "💡 After this, you can use plain 'git push' and 'git pull'.",
           "isDanger": false,
-          "level": "beginner"
+          "level": "beginner",
+          "commonErrors": [
+            {
+              "error": "Permission denied (publickey)",
+              "fix": "The host does not have your SSH key. See Test GitHub connection."
+            },
+            {
+              "error": "remote: Repository not found",
+              "fix": "The URL is wrong or you have no access. Check git remote -v."
+            }
+          ]
         },
         {
           "id": "push-new-branch-shortcut",
@@ -749,7 +1276,13 @@
           "whenToUse": "Use when you don't want to type the branch name manually.",
           "tip": "💡 HEAD always refers to your current branch.",
           "isDanger": false,
-          "level": "beginner"
+          "level": "beginner",
+          "commonErrors": [
+            {
+              "error": "fatal: You are not currently on a branch",
+              "fix": "You are in detached HEAD. Switch to a branch first."
+            }
+          ]
         },
         {
           "id": "safe-force-push",
@@ -760,7 +1293,17 @@
           "whenToUse": "Use when you need to rewrite remote history safely.",
           "tip": "💡 Safer alternative to --force push.",
           "isDanger": true,
-          "level": "pro"
+          "level": "pro",
+          "commonErrors": [
+            {
+              "error": "rejected (stale info)",
+              "fix": "Someone pushed since your last fetch. Fetch, look at their commits, then retry."
+            },
+            {
+              "error": "protected branch hook declined",
+              "fix": "Force pushes are blocked on that branch. Use a feature branch."
+            }
+          ]
         },
         {
           "id": "merge-branch-into-current",
@@ -771,7 +1314,17 @@
           "whenToUse": "Use when completing a feature and integrating it into main.",
           "tip": "💡 Creates a merge commit unless fast-forward is possible.",
           "isDanger": false,
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "CONFLICT (content): Merge conflict in a file",
+              "fix": "Open the file, fix the marked sections, git add it, then git commit."
+            },
+            {
+              "error": "merge: feature/login - not something we can merge",
+              "fix": "The branch name is wrong. Check git branch -a."
+            }
+          ]
         },
         {
           "id": "merge-with-explicit-commit",
@@ -782,7 +1335,17 @@
           "whenToUse": "Use when you want to preserve branch history explicitly.",
           "tip": "💡 Helps maintain clear feature branch history.",
           "isDanger": false,
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "Already up to date",
+              "fix": "The branch has no new commits to merge."
+            },
+            {
+              "error": "CONFLICT (content)",
+              "fix": "Fix the file, git add it, then git commit."
+            }
+          ]
         },
         {
           "id": "squash-merge",
@@ -793,7 +1356,13 @@
           "whenToUse": "Use when feature branch has messy commit history.",
           "tip": "💡 Produces a clean single commit on main.",
           "isDanger": false,
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "Nothing is committed afterwards",
+              "fix": "--squash only stages the changes. Finish with git commit."
+            }
+          ]
         },
         {
           "id": "abort-a-merge",
@@ -804,7 +1373,13 @@
           "whenToUse": "Use when merge conflicts become too complex to resolve.",
           "tip": "💡 Safe way to exit a failed merge.",
           "isDanger": false,
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "fatal: There is no merge to abort (MERGE_HEAD missing)",
+              "fix": "No merge is in progress. There is nothing to abort."
+            }
+          ]
         },
         {
           "id": "rebase-onto-main",
@@ -815,7 +1390,17 @@
           "whenToUse": "Use to keep your branch updated with main changes.",
           "tip": "💡 Creates clean linear commit history.",
           "isDanger": false,
-          "level": "pro"
+          "level": "pro",
+          "commonErrors": [
+            {
+              "error": "CONFLICT",
+              "fix": "Fix the file, git add it, then git rebase --continue (or git rebase --abort to start over)."
+            },
+            {
+              "error": "error: cannot rebase: You have unstaged changes",
+              "fix": "Commit or stash first."
+            }
+          ]
         },
         {
           "id": "interactive-rebase",
@@ -826,7 +1411,17 @@
           "whenToUse": "Use before pushing to clean up commit history.",
           "tip": "💡 Powerful tool — use carefully to avoid rewriting shared history.",
           "isDanger": true,
-          "level": "pro"
+          "level": "pro",
+          "commonErrors": [
+            {
+              "error": "You are not sure what to do in the editor",
+              "fix": "Change pick to squash or reword, save and close. Delete all lines to cancel."
+            },
+            {
+              "error": "Push is rejected after rebasing pushed commits",
+              "fix": "Use git push --force-with-lease, only on your own branch."
+            }
+          ]
         },
         {
           "id": "continue-rebase-after-conflict",
@@ -837,7 +1432,17 @@
           "whenToUse": "Use during a rebase process after fixing conflicts.",
           "tip": "💡 Ensures rebase progresses step by step.",
           "isDanger": false,
-          "level": "pro"
+          "level": "pro",
+          "commonErrors": [
+            {
+              "error": "error: could not apply ... CONFLICT",
+              "fix": "Edit the file, git add it, then run this command again."
+            },
+            {
+              "error": "No rebase in progress",
+              "fix": "You are not rebasing, so there is nothing to continue."
+            }
+          ]
         },
         {
           "id": "abort-rebase",
@@ -848,7 +1453,13 @@
           "whenToUse": "Use when you want to restart the rebase process.",
           "tip": "💡 Safe rollback option during rebase operations.",
           "isDanger": false,
-          "level": "pro"
+          "level": "pro",
+          "commonErrors": [
+            {
+              "error": "fatal: No rebase in progress?",
+              "fix": "There is nothing to abort."
+            }
+          ]
         },
         {
           "id": "cherry-pick-a-commit",
@@ -859,7 +1470,18 @@
           "whenToUse": "Use when you need a single fix or feature from another branch without merging everything.",
           "tip": "💡 Great for hotfixes and selective feature adoption.",
           "isDanger": false,
-          "level": "pro"
+          "level": "pro",
+          "whatYoullSee": "Git applies that commit's changes and creates a new commit with the same message.",
+          "commonErrors": [
+            {
+              "error": "fatal: bad revision",
+              "fix": "The hash is wrong. Copy it from git log."
+            },
+            {
+              "error": "CONFLICT",
+              "fix": "Fix it, git add the file, then git cherry-pick --continue."
+            }
+          ]
         },
         {
           "id": "cherry-pick-without-committing",
@@ -870,7 +1492,14 @@
           "whenToUse": "Use when you want to modify changes before committing them.",
           "tip": "💡 Gives full control over final commit content.",
           "isDanger": false,
-          "level": "pro"
+          "level": "pro",
+          "whatYoullSee": "No new commit is made. The changes are staged in your working tree for you to review and commit.",
+          "commonErrors": [
+            {
+              "error": "CONFLICT",
+              "fix": "Fix the files, then commit them yourself."
+            }
+          ]
         },
         {
           "id": "resolve-merge-conflicts",
@@ -881,7 +1510,18 @@
           "whenToUse": "Use when Git reports CONFLICT during merge or rebase operations.",
           "tip": "💡 Always review carefully before staging resolved files.",
           "isDanger": true,
-          "level": "intermediate"
+          "level": "intermediate",
+          "whatYoullSee": "Conflicted files contain markers: <<<<<<< (your version), ======= and >>>>>>> (their version). Keep what you want and delete the markers.",
+          "commonErrors": [
+            {
+              "error": "You committed with the markers still inside",
+              "fix": "Search the file for <<<<<<< before committing."
+            },
+            {
+              "error": "Git still says unmerged paths",
+              "fix": "git add the fixed file, then git commit."
+            }
+          ]
         },
         {
           "id": "pretty-commit-log",
@@ -892,7 +1532,13 @@
           "whenToUse": "Use when you need a quick visual overview of project history.",
           "tip": "💡 Best command for understanding branch relationships.",
           "isDanger": false,
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "The terminal looks stuck on (END)",
+              "fix": "Press q to leave the pager."
+            }
+          ]
         },
         {
           "id": "full-log-detailed",
@@ -903,7 +1549,13 @@
           "whenToUse": "Use when you need detailed commit inspection.",
           "tip": "💡 Combine with filters for advanced debugging.",
           "isDanger": false,
-          "level": "beginner"
+          "level": "beginner",
+          "commonErrors": [
+            {
+              "error": "The output is very long",
+              "fix": "Press space for the next page and q to quit."
+            }
+          ]
         },
         {
           "id": "log-by-author",
@@ -914,7 +1566,13 @@
           "whenToUse": "Use when reviewing your own contributions or team activity.",
           "tip": "💡 Great for tracking productivity or recent changes.",
           "isDanger": false,
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "No output",
+              "fix": "The name does not match. Use part of the name or email and check the spelling."
+            }
+          ]
         },
         {
           "id": "log-for-a-specific-file",
@@ -925,7 +1583,14 @@
           "whenToUse": "Use when debugging changes in a specific file.",
           "tip": "💡 --follow is useful for renamed files.",
           "isDanger": false,
-          "level": "intermediate"
+          "level": "intermediate",
+          "whatYoullSee": "The commits that touched the file, each followed by its diff, even across renames.",
+          "commonErrors": [
+            {
+              "error": "fatal: ambiguous argument",
+              "fix": "Keep the -- before the path as shown, or the file does not exist."
+            }
+          ]
         },
         {
           "id": "search-commits-by-message",
@@ -936,7 +1601,13 @@
           "whenToUse": "Use when looking for commits related to a feature or bug.",
           "tip": "💡 Fast way to locate feature-related commits.",
           "isDanger": false,
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "No output",
+              "fix": "No commit message contains that word. Try a shorter word, or add -i to ignore case."
+            }
+          ]
         },
         {
           "id": "search-commits-by-code-change",
@@ -947,7 +1618,13 @@
           "whenToUse": "Use when tracking when a function or variable was introduced or removed.",
           "tip": "💡 Powerful for debugging breaking changes.",
           "isDanger": false,
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "No output",
+              "fix": "That text was never added or removed in committed code. Check the spelling."
+            }
+          ]
         },
         {
           "id": "show-a-specific-commit",
@@ -958,7 +1635,14 @@
           "whenToUse": "Use when inspecting exactly what a commit changed.",
           "tip": "💡 Essential for debugging regressions.",
           "isDanger": false,
-          "level": "intermediate"
+          "level": "intermediate",
+          "whatYoullSee": "The commit hash, author, date and message, followed by the full diff of that commit.",
+          "commonErrors": [
+            {
+              "error": "fatal: bad object abc1234",
+              "fix": "The hash does not exist here. Copy it from git log --oneline."
+            }
+          ]
         },
         {
           "id": "compare-two-branches",
@@ -969,7 +1653,13 @@
           "whenToUse": "Use before merging or opening a pull request to review changes.",
           "tip": "💡 Always compare before merging to avoid unexpected changes.",
           "isDanger": false,
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "fatal: ambiguous argument: unknown revision",
+              "fix": "A branch name is wrong. Check git branch -a."
+            }
+          ]
         },
         {
           "id": "who-changed-this-line-blame",
@@ -980,7 +1670,14 @@
           "whenToUse": "Use when debugging or investigating why a piece of code exists.",
           "tip": "💡 Great for tracking down when bugs were introduced.",
           "isDanger": false,
-          "level": "intermediate"
+          "level": "intermediate",
+          "whatYoullSee": "Each line prefixed by a short hash, the author and the date of the last commit that changed it.",
+          "commonErrors": [
+            {
+              "error": "fatal: no such path in HEAD",
+              "fix": "The file does not exist at that path. Check the path."
+            }
+          ]
         },
         {
           "id": "reflog-safety-net",
@@ -991,7 +1688,13 @@
           "whenToUse": "Use when you need to recover lost commits or undo destructive actions.",
           "tip": "💡 Acts as your ultimate undo history in Git.",
           "isDanger": false,
-          "level": "pro"
+          "level": "pro",
+          "commonErrors": [
+            {
+              "error": "The entry you want is missing",
+              "fix": "Reflog entries expire after about 90 days. Act soon."
+            }
+          ]
         },
         {
           "id": "show-file-at-specific-commit",
@@ -1002,7 +1705,18 @@
           "whenToUse": "Use when inspecting historical versions of a file.",
           "tip": "💡 Useful for debugging past behavior without checkout.",
           "isDanger": false,
-          "level": "intermediate"
+          "level": "intermediate",
+          "whatYoullSee": "The file's contents as they were at that commit, printed in the terminal.",
+          "commonErrors": [
+            {
+              "error": "fatal: path does not exist in abc1234",
+              "fix": "The file did not exist then, or the path is wrong."
+            },
+            {
+              "error": "fatal: bad object",
+              "fix": "The hash is wrong."
+            }
+          ]
         },
         {
           "id": "count-commits-per-author",
@@ -1013,7 +1727,13 @@
           "whenToUse": "Use when analyzing team contributions or project activity.",
           "tip": "💡 Great for project analytics and reporting.",
           "isDanger": false,
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "No output",
+              "fix": "There are no commits yet."
+            }
+          ]
         },
         {
           "id": "discard-all-changes",
@@ -1024,7 +1744,17 @@
           "whenToUse": "Use when you want to completely discard all uncommitted work.",
           "tip": "⚠️ This permanently deletes all uncommitted changes.",
           "isDanger": true,
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "Your changes are gone for good",
+              "fix": "restore . cannot be undone. Use git stash if you might want them back."
+            },
+            {
+              "error": "Untracked files are still there",
+              "fix": "restore only affects tracked files. Use git clean for the rest."
+            }
+          ]
         },
         {
           "id": "unstage-everything",
@@ -1035,7 +1765,13 @@
           "whenToUse": "Use when you want to reset staging without losing edits.",
           "tip": "💡 Safe operation — does not delete work.",
           "isDanger": false,
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "unknown option staged",
+              "fix": "Your Git is older than 2.23. Use git reset instead."
+            }
+          ]
         },
         {
           "id": "delete-untracked-files-dry-run",
@@ -1046,7 +1782,13 @@
           "whenToUse": "Use before cleaning up generated or unwanted files.",
           "tip": "💡 Always run this before git clean -fd.",
           "isDanger": false,
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "Nothing is listed",
+              "fix": "There are no untracked files."
+            }
+          ]
         },
         {
           "id": "delete-untracked-files",
@@ -1057,7 +1799,17 @@
           "whenToUse": "Use when cleaning build artifacts or unwanted files.",
           "tip": "⚠️ This operation is irreversible.",
           "isDanger": true,
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "Files are gone for good",
+              "fix": "clean cannot be undone. Preview first with git clean -fdn."
+            },
+            {
+              "error": "fatal: clean.requireForce defaults to true",
+              "fix": "You must pass -f (force), as shown."
+            }
+          ]
         },
         {
           "id": "revert-a-commit-safe",
@@ -1068,7 +1820,18 @@
           "whenToUse": "Use on shared branches where history should not be rewritten.",
           "tip": "💡 Preferred over reset in collaborative environments.",
           "isDanger": false,
-          "level": "intermediate"
+          "level": "intermediate",
+          "whatYoullSee": "Git opens an editor with a message such as Revert \"...\". Save and close, and a new commit that undoes the old one is created.",
+          "commonErrors": [
+            {
+              "error": "CONFLICT",
+              "fix": "Fix the file, git add it, then git revert --continue."
+            },
+            {
+              "error": "error: commit is a merge but no -m option was given",
+              "fix": "For a merge commit add -m 1."
+            }
+          ]
         },
         {
           "id": "soft-reset-undo-commit-keep-staged",
@@ -1079,7 +1842,17 @@
           "whenToUse": "Use when you need to adjust the last commit before re-committing.",
           "tip": "💡 Safe way to redo your last commit.",
           "isDanger": false,
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "fatal: ambiguous argument HEAD~1: unknown revision",
+              "fix": "There is only one commit, so nothing exists before it."
+            },
+            {
+              "error": "The undone commit comes back after a push",
+              "fix": "Only reset commits you have not pushed."
+            }
+          ]
         },
         {
           "id": "mixed-reset-undo-commit-keep-files",
@@ -1090,7 +1863,17 @@
           "whenToUse": "Use when you want to reorganize staged changes.",
           "tip": "💡 Default reset mode.",
           "isDanger": false,
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "Your changes show as unstaged",
+              "fix": "That is expected: a mixed reset keeps the files but unstages them. Run git add again."
+            },
+            {
+              "error": "fatal: ambiguous argument HEAD~1",
+              "fix": "There is no earlier commit."
+            }
+          ]
         },
         {
           "id": "hard-reset-destroy-everything",
@@ -1101,7 +1884,17 @@
           "whenToUse": "Use only when you are absolutely sure you want to lose changes.",
           "tip": "⚠️ Irreversible — deletes commits and file changes.",
           "isDanger": true,
-          "level": "pro"
+          "level": "pro",
+          "commonErrors": [
+            {
+              "error": "Your work is gone",
+              "fix": "--hard discards uncommitted changes and the commit. Recover the commit with git reflog."
+            },
+            {
+              "error": "fatal: ambiguous argument HEAD~1",
+              "fix": "There is only one commit."
+            }
+          ]
         },
         {
           "id": "reset-to-match-remote",
@@ -1112,7 +1905,17 @@
           "whenToUse": "Use when local repository is broken or out of sync.",
           "tip": "⚠️ Destroys all local changes and commits.",
           "isDanger": true,
-          "level": "pro"
+          "level": "pro",
+          "commonErrors": [
+            {
+              "error": "fatal: ambiguous argument origin/main: unknown revision",
+              "fix": "Run git fetch first and check the remote branch name (it may be origin/master)."
+            },
+            {
+              "error": "Local commits are lost",
+              "fix": "Anything not pushed is discarded. Save it first with git branch backup."
+            }
+          ]
         },
         {
           "id": "recover-a-deleted-commit",
@@ -1123,7 +1926,18 @@
           "whenToUse": "After accidentally deleting commits, performing an unwanted reset, or needing to recover lost work from recent repository history.",
           "tip": "Review the reflog carefully before resetting. This command discards your current working state and moves HEAD to the selected commit.",
           "isDanger": true,
-          "level": "pro"
+          "level": "pro",
+          "whatYoullSee": "git reflog lists your recent positions, such as \"abc1234 HEAD@{2}: commit: message\". After you reset to that hash, your files return to that commit.",
+          "commonErrors": [
+            {
+              "error": "fatal: ambiguous argument abc1234",
+              "fix": "Replace abc1234 with a real hash from the reflog output."
+            },
+            {
+              "error": "Uncommitted work is overwritten",
+              "fix": "--hard discards local changes. Stash first."
+            }
+          ]
         },
         {
           "id": "stash-changes",
@@ -1133,7 +1947,13 @@
           "howToUse": "Run inside the project folder and replace the message with something meaningful so the stash is easy to identify later.",
           "whenToUse": "When you need to switch branches or pull changes but are not ready to commit your current work.",
           "tip": "Use descriptive messages to make finding and restoring stashes easier.",
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "No local changes to save",
+              "fix": "There is nothing modified to stash. A stash saves tracked changes only; add -u for new files."
+            }
+          ]
         },
         {
           "id": "stash-including-new-files",
@@ -1143,7 +1963,13 @@
           "howToUse": "Run inside the repository and replace the message with a description of the work being saved.",
           "whenToUse": "When your unfinished work includes newly created files that have not been added to Git yet.",
           "tip": "The '-u' flag includes untracked files but does not include ignored files.",
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "Untracked files are still there",
+              "fix": "You need -u, as shown. Ignored files need -a."
+            }
+          ]
         },
         {
           "id": "quick-stash-no-message",
@@ -1153,7 +1979,13 @@
           "howToUse": "Run inside the repository to quickly clean the working tree.",
           "whenToUse": "When you need to switch context quickly and do not need a custom stash description.",
           "tip": "Named stashes are easier to manage when multiple entries exist.",
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "You cannot tell your stashes apart later",
+              "fix": "Add a message next time: git stash push -m \"text\"."
+            }
+          ]
         },
         {
           "id": "list-stashes",
@@ -1163,7 +1995,13 @@
           "howToUse": "Run inside the repository to view available stashes and their index numbers.",
           "whenToUse": "Before applying, popping, or deleting a stash.",
           "tip": "Use the stash index shown in the output when working with a specific stash entry.",
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "Nothing is printed",
+              "fix": "There are no stashes."
+            }
+          ]
         },
         {
           "id": "show-stash-contents",
@@ -1173,7 +2011,13 @@
           "howToUse": "Replace 'stash@{0}' with the desired stash reference and run the command inside the repository.",
           "whenToUse": "When you want to inspect a stash before restoring it.",
           "tip": "Reviewing a stash first helps avoid applying the wrong changes.",
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "fatal: ambiguous argument stash@{0}",
+              "fix": "There is no stash. Check git stash list."
+            }
+          ]
         },
         {
           "id": "pop-latest-stash",
@@ -1183,7 +2027,17 @@
           "howToUse": "Run inside the repository when you are ready to continue working on the stashed changes.",
           "whenToUse": "After switching back to the correct branch or finishing an interruption.",
           "tip": "Resolve any merge conflicts before continuing development.",
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "CONFLICT and the stash is kept",
+              "fix": "Fix the files, git add them, then git stash drop."
+            },
+            {
+              "error": "No stash entries found",
+              "fix": "There is nothing to pop."
+            }
+          ]
         },
         {
           "id": "apply-specific-stash",
@@ -1193,7 +2047,13 @@
           "howToUse": "Replace 'stash@{1}' with the desired stash reference and run the command inside the repository.",
           "whenToUse": "When the same stash may need to be applied more than once or kept for later use.",
           "tip": "Use 'git stash list' to find the correct stash reference.",
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "stash@{1} is not a valid reference",
+              "fix": "There is no stash with that number. Check git stash list."
+            }
+          ]
         },
         {
           "id": "drop-a-stash",
@@ -1204,7 +2064,17 @@
           "whenToUse": "After confirming that the stashed work is no longer needed.",
           "tip": "Inspect the stash before deleting it because recovering dropped stashes can be difficult.",
           "isDanger": true,
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "stash@{0} is not a valid reference",
+              "fix": "There is no such stash."
+            },
+            {
+              "error": "Dropped by mistake",
+              "fix": "The hash printed when dropping can be restored with git stash apply HASH."
+            }
+          ]
         },
         {
           "id": "clear-all-stashes",
@@ -1215,7 +2085,13 @@
           "whenToUse": "When cleaning up old or obsolete stash entries.",
           "tip": "Use 'git stash list' first to review what will be removed.",
           "isDanger": true,
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "Stashes are gone",
+              "fix": "They cannot be listed again, but git fsck --unreachable may still find them."
+            }
+          ]
         },
         {
           "id": "create-annotated-tag",
@@ -1225,7 +2101,17 @@
           "howToUse": "Run inside the repository and replace the version and message with your release information.",
           "whenToUse": "When publishing official releases or marking important milestones.",
           "tip": "Annotated tags are the preferred choice for production releases.",
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "fatal: tag v1.0.0 already exists",
+              "fix": "Use a new version, or delete the old tag with git tag -d v1.0.0."
+            },
+            {
+              "error": "An editor opens for a message",
+              "fix": "You left out -m. Add a message, or save and close the editor."
+            }
+          ]
         },
         {
           "id": "create-lightweight-tag",
@@ -1235,7 +2121,13 @@
           "howToUse": "Run inside the repository and replace the version with the desired tag name.",
           "whenToUse": "For temporary markers or informal version references.",
           "tip": "Use annotated tags for release versions that require metadata.",
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "fatal: tag v1.0.0 already exists",
+              "fix": "Use a new name, or delete the old tag first."
+            }
+          ]
         },
         {
           "id": "tag-a-past-commit",
@@ -1245,7 +2137,14 @@
           "howToUse": "Replace the version, message, and commit hash with the values you want to use.",
           "whenToUse": "When you forgot to tag an important commit at the time it was created.",
           "tip": "Use 'git log --oneline' to locate the commit hash before tagging.",
-          "level": "intermediate"
+          "level": "intermediate",
+          "whatYoullSee": "No output. git tag -l then lists v0.9.0 pointing at that older commit.",
+          "commonErrors": [
+            {
+              "error": "fatal: Failed to resolve abc1234 as a valid ref",
+              "fix": "The hash is wrong. Copy it from git log --oneline."
+            }
+          ]
         },
         {
           "id": "list-all-tags",
@@ -1255,7 +2154,13 @@
           "howToUse": "Run inside the project folder to view existing tags.",
           "whenToUse": "Before creating, pushing, or reviewing release versions.",
           "tip": "Consistent version naming makes tags easier to manage.",
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "Nothing is printed",
+              "fix": "There are no tags yet."
+            }
+          ]
         },
         {
           "id": "show-tag-details",
@@ -1265,7 +2170,13 @@
           "howToUse": "Replace 'v1.0.0' with the tag you want to inspect and run the command inside the repository.",
           "whenToUse": "When reviewing release information or verifying a tag's target commit.",
           "tip": "Annotated tags provide additional metadata compared to lightweight tags.",
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "fatal: ambiguous argument v1.0.0: unknown revision",
+              "fix": "The tag does not exist. List tags with git tag -l."
+            }
+          ]
         },
         {
           "id": "push-a-tag",
@@ -1275,7 +2186,17 @@
           "howToUse": "Replace 'v1.0.0' with the tag name and run the command after creating the tag locally.",
           "whenToUse": "After preparing a release that should be available on GitHub or another remote.",
           "tip": "Tags are not included in a normal push and must be pushed separately.",
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "error: src refspec v1.0.0 does not match any",
+              "fix": "The tag does not exist locally. Create it first."
+            },
+            {
+              "error": "rejected: already exists",
+              "fix": "The remote already has that tag. Use a new version."
+            }
+          ]
         },
         {
           "id": "push-all-tags",
@@ -1285,7 +2206,13 @@
           "howToUse": "Run inside the repository when you want to synchronize every local tag with the remote.",
           "whenToUse": "When multiple tags have been created and need to be published together.",
           "tip": "Review your tags with 'git tag -l' before pushing them.",
-          "level": "beginner"
+          "level": "beginner",
+          "commonErrors": [
+            {
+              "error": "Unwanted tags were pushed",
+              "fix": "--tags sends every local tag. Push one tag by name instead."
+            }
+          ]
         },
         {
           "id": "delete-a-local-tag",
@@ -1296,7 +2223,17 @@
           "whenToUse": "When a tag was created incorrectly or is no longer needed locally.",
           "tip": "Deleting a local tag does not remove the same tag from GitHub or other remotes.",
           "isDanger": true,
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "error: tag v1.0.0 not found",
+              "fix": "Check git tag -l."
+            },
+            {
+              "error": "The tag is still on the remote",
+              "fix": "Delete it there too with git push origin --delete v1.0.0."
+            }
+          ]
         },
         {
           "id": "delete-a-remote-tag",
@@ -1307,7 +2244,17 @@
           "whenToUse": "When a release tag or milestone tag was pushed by mistake.",
           "tip": "Consider notifying collaborators before deleting shared tags.",
           "isDanger": true,
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "error: unable to delete v1.0.0: remote ref does not exist",
+              "fix": "It is already gone, or the name is wrong."
+            },
+            {
+              "error": "Permission denied",
+              "fix": "You do not have write access."
+            }
+          ]
         },
         {
           "id": "ignore-node-modules",
@@ -1317,7 +2264,13 @@
           "howToUse": "Run inside the project root where the .gitignore file exists.",
           "whenToUse": "At the beginning of any Node.js or JavaScript project.",
           "tip": "Never commit node_modules. Dependencies should be recreated with package.json and package-lock.json.",
-          "level": "beginner"
+          "level": "beginner",
+          "commonErrors": [
+            {
+              "error": "node_modules is still tracked",
+              "fix": ".gitignore only affects untracked files. Run git rm -r --cached node_modules."
+            }
+          ]
         },
         {
           "id": "ignore-environment-files",
@@ -1327,7 +2280,13 @@
           "howToUse": "Run inside the project root to add '.env' to the .gitignore file.",
           "whenToUse": "Whenever your project uses API keys, database credentials, or other sensitive values.",
           "tip": "If a .env file has already been committed, remove it from Git tracking immediately.",
-          "level": "beginner"
+          "level": "beginner",
+          "commonErrors": [
+            {
+              "error": ".env still appears in git status",
+              "fix": "It was already committed. Run git rm --cached .env, commit, and change any secrets it contained."
+            }
+          ]
         },
         {
           "id": "ignore-build-outputs",
@@ -1337,7 +2296,13 @@
           "howToUse": "Run inside the project root to append the directories to the existing .gitignore file.",
           "whenToUse": "For projects that generate build artifacts, such as React or Next.js applications.",
           "tip": "Generated files should be rebuilt, not version-controlled.",
-          "level": "beginner"
+          "level": "beginner",
+          "commonErrors": [
+            {
+              "error": "The folders are still tracked",
+              "fix": "Run git rm -r --cached dist (and the others)."
+            }
+          ]
         },
         {
           "id": "ignore-os-files",
@@ -1347,7 +2312,13 @@
           "howToUse": "Run inside the project root to add common junk files to .gitignore.",
           "whenToUse": "At the start of a new repository.",
           "tip": "Ignoring these files keeps commits cleaner and avoids unnecessary changes.",
-          "level": "beginner"
+          "level": "beginner",
+          "commonErrors": [
+            {
+              "error": ".DS_Store is still tracked",
+              "fix": "Run git rm --cached .DS_Store, then commit."
+            }
+          ]
         },
         {
           "id": "ignore-log-files",
@@ -1357,7 +2328,13 @@
           "howToUse": "Run inside the project root to append the rules to .gitignore.",
           "whenToUse": "For applications that generate logs during development or production.",
           "tip": "Large log files can clutter repositories and increase repository size unnecessarily.",
-          "level": "beginner"
+          "level": "beginner",
+          "commonErrors": [
+            {
+              "error": "Log files are still tracked",
+              "fix": "Run git rm --cached for each of them, then commit."
+            }
+          ]
         },
         {
           "id": "check-why-a-file-is-ignored",
@@ -1367,7 +2344,18 @@
           "howToUse": "Replace 'path/to/file' with the file you want to inspect and run the command inside the repository.",
           "whenToUse": "When a file you expect Git to track is being ignored unexpectedly.",
           "tip": "The output includes both the matching rule and the file responsible for it.",
-          "level": "intermediate"
+          "level": "intermediate",
+          "whatYoullSee": "If the file is ignored, one line shows the .gitignore file, the line number and the pattern that matched, then the path. No output means it is not ignored.",
+          "commonErrors": [
+            {
+              "error": "No output",
+              "fix": "No rule ignores that file."
+            },
+            {
+              "error": "fatal: not a git repository",
+              "fix": "Run it inside a repo."
+            }
+          ]
         },
         {
           "id": "stop-tracking-ignored-file",
@@ -1378,7 +2366,18 @@
           "whenToUse": "When a file that should be ignored has already been committed.",
           "tip": "The file remains on your device but will no longer be tracked by Git.",
           "isDanger": true,
-          "level": "intermediate"
+          "level": "intermediate",
+          "whatYoullSee": "rm 'path/to/file' is printed, then the commit summary. The file stays on disk but Git stops tracking it.",
+          "commonErrors": [
+            {
+              "error": "fatal: pathspec did not match any files",
+              "fix": "The file is not tracked, or the path is wrong."
+            },
+            {
+              "error": "Teammates lose their copy after pulling",
+              "fix": "Git deletes it for them. Warn them first."
+            }
+          ]
         },
         {
           "id": "global-gitignore",
@@ -1394,7 +2393,13 @@
             "macos": "git config --global core.excludesFile ~/.gitignore_global",
             "windows": "git config --global core.excludesFile \"$HOME/.gitignore_global\""
           },
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "The patterns have no effect",
+              "fix": "Create the file ~/.gitignore_global and list one pattern per line."
+            }
+          ]
         },
         {
           "id": "sync-fork-with-upstream",
@@ -1405,17 +2410,41 @@
           "whenToUse": "Periodically to keep your fork aligned with the source project.",
           "tip": "Resolve rebase conflicts carefully before pushing the updated branch.",
           "isDanger": true,
-          "level": "pro"
+          "level": "pro",
+          "commonErrors": [
+            {
+              "error": "fatal: upstream does not appear to be a git repository",
+              "fix": "Add it: git remote add upstream URL-OF-THE-ORIGINAL-REPO."
+            },
+            {
+              "error": "CONFLICT during the rebase",
+              "fix": "Fix the file, git add it, then git rebase --continue."
+            },
+            {
+              "error": "The push is rejected after rebasing",
+              "fix": "Use git push --force-with-lease on your fork's branch."
+            }
+          ]
         },
         {
           "id": "create-a-pr-ready-branch",
           "title": "Create a PR-ready branch",
-          "code": "git switch -c fix/issue-42 && # make changes && git add . && git commit -m \"fix: resolve issue #42\" && git push -u origin HEAD",
+          "code": "git switch -c fix/issue-42\n# ...make your changes, then:\ngit add .\ngit commit -m \"fix: resolve issue #42\"\ngit push -u origin HEAD",
           "description": "Creates a branch, commits your work, and pushes it to the remote repository.",
           "howToUse": "Replace the branch name and commit message, make your changes, then run the remaining commands from the project directory.",
           "whenToUse": "When preparing a bug fix or feature for a Pull Request.",
           "tip": "Use descriptive branch names and commit messages to make reviews easier.",
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "fatal: a branch named already exists",
+              "fix": "Choose a different branch name."
+            },
+            {
+              "error": "The push is refused: permission denied",
+              "fix": "Fork the repository and push to your fork."
+            }
+          ]
         },
         {
           "id": "create-github-repo-from-termux",
@@ -1425,7 +2454,17 @@
           "howToUse": "Create the repository on GitHub without initializing it, copy the SSH URL, then add it as the origin remote and push your branch.",
           "whenToUse": "When publishing a new local project to GitHub.",
           "tip": "Using SSH avoids entering credentials each time you push.",
-          "level": "beginner"
+          "level": "beginner",
+          "commonErrors": [
+            {
+              "error": "remote: Repository not found",
+              "fix": "Create the empty repository on github.com first and use its exact URL."
+            },
+            {
+              "error": "error: remote origin already exists",
+              "fix": "Use git remote set-url origin URL instead."
+            }
+          ]
         },
         {
           "id": "create-personal-access-token",
@@ -1435,7 +2474,17 @@
           "howToUse": "Create the token from GitHub settings, grant the required permissions, and use the token instead of your password when prompted.",
           "whenToUse": "When using HTTPS authentication for GitHub repositories.",
           "tip": "Store the token securely because GitHub only shows it once.",
-          "level": "beginner"
+          "level": "beginner",
+          "commonErrors": [
+            {
+              "error": "Password authentication is not supported for Git operations",
+              "fix": "GitHub no longer accepts account passwords. Paste the token where Git asks for the password."
+            },
+            {
+              "error": "The token stopped working",
+              "fix": "It expired or lacks the repo scope. Create a new one."
+            }
+          ]
         },
         {
           "id": "find-the-bad-commit-bisect",
@@ -1445,7 +2494,18 @@
           "howToUse": "Start the bisect process, mark the current commit as bad, specify a known good commit, test each commit Git checks out, and finish with 'git bisect reset' when done.",
           "whenToUse": "When a bug appears and you need to determine which commit introduced the problem.",
           "tip": "The fewer commits between the good and bad states, the faster Git can locate the culprit.",
-          "level": "pro"
+          "level": "pro",
+          "whatYoullSee": "Git checks out a middle commit and says something like \"Bisecting: 3 revisions left to test after this\". After you mark each result good or bad, it prints the first bad commit.",
+          "commonErrors": [
+            {
+              "error": "You already started a bisect",
+              "fix": "Run git bisect reset first."
+            },
+            {
+              "error": "fatal: bad revision",
+              "fix": "Use a real commit hash or tag that you know was good."
+            }
+          ]
         },
         {
           "id": "worktree-work-on-2-branches",
@@ -1455,7 +2515,17 @@
           "howToUse": "Run inside the repository to create a separate folder for the specified branch.",
           "whenToUse": "When you need to work on a hotfix without interrupting ongoing feature development.",
           "tip": "Worktrees are useful for avoiding repeated branch switching.",
-          "level": "pro"
+          "level": "pro",
+          "commonErrors": [
+            {
+              "error": "fatal: the folder already exists",
+              "fix": "Choose a new folder name, or remove the old worktree with git worktree remove."
+            },
+            {
+              "error": "fatal: branch is already checked out",
+              "fix": "A branch can only be open in one worktree at a time."
+            }
+          ]
         },
         {
           "id": "sparse-checkout",
@@ -1465,7 +2535,13 @@
           "howToUse": "Initialize sparse checkout and specify the folders you want available locally.",
           "whenToUse": "When working with large repositories where you only need a subset of files.",
           "tip": "Sparse checkout can significantly reduce disk usage and improve performance.",
-          "level": "beginner"
+          "level": "beginner",
+          "commonErrors": [
+            {
+              "error": "Files seem to be missing",
+              "fix": "Sparse checkout only shows the folders you listed. Add more with git sparse-checkout add."
+            }
+          ]
         },
         {
           "id": "add-a-submodule",
@@ -1475,7 +2551,18 @@
           "howToUse": "Replace the repository URL and destination path, then run the command from the project root.",
           "whenToUse": "When your project depends on external source code maintained in a separate repository.",
           "tip": "Remember to initialize and update submodules after cloning the project.",
-          "level": "pro"
+          "level": "pro",
+          "whatYoullSee": "Cloning into 'vendor/lib'... and a .gitmodules file appears. git status then shows the new submodule and .gitmodules ready to commit.",
+          "commonErrors": [
+            {
+              "error": "already exists in the index",
+              "fix": "That path is already tracked. Remove it first."
+            },
+            {
+              "error": "Cloning fails",
+              "fix": "Check the URL and your access."
+            }
+          ]
         },
         {
           "id": "git-lfs-large-files",
@@ -1485,7 +2572,18 @@
           "howToUse": "Install Git LFS, then specify the file patterns you want Git LFS to manage.",
           "whenToUse": "When storing large assets such as images, videos, or design files.",
           "tip": "Using Git LFS prevents large files from bloating repository history.",
-          "level": "pro"
+          "level": "pro",
+          "whatYoullSee": "Git LFS initialized, then Tracking \"*.psd\". A .gitattributes file is created, and you must commit it.",
+          "commonErrors": [
+            {
+              "error": "git: lfs is not a git command",
+              "fix": "Install Git LFS first."
+            },
+            {
+              "error": "Files already committed are not converted",
+              "fix": "Use git lfs migrate import."
+            }
+          ]
         },
         {
           "id": "archive-a-branch",
@@ -1495,7 +2593,17 @@
           "howToUse": "Replace the output filename and branch name, then run the command inside the repository.",
           "whenToUse": "When sharing source code or preparing files for deployment.",
           "tip": "The archive contains only the files from the selected branch.",
-          "level": "beginner"
+          "level": "beginner",
+          "commonErrors": [
+            {
+              "error": "fatal: not a valid object name main",
+              "fix": "The branch has another name. Check git branch."
+            },
+            {
+              "error": "Untracked and ignored files are missing",
+              "fix": "An archive contains only committed files."
+            }
+          ]
         },
         {
           "id": "count-lines-of-code",
@@ -1505,7 +2613,17 @@
           "howToUse": "Run inside the repository to calculate line counts for all tracked files.",
           "whenToUse": "When estimating project size or reviewing codebase statistics.",
           "tip": "Only files tracked by Git are included in the count.",
-          "level": "beginner"
+          "level": "beginner",
+          "commonErrors": [
+            {
+              "error": "The total looks too high",
+              "fix": "It counts lockfiles and data too. Filter: git ls-files \"*.js\" | xargs wc -l."
+            },
+            {
+              "error": "wc: file: No such file or directory",
+              "fix": "A tracked file is missing from disk. Restore it with git restore."
+            }
+          ]
         },
         {
           "id": "garbage-collect",
@@ -1515,7 +2633,17 @@
           "howToUse": "Run inside the repository when maintenance or cleanup is needed.",
           "whenToUse": "When a repository becomes slow or after rewriting history and removing large files.",
           "tip": "The aggressive option may take some time on large repositories.",
-          "level": "pro"
+          "level": "pro",
+          "commonErrors": [
+            {
+              "error": "It seems to do nothing",
+              "fix": "Normal in small repos. On large ones it can take minutes."
+            },
+            {
+              "error": "Recovery fails after using --prune=now",
+              "fix": "That option deletes recoverable objects immediately. Avoid it right after a mistake."
+            }
+          ]
         },
         {
           "id": "daily-workflow-complete",
@@ -1525,17 +2653,37 @@
           "howToUse": "Run each step from the project directory and replace the commit message with a meaningful description.",
           "whenToUse": "During everyday development when saving and publishing changes.",
           "tip": "Review your changes with 'git status' before running 'git add .' to avoid committing unwanted files.",
-          "level": "beginner"
+          "level": "beginner",
+          "commonErrors": [
+            {
+              "error": "nothing to commit, working tree clean",
+              "fix": "Nothing changed, so the chain stops before the push."
+            },
+            {
+              "error": "CONFLICT after the pull",
+              "fix": "Resolve the conflicts before committing."
+            }
+          ]
         },
         {
           "id": "new-feature-workflow",
           "title": "New feature workflow",
-          "code": "git switch -c feature/name && # code && git add . && git commit -m \"feat: description\" && git push -u origin HEAD",
+          "code": "git switch -c feature/name\n# ...write your code, then:\ngit add .\ngit commit -m \"feat: description\"\ngit push -u origin HEAD",
           "description": "Creates a branch and prepares a new feature for collaboration.",
           "howToUse": "Replace the branch name and commit message, make your changes, then push the branch to the remote repository.",
           "whenToUse": "Whenever starting a new feature or enhancement.",
           "tip": "Creating a dedicated branch keeps feature work isolated from the main branch.",
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "fatal: a branch named already exists",
+              "fix": "Use a unique branch name instead of feature/name."
+            },
+            {
+              "error": "The push fails with no origin",
+              "fix": "Add a remote first: git remote add origin URL."
+            }
+          ]
         },
         {
           "id": "what-just-happened",
@@ -1545,7 +2693,13 @@
           "howToUse": "Run inside the repository to view the last ten commits.",
           "whenToUse": "When checking recent changes or investigating repository history.",
           "tip": "Increase the number to see more commits.",
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "The log is empty or an error appears",
+              "fix": "There are no commits yet."
+            }
+          ]
         },
         {
           "id": "am-i-on-the-right-branch",
@@ -1555,7 +2709,13 @@
           "howToUse": "Run inside the repository before committing or pushing changes.",
           "whenToUse": "When verifying that you are working on the correct branch.",
           "tip": "Checking the branch first helps prevent accidental commits to the wrong branch.",
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "Nothing is printed",
+              "fix": "You are in a detached HEAD or have no commits. Run git status to see why."
+            }
+          ]
         },
         {
           "id": "what-files-did-i-change",
@@ -1565,17 +2725,13 @@
           "howToUse": "Run inside the repository to quickly review modified, added, deleted, and untracked files.",
           "whenToUse": "When you need a quick overview of your working directory.",
           "tip": "The letters in the output indicate the type of change for each file.",
-          "level": "beginner"
-        },
-        {
-          "id": "clone-a-repository",
-          "title": "Clone a repository",
-          "code": "git clone git@github.com/repo.git",
-          "description": "Downloads a complete copy of a remote repository.",
-          "howToUse": "Replace 'username/repo' with the repository path and run the command from the directory where you want the project created.",
-          "whenToUse": "Whenever you want to work on an existing GitHub repository.",
-          "tip": "SSH URLs are recommended if you have SSH keys configured.",
-          "level": "beginner"
+          "level": "beginner",
+          "commonErrors": [
+            {
+              "error": "Nothing is printed",
+              "fix": "Your working tree is clean."
+            }
+          ]
         },
         {
           "id": "clone-a-repo-https",
@@ -1585,7 +2741,18 @@
           "howToUse": "Navigate to your projects folder in Termux, copy the HTTPS URL from GitHub, then run the command with the repo URL.",
           "whenToUse": "When starting work on an existing GitHub project or contributing to open-source codebases.",
           "tip": "HTTPS is easier for beginners but may require authentication tokens for pushes.",
-          "level": "beginner"
+          "level": "beginner",
+          "whatYoullSee": "Cloning into 'repo'... then progress lines, ending with Resolving deltas: 100%. A new folder with the project appears.",
+          "commonErrors": [
+            {
+              "error": "fatal: Authentication failed",
+              "fix": "GitHub does not accept your account password. Use a personal access token, or switch to SSH."
+            },
+            {
+              "error": "Repository not found",
+              "fix": "The URL is wrong, or the repo is private."
+            }
+          ]
         },
         {
           "id": "clone-a-repo-ssh",
@@ -1595,7 +2762,18 @@
           "howToUse": "Ensure SSH keys are configured on GitHub, then run the command with the SSH repo URL.",
           "whenToUse": "When you have SSH keys set up and want faster, passwordless Git operations.",
           "tip": "SSH is the recommended method for long-term development workflows.",
-          "level": "beginner"
+          "level": "beginner",
+          "whatYoullSee": "Cloning into 'repo'... then progress lines, ending with Resolving deltas: 100%. A new folder with the project appears.",
+          "commonErrors": [
+            {
+              "error": "Permission denied (publickey)",
+              "fix": "Your SSH key is not added to GitHub."
+            },
+            {
+              "error": "Host key verification failed",
+              "fix": "Type yes the first time to accept GitHub's key."
+            }
+          ]
         },
         {
           "id": "clone-into-specific-folder",
@@ -1605,7 +2783,14 @@
           "howToUse": "Provide the repo URL followed by your desired folder name.",
           "whenToUse": "When organizing multiple projects or avoiding naming conflicts.",
           "tip": "Useful for keeping your workspace clean and structured.",
-          "level": "beginner"
+          "level": "beginner",
+          "whatYoullSee": "The repository is cloned into the folder name you gave instead of the repository's own name.",
+          "commonErrors": [
+            {
+              "error": "fatal: destination path already exists and is not an empty directory",
+              "fix": "Choose a different folder name."
+            }
+          ]
         },
         {
           "id": "shallow-clone-fast",
@@ -1615,7 +2800,14 @@
           "howToUse": "Add --depth 1 before the repository URL when cloning.",
           "whenToUse": "When you only need the latest code and want faster downloads on mobile.",
           "tip": "Great for saving data and storage on Termux environments.",
-          "level": "beginner"
+          "level": "beginner",
+          "whatYoullSee": "A quick clone with only the latest snapshot. git log later shows just one commit.",
+          "commonErrors": [
+            {
+              "error": "Later git log shows very little history",
+              "fix": "Expected for a shallow clone. Get everything with git fetch --unshallow."
+            }
+          ]
         },
         {
           "id": "clone-a-specific-branch",
@@ -1625,7 +2817,14 @@
           "howToUse": "Replace 'develop' with the target branch name and run the command.",
           "whenToUse": "When working only on a feature or staging branch.",
           "tip": "Reduces download size by avoiding unnecessary branches.",
-          "level": "beginner"
+          "level": "beginner",
+          "whatYoullSee": "Only that branch is cloned and checked out.",
+          "commonErrors": [
+            {
+              "error": "fatal: Remote branch develop not found in upstream origin",
+              "fix": "The branch name is wrong. Check it on the host."
+            }
+          ]
         },
         {
           "id": "fork-clone-workflow",
@@ -1635,7 +2834,18 @@
           "howToUse": "Fork the repo on GitHub, clone your fork, then add upstream remote.",
           "whenToUse": "When contributing to open-source projects via pull requests.",
           "tip": "Always sync upstream regularly to avoid merge conflicts.",
-          "level": "intermediate"
+          "level": "intermediate",
+          "whatYoullSee": "Your fork is cloned, then the original repository is added as upstream. git remote -v lists both.",
+          "commonErrors": [
+            {
+              "error": "Repository not found",
+              "fix": "Replace YOUR-USERNAME with your real GitHub name, and fork the repo first."
+            },
+            {
+              "error": "Permission denied (publickey)",
+              "fix": "Add your SSH key to GitHub."
+            }
+          ]
         },
         {
           "id": "init-update-submodules",
@@ -1645,7 +2855,18 @@
           "howToUse": "Run after cloning a repo that contains submodules.",
           "whenToUse": "When a project depends on external Git repositories.",
           "tip": "Always run this after fresh clone to avoid missing dependencies.",
-          "level": "pro"
+          "level": "pro",
+          "whatYoullSee": "Each submodule is cloned into its folder, with lines such as Submodule path 'vendor/lib': checked out 'abc1234'.",
+          "commonErrors": [
+            {
+              "error": "The submodule folders are empty",
+              "fix": "Run this command, or clone with --recurse-submodules next time."
+            },
+            {
+              "error": "fatal: No url found for submodule path",
+              "fix": ".gitmodules is missing an entry for it."
+            }
+          ]
         },
         {
           "id": "clone-into-custom-folder",
@@ -1655,7 +2876,18 @@
           "howToUse": "Add a folder name after the repo URL.",
           "whenToUse": "When organizing multiple projects locally.",
           "tip": "Helps avoid cluttered default repo folder names.",
-          "level": "beginner"
+          "level": "beginner",
+          "whatYoullSee": "The repository is cloned into the folder name you gave.",
+          "commonErrors": [
+            {
+              "error": "fatal: destination path already exists and is not an empty directory",
+              "fix": "Choose a different folder name."
+            },
+            {
+              "error": "Permission denied (publickey)",
+              "fix": "Your SSH key is not added to GitHub."
+            }
+          ]
         },
         {
           "id": "clone-specific-branch",
@@ -1665,7 +2897,14 @@
           "howToUse": "Replace 'develop' with your desired branch name.",
           "whenToUse": "When focusing on a single feature or environment branch.",
           "tip": "Useful for lightweight development setups.",
-          "level": "beginner"
+          "level": "beginner",
+          "whatYoullSee": "Only that branch is checked out in the new clone.",
+          "commonErrors": [
+            {
+              "error": "fatal: Remote branch develop not found in upstream origin",
+              "fix": "The branch name is wrong. Check it on the host."
+            }
+          ]
         },
         {
           "id": "show-branch-tracking-info",
@@ -1675,7 +2914,13 @@
           "howToUse": "Run inside any Git repository.",
           "whenToUse": "When checking sync status with remote branches.",
           "tip": "Helps identify branches that need push or pull updates.",
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "No tracking branch is shown",
+              "fix": "The branch has no upstream. Set one with git branch -u origin/main."
+            }
+          ]
         },
         {
           "id": "show-remote-details",
@@ -1685,7 +2930,17 @@
           "howToUse": "Run inside the repository to inspect remote setup.",
           "whenToUse": "When debugging remote connection issues.",
           "tip": "Useful for verifying upstream tracking branches.",
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "fatal: origin does not appear to be a git repository",
+              "fix": "There is no remote named origin. Check git remote -v."
+            },
+            {
+              "error": "It is slow",
+              "fix": "It contacts the remote to compare branches."
+            }
+          ]
         },
         {
           "id": "show-remote-branches",
@@ -1695,7 +2950,18 @@
           "howToUse": "Run inside repository with remote configured.",
           "whenToUse": "When checking available branches on GitHub.",
           "tip": "Does not fetch branches locally.",
-          "level": "intermediate"
+          "level": "intermediate",
+          "whatYoullSee": "A list of commit hashes followed by refs/heads/branch-name, one per branch on the remote.",
+          "commonErrors": [
+            {
+              "error": "Could not resolve host or unable to access",
+              "fix": "Check your internet connection."
+            },
+            {
+              "error": "Permission denied (publickey)",
+              "fix": "Your SSH key is not set up on that host."
+            }
+          ]
         },
         {
           "id": "show-changed-filenames",
@@ -1705,7 +2971,13 @@
           "howToUse": "Run inside repository before committing.",
           "whenToUse": "When reviewing what files changed quickly.",
           "tip": "Faster alternative to full diff output.",
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "No output",
+              "fix": "There are no unstaged changes. Staged files need --cached."
+            }
+          ]
         },
         {
           "id": "show-staged-filenames",
@@ -1715,7 +2987,13 @@
           "howToUse": "Run after staging files with git add.",
           "whenToUse": "Before committing to verify staged changes.",
           "tip": "Prevents accidental commits of unwanted files.",
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "No output",
+              "fix": "Nothing is staged. Run git add first."
+            }
+          ]
         },
         {
           "id": "show-files-changed-between-branches",
@@ -1725,7 +3003,13 @@
           "howToUse": "Replace branch names and run inside repository.",
           "whenToUse": "Before merging branches or opening a PR.",
           "tip": "Helps identify impact of changes before merge.",
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "fatal: ambiguous argument",
+              "fix": "One branch name is wrong. Check git branch -a."
+            }
+          ]
         },
         {
           "id": "restore-file-from-branch",
@@ -1735,7 +3019,18 @@
           "howToUse": "Specify source branch and file path.",
           "whenToUse": "When recovering or copying file versions across branches.",
           "tip": "Useful for selective file recovery.",
-          "level": "intermediate"
+          "level": "intermediate",
+          "whatYoullSee": "No output. The file now matches the version on that branch, shown as an unstaged change.",
+          "commonErrors": [
+            {
+              "error": "error: pathspec did not match any file(s) known to git",
+              "fix": "The file does not exist on that branch."
+            },
+            {
+              "error": "fatal: invalid reference: main",
+              "fix": "Wrong branch name."
+            }
+          ]
         },
         {
           "id": "restore-file-from-commit",
@@ -1745,7 +3040,18 @@
           "howToUse": "Replace commit hash and file path.",
           "whenToUse": "When recovering an older version of a file.",
           "tip": "Does not affect other project files.",
-          "level": "intermediate"
+          "level": "intermediate",
+          "whatYoullSee": "No output. The file now matches how it was at that commit, shown as an unstaged change.",
+          "commonErrors": [
+            {
+              "error": "fatal: could not resolve abc1234",
+              "fix": "The hash is wrong. Copy it from git log."
+            },
+            {
+              "error": "error: pathspec did not match",
+              "fix": "The file did not exist at that commit."
+            }
+          ]
         },
         {
           "id": "create-branch-from-stash",
@@ -1755,7 +3061,17 @@
           "howToUse": "Run with stash reference to restore work safely.",
           "whenToUse": "When continuing stashed work in isolation.",
           "tip": "Safest way to recover complex stashed changes.",
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "No stash entries found",
+              "fix": "There is no stash. Check git stash list."
+            },
+            {
+              "error": "The stash disappears afterwards",
+              "fix": "That is expected: the stash is dropped once the branch is created."
+            }
+          ]
         },
         {
           "id": "stash-single-file",
@@ -1765,7 +3081,18 @@
           "howToUse": "Specify the file path to stash individually.",
           "whenToUse": "When you only want to temporarily hide one file’s changes.",
           "tip": "Keeps other changes untouched.",
-          "level": "intermediate"
+          "level": "intermediate",
+          "whatYoullSee": "Saved working directory and index state WIP on main..., and that file goes back to its committed version.",
+          "commonErrors": [
+            {
+              "error": "error: pathspec did not match any file(s) known to git",
+              "fix": "The file is not tracked, or the path is wrong."
+            },
+            {
+              "error": "unknown option push",
+              "fix": "Your Git is older than 2.13. Use git stash save instead."
+            }
+          ]
         },
         {
           "id": "git-garbage-collection",
@@ -1775,7 +3102,13 @@
           "howToUse": "Run inside repository when maintenance is needed.",
           "whenToUse": "When repo becomes large or slow over time.",
           "tip": "Helps improve Git performance.",
-          "level": "pro"
+          "level": "pro",
+          "commonErrors": [
+            {
+              "error": "It prints nothing",
+              "fix": "Normal. It tidies the repository quietly."
+            }
+          ]
         },
         {
           "id": "verify-repository-integrity",
@@ -1785,7 +3118,17 @@
           "howToUse": "Run to verify repository health.",
           "whenToUse": "When debugging Git issues or after recovery operations.",
           "tip": "Use before serious maintenance operations.",
-          "level": "pro"
+          "level": "pro",
+          "commonErrors": [
+            {
+              "error": "dangling commit or blob lines",
+              "fix": "Harmless leftovers from resets and amends."
+            },
+            {
+              "error": "missing or corrupt object",
+              "fix": "Real damage. Restore from a clone or the remote."
+            }
+          ]
         },
         {
           "id": "check-why-file-is-ignored",
@@ -1795,7 +3138,17 @@
           "howToUse": "Replace filename with target file.",
           "whenToUse": "When Git ignores a file unexpectedly.",
           "tip": "Helps debug .gitignore rules.",
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "No output",
+              "fix": "The file is not ignored by any rule."
+            },
+            {
+              "error": "fatal: not a git repository",
+              "fix": "Run it inside a repo."
+            }
+          ]
         },
         {
           "id": "create-status-alias",
@@ -1805,7 +3158,13 @@
           "howToUse": "Run it once. From then on git st works as a short form of git status. The alias is saved in ~/.gitconfig, so it works in every repository.",
           "whenToUse": "When optimizing Git workflow speed.",
           "tip": "Use 'git st' instead of 'git status'.",
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "git: st is not a git command",
+              "fix": "The alias was not saved. Check git config --global --get alias.st."
+            }
+          ]
         },
         {
           "id": "create-pretty-log-alias",
@@ -1815,7 +3174,13 @@
           "howToUse": "Run it once. From then on git lg shows a compact one-line history with a branch graph. The alias is saved in ~/.gitconfig, so it works in every repository.",
           "whenToUse": "When viewing commit history in a graph format.",
           "tip": "Makes Git history easier to understand.",
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "git: lg is not a git command",
+              "fix": "The alias was not saved. Check git config --global --get alias.lg."
+            }
+          ]
         },
         {
           "id": "show-last-commit-files",
@@ -1825,7 +3190,13 @@
           "howToUse": "Run inside repository.",
           "whenToUse": "When reviewing the last commit.",
           "tip": "Quick audit of recent changes.",
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "fatal: bad revision HEAD",
+              "fix": "The repo has no commits yet."
+            }
+          ]
         },
         {
           "id": "recover-deleted-branch",
@@ -1835,7 +3206,18 @@
           "howToUse": "Find commit hash in reflog and recreate branch.",
           "whenToUse": "When a branch was accidentally deleted.",
           "tip": "Reflog is your safety net in Git.",
-          "level": "pro"
+          "level": "pro",
+          "whatYoullSee": "The reflog shows lines such as \"abc1234 HEAD@{5}: checkout: moving from feature to main\". The second command recreates the branch at the hash you give.",
+          "commonErrors": [
+            {
+              "error": "fatal: not a valid object name abc1234",
+              "fix": "The hash is wrong. Copy it from the reflog."
+            },
+            {
+              "error": "The commit cannot be found",
+              "fix": "Reflog entries expire after about 90 days."
+            }
+          ]
         },
         {
           "id": "remove-file-from-all-history",
@@ -1846,7 +3228,18 @@
           "whenToUse": "When sensitive data like API keys were committed.",
           "tip": "This rewrites history and should be used with caution.",
           "isDanger": true,
-          "level": "pro"
+          "level": "pro",
+          "whatYoullSee": "Git rewrites every commit and prints Rewrite ... (n/n), then Ref 'refs/heads/main' was rewritten.",
+          "commonErrors": [
+            {
+              "error": "Cannot rewrite branches: You have unstaged changes",
+              "fix": "Commit or stash first."
+            },
+            {
+              "error": "Everyone else's clones now disagree",
+              "fix": "Rewriting history needs a force push and fresh clones. Change any secret that was in the file."
+            }
+          ]
         },
         {
           "id": "git-line-endings",
@@ -1862,7 +3255,13 @@
             "macos": "git config --global core.autocrlf input",
             "windows": "git config --global core.autocrlf true"
           },
-          "level": "intermediate"
+          "level": "intermediate",
+          "commonErrors": [
+            {
+              "error": "Files still show as changed",
+              "fix": "Run git add --renormalize . and commit."
+            }
+          ]
         },
         {
           "id": "git-filemode-off",
@@ -1875,7 +3274,14 @@
           "platforms": {
             "termux": "git config core.fileMode false"
           },
-          "level": "beginner"
+          "level": "beginner",
+          "whatYoullSee": "No output. git status stops listing files whose only change is permission bits.",
+          "commonErrors": [
+            {
+              "error": "Real permission changes are ignored",
+              "fix": "Use this only where permissions are unreliable, such as phone shared storage."
+            }
+          ]
         }
       ]
     },
@@ -1899,6 +3305,16 @@
           "howToUse": "Run it, then Git checks out a middle commit. Test your project and type git bisect good or git bisect bad. Repeat until Git names the first bad commit, then run git bisect reset. Replace v1.0.0 with a commit or tag you know was fine.",
           "whenToUse": "A bug appeared and you do not know when.",
           "tip": "💡 Mark each result good or bad; git bisect reset ends.",
+          "commonErrors": [
+            {
+              "error": "You are already bisecting",
+              "fix": "Run git bisect reset first."
+            },
+            {
+              "error": "fatal: bad revision v1.0.0",
+              "fix": "That tag does not exist. Use a real commit hash."
+            }
+          ],
           "level": "pro"
         },
         {
@@ -1915,6 +3331,12 @@
           "howToUse": "Start a bisect first (start, bad, good). Then run this with any command that exits 0 for a good commit and non-zero for a bad one. Git tests each step itself and prints the first bad commit.",
           "whenToUse": "Let Git find the bad commit.",
           "tip": "💡 The command must exit 0 for good.",
+          "commonErrors": [
+            {
+              "error": "error: bisect run failed: exit code 254 from npm test is < 0 or >= 128",
+              "fix": "The test command itself crashed, for example package.json is missing in older commits. The test must work on every commit."
+            }
+          ],
           "level": "pro"
         },
         {
@@ -1931,6 +3353,16 @@
           "howToUse": "Run it inside your repo. ../hotfix is the new folder and hotfix-branch an existing branch (add -b new-name to create one). Work there as normal, and remove it with git worktree remove ../hotfix.",
           "whenToUse": "Avoid stashing to switch.",
           "tip": "💡 List: git worktree list. Remove: git worktree remove ../hotfix.",
+          "commonErrors": [
+            {
+              "error": "fatal: hotfix-branch is already checked out",
+              "fix": "A branch can be open in only one worktree at a time."
+            },
+            {
+              "error": "fatal: the folder already exists",
+              "fix": "Choose a new folder name."
+            }
+          ],
           "level": "pro"
         },
         {
@@ -1947,6 +3379,17 @@
           "howToUse": "Stage your fix, replace abc1234 with the hash of the commit to correct (from git log), and run both parts. Save and close the editor that opens. Only use it on commits you have not pushed.",
           "whenToUse": "Small correction to history.",
           "tip": "💡 Keeps history tidy.",
+          "whatYoullSee": "git commit --fixup creates a commit named \"fixup! ...\". The rebase editor opens with it already placed under its target; save and close.",
+          "commonErrors": [
+            {
+              "error": "fatal: bad revision",
+              "fix": "The hash is wrong. Copy it from git log."
+            },
+            {
+              "error": "CONFLICT during the rebase",
+              "fix": "Fix the file, git add it, then git rebase --continue."
+            }
+          ],
           "level": "pro"
         },
         {
@@ -1963,6 +3406,17 @@
           "howToUse": "Switch to the target branch, then run it with the commit hash from git log. -x adds a note saying where it came from. If Git stops on a conflict, fix it and run git cherry-pick --continue.",
           "whenToUse": "Backport a fix.",
           "tip": "💡 -x records the source commit.",
+          "whatYoullSee": "A new commit appears with the same message plus a line \"(cherry picked from commit ...)\".",
+          "commonErrors": [
+            {
+              "error": "fatal: bad revision",
+              "fix": "The hash is wrong."
+            },
+            {
+              "error": "CONFLICT",
+              "fix": "Fix it, git add the file, then git cherry-pick --continue."
+            }
+          ],
           "level": "pro"
         },
         {
@@ -1979,6 +3433,12 @@
           "howToUse": "Run it before switching branches; -m names the stash. Bring the work back with git stash pop, or see all stashes with git stash list.",
           "whenToUse": "Switch branches with new files.",
           "tip": "💡 git stash list and git stash pop.",
+          "commonErrors": [
+            {
+              "error": "No local changes to save",
+              "fix": "There is nothing to stash."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -1995,6 +3455,12 @@
           "howToUse": "Run it inside a repo and press q to leave the viewer. Add -20 to show only the latest 20 commits.",
           "whenToUse": "Understand history.",
           "tip": "💡 Add --since=\"2 weeks ago\".",
+          "commonErrors": [
+            {
+              "error": "The terminal looks stuck at END",
+              "fix": "Press q to leave the pager."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -2011,6 +3477,12 @@
           "howToUse": "Run it in a repo. -s shows only counts and -n sorts by most commits. Add --since=\"1 month ago\" to limit the period.",
           "whenToUse": "Contributor summary.",
           "tip": "💡 Add --since to limit.",
+          "commonErrors": [
+            {
+              "error": "No output",
+              "fix": "There are no commits yet."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -2027,6 +3499,13 @@
           "howToUse": "Replace path/to/file with your file and 10,30 with the first and last line. Each line shows its commit and author. Add -w to ignore whitespace-only changes.",
           "whenToUse": "Who changed these lines?",
           "tip": "💡 Add -w to ignore whitespace.",
+          "whatYoullSee": "Only lines 10 to 30 are shown, each with the short hash, the author and the date of its last change.",
+          "commonErrors": [
+            {
+              "error": "fatal: file has only 5 lines",
+              "fix": "The range is longer than the file."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -2043,6 +3522,12 @@
           "howToUse": "Replace \"TODO\" with your text. Results show the file and line number. Add -i to ignore case, or a tag or branch name at the end to search that version.",
           "whenToUse": "Faster than grep in repos.",
           "tip": "💡 Add a revision: git grep \"x\" v1.0.",
+          "commonErrors": [
+            {
+              "error": "No output",
+              "fix": "There is no match. Add -i to ignore case."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -2059,6 +3544,12 @@
           "howToUse": "Run it on your feature branch. It lists changed files with counts of added and removed lines. Replace main if your base branch has a different name.",
           "whenToUse": "Review size of a change.",
           "tip": "💡 Three dots compares from the merge base.",
+          "commonErrors": [
+            {
+              "error": "fatal: ambiguous argument main...HEAD: unknown revision",
+              "fix": "There is no branch called main. Use your base branch name."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -2075,6 +3566,12 @@
           "howToUse": "Run it right after a commit when you forgot a file. Use it only on commits you have not pushed, otherwise you will need a force push.",
           "whenToUse": "Add a forgotten file.",
           "tip": "💡 Do not amend pushed commits.",
+          "commonErrors": [
+            {
+              "error": "The push is rejected after amending",
+              "fix": "You rewrote a pushed commit. Use git push --force-with-lease, only on your own branch."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -2091,6 +3588,16 @@
           "howToUse": "Change v1.0.0 and the message. The second part pushes the tag to origin. Use version-style names so releases sort properly.",
           "whenToUse": "Mark a release.",
           "tip": "💡 List with git tag -n.",
+          "commonErrors": [
+            {
+              "error": "fatal: tag v1.0.0 already exists",
+              "fix": "Use a new version number, or delete the old tag first."
+            },
+            {
+              "error": "failed to push some refs",
+              "fix": "The remote already has that tag. Pick a new version."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -2107,6 +3614,17 @@
           "howToUse": "Replace URL with the repository address. It is much faster on slow data. Fetch the rest later with git fetch --unshallow.",
           "whenToUse": "Large repos or slow phone data.",
           "tip": "💡 Fetch history later with git fetch --unshallow.",
+          "whatYoullSee": "A quick clone with far fewer objects than a full one. git log afterwards shows only the latest commit.",
+          "commonErrors": [
+            {
+              "error": "Later git log shows almost nothing",
+              "fix": "Expected for a shallow clone. Get the rest with git fetch --unshallow."
+            },
+            {
+              "error": "Permission denied (publickey)",
+              "fix": "Your SSH key is not set up with the host."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -2123,6 +3641,13 @@
           "howToUse": "Replace URL with the repository address. Big files are fetched as you open them. The server must support it, and GitHub does.",
           "whenToUse": "Huge repos without all file contents.",
           "tip": "💡 Blobs download on demand.",
+          "whatYoullSee": "The clone finishes quickly without file contents. Big files download the first time you open or check them out.",
+          "commonErrors": [
+            {
+              "error": "fatal: filtering not recognized by server",
+              "fix": "The host does not support partial clones. Use a normal clone."
+            }
+          ],
           "level": "pro"
         },
         {
@@ -2139,6 +3664,16 @@
           "howToUse": "Run it inside a repo. Replace apps/web and packages/ui with your own folders. Turn it off again with git sparse-checkout disable.",
           "whenToUse": "Monorepos.",
           "tip": "💡 Use after a partial clone.",
+          "commonErrors": [
+            {
+              "error": "fatal: this operation must be run in a work tree",
+              "fix": "Run it inside a repository."
+            },
+            {
+              "error": "Files you expect are missing",
+              "fix": "Only the listed folders are checked out. Add more with git sparse-checkout add."
+            }
+          ],
           "level": "pro"
         },
         {
@@ -2155,6 +3690,17 @@
           "howToUse": "Replace URL with the repository address and libs/name with where it should live. Commit the new .gitmodules file. Other people clone with git clone --recurse-submodules.",
           "whenToUse": "Nested repositories.",
           "tip": "💡 Clone with --recurse-submodules.",
+          "whatYoullSee": "Cloning into 'libs/name'... and a .gitmodules file appears. The update step checks out the commit the submodule is pinned to.",
+          "commonErrors": [
+            {
+              "error": "already exists in the index",
+              "fix": "That path is already tracked. Remove it first."
+            },
+            {
+              "error": "Authentication failed",
+              "fix": "Check the submodule URL and your access."
+            }
+          ],
           "level": "pro"
         },
         {
@@ -2171,6 +3717,12 @@
           "howToUse": "Run it once. Afterwards git st means git status and git lg shows the one-line graph. The aliases are stored in ~/.gitconfig.",
           "whenToUse": "Type less.",
           "tip": "💡 Then git st and git lg.",
+          "commonErrors": [
+            {
+              "error": "git: lg is not a git command",
+              "fix": "The alias was not saved. Check git config --global --get alias.lg."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -2187,6 +3739,12 @@
           "howToUse": "Run it once. When the same conflict comes back, for example during repeated rebases, Git applies your earlier fix automatically.",
           "whenToUse": "Repeated rebases.",
           "tip": "💡 Git reapplies earlier fixes.",
+          "commonErrors": [
+            {
+              "error": "Old resolutions are not reused",
+              "fix": "rerere only helps when the exact same conflict comes back, and it must be enabled before you resolve it the first time."
+            }
+          ],
           "level": "pro"
         },
         {
@@ -2203,6 +3761,16 @@
           "howToUse": "Run it inside the repo. repo.zip is the output name and HEAD can be replaced with a tag or branch. It is good for sharing source code.",
           "whenToUse": "Share source without .git.",
           "tip": "💡 Specify a tag instead of HEAD.",
+          "commonErrors": [
+            {
+              "error": "fatal: not a valid object name HEAD",
+              "fix": "The repository has no commits yet."
+            },
+            {
+              "error": "Ignored or untracked files are missing",
+              "fix": "An archive contains committed files only."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -2219,6 +3787,16 @@
           "howToUse": "Run it inside a repo. -v is verbose and -H prints readable sizes. If size-pack is large, look for big files, and run git gc --prune=now to compact.",
           "whenToUse": "Find bloat.",
           "tip": "💡 git gc --prune=now compacts.",
+          "commonErrors": [
+            {
+              "error": "fatal: not a git repository",
+              "fix": "Run it inside a repository."
+            },
+            {
+              "error": "size-pack is large",
+              "fix": "The history holds big files. Run git gc, or look for large files to remove."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -2235,6 +3813,12 @@
           "howToUse": "Run it inside a repo. Files ignored by .gitignore are left out. Start tracking one with git add filename.",
           "whenToUse": "See what is not committed.",
           "tip": "💡 Ignored files are excluded.",
+          "commonErrors": [
+            {
+              "error": "No output",
+              "fix": "There are no untracked files, or they are all ignored."
+            }
+          ],
           "level": "intermediate"
         },
         {
@@ -2252,6 +3836,12 @@
           "whenToUse": "Return to the last commit.",
           "tip": "💡 This cannot be undone for uncommitted work.",
           "isDanger": true,
+          "commonErrors": [
+            {
+              "error": "Your work is gone",
+              "fix": "reset --hard deletes uncommitted changes. Only committed work can be recovered, with git reflog."
+            }
+          ],
           "level": "pro"
         },
         {
@@ -2269,6 +3859,12 @@
           "whenToUse": "Clean build junk.",
           "tip": "💡 Preview first with git clean -ndx.",
           "isDanger": true,
+          "commonErrors": [
+            {
+              "error": "Files are gone for good",
+              "fix": "clean has no undo. Preview first with git clean -ndx."
+            }
+          ],
           "level": "pro"
         }
       ]

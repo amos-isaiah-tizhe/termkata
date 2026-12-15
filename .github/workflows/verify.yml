@@ -1,0 +1,81 @@
+name: Verify commands
+
+# Runs every command's test on Linux, macOS and Windows, then merges the results into assets/data/verification.json.
+# Weekly, on demand, and whenever the command data or the harness changes (but not when only verification.json changes, so it never loops).
+on:
+  schedule:
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+  push:
+    paths:
+      - 'assets/data/commands-*.json'
+      - 'tools/verify/**'
+
+permissions:
+  contents: write
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: sudo apt-get update && sudo apt-get install -y $(cat tools/verify/apt-packages.txt)
+      - run: pip install -r tools/verify/requirements.txt
+      - name: Run every command in the sandbox (fails if any command fails)
+        run: python3 tools/verify/run.py --platform linux --out verify-linux.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: verify-linux, path: verify-linux.json }
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: brew install jq tree
+      - run: pip install -r tools/verify/requirements.txt
+      - name: Run every macOS command in the sandbox
+        run: python3 tools/verify/run.py --platform macos --out verify-macos.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: verify-macos, path: verify-macos.json }
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Parse every PowerShell command
+        shell: pwsh
+        run: ./tools/verify/windows.ps1 -Out verify-windows.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: verify-windows, path: verify-windows.json }
+
+  publish:
+    needs: [linux, macos, windows]
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/download-artifact@v4
+        with: { path: results, merge-multiple: true }
+      - name: Merge results and rebuild the pages that show them
+        run: |
+          python3 tools/verify/merge.py results/verify-linux.json results/verify-macos.json results/verify-windows.json
+          python3 tools/command_help.py
+          python3 tools/build_seo.py
+      - name: Commit if anything changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/data commands llms-full.txt llms.txt sitemap.xml verification.html
+          git diff --cached --quiet || (git commit -m "chore: refresh command verification results" && git push)

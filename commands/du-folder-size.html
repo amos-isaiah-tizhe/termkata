@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/du-folder-size.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"du: cannot access 'folder-name': No such file or directory\" when using Show folder size?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check the name with ls."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"It runs for a very long time\" when using Show folder size?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The folder is huge. Press Ctrl+C or point it at a smaller folder."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -143,8 +165,15 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>&quot;{0:N1} MB&quot; -f ((Get-ChildItem folder-name -Recurse -File | Measure-Object Length -Sum).Sum/1MB)</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Replace folder-name with the directory you want to inspect.</p>
+    <h2>What you will see</h2>
+    <figure class="cmd-block"><figcaption>Real output from a test run on Linux, 12 Dec 2026</figcaption><pre><code>12K	folder-name</code></pre></figure><p><small>Test runs use example files, so your own output will differ.</small></p>
     <h2>When to use it</h2>
     <p>Finding large project folders, caches, node_modules directories, or storage hogs.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>du: cannot access &#x27;folder-name&#x27;: No such file or directory</code></dt><dd>Check the name with ls.</dd><dt><code>It runs for a very long time</code></dt><dd>The folder is huge. Press Ctrl+C or point it at a smaller folder.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Ran on Linux (same command on Termux) on 12 Dec 2026 (du (GNU coreutils) 9.4)</li><li><strong>Linux:</strong> Ran on Linux on 12 Dec 2026 (du (GNU coreutils) 9.4)</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../termux-ops.html#cmd-du-folder-size">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="cat.html">Print full file contents</a></li><li><a href="head.html">View first N lines</a></li><li><a href="tail.html">View last N lines + follow mode</a></li><li><a href="grep.html">Search text inside files (grep)</a></li><li><a href="df-storage.html">Show storage usage</a></li><li><a href="find-file.html">Find files by name</a></li><li><a href="which-command.html">Locate installed command</a></li><li><a href="ps-processes.html">Show running processes</a></li></ul>
@@ -161,7 +190,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

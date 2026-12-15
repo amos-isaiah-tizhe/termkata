@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/mkdir-nested.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"mkdir: cannot create directory: Permission denied\" when using Create nested project structure?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You are in a read-only place. Run cd ~ first."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"A single folder literally named {src,public,...} is created\" when using Create nested project structure?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Brace expansion needs bash. Run bash first, or write each folder out in full."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -143,8 +165,15 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>New-Item -ItemType Directory -Force my-app\src,my-app\public,my-app\config,my-app\tests,my-app\scripts</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run it from anywhere. The braces create every listed subfolder inside my-app in one step. Replace my-app with your project name first, then cd into it.</p>
+    <h2>What you will see</h2>
+    <p>It prints nothing when it works.</p>
     <h2>When to use it</h2>
     <p>Scaffolding a new project without a framework CLI — create the entire directory tree instantly.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>mkdir: cannot create directory: Permission denied</code></dt><dd>You are in a read-only place. Run cd ~ first.</dd><dt><code>A single folder literally named {src,public,...} is created</code></dt><dd>Brace expansion needs bash. Run bash first, or write each folder out in full.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Ran on Linux (same command on Termux) on 12 Dec 2026 (mkdir (GNU coreutils) 9.4)</li><li><strong>Linux:</strong> Ran on Linux on 12 Dec 2026 (mkdir (GNU coreutils) 9.4)</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../termux-ops.html#cmd-mkdir-nested">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="cd-home.html">Go to home directory</a></li><li><a href="ls-detailed.html">List files with full details</a></li><li><a href="pwd.html">Print current directory path</a></li><li><a href="rm-rf.html">Remove a folder and all contents</a></li></ul>
@@ -161,7 +190,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

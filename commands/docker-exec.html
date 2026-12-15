@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/docker-exec.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Error: No such container\" when using Open a shell in a running container?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The name is wrong or the container has stopped. Check docker ps."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"OCI runtime exec failed: sh not found\" when using Open a shell in a running container?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Try bash, or another shell that exists in that image."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +164,16 @@
 <figure class="cmd-block"><figcaption>Linux, macOS, Windows</figcaption><pre><code>docker exec -it NAME sh</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Replace NAME with the container name from docker ps. Use bash instead of sh if the image has it. Type exit to leave; the container keeps running.</p>
+    <h2>What you will see</h2>
+    <p>A shell prompt such as &quot;/ #&quot; inside the running container. Type exit to leave.</p>
     <h2>When to use it</h2>
     <p>Debug inside.</p>
     <h2>Tip</h2><p>💡 Try bash if sh is minimal.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>Error: No such container</code></dt><dd>The name is wrong or the container has stopped. Check docker ps.</dd><dt><code>OCI runtime exec failed: sh not found</code></dt><dd>Try bash, or another shell that exists in that image.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs Docker</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-docker-exec">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="docker-build.html">Build an image</a></li><li><a href="docker-images.html">List and remove images</a></li><li><a href="docker-stats.html">Live container resource use</a></li><li><a href="docker-cp.html">Copy files in or out</a></li><li><a href="docker-volume.html">Manage volumes</a></li><li><a href="compose-logs.html">Compose logs</a></li><li><a href="proot-ubuntu.html">Ubuntu on Android (no root)</a></li></ul>
@@ -161,7 +190,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/test-port.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Connection timed out\" when using Test if a port is open?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A firewall drops the traffic, or the host is down."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Connection refused\" when using Test if a port is open?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The host is reachable but nothing listens on that port."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -143,9 +165,16 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>Test-NetConnection host -Port 443</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Replace host and 443 with yours. A success message means the port is open. On Windows PowerShell use Test-NetConnection. Only test servers you own or have permission to test.</p>
+    <h2>What you will see</h2>
+    <p>On success: &quot;Connection to host 443 port [tcp/https] succeeded!&quot;. On failure: &quot;connect to host port 443 (tcp) failed: Connection refused&quot; or a timeout.</p>
     <h2>When to use it</h2>
     <p>Is the server reachable?</p>
     <h2>Tip</h2><p>💡 Only test hosts you own or may test.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>Connection timed out</code></dt><dd>A firewall drops the traffic, or the host is down.</dd><dt><code>Connection refused</code></dt><dd>The host is reachable but nothing listens on that port.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs internet</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-test-port">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="scp.html">Copy a file over SSH</a></li><li><a href="ssh-copy-id.html">Install your key on a server</a></li><li><a href="ssh-tunnel.html">Forward a remote port to local</a></li><li><a href="ss-ports.html">List listening ports</a></li><li><a href="traceroute.html">Trace the network path</a></li><li><a href="curl-timing.html">Measure request timing</a></li><li><a href="openssl-cert.html">Inspect a site TLS certificate</a></li><li><a href="nmap.html">Scan your own network</a></li></ul>
@@ -162,7 +191,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/ls-detailed.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"ls: cannot access 'x': No such file or directory\" when using List files with full details?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check the name or folder with ls."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Permission denied\" when using List files with full details?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You do not own that folder. On Android, files outside Termux need termux-setup-storage."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -143,8 +165,29 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>Get-ChildItem -Force</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>ls = simple. ls -la = detailed + hidden. ls -lah = detailed + human sizes. ls -lt = sorted by time.</p>
+    <h2>What you will see</h2>
+    <figure class="cmd-block"><figcaption>Real output from a test run on Linux, 12 Dec 2026</figcaption><pre><code>total 188K
+drwxr-xr-x 7 root root 4.0K Dec 12 19:18 .
+drwxr-xr-x 3 root root 4.0K Dec 12 19:18 ..
+drwxr-xr-x 8 root root 4.0K Dec 12 19:18 .git
+-rw-r--r-- 1 root root   34 Dec 12 19:18 .gitignore
+-rw-r--r-- 1 root root  100 Dec 12 19:18 Main.java
+-rw-r--r-- 1 root root   65 Dec 12 19:18 Makefile
+-rw-r--r-- 1 root root   15 Dec 12 19:18 README.md
+-rw-r--r-- 1 root root  132 Dec 12 19:18 app.js
+-rw-r--r-- 1 root root 2.5K Dec 12 19:18 app.log
+-rw-r--r-- 1 root root  169 Dec 12 19:18 backup.tar.gz
+-rw-r--r-- 1 root root  460 Dec 12 19:18 backup.zip
+-rw-r--r-- 1 root root  20K Dec 12 19:18 big.log
+-rw-r--r-- 1 root root   74 Dec 12 19:18 component.jsx
+…</code></pre></figure><p><small>Test runs use example files, so your own output will differ.</small></p>
     <h2>When to use it</h2>
     <p>Before any operation on a folder — always check what&#x27;s actually there first.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>ls: cannot access &#x27;x&#x27;: No such file or directory</code></dt><dd>Check the name or folder with ls.</dd><dt><code>Permission denied</code></dt><dd>You do not own that folder. On Android, files outside Termux need termux-setup-storage.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Ran on Linux (same command on Termux) on 12 Dec 2026 (ls (GNU coreutils) 9.4)</li><li><strong>Linux:</strong> Ran on Linux on 12 Dec 2026 (ls (GNU coreutils) 9.4)</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../termux-ops.html#cmd-ls-detailed">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="cd-home.html">Go to home directory</a></li><li><a href="pwd.html">Print current directory path</a></li><li><a href="mkdir-nested.html">Create nested project structure</a></li><li><a href="rm-rf.html">Remove a folder and all contents</a></li></ul>
@@ -161,7 +204,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/imagemagick.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"magick: command not found\" when using Resize images in bulk?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Install ImageMagick (older versions use mogrify directly)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"The originals are lost\" when using Resize images in bulk?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "mogrify overwrites the files. Copy them first."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -146,9 +168,16 @@
     <div class="tk-callout warn"><p><strong>Careful:</strong> this command can delete data or change a live system. Read it, replace every placeholder and check the target first.</p></div>
     <h2>How to use</h2>
     <p>Run it in the folder with your images. mogrify overwrites the originals, so copy them first. Change 50% to the size you want.</p>
+    <h2>What you will see</h2>
+    <p>No output. Each .png is replaced by a smaller version.</p>
     <h2>When to use it</h2>
     <p>Make sprites and thumbnails.</p>
     <h2>Tip</h2><p>💡 mogrify overwrites originals. Copy first.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>magick: command not found</code></dt><dd>Install ImageMagick (older versions use mogrify directly).</dd><dt><code>The originals are lost</code></dt><dd>mogrify overwrites the files. Copy them first.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs a game engine or GUI app</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-imagemagick">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="pygame.html">Try Pygame</a></li><li><a href="phaser.html">Start a Phaser web game</a></li><li><a href="love2d.html">Run a LÖVE game</a></li><li><a href="godot-run.html">Run a Godot project</a></li><li><a href="godot-export.html">Export a Godot build</a></li><li><a href="unity-build.html">Build Unity from CLI</a></li><li><a href="lfs-assets.html">Track game assets in Git LFS</a></li><li><a href="ffmpeg-convert.html">Convert video or audio</a></li></ul>
@@ -165,7 +194,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

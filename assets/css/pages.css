@@ -39,3 +39,8 @@ html[data-theme="light"] .tk-badge.beginner { color: #1a7f37; } html[data-theme=
 .footer-links a { margin-right: 1rem; }
 @media (max-width: 640px) { .tk-index ul, .tk-related { columns: 1; } .tk-actions .tk-btn { width: 100%; } }
 @media print { .tk-actions, .cmd-block .copy { display: none !important; } }
+
+/* verification + errors on static pages */
+.tk-errors dt { margin-top: .9rem; } .tk-errors dt code { color: #f85149; background: none; font: 500 .92rem/1.5 var(--font-mono, ui-monospace, monospace); white-space: pre-wrap; word-break: break-word; }
+html[data-theme="light"] .tk-errors dt code { color: #cf222e; } .tk-errors dd { margin: .2rem 0 0 0; }
+.tk-verify { padding-left: 1.2rem; } .tk-verify li { margin: .25rem 0; color: var(--muted); }

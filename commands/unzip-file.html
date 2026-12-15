@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/unzip-file.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"unzip: command not found\" when using Extract a ZIP archive?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "pkg install unzip."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"cannot find or open backup.zip\" when using Extract a ZIP archive?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You are in the wrong folder, or the name is wrong. Check with ls."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -143,8 +165,18 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>Expand-Archive backup.zip</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run it in the folder that contains backup.zip. Files are extracted into the current folder. Add -d folder-name to extract somewhere else.</p>
+    <h2>What you will see</h2>
+    <figure class="cmd-block"><figcaption>Real output from a test run on Linux, 12 Dec 2026</figcaption><pre><code>Archive:  backup.zip
+   creating: zsrc/
+ extracting: zsrc/b.txt
+ extracting: zsrc/a.txt</code></pre></figure><p><small>Test runs use example files, so your own output will differ.</small></p>
     <h2>When to use it</h2>
     <p>Opening downloaded archives, backups, or project bundles.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>unzip: command not found</code></dt><dd>pkg install unzip.</dd><dt><code>cannot find or open backup.zip</code></dt><dd>You are in the wrong folder, or the name is wrong. Check with ls.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Ran on Linux (same command on Termux) on 12 Dec 2026 (UnZip 6.00 of 20 April 2009, by Debian. Original by Info-ZIP.)</li><li><strong>Linux:</strong> Ran on Linux on 12 Dec 2026 (UnZip 6.00 of 20 April 2009, by Debian. Original by Info-ZIP.)</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../termux-ops.html#cmd-unzip-file">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="cat.html">Print full file contents</a></li><li><a href="head.html">View first N lines</a></li><li><a href="tail.html">View last N lines + follow mode</a></li><li><a href="grep.html">Search text inside files (grep)</a></li><li><a href="df-storage.html">Show storage usage</a></li><li><a href="du-folder-size.html">Show folder size</a></li><li><a href="find-file.html">Find files by name</a></li><li><a href="which-command.html">Locate installed command</a></li></ul>
@@ -161,7 +193,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

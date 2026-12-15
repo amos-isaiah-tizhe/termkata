@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/gpg-gen.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"gpg: command not found\" when using Create a GPG key?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Install gnupg."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Not enough random bytes available\" when using Create a GPG key?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Move the mouse or type for a moment while it gathers randomness."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -145,9 +167,16 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>winget install GnuPG.Gpg4win</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run it, choose the defaults, enter your name and email and set a passphrase. gpg --list-secret-keys shows your key afterwards. Use it to sign commits or encrypt files.</p>
+    <h2>What you will see</h2>
+    <p>A series of questions (key type, size, expiry, name, email, passphrase), then the key details with a fingerprint.</p>
     <h2>When to use it</h2>
     <p>Sign commits and encrypt.</p>
     <h2>Tip</h2><p>💡 gpg --list-secret-keys shows your key.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>gpg: command not found</code></dt><dd>Install gnupg.</dd><dt><code>Not enough random bytes available</code></dt><dd>Move the mouse or type for a moment while it gathers randomness.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it is interactive or long-running</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-gpg-gen">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="openssl-rand.html">Generate a random secret</a></li><li><a href="gpg-encrypt.html">Encrypt a file with a password</a></li><li><a href="chmod-ssh.html">Fix key file permissions</a></li><li><a href="ufw.html">Basic Linux firewall</a></li><li><a href="last-logins.html">See recent logins</a></li><li><a href="pip-audit.html">Audit Python dependencies</a></li></ul>
@@ -164,7 +193,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

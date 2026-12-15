@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/rm.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"rm: cannot remove 'filename.js': No such file or directory\" when using Delete a file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wrong name, or it is already deleted."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"rm: cannot remove 'folder': Is a directory\" when using Delete a file?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use rm -r for folders."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -145,8 +167,15 @@ rm -i filename.js   # with confirmation prompt</code></pre><button class="copy" 
     <div class="tk-callout warn"><p><strong>Careful:</strong> this command can delete data or change a live system. Read it, replace every placeholder and check the target first.</p></div>
     <h2>How to use</h2>
     <p>Replace filename.js with the file to delete. There is no recycle bin, so check the name with ls first. Add -i to confirm each file.</p>
+    <h2>What you will see</h2>
+    <p>It prints nothing when it works.</p>
     <h2>When to use it</h2>
     <p>Removing old files, generated artifacts, or temporary files no longer needed in your project.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>rm: cannot remove &#x27;filename.js&#x27;: No such file or directory</code></dt><dd>Wrong name, or it is already deleted.</dd><dt><code>rm: cannot remove &#x27;folder&#x27;: Is a directory</code></dt><dd>Use rm -r for folders.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Ran on Linux (same command on Termux) on 12 Dec 2026 (rm (GNU coreutils) 9.4)</li><li><strong>Linux:</strong> Ran on Linux on 12 Dec 2026 (rm (GNU coreutils) 9.4)</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../termux-ops.html#cmd-rm">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="touch.html">Create empty files</a></li><li><a href="echo-create.html">Create a file with content</a></li><li><a href="cp.html">Copy a file or directory</a></li><li><a href="mv.html">Move or rename a file</a></li></ul>
@@ -163,7 +192,7 @@ rm -i filename.js   # with confirmation prompt</code></pre><button class="copy" 
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

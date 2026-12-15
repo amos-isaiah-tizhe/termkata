@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/wget-resume.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"416 Requested Range Not Satisfiable\" when using Resume an interrupted download?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The file is already complete."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"wget: command not found\" when using Resume an interrupted download?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Install wget."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -144,9 +166,16 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>curl.exe -C - -O URL</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Replace URL with the same link you used before and run it in the same folder. -c picks up where the partial file stopped. Very useful on mobile data.</p>
+    <h2>What you will see</h2>
+    <p>&quot;Resuming...&quot; then &quot;206 Partial Content&quot; and a progress bar that continues from where it stopped.</p>
     <h2>When to use it</h2>
     <p>Large files on bad networks.</p>
     <h2>Tip</h2><p>💡 Great on mobile data.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>416 Requested Range Not Satisfiable</code></dt><dd>The file is already complete.</dd><dt><code>wget: command not found</code></dt><dd>Install wget.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs internet</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-wget-resume">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="gzip.html">Compress a file</a></li><li><a href="7z.html">Create or extract 7z</a></li><li><a href="curl-download.html">Download and follow redirects</a></li><li><a href="sha256.html">Verify a file checksum</a></li><li><a href="base64.html">Encode and decode base64</a></li></ul>
@@ -163,7 +192,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/nano-save.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Ctrl+O does nothing in Termux\" when using Nano: save and exit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tap the CTRL button on the extra keys row, then tap O."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Save modified buffer?\" when using Nano: save and exit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Press Y to save or N to discard."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +164,16 @@
 <figure class="cmd-block"><figcaption>Termux, Linux, macOS, Windows</figcaption><pre><code>Ctrl+O, Enter, Ctrl+X</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Press Ctrl+O to write the file, Enter to confirm the name, then Ctrl+X to exit. Ctrl means hold the Control key; on Termux use the extra keys row.</p>
+    <h2>What you will see</h2>
+    <p>Nothing is printed. At the bottom of the editor Ctrl+O asks &quot;File Name to Write&quot;, Enter confirms, and Ctrl+X closes nano and returns you to the prompt.</p>
     <h2>When to use it</h2>
     <p>Editing a file with nano.</p>
     <h2>Tip</h2><p>💡 Termux: install with pkg install nano.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>Ctrl+O does nothing in Termux</code></dt><dd>Tap the CTRL button on the extra keys row, then tap O.</dd><dt><code>Save modified buffer?</code></dt><dd>Press Y to save or N to discard.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Keyboard shortcut, not a shell command</li><li><strong>Linux:</strong> Keyboard shortcut, not a shell command</li><li><strong>macOS:</strong> Keyboard shortcut, not a shell command</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-nano-save">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="vim-save.html">Vim: save and quit</a></li><li><a href="vim-search.html">Vim: search and replace</a></li><li><a href="vim-open.html">Open a file at a line</a></li></ul>
@@ -161,7 +190,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

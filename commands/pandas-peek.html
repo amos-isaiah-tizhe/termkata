@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/pandas-peek.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"ModuleNotFoundError: No module named pandas\" when using Describe a CSV in one line?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Install it in your environment: pip install pandas."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"FileNotFoundError: data.csv\" when using Describe a CSV in one line?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run it in the folder that contains the file."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -143,9 +165,24 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>python -c &quot;import pandas as pd; print(pd.read_csv(&#x27;data.csv&#x27;).describe())&quot;</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Replace data.csv with your file name and run it in the same folder. Swap describe() for head() to see the first rows.</p>
+    <h2>What you will see</h2>
+    <figure class="cmd-block"><figcaption>Real output from a test run on Linux, 12 Dec 2026</figcaption><pre><code>             id       qty
+count  2.000000  2.000000
+mean   1.500000  4.000000
+std    0.707107  1.414214
+min    1.000000  3.000000
+25%    1.250000  3.500000
+50%    1.500000  4.000000
+75%    1.750000  4.500000
+max    2.000000  5.000000</code></pre></figure><p><small>Test runs use example files, so your own output will differ.</small></p>
     <h2>When to use it</h2>
     <p>Quick data check.</p>
     <h2>Tip</h2><p>💡 Replace describe() with head().</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>ModuleNotFoundError: No module named pandas</code></dt><dd>Install it in your environment: pip install pandas.</dd><dt><code>FileNotFoundError: data.csv</code></dt><dd>Run it in the folder that contains the file.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Ran on Linux (same command on Termux) on 12 Dec 2026 (Python 3.12.3)</li><li><strong>Linux:</strong> Ran on Linux on 12 Dec 2026 (Python 3.12.3)</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-pandas-peek">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="jupyter-lab.html">Start JupyterLab</a></li><li><a href="nbconvert.html">Convert a notebook</a></li><li><a href="conda-create.html">Create a conda environment</a></li><li><a href="conda-export.html">Export an environment</a></li><li><a href="ds-install.html">Install the core data stack</a></li><li><a href="streamlit.html">Run a Streamlit data app</a></li><li><a href="torch-check.html">Check GPU availability in PyTorch</a></li><li><a href="nvidia-smi.html">Show GPU usage</a></li></ul>
@@ -162,7 +199,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

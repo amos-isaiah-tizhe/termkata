@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/tar-create.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"tar: project-folder: Cannot stat: No such file or directory\" when using Create tar.gz archive?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wrong folder name. Check with ls."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"tar: Removing leading / from member names\" when using Create tar.gz archive?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Harmless notice when you used an absolute path."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,8 +164,17 @@
 <figure class="cmd-block"><figcaption>Termux, Linux, macOS, Windows</figcaption><pre><code>tar -czvf backup.tar.gz project-folder</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Packs and compresses project-folder into backup.tar.gz. The flags mean c create, z gzip, v list files, f file name. Change both names for your own.</p>
+    <h2>What you will see</h2>
+    <figure class="cmd-block"><figcaption>Real output from a test run on Linux, 12 Dec 2026</figcaption><pre><code>project-folder/
+project-folder/b.txt
+project-folder/a.txt</code></pre></figure><p><small>Test runs use example files, so your own output will differ.</small></p>
     <h2>When to use it</h2>
     <p>Creating efficient Linux-compatible backups.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>tar: project-folder: Cannot stat: No such file or directory</code></dt><dd>Wrong folder name. Check with ls.</dd><dt><code>tar: Removing leading / from member names</code></dt><dd>Harmless notice when you used an absolute path.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Ran on Linux (same command on Termux) on 12 Dec 2026 (tar (GNU tar) 1.35)</li><li><strong>Linux:</strong> Ran on Linux on 12 Dec 2026 (tar (GNU tar) 1.35)</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../termux-ops.html#cmd-tar-create">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="cat.html">Print full file contents</a></li><li><a href="head.html">View first N lines</a></li><li><a href="tail.html">View last N lines + follow mode</a></li><li><a href="grep.html">Search text inside files (grep)</a></li><li><a href="df-storage.html">Show storage usage</a></li><li><a href="du-folder-size.html">Show folder size</a></li><li><a href="find-file.html">Find files by name</a></li><li><a href="which-command.html">Locate installed command</a></li></ul>
@@ -160,7 +191,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

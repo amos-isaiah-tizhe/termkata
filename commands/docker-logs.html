@@ -82,6 +82,20 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/docker-logs.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Error: No such container\" when using Follow container logs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The name is wrong. List containers with docker ps -a."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +156,16 @@
 <figure class="cmd-block"><figcaption>Linux, macOS, Windows</figcaption><pre><code>docker logs -f --tail 100 NAME</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Replace NAME with the container name from docker ps. -f follows new lines and --tail 100 starts from the last 100. Press Ctrl+C to stop watching.</p>
+    <h2>What you will see</h2>
+    <p>The last 100 log lines appear, then new lines stream in. Press Ctrl+C to stop.</p>
     <h2>When to use it</h2>
     <p>Debugging a running service.</p>
     <h2>Tip</h2><p>💡 Get NAME from docker ps.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>Error: No such container</code></dt><dd>The name is wrong. List containers with docker ps -a.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs Docker</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-docker-logs">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="docker-run.html">Run a container</a></li><li><a href="docker-ps.html">List containers</a></li><li><a href="docker-compose.html">Start a compose project</a></li><li><a href="docker-prune.html">Delete unused Docker data</a></li></ul>
@@ -161,7 +182,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

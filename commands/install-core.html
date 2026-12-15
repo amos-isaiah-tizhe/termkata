@@ -82,6 +82,36 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/install-core.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"E: Unable to locate package nodejs\" when using Install Git, Node.js and Python?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run sudo apt update first."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"E: Could not get lock /var/lib/dpkg/lock-frontend\" when using Install Git, Node.js and Python?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Another installer is running. Wait for it or close it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"winget: command not found (Windows)\" when using Install Git, Node.js and Python?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Install App Installer from the Microsoft Store."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -145,9 +175,16 @@
 <figure class="cmd-block"><figcaption>Windows</figcaption><pre><code>winget install Git.Git OpenJS.NodeJS Python.Python.3.12</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Use the line for your platform (pkg on Termux, apt on Linux, brew on macOS, winget on Windows). Run it and confirm if asked, then check with git --version, node -v and python3 --version. On Windows, open PowerShell as administrator if winget asks for it.</p>
+    <h2>What you will see</h2>
+    <p>Package lists are read, then the packages to install are listed with their sizes. Afterwards git --version, node -v and python3 --version each print a version.</p>
     <h2>When to use it</h2>
     <p>Setting up a new phone or laptop.</p>
     <h2>Tip</h2><p>💡 Never use sudo inside Termux.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>E: Unable to locate package nodejs</code></dt><dd>Run sudo apt update first.</dd><dt><code>E: Could not get lock /var/lib/dpkg/lock-frontend</code></dt><dd>Another installer is running. Wait for it or close it.</dd><dt><code>winget: command not found (Windows)</code></dt><dd>Install App Installer from the Microsoft Store.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it changes the system</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-install-core">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="update-all.html">Update all packages</a></li><li><a href="check-versions.html">Check tool versions</a></li><li><a href="nvm.html">Install Node with nvm</a></li><li><a href="venv.html">Create a Python virtual environment</a></li><li><a href="which-cmd.html">Find where a command lives</a></li></ul>
@@ -164,7 +201,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

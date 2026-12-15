@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/t-changerepo.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"pkg still fails after changing\" when using Choose a faster mirror?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pick a mirror close to your country and run pkg update."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"command not found\" when using Choose a faster mirror?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run pkg install termux-tools."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +164,16 @@
 <figure class="cmd-block"><figcaption>Termux</figcaption><pre><code>termux-change-repo</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run it, move with the arrow keys, pick a mirror near your country with Space, press OK, then run pkg update.</p>
+    <h2>What you will see</h2>
+    <p>A text menu to choose a repository group and mirror. Move with the arrow keys, select with Space and confirm with Enter.</p>
     <h2>When to use it</h2>
     <p>pkg is slow or failing.</p>
     <h2>Tip</h2><p>💡 Pick a mirror close to your country.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>pkg still fails after changing</code></dt><dd>Pick a mirror close to your country and run pkg update.</dd><dt><code>command not found</code></dt><dd>Run pkg install termux-tools.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../termux-ops.html#cmd-t-changerepo">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="t-wakelock.html">Keep Termux awake</a></li><li><a href="t-root-repo.html">Enable extra package repos</a></li><li><a href="t-sshd.html">Start an SSH server on your phone</a></li><li><a href="t-reload.html">Reload Termux settings</a></li><li><a href="t-shebang.html">Fix a script shebang</a></li><li><a href="t-backup.html">Back up your Termux environment</a></li><li><a href="t-proot-list.html">List proot Linux distros</a></li><li><a href="t-nano-keys.html">Use extra keys row shortcuts</a></li></ul>
@@ -161,7 +190,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

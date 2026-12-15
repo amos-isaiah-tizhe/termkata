@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/kubectl-delete.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Error from server (NotFound)\" when using Delete a resource?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is already deleted, or you are in the wrong context."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"You deleted in the wrong cluster\" when using Delete a resource?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Always run kubectl config current-context first."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -143,9 +165,16 @@
     <div class="tk-callout warn"><p><strong>Careful:</strong> this command can delete data or change a live system. Read it, replace every placeholder and check the target first.</p></div>
     <h2>How to use</h2>
     <p>Replace deployment.yaml with your manifest. Check the cluster context first, because the resources and their pods are removed.</p>
+    <h2>What you will see</h2>
+    <p>A line such as &quot;deployment.apps NAME deleted&quot; for each resource in the file.</p>
     <h2>When to use it</h2>
     <p>Remove a broken workload.</p>
     <h2>Tip</h2><p>💡 Confirm the context first.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>Error from server (NotFound)</code></dt><dd>It is already deleted, or you are in the wrong context.</dd><dt><code>You deleted in the wrong cluster</code></dt><dd>Always run kubectl config current-context first.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs a Kubernetes cluster</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-kubectl-delete">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="kubectl-pods.html">List pods</a></li><li><a href="kubectl-logs.html">Pod logs</a></li><li><a href="kubectl-describe.html">Describe a resource</a></li><li><a href="kubectl-apply.html">Apply a manifest</a></li><li><a href="kubectl-exec.html">Shell into a pod</a></li><li><a href="kubectl-pf.html">Port-forward a service</a></li><li><a href="kubectl-ctx.html">Switch cluster context</a></li><li><a href="kubectl-restart.html">Restart a deployment</a></li></ul>
@@ -162,7 +191,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/test-github-connection.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Permission denied (publickey)\" when using Test GitHub connection?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "GitHub does not have your public key. Add the .pub file under GitHub Settings, SSH keys."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Host key verification failed\" when using Test GitHub connection?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check you typed github.com correctly, and type yes to accept GitHub's key the first time."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +164,16 @@
 <figure class="cmd-block"><figcaption>Any platform</figcaption><pre><code>ssh -T git@github.com</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Run the command and confirm connection when prompted.</p>
+    <h2>What you will see</h2>
+    <p>On success: Hi USERNAME! You&#x27;ve successfully authenticated, but GitHub does not provide shell access.</p>
     <h2>When to use it</h2>
     <p>Use after adding SSH key to GitHub.</p>
     <h2>Tip</h2><p>💡 A successful test confirms your SSH setup is correct.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>Permission denied (publickey)</code></dt><dd>GitHub does not have your public key. Add the .pub file under GitHub Settings, SSH keys.</dd><dt><code>Host key verification failed</code></dt><dd>Check you typed github.com correctly, and type yes to accept GitHub&#x27;s key the first time.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs internet</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../git-termux.html#cmd-test-github-connection">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="delete-a-file.html">Delete a file</a></li><li><a href="search-text-inside-files-grep.html">Search text inside files (grep)</a></li><li><a href="count-lines-words-bytes.html">Count lines / words / bytes</a></li><li><a href="verify-git-installation.html">Verify Git installation</a></li><li><a href="set-your-name.html">Set your name</a></li><li><a href="set-your-email.html">Set your email</a></li><li><a href="set-default-text-editor.html">Set default text editor</a></li><li><a href="view-all-your-git-config.html">View all your Git config</a></li></ul>
@@ -161,7 +190,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

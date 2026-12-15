@@ -82,6 +82,36 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/docker-run.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Cannot connect to the Docker daemon\" when using Run a container?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Start Docker Desktop or the docker service."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"permission denied while trying to connect to the Docker daemon socket\" when using Run a container?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Add your user to the docker group, or use sudo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"pull access denied\" when using Run a container?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The image name is wrong or private."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +172,16 @@
 <figure class="cmd-block"><figcaption>Linux, macOS, Windows</figcaption><pre><code>docker run --rm -it ubuntu bash</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Docker must be running. --rm deletes the container when you exit and -it gives you an interactive terminal. Replace ubuntu with any image name, and type exit to leave.</p>
+    <h2>What you will see</h2>
+    <p>Docker pulls the image the first time (lines like &quot;Pulling fs layer&quot;), then you get a root prompt such as root@3f2a1b9c0d4e:/# inside the container. Type exit to leave.</p>
     <h2>When to use it</h2>
     <p>Try a tool without installing it.</p>
     <h2>Tip</h2><p>💡 Termux: use proot-distro instead.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>Cannot connect to the Docker daemon</code></dt><dd>Start Docker Desktop or the docker service.</dd><dt><code>permission denied while trying to connect to the Docker daemon socket</code></dt><dd>Add your user to the docker group, or use sudo.</dd><dt><code>pull access denied</code></dt><dd>The image name is wrong or private.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs Docker</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-docker-run">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="docker-ps.html">List containers</a></li><li><a href="docker-compose.html">Start a compose project</a></li><li><a href="docker-logs.html">Follow container logs</a></li><li><a href="docker-prune.html">Delete unused Docker data</a></li></ul>
@@ -161,7 +198,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

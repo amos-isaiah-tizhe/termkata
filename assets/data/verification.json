@@ -1,0 +1,7165 @@
+{
+ "schema": 1,
+ "runners": {
+  "linux": {
+   "os": "Ubuntu 24.04.5 LTS",
+   "shell": "GNU bash, version 5.2.21(1)-release (x86_64-pc-linux-gnu)",
+   "date": "2026-12-12"
+  }
+ },
+ "commands": {
+  "7z": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "changes-the-system",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "a-dialog": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "a-install": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "a-location": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "a-notify": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "a-photo": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "a-toast": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "a-torch": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "a-tts": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "a-vibrate": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "a-wifi": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "abort-a-merge": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   }
+  },
+  "abort-rebase": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 4,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   }
+  },
+  "adb-devices": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-mobile-toolchain",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "adb-install": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-mobile-toolchain",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "adb-install-tools": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "changes-the-system",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "adb-logcat": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-mobile-toolchain",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "adb-packages": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-mobile-toolchain",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "adb-push-pull": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-mobile-toolchain",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "adb-reverse": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-mobile-toolchain",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "adb-screenshot": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-mobile-toolchain",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "adb-shell": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-mobile-toolchain",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "adb-start": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-mobile-toolchain",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "adb-uninstall": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-mobile-toolchain",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "adb-wireless": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-mobile-toolchain",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "add-a-submodule": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   }
+  },
+  "add-remote-https": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   }
+  },
+  "add-remote-ssh": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   }
+  },
+  "am-i-on-the-right-branch": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "git version 2.43.0",
+    "output": "main",
+    "date": "2026-12-12"
+   }
+  },
+  "amend-last-commit": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 5,
+    "tool": "git version 2.43.0",
+    "output": "[main 4648c02] Add sample config\n Date: Sat Dec 12 19:18:24 2026 +0000\n 2 files changed, 2 insertions(+)\n create mode 100644 config.sample\n create mode 100644 staged.txt",
+    "date": "2026-12-12"
+   }
+  },
+  "ansible-ping": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-cloud-account",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "apply-specific-stash": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 7,
+    "tool": "git version 2.43.0",
+    "output": "On branch main\nChanges to be committed:\n  (use \"git restore --staged <file>...\" to unstage)\n\tnew file:   staged.txt\n\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   app.js\n\tmodified:   notes.txt\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\tMain.java\n…",
+    "date": "2026-12-12"
+   }
+  },
+  "archive-a-branch": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 4,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   }
+  },
+  "auto-start-ssh-agent": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "avd-run": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-mobile-toolchain",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "awk-column": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "mawk 1.3.4 20240123",
+    "output": "alpha\nbeta\ngamma\nbeta",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "aws-whoami": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-cloud-account",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "az-login": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-cloud-account",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "base64": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "echo (GNU coreutils) 9.4",
+    "output": "aGVsbG8=",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "black": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "blender-render": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-an-engine-or-gui",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "cargo-new": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "the tool is not installed on this runner",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "cat": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "cat (GNU coreutils) 9.4",
+    "output": "const http = require('http');\n// TODO: add routes\nconsole.log('hello from TermKata');",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "cd-home": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "the tool is not installed on this runner",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "change-last-commit-message": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 5,
+    "tool": "git version 2.43.0",
+    "output": "[main 0769750] fix: better message\n Date: Sat Dec 12 19:18:24 2026 +0000\n 2 files changed, 2 insertions(+)\n create mode 100644 config.sample\n create mode 100644 staged.txt",
+    "date": "2026-12-12"
+   }
+  },
+  "change-remote-url": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   }
+  },
+  "check-a-specific-setting": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "git version 2.43.0",
+    "output": "Demo User",
+    "date": "2026-12-12"
+   }
+  },
+  "check-out-detached-commit": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-your-own-input",
+    "date": "2026-12-12"
+   }
+  },
+  "check-status": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "git version 2.43.0",
+    "output": "On branch main\nChanges to be committed:\n  (use \"git restore --staged <file>...\" to unstage)\n\tnew file:   staged.txt\n\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   app.js\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\tMain.java\n\tMakefile\n…",
+    "date": "2026-12-12"
+   }
+  },
+  "check-versions": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 8,
+    "tool": "git version 2.43.0",
+    "output": "git version 2.43.0\nv22.23.5\nPython 3.12.3",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "check-why-a-file-is-ignored": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-your-own-input",
+    "date": "2026-12-12"
+   }
+  },
+  "check-why-file-is-ignored": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "git version 2.43.0",
+    "output": ".gitignore:4:filename\tfilename",
+    "date": "2026-12-12"
+   }
+  },
+  "cherry-pick-a-commit": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-your-own-input",
+    "date": "2026-12-12"
+   }
+  },
+  "cherry-pick-without-committing": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-your-own-input",
+    "date": "2026-12-12"
+   }
+  },
+  "chmod-ssh": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "chmod-x": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 4,
+    "tool": "chmod (GNU coreutils) 9.4",
+    "output": "script ran",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "clear-all-stashes": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   }
+  },
+  "clone-a-repo-https": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   }
+  },
+  "clone-a-repo-ssh": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   }
+  },
+  "clone-a-specific-branch": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   }
+  },
+  "clone-into-custom-folder": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   }
+  },
+  "clone-into-specific-folder": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   }
+  },
+  "clone-specific-branch": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   }
+  },
+  "commit-with-message": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 6,
+    "tool": "git version 2.43.0",
+    "output": "[main 3c8bf3f] feat: add login page\n 1 file changed, 1 insertion(+)\n create mode 100644 staged.txt",
+    "date": "2026-12-12"
+   }
+  },
+  "compare-two-branches": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   }
+  },
+  "compose-logs": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-docker",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "conda-create": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-cloud-account",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "conda-export": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-cloud-account",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "continue-rebase-after-conflict": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 11,
+    "tool": "git version 2.43.0",
+    "output": "[detached HEAD fbbfa81] A\n 1 file changed, 1 insertion(+), 1 deletion(-)\n\n\nSuccessfully rebased and updated refs/heads/ca.",
+    "date": "2026-12-12"
+   }
+  },
+  "count-commits-per-author": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   }
+  },
+  "count-lines-of-code": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 5,
+    "tool": "git version 2.43.0",
+    "output": "  4 .gitignore\n  1 README.md\n  6 app.js\n  1 config.sample\n  1 notes.txt\n  9 package.json\n  1 staged.txt\n  1 style.css\n 24 total",
+    "date": "2026-12-12"
+   }
+  },
+  "count-lines-words-bytes": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 4,
+    "tool": "wc (GNU coreutils) 9.4",
+    "output": "3 filename.js\n 1 src/app.js\n 1 src/utils.js\n 2 total",
+    "date": "2026-12-12"
+   }
+  },
+  "cp": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 4,
+    "tool": "cp (GNU coreutils) 9.4",
+    "output": "",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "cpu-info": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 5,
+    "tool": "lscpu from util-linux 2.39.3",
+    "output": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           52 bits physical, 57 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  1\nOn-line CPU(s) list:                     0\nVendor ID:                               GenuineIntel\nModel name:                              Intel(R) Xeon(R) Processor @ 2.30GHz\nCPU family:                              6\nModel:                                   173\nThread(s) per core:                      1\nCore(s) per socket:                      1\nSocket(s):                               1\nStepping:                                1\n…",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "create-a-gitignore": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "printf (GNU coreutils) 9.4",
+    "output": "",
+    "date": "2026-12-12"
+   }
+  },
+  "create-a-pr-ready-branch": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 29,
+    "tool": "git version 2.43.0",
+    "output": "[fix/issue-42 fa03ef5] fix: resolve issue #42\n 34 files changed, 92 insertions(+)\n create mode 100644 Main.java\n create mode 100644 Makefile\n create mode 100644 backup.tar.gz\n create mode 100644 backup.zip\n create mode 100644 component.jsx\n create mode 100644 config.json\n create mode 100644 data.csv\n create mode 100644 data.json\n create mode 100644 file.iso\n create mode 100644 file.txt\n create mode 100644 file1.txt\n create mode 100644 file2.txt\n…",
+    "date": "2026-12-12"
+   }
+  },
+  "create-a-projects-folder": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "mkdir (GNU coreutils) 9.4",
+    "output": "",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "create-alias": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 1,
+    "tool": "echo (GNU coreutils) 9.4",
+    "output": "",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "create-annotated-tag": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   }
+  },
+  "create-branch-from-specific-commit": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-your-own-input",
+    "date": "2026-12-12"
+   }
+  },
+  "create-branch-from-stash": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 9,
+    "tool": "git version 2.43.0",
+    "output": "M\tapp.js\nA\tstaged.txt\nOn branch feature-fix\nChanges to be committed:\n  (use \"git restore --staged <file>...\" to unstage)\n\tnew file:   staged.txt\n\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   app.js\n\tmodified:   style.css\n\nUntracked files:\n…",
+    "date": "2026-12-12"
+   }
+  },
+  "create-github-repo-from-termux": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 1,
+    "tool": "",
+    "output": "",
+    "date": "2026-12-12"
+   }
+  },
+  "create-lightweight-tag": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   }
+  },
+  "create-personal-access-token": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "",
+    "output": "",
+    "date": "2026-12-12"
+   }
+  },
+  "create-pretty-log-alias": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   }
+  },
+  "create-status-alias": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   }
+  },
+  "create-switch-to-new-branch": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "git version 2.43.0",
+    "output": "Switched to a new branch 'feature/login'",
+    "date": "2026-12-12"
+   }
+  },
+  "create-workspace": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "mkdir (GNU coreutils) 9.4",
+    "output": "",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "crontab": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "changes-the-system",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "curl-download": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "curl-head": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "curl-json": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "curl-timing": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "cut-fields": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "cut (GNU coreutils) 9.4",
+    "output": "id,qty\n1,3\n2,5",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "daily-workflow-complete": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 35,
+    "tool": "git version 2.43.0",
+    "output": "Already up to date.\n[main 7193653] feat: your message\n 34 files changed, 92 insertions(+)\n create mode 100644 Main.java\n create mode 100644 Makefile\n create mode 100644 backup.tar.gz\n create mode 100644 backup.zip\n create mode 100644 component.jsx\n create mode 100644 config.json\n create mode 100644 data.csv\n create mode 100644 data.json\n create mode 100644 file.iso\n create mode 100644 file.txt\n create mode 100644 file1.txt\n…",
+    "date": "2026-12-12"
+   }
+  },
+  "date-fmt": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "date (GNU coreutils) 9.4",
+    "output": "2026-12-12_19-18",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "dd-image": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "changes-the-system",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "delete-a-file": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "rm (GNU coreutils) 9.4",
+    "output": "",
+    "date": "2026-12-12",
+    "note": "each line is an alternative and was run on its own"
+   }
+  },
+  "delete-a-local-tag": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "git version 2.43.0",
+    "output": "Deleted tag 'v1.0.0' (was 2813fe3)",
+    "date": "2026-12-12"
+   }
+  },
+  "delete-a-remote-tag": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 6,
+    "tool": "git version 2.43.0",
+    "output": "To ../remote.git\n - [deleted]         v1.0.0",
+    "date": "2026-12-12"
+   }
+  },
+  "delete-merged-branch": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 4,
+    "tool": "git version 2.43.0",
+    "output": "Deleted branch feature/login (was 72820be).",
+    "date": "2026-12-12"
+   }
+  },
+  "delete-remote-branch": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 7,
+    "tool": "git version 2.43.0",
+    "output": "To ../remote.git\n - [deleted]         feature/login",
+    "date": "2026-12-12"
+   }
+  },
+  "delete-untracked-files": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 4,
+    "tool": "git version 2.43.0",
+    "output": "Removing Main.java\nRemoving Makefile\nRemoving backup.tar.gz\nRemoving backup.zip\nRemoving component.jsx\nRemoving config.json\nRemoving data.csv\nRemoving data.json\nRemoving file.iso\nRemoving file.txt\nRemoving file1.txt\nRemoving file2.txt\nRemoving file3.txt\nRemoving filename.js\n…",
+    "date": "2026-12-12"
+   }
+  },
+  "delete-untracked-files-dry-run": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "git version 2.43.0",
+    "output": "Would remove Main.java\nWould remove Makefile\nWould remove backup.tar.gz\nWould remove backup.zip\nWould remove component.jsx\nWould remove config.json\nWould remove data.csv\nWould remove data.json\nWould remove file.iso\nWould remove file.txt\nWould remove file1.txt\nWould remove file2.txt\nWould remove file3.txt\nWould remove filename.js\n…",
+    "date": "2026-12-12"
+   }
+  },
+  "df-storage": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "df (GNU coreutils) 9.4",
+    "output": "Filesystem                                                                         Size  Used Avail Use% Mounted on\ntmpfs                                                                              3.9G  4.0K  3.9G   1% /dev/shm\n/dev/vda                                                                           252G  6.7G  9.6G  41% /\nmodel_tools_unavailable                                                            4.0K     0  4.0K   0% /mnt/sandboxi\ntmpfs                                                                              2.0G     0  2.0G   0% /sys/fs/cgrou\ntmpfs                                                                              1.0M     0  1.0M   0% /run/sandbox-\nrclone-filestore:claude_chat_01ATJeYR3xHSmr1ZkNnYkKb4:/mnt/user-data/tool_results  1.0P     0  1.0P   0% /mnt/user-dat\nrclone-filestore:claude_chat_01ATJeYR3xHSmr1ZkNnYkKb4:/mnt/user-data/outputs       1.0P     0  1.0P   0% /mnt/user-dat\nrclone-filestore:claude_chat_01ATJeYR3xHSmr1ZkNnYkKb4:/mnt/user-data/uploads       1.0P     0  1.0P   0% /mnt/user-dat\nrclone-filestore:claude_chat_01ATJeYR3xHSmr1ZkNnY",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "diff": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 1,
+    "ms": 2,
+    "tool": "diff (GNU diffutils) 3.10",
+    "output": "--- old.txt\t2026-12-12 19:18:24.133554241 +0000\n+++ new.txt\t2026-12-12 19:18:24.133569035 +0000\n@@ -1,3 +1,3 @@\n one\n-two\n+2\n three",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "discard-all-changes": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   }
+  },
+  "discard-file-changes": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-your-own-input",
+    "date": "2026-12-12"
+   }
+  },
+  "disk-usage": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 4,
+    "tool": "du (GNU coreutils) 9.4",
+    "output": "0\trequirements.txt\n4.0K\tMain.java\n4.0K\tMakefile\n4.0K\tREADME.md\n4.0K\tapp.js\n4.0K\tapp.log\n4.0K\tbackup.tar.gz\n4.0K\tbackup.zip\n4.0K\tcomponent.jsx\n4.0K\tconfig.json\n4.0K\tconfig.sample\n4.0K\tdata.csv\n4.0K\tdata.json\n4.0K\tfile.iso\n…",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "display-your-public-ssh-key": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "dns-check": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "docker-build": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-docker",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "docker-compose": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-docker",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "docker-cp": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-docker",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "docker-exec": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-docker",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "docker-images": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-docker",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "docker-logs": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-docker",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "docker-prune": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-docker",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "docker-ps": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-docker",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "docker-run": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-docker",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "docker-stats": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-docker",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "docker-volume": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-docker",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "dotnet": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "the tool is not installed on this runner",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "download-custom-name": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "download-file": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "dpkg-fix": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "changes-the-system",
+    "date": "2026-12-12"
+   }
+  },
+  "drop-a-stash": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 4,
+    "tool": "git version 2.43.0",
+    "output": "Dropped stash@{0} (ab4103aa7fb393194eb3ecb5541fd6b100400663)",
+    "date": "2026-12-12"
+   }
+  },
+  "ds-install": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "du-folder-size": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "du (GNU coreutils) 9.4",
+    "output": "12K\tfolder-name",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "eas-build": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-mobile-toolchain",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "echo-create": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 1,
+    "tool": "echo (GNU coreutils) 9.4",
+    "output": "",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "edit-bashrc": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "interactive-or-long-running",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "enable-colorful-output": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   }
+  },
+  "enable-credential-caching": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "expo-start": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-mobile-toolchain",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "fetch-cleanup": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 7,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   }
+  },
+  "fetch-updates": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 8,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   }
+  },
+  "ffmpeg-convert": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-an-engine-or-gui",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "find-file": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "find (GNU findutils) 4.9.0",
+    "output": "./old-name.js\n./src/app.js\n./src/utils.js\n./app.js\n./filename.js\n./source.js\n./server.js",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "find-files": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "find (GNU findutils) 4.9.0",
+    "output": "./old-name.js\n./src/app.js\n./src/utils.js\n./app.js\n./filename.js\n./source.js\n./server.js",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "find-the-bad-commit-bisect": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-your-own-input",
+    "date": "2026-12-12"
+   }
+  },
+  "fix-ssh-permissions": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "flask-run": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "interactive-or-long-running",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "flutter-doctor": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-mobile-toolchain",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "flutter-run": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-mobile-toolchain",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "for-loop": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "the tool is not installed on this runner",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "force-delete-branch": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 4,
+    "tool": "git version 2.43.0",
+    "output": "Deleted branch feature/login (was 72820be).",
+    "date": "2026-12-12"
+   }
+  },
+  "fork-clone-workflow": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   }
+  },
+  "free-mem": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "free from procps-ng 4.0.4",
+    "output": "               total        used        free      shared  buff/cache   available\nMem:           3.9Gi       303Mi       3.6Gi        15Mi       187Mi       3.6Gi\nSwap:             0B          0B          0B",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "full-log-detailed": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "git version 2.43.0",
+    "output": "commit 72820be32200dfa19525bfb7ff1247191329cbfe\nAuthor: Demo User <demo@example.com>\nDate:   Sat Dec 12 19:18:24 2026 +0000\n\n    Add sample config\n\ncommit 6c081de29190673d9d315bce250327d1f3a6a15f\nAuthor: Demo User <demo@example.com>\nDate:   Sat Dec 12 19:18:24 2026 +0000\n\n    Add about route\n\ncommit 3c270941b2adf00123f1000a7c1a4750f331ada9\nAuthor: Demo User <demo@example.com>\n…",
+    "date": "2026-12-12"
+   }
+  },
+  "garbage-collect": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 17,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   }
+  },
+  "gcc": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 1224,
+    "tool": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "output": "hello from C",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "gcloud-login": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-cloud-account",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "generate-ssh-key": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   }
+  },
+  "generate-ssh-key-pair": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   }
+  },
+  "gh-auth": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-cloud-account",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "gh-clone": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-cloud-account",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "gh-pr": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-cloud-account",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "git-filemode-off": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "git-garbage-collection": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 19,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   }
+  },
+  "git-identity": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 4,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "git-lfs-large-files": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   }
+  },
+  "git-line-endings": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "git-undo": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "global-gitignore": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "go-run": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "the tool is not installed on this runner",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "godot-export": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-an-engine-or-gui",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "godot-run": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-an-engine-or-gui",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "gp-alias": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 5,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "gp-amend": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 9,
+    "tool": "git version 2.43.0",
+    "output": "[main c6baa22] Add sample config\n Date: Sat Dec 12 19:18:24 2026 +0000\n 35 files changed, 93 insertions(+)\n create mode 100644 Main.java\n create mode 100644 Makefile\n create mode 100644 backup.tar.gz\n create mode 100644 backup.zip\n create mode 100644 component.jsx\n create mode 100644 config.json\n create mode 100644 config.sample\n create mode 100644 data.csv\n create mode 100644 data.json\n create mode 100644 file.iso\n create mode 100644 file.txt\n…",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "gp-archive": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 4,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "gp-bisect": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 8,
+    "tool": "git version 2.43.0",
+    "output": "status: waiting for both good and bad commits\nstatus: waiting for good commit(s), bad commit known\nBisecting: 0 revisions left to test after this (roughly 1 step)\n[6c081de29190673d9d315bce250327d1f3a6a15f] Add about route",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "gp-bisect-run": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 575,
+    "tool": "git version 2.43.0",
+    "output": "running 'npm' 'test'\n\n> demo@1.0.0 test\n> echo tests passed\n\ntests passed\n72820be32200dfa19525bfb7ff1247191329cbfe is the first bad commit\ncommit 72820be32200dfa19525bfb7ff1247191329cbfe\nAuthor: Demo User <demo@example.com>\nDate:   Sat Dec 12 19:18:24 2026 +0000\n\n    Add sample config\n\n config.sample | 1 +\n…",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "gp-blame-lines": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-your-own-input",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "gp-cherry": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-your-own-input",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "gp-clean": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "git version 2.43.0",
+    "output": "Removing Main.java\nRemoving Makefile\nRemoving app.log\nRemoving backup.tar.gz\nRemoving backup.zip\nRemoving big.log\nRemoving component.jsx\nRemoving config.json\nRemoving data.csv\nRemoving data.json\nRemoving file.iso\nRemoving file.txt\nRemoving file1.txt\nRemoving file2.txt\n…",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "gp-diff-stat": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "gp-fixup": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-your-own-input",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "gp-graph": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "git version 2.43.0",
+    "output": "*   ab4103a (refs/stash) WIP on main: 72820be Add sample config\n|\\\n| * 2488ef3 index on main: 72820be Add sample config\n|/\n* 72820be (HEAD -> main, new-feature, hotfix/urgent, hotfix-branch, feature/login) Add sample config\n* 6c081de Add about route\n* 3c27094 Add home route\n* 2813fe3 (tag: v1.0.0) Initial commit",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "gp-grep": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "git version 2.43.0",
+    "output": "app.js:2:// TODO: add routes",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "gp-partial": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "gp-rerere": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "gp-reset-hard": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "git version 2.43.0",
+    "output": "HEAD is now at 72820be Add sample config",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "gp-shallow": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "gp-shortlog": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "gp-size": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "git version 2.43.0",
+    "output": "count: 25\nsize: 100.00 KiB\nin-pack: 0\npacks: 0\nsize-pack: 0 bytes\nprune-packable: 0\ngarbage: 0\nsize-garbage: 0 bytes",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "gp-sparse": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 4,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "gp-stash-u": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 16,
+    "tool": "git version 2.43.0",
+    "output": "Saved working directory and index state On main: wip",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "gp-submodule": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "gp-tag": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 14,
+    "tool": "git version 2.43.0",
+    "output": "To ../remote.git\n * [new tag]         v1.0.0 -> v1.0.0",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "gp-untracked": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "git version 2.43.0",
+    "output": "Main.java\nMakefile\nbackup.tar.gz\nbackup.zip\ncomponent.jsx\nconfig.json\ndata.csv\ndata.json\nfile.iso\nfile.txt\nfile1.txt\nfile2.txt\nfile3.txt\nfilename.js\n…",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "gp-worktree": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 8,
+    "tool": "git version 2.43.0",
+    "output": "HEAD is now at 72820be Add sample config\n\nPreparing worktree (checking out 'hotfix-branch')",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "gpg-encrypt": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "interactive-or-long-running",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "gpg-gen": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "interactive-or-long-running",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "gradle-clean": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-mobile-toolchain",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "gradle-debug": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-mobile-toolchain",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "gradle-release": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-mobile-toolchain",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "grep": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 7,
+    "tool": "grep (GNU grep) 3.11",
+    "output": "./src/app.js:1:// TODO: handle errors\n./old-name.js:console.log('hello from TermKata');\n./app.js:console.log('hello from TermKata');\n./filename.js:console.log('hello from TermKata');\n./source.js:console.log('hello from TermKata');\n./component.jsx",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "grep-text": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "grep (GNU grep) 3.11",
+    "output": "./old-name.js:2:// TODO: add routes\n./src/app.js:1:// TODO: handle errors\n./app.js:2:// TODO: add routes\n./filename.js:2:// TODO: add routes\n./.git/hooks/sendemail-validate.sample:22:# Replace the TODO placeholders with appropriate checks according to your\n./.git/hooks/sendemail-validate.sample:27:\t# TODO: Replace with appropriate checks (e.g. spell checking).\n./.git/hooks/sendemail-validate.sample:35:\t# TODO: Replace with appropriate checks for this patch\n./.git/hooks/sendemail-validate.sample:41:\t# TODO: Replace with appropriate checks for the whole series\n./source.js:2:// TODO: add routes",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "gzip": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "gzip 1.12",
+    "output": "",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "hard-reset-destroy-everything": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "git version 2.43.0",
+    "output": "HEAD is now at 6c081de Add about route",
+    "date": "2026-12-12"
+   }
+  },
+  "head": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "head (GNU coreutils) 9.4",
+    "output": "// line 1\n// line 2\n// line 3\n// line 4\n// line 5\n// line 6\n// line 7\n// line 8\n// line 9\n// line 10\n// line 11\n// line 12\n// line 13\n// line 14\n…",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "helm-install": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-cluster",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "hf-download": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-cloud-account",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "history": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-docker",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "htop": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "changes-the-system",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "http-server": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "interactive-or-long-running",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "http-server-node": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "ignore-build-outputs": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 1,
+    "tool": "echo (GNU coreutils) 9.4",
+    "output": "",
+    "date": "2026-12-12"
+   }
+  },
+  "ignore-environment-files": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "echo (GNU coreutils) 9.4",
+    "output": "",
+    "date": "2026-12-12"
+   }
+  },
+  "ignore-log-files": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 1,
+    "tool": "echo (GNU coreutils) 9.4",
+    "output": "",
+    "date": "2026-12-12"
+   }
+  },
+  "ignore-node-modules": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "echo (GNU coreutils) 9.4",
+    "output": "",
+    "date": "2026-12-12"
+   }
+  },
+  "ignore-os-files": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "echo (GNU coreutils) 9.4",
+    "output": "",
+    "date": "2026-12-12"
+   }
+  },
+  "imagemagick": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-an-engine-or-gui",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "init-update-submodules": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   }
+  },
+  "init-with-main-branch": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "git version 2.43.0",
+    "output": "Reinitialized existing Git repository in /home/user/demo/.git/\n\nwarning: re-init: ignored --initial-branch=main",
+    "date": "2026-12-12"
+   }
+  },
+  "initialize-a-new-repository": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "git version 2.43.0",
+    "output": "Reinitialized existing Git repository in /home/user/demo/.git/",
+    "date": "2026-12-12"
+   }
+  },
+  "install-acode-editor": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "install-core": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "changes-the-system",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "install-essential-tools": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "changes-the-system",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "install-git-in-termux": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "changes-the-system",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "install-node-js-optional": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "changes-the-system",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "install-python-optional": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "changes-the-system",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "install-termux": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "install-toolkit": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "changes-the-system",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "interactive-rebase": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 6,
+    "tool": "git version 2.43.0",
+    "output": "Successfully rebased and updated refs/heads/main.",
+    "date": "2026-12-12"
+   }
+  },
+  "java": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "the tool is not installed on this runner",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "jobs": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "interactive-or-long-running",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "journalctl": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "changes-the-system",
+    "date": "2026-12-12"
+   }
+  },
+  "jq": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 208,
+    "tool": "jq-1.7",
+    "output": "\"alpha\"\n\"beta\"",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "jupyter-lab": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-an-engine-or-gui",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "kaggle": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-cloud-account",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "keytool": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-mobile-toolchain",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "kill-process": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-your-own-input",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "kill-process-force": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-your-own-input",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "kubectl-apply": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-cluster",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "kubectl-ctx": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-cluster",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "kubectl-delete": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-cluster",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "kubectl-describe": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-cluster",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "kubectl-exec": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-cluster",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "kubectl-logs": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-cluster",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "kubectl-pf": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-cluster",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "kubectl-pods": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-cluster",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "kubectl-restart": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-cluster",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "last-logins": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "last from util-linux 2.39.3",
+    "output": "wtmp begins Fri Nov 20 18:55:40 2026",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "less": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "interactive-or-long-running",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "lfs-assets": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "list-all-branches": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "git version 2.43.0",
+    "output": "  feature/login\n  hotfix-branch\n  hotfix/urgent\n* main\n  new-feature",
+    "date": "2026-12-12"
+   }
+  },
+  "list-all-tags": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "git version 2.43.0",
+    "output": "v1.0.0",
+    "date": "2026-12-12"
+   }
+  },
+  "list-all-your-config": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "git version 2.43.0",
+    "output": "file:/home/user/.gitconfig\tuser.name=Demo User\nfile:/home/user/.gitconfig\tuser.email=demo@example.com\nfile:/home/user/.gitconfig\tinit.defaultbranch=main\nfile:.git/config\tcore.repositoryformatversion=0\nfile:.git/config\tcore.filemode=true\nfile:.git/config\tcore.bare=false\nfile:.git/config\tcore.logallrefupdates=true\nfile:.git/config\tuser.name=Demo User\nfile:.git/config\tuser.email=demo@example.com\nfile:.git/config\tremote.origin.url=../remote.git\nfile:.git/config\tremote.origin.fetch=+refs/heads/*:refs/remotes/origin/*\nfile:.git/config\tbranch.main.remote=origin\nfile:.git/config\tbranch.main.merge=refs/heads/main",
+    "date": "2026-12-12"
+   }
+  },
+  "list-installed": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "changes-the-system",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "list-local-branches": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "git version 2.43.0",
+    "output": "  feature/login\n  hotfix-branch\n  hotfix/urgent\n* main\n  new-feature",
+    "date": "2026-12-12"
+   }
+  },
+  "list-remotes": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   }
+  },
+  "list-stashes": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 4,
+    "tool": "git version 2.43.0",
+    "output": "stash@{0}: WIP on main: 72820be Add sample config\nstash@{1}: WIP on main: 72820be Add sample config",
+    "date": "2026-12-12"
+   }
+  },
+  "ln-s": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-your-own-input",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "local-ip": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 201,
+    "tool": "ip utility, iproute2-6.1.0, libbpf 1.3.0",
+    "output": "    inet 127.0.0.1/8 scope host lo\n    inet 192.0.2.2/24 brd 192.0.2.255 scope global eth0",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "log-by-author": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   }
+  },
+  "log-for-a-specific-file": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-your-own-input",
+    "date": "2026-12-12"
+   }
+  },
+  "love2d": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-an-engine-or-gui",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "ls-detailed": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "ls (GNU coreutils) 9.4",
+    "output": "total 188K\ndrwxr-xr-x 7 root root 4.0K Dec 12 19:18 .\ndrwxr-xr-x 3 root root 4.0K Dec 12 19:18 ..\ndrwxr-xr-x 8 root root 4.0K Dec 12 19:18 .git\n-rw-r--r-- 1 root root   34 Dec 12 19:18 .gitignore\n-rw-r--r-- 1 root root  100 Dec 12 19:18 Main.java\n-rw-r--r-- 1 root root   65 Dec 12 19:18 Makefile\n-rw-r--r-- 1 root root   15 Dec 12 19:18 README.md\n-rw-r--r-- 1 root root  132 Dec 12 19:18 app.js\n-rw-r--r-- 1 root root 2.5K Dec 12 19:18 app.log\n-rw-r--r-- 1 root root  169 Dec 12 19:18 backup.tar.gz\n-rw-r--r-- 1 root root  460 Dec 12 19:18 backup.zip\n-rw-r--r-- 1 root root  20K Dec 12 19:18 big.log\n-rw-r--r-- 1 root root   74 Dec 12 19:18 component.jsx\n…",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "lsblk": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 5,
+    "tool": "lsblk from util-linux 2.39.3",
+    "output": "NAME  MAJ:MIN RM  SIZE RO TYPE MOUNTPOINTS\nzram0 253:0    0    0B  0 disk\nvda   254:0    0  256G  0 disk /\nvdb   254:16   0  9.8M  1 disk /opt/rclone\nvdc   254:32   0  772K  1 disk /mnt/skills/public\nvdd   254:48   0  7.2M  1 disk /mnt/skills/examples\nvde   254:64   0  9.8M  1 disk",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "lsof-file": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-your-own-input",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "make": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 43,
+    "tool": "GNU Make 4.3",
+    "output": "building the project",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "merge-branch-into-current": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "git version 2.43.0",
+    "output": "Already up to date.",
+    "date": "2026-12-12"
+   }
+  },
+  "merge-with-explicit-commit": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "git version 2.43.0",
+    "output": "Already up to date.",
+    "date": "2026-12-12"
+   }
+  },
+  "mixed-reset-undo-commit-keep-files": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 4,
+    "tool": "git version 2.43.0",
+    "output": "Unstaged changes after reset:\nM\tapp.js",
+    "date": "2026-12-12"
+   }
+  },
+  "mkdir-nested": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "mkdir (GNU coreutils) 9.4",
+    "output": "",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "mlflow": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-cloud-account",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "mongosh": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-database-server",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "mv": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 4,
+    "tool": "mv (GNU coreutils) 9.4",
+    "output": "",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "mvn": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "the tool is not installed on this runner",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "mysql": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-database-server",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "nano-save": {
+   "termux": {
+    "tier": "keys",
+    "reason": "not a shell command (keyboard shortcut or editor command)",
+    "date": "2026-12-09"
+   },
+   "linux": {
+    "tier": "keys",
+    "reason": "not a shell command (keyboard shortcut or editor command)",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "keys",
+    "reason": "not a shell command (keyboard shortcut or editor command)",
+    "date": "2026-12-09"
+   }
+  },
+  "nbconvert": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-an-engine-or-gui",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "ncdu": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "changes-the-system",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "netlify-deploy": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-cloud-account",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "new-feature-workflow": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 28,
+    "tool": "git version 2.43.0",
+    "output": "[feature/name 49b6d2f] feat: description\n 34 files changed, 92 insertions(+)\n create mode 100644 Main.java\n create mode 100644 Makefile\n create mode 100644 backup.tar.gz\n create mode 100644 backup.zip\n create mode 100644 component.jsx\n create mode 100644 config.json\n create mode 100644 data.csv\n create mode 100644 data.json\n create mode 100644 file.iso\n create mode 100644 file.txt\n create mode 100644 file1.txt\n create mode 100644 file2.txt\n…",
+    "date": "2026-12-12"
+   }
+  },
+  "nmap": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "node-watch": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "interactive-or-long-running",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "nohup": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "interactive-or-long-running",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "npm-audit": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "npm-ci": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "npm-global": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "npm-init": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 724,
+    "tool": "10.9.9",
+    "output": "Wrote to /home/user/demo/package.json:\n\n{\n  \"name\": \"demo\",\n  \"version\": \"1.0.0\",\n  \"scripts\": {\n    \"dev\": \"echo dev server started\",\n    \"build\": \"echo build ok\",\n    \"test\": \"echo tests passed\",\n    \"start\": \"node server.js\"\n  },\n  \"description\": \"\",\n  \"main\": \"app.js\",\n  \"keywords\": [],\n…",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "npm-ls": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 468,
+    "tool": "10.9.9",
+    "output": "demo@1.0.0 /home/user/demo\n└── (empty)",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "npm-outdated": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "npm-run": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 109,
+    "tool": "10.9.9",
+    "output": "> demo@1.0.0 dev\n> echo dev server started\n\ndev server started",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "npx": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "nvidia-smi": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "the tool is not installed on this runner",
+    "date": "2026-12-12"
+   }
+  },
+  "nvm": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "changes-the-system",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "ollama": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-cloud-account",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "openssl-cert": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "openssl-rand": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 44,
+    "tool": "OpenSSL 3.0.13 30 Jan 2024 (Library: OpenSSL 3.0.13 30 Jan 2024)",
+    "output": "d9e3666e8046c127b93feebf63ae94e6f9e815790b8a95725542845ca2b8a4a3",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "pandas-peek": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 448,
+    "tool": "Python 3.12.3",
+    "output": "             id       qty\ncount  2.000000  2.000000\nmean   1.500000  4.000000\nstd    0.707107  1.414214\nmin    1.000000  3.000000\n25%    1.250000  3.500000\n50%    1.500000  4.000000\n75%    1.750000  4.500000\nmax    2.000000  5.000000",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "pg-dump": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-database-server",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "phaser": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "php-serve": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "interactive-or-long-running",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "ping": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "pip-audit": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "pip-freeze": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 735,
+    "tool": "pip 24.0 from /usr/lib/python3/dist-packages/pip (python 3.12)",
+    "output": "",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "pip-install-req": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "pip-outdated": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "pip-upgrade": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "pipx": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "pkg-install": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "changes-the-system",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "pkg-search": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "changes-the-system",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "pkg-uninstall": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "changes-the-system",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "pkg-update": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "changes-the-system",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "pnpm": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "pod-install": {
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "pop-latest-stash": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 6,
+    "tool": "git version 2.43.0",
+    "output": "On branch main\nChanges to be committed:\n  (use \"git restore --staged <file>...\" to unstage)\n\tnew file:   staged.txt\n\nChanges not staged for commit:\n  (use \"git add <file>...\" to update what will be committed)\n  (use \"git restore <file>...\" to discard changes in working directory)\n\tmodified:   app.js\n\tmodified:   style.css\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\tMain.java\n…",
+    "date": "2026-12-12"
+   }
+  },
+  "port-in-use": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 1,
+    "ms": 73,
+    "tool": "",
+    "output": "",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "pretty-commit-log": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 4,
+    "tool": "git version 2.43.0",
+    "output": "* 72820be (HEAD -> main, new-feature, hotfix/urgent, hotfix-branch, feature/login) Add sample config\n* 6c081de Add about route\n* 3c27094 Add home route\n* 2813fe3 (tag: v1.0.0) Initial commit",
+    "date": "2026-12-12"
+   }
+  },
+  "proc-list": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 5,
+    "tool": "ps from procps-ng 4.0.4",
+    "output": "root      2153  0.0  0.0   4764  3608 ?        S    19:18   0:00 bash --noprofile --norc -c ps aux | grep node\nroot      2155  0.0  0.0   3968  2200 ?        S    19:18   0:00 grep node",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "proot-ubuntu": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "ps-processes": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 12,
+    "tool": "ps from procps-ng 4.0.4",
+    "output": "USER       PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND\nroot         1  1.1  0.1  55444  7988 ?        SLl  19:18   0:00 /process_api --firecracker-init --addr 0.0.0.0:2024 -\nroot         2  0.0  0.0      0     0 ?        S    19:18   0:00 [kthreadd]\nroot         3  0.0  0.0      0     0 ?        S    19:18   0:00 [pool_workqueue_release]\nroot         4  0.0  0.0      0     0 ?        I<   19:18   0:00 [kworker/R-rcu_gp]\nroot         5  0.0  0.0      0     0 ?        I<   19:18   0:00 [kworker/R-sync_wq]\nroot         6  0.0  0.0      0     0 ?        I<   19:18   0:00 [kworker/R-kvfree_rcu_reclaim]\nroot         7  0.0  0.0      0     0 ?        I<   19:18   0:00 [kworker/R-slub_flushwq]\nroot         8  0.0  0.0      0     0 ?        I<   19:18   0:00 [kworker/R-netns]\nroot         9  0.0  0.0      0     0 ?        I    19:18   0:00 [kworker/0:0-events]\nroot        10  0.0  0.0      0     0 ?        I<   19:18   0:00 [kworker/0:0H-events_highpri]\nroot        11  0.0  0.0      0     0 ?        I    19:18   0:00 [kworker/0:1-events]\nroot        12  0.0  0.0      0     0",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "psql": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-database-server",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "public-ip": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "pull-fetch-merge": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 10,
+    "tool": "git version 2.43.0",
+    "output": "Already up to date.",
+    "date": "2026-12-12"
+   }
+  },
+  "pull-with-rebase": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 11,
+    "tool": "git version 2.43.0",
+    "output": "Already up to date.",
+    "date": "2026-12-12"
+   }
+  },
+  "push-a-tag": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 5,
+    "tool": "git version 2.43.0",
+    "output": "Everything up-to-date",
+    "date": "2026-12-12"
+   }
+  },
+  "push-all-tags": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 4,
+    "tool": "git version 2.43.0",
+    "output": "Everything up-to-date",
+    "date": "2026-12-12"
+   }
+  },
+  "push-current-branch": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 5,
+    "tool": "git version 2.43.0",
+    "output": "Everything up-to-date",
+    "date": "2026-12-12"
+   }
+  },
+  "push-new-branch-shortcut": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 5,
+    "tool": "git version 2.43.0",
+    "output": "branch 'main' set up to track 'origin/main'.\n\nEverything up-to-date",
+    "date": "2026-12-12"
+   }
+  },
+  "push-set-upstream": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 6,
+    "tool": "git version 2.43.0",
+    "output": "branch 'main' set up to track 'origin/main'.\n\nEverything up-to-date",
+    "date": "2026-12-12"
+   }
+  },
+  "pwd": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 1,
+    "tool": "pwd (GNU coreutils) 9.4",
+    "output": "/home/user/demo",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "pygame": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-an-engine-or-gui",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "pytest": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 621,
+    "tool": "Python 3.12.3",
+    "output": ".                                                                        [100%]\n1 passed in 0.01s",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "quick-stash-no-message": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 10,
+    "tool": "git version 2.43.0",
+    "output": "Saved working directory and index state WIP on main: 72820be Add sample config",
+    "date": "2026-12-12"
+   }
+  },
+  "rebase-onto-main": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 5,
+    "tool": "git version 2.43.0",
+    "output": "Current branch main is up to date.",
+    "date": "2026-12-12"
+   }
+  },
+  "recover-a-deleted-commit": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-your-own-input",
+    "date": "2026-12-12"
+   }
+  },
+  "recover-deleted-branch": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-your-own-input",
+    "date": "2026-12-12"
+   }
+  },
+  "redis": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-database-server",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "reflog-safety-net": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "git version 2.43.0",
+    "output": "72820be HEAD@{0}: reset: moving to HEAD\n72820be HEAD@{1}: reset: moving to HEAD\n72820be HEAD@{2}: commit: Add sample config\n6c081de HEAD@{3}: commit: Add about route\n3c27094 HEAD@{4}: commit: Add home route\n2813fe3 HEAD@{5}: commit (initial): Initial commit",
+    "date": "2026-12-12"
+   }
+  },
+  "reload-bashrc": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "the tool is not installed on this runner",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "remove-a-remote": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   }
+  },
+  "remove-file-from-all-history": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-your-own-input",
+    "date": "2026-12-12"
+   }
+  },
+  "rename-any-branch": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   }
+  },
+  "rename-current-branch": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   }
+  },
+  "reset-to-match-remote": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "git version 2.43.0",
+    "output": "HEAD is now at 72820be Add sample config",
+    "date": "2026-12-12"
+   }
+  },
+  "resolve-merge-conflicts": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 1,
+    "tool": "",
+    "output": "",
+    "date": "2026-12-12"
+   }
+  },
+  "restore-file-from-branch": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-your-own-input",
+    "date": "2026-12-12"
+   }
+  },
+  "restore-file-from-commit": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-your-own-input",
+    "date": "2026-12-12"
+   }
+  },
+  "revert-a-commit-safe": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-your-own-input",
+    "date": "2026-12-12"
+   }
+  },
+  "rm": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "rm (GNU coreutils) 9.4",
+    "output": "",
+    "date": "2026-12-12",
+    "note": "each line is an alternative and was run on its own"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "rm-folder": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-your-own-input",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "rm-rf": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "rm (GNU coreutils) 9.4",
+    "output": "",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "rn-android": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-mobile-toolchain",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "rsync": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 29,
+    "tool": "rsync  version 3.2.8  protocol version 31",
+    "output": "sending incremental file list\ncreated directory dest\n./\napp.js\n\n             23 100%    0.00kB/s    0:00:00\n             23 100%    0.00kB/s    0:00:00 (xfr#1, to-chk=2/4)\nutils.js\n\n             21 100%   20.51kB/s    0:00:00\n             21 100%   20.51kB/s    0:00:00 (xfr#2, to-chk=1/4)\ncomponents/\n\nsent 261 bytes  received 88 bytes  698.00 bytes/sec\n…",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "rustup-update": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "changes-the-system",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "safe-force-push": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 5,
+    "tool": "git version 2.43.0",
+    "output": "Everything up-to-date",
+    "date": "2026-12-12"
+   }
+  },
+  "scp": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "sdkmanager": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-mobile-toolchain",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "search-commits-by-code-change": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   }
+  },
+  "search-commits-by-message": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   }
+  },
+  "search-text-inside-files-grep": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 7,
+    "tool": "grep (GNU grep) 3.11",
+    "output": "./src/app.js:1:// TODO: handle errors\n./old-name.js:console.log('hello from TermKata');\n./app.js:console.log('hello from TermKata');\n./filename.js:console.log('hello from TermKata');\n./source.js:console.log('hello from TermKata');\n./component.jsx",
+    "date": "2026-12-12"
+   }
+  },
+  "secrets": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 5,
+    "tool": "git version 2.43.0",
+    "output": "+API_KEY=EXAMPLE-NOT-A-REAL-KEY",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "sed-replace": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 4,
+    "tool": "sed (GNU sed) 4.9",
+    "output": "",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "see-what-s-staged": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "git version 2.43.0",
+    "output": "diff --git a/staged.txt b/staged.txt\nnew file mode 100644\nindex 0000000..19d9cc8\n--- /dev/null\n+++ b/staged.txt\n@@ -0,0 +1 @@\n+staged",
+    "date": "2026-12-12"
+   }
+  },
+  "see-what-you-changed": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "git version 2.43.0",
+    "output": "diff --git a/app.js b/app.js\nindex 45f9155..25b03ca 100644\n--- a/app.js\n+++ b/app.js\n@@ -3,3 +3,4 @@ const http = require('http');\n console.log('hello from TermKata');\n // route /\n // route /about\n+// unstaged change",
+    "date": "2026-12-12"
+   }
+  },
+  "set-default-branch-to-main": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   }
+  },
+  "set-default-text-editor": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "interactive-or-long-running",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "set-pull-to-rebase": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   }
+  },
+  "set-push-to-current-branch": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   }
+  },
+  "set-termux-as-acode-terminal": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "set-your-email": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   }
+  },
+  "set-your-name": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   }
+  },
+  "setup-storage": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "sh-args": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "echo (GNU coreutils) 9.4",
+    "output": "first: , all: , count: 0",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "sh-array": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "the tool is not installed on this runner",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "sh-case": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "",
+    "output": "usage: bash start|stop",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "sh-default": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-your-own-input",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "sh-exitcode": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 4,
+    "tool": "GNU Make 4.3",
+    "output": "all tests passed\nstatus: 0",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "sh-expansion": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "echo (GNU coreutils) 9.4",
+    "output": "photo.jpg",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "sh-for": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "the tool is not installed on this runner",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "sh-function": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "the tool is not installed on this runner",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "sh-getopts": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "",
+    "output": "",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "sh-heredoc": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-your-own-input",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "sh-if-compare": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "the tool is not installed on this runner",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "sh-if-file": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "the tool is not installed on this runner",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "sh-logging": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "the tool is not installed on this runner",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "sh-read": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "",
+    "output": "",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "sh-redirect": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-your-own-input",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "sh-shebang": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "the tool is not installed on this runner",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "sh-shellcheck": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 596,
+    "tool": "",
+    "output": "",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "sh-subst": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "date (GNU coreutils) 9.4",
+    "output": "Backup 2026-12-12",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "sh-trap": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "mktemp (GNU coreutils) 9.4",
+    "output": "",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "sh-which": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "",
+    "output": "",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "sh-while-read": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 1,
+    "tool": "",
+    "output": "first\nsecond\nthird",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "sha256": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "sha256sum (GNU coreutils) 9.4",
+    "output": "51cd4a051382dfa98c0d08e5f4b8f637dd79460ed7e14eadc592c96f1d0f983a  file.iso",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "shallow-clone-fast": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   }
+  },
+  "short-status": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "git version 2.43.0",
+    "output": "## main\n M app.js\nA  staged.txt\n?? Main.java\n?? Makefile\n?? backup.tar.gz\n?? backup.zip\n?? component.jsx\n?? config.json\n?? data.csv\n?? data.json\n?? file.iso\n?? file.txt\n?? file1.txt\n…",
+    "date": "2026-12-12"
+   }
+  },
+  "show-a-specific-commit": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-your-own-input",
+    "date": "2026-12-12"
+   }
+  },
+  "show-branch-tracking-info": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "git version 2.43.0",
+    "output": "  feature/login 72820be Add sample config\n  hotfix-branch 72820be Add sample config\n  hotfix/urgent 72820be Add sample config\n* main          72820be Add sample config\n  new-feature   72820be Add sample config",
+    "date": "2026-12-12"
+   }
+  },
+  "show-changed-filenames": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "git version 2.43.0",
+    "output": "app.js",
+    "date": "2026-12-12"
+   }
+  },
+  "show-environment-vars": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "env (GNU coreutils) 9.4",
+    "output": "IS_SANDBOX=yes\nPYTHONUNBUFFERED=1\nJAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64\nNODE_EXTRA_CA_CERTS=/etc/ssl/certs/ca-certificates.crt\nORT_DISABLE_TELEMETRY=1\nPWD=/home/user/demo\nGIT_SEQUENCE_EDITOR=true\nGIT_COMMITTER_NAME=Demo User\nPIP_CONFIG_FILE=/root/.config/pip/pip.conf\nHOME=/home/user\nSBX_TELEMETRY_SOCKET=/run/sandbox-telemetry/ingest.sock\nTMPDIR=/tmp\nPLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers\nGIT_AUTHOR_EMAIL=demo@example.com\n…",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "show-file-at-specific-commit": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-your-own-input",
+    "date": "2026-12-12"
+   }
+  },
+  "show-files-changed-between-branches": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   }
+  },
+  "show-last-commit-files": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "git version 2.43.0",
+    "output": "72820be Add sample config\nconfig.sample",
+    "date": "2026-12-12"
+   }
+  },
+  "show-remote-branches": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   }
+  },
+  "show-remote-details": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 4,
+    "tool": "git version 2.43.0",
+    "output": "* remote origin\n  Fetch URL: ../remote.git\n  Push  URL: ../remote.git\n  HEAD branch: main\n  Remote branches:\n    feature/login tracked\n    hotfix-branch tracked\n    hotfix/urgent tracked\n    main          tracked\n    new-feature   tracked\n  Local branch configured for 'git pull':\n    main merges with remote main\n  Local refs configured for 'git push':\n    feature/login pushes to feature/login (up to date)\n…",
+    "date": "2026-12-12"
+   }
+  },
+  "show-staged-filenames": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 4,
+    "tool": "git version 2.43.0",
+    "output": "staged.txt",
+    "date": "2026-12-12"
+   }
+  },
+  "show-stash-contents": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 4,
+    "tool": "git version 2.43.0",
+    "output": "diff --git a/style.css b/style.css\nindex bc406f0..2df024a 100644\n--- a/style.css\n+++ b/style.css\n@@ -1 +1,2 @@\n body { margin: 0; }\n+wip2",
+    "date": "2026-12-12"
+   }
+  },
+  "show-tag-details": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "git version 2.43.0",
+    "output": "commit 2813fe3dd47038561c767c980aef32e417ecffc9\nAuthor: Demo User <demo@example.com>\nDate:   Sat Dec 12 19:18:24 2026 +0000\n\n    Initial commit\n\ndiff --git a/.gitignore b/.gitignore\nnew file mode 100644\nindex 0000000..989dfc9\n--- /dev/null\n+++ b/.gitignore\n@@ -0,0 +1,4 @@\n+node_modules/\n+*.log\n…",
+    "date": "2026-12-12"
+   }
+  },
+  "simctl": {
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "soft-reset-undo-commit-keep-staged": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   }
+  },
+  "sort-uniq": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 7,
+    "tool": "sort (GNU coreutils) 9.4",
+    "output": "      2 beta\n      1 gamma\n      1 alpha",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "sparse-checkout": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 6,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   }
+  },
+  "sqlite": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "interactive-or-long-running",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "squash-merge": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "git version 2.43.0",
+    "output": "Already up to date. (nothing to squash)",
+    "date": "2026-12-12"
+   }
+  },
+  "ss-ports": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 4,
+    "tool": "ss utility, iproute2-6.1.0",
+    "output": "Netid State  Recv-Q Send-Q Local Address:Port Peer Address:PortProcess\ntcp   LISTEN 0      128          0.0.0.0:2024      0.0.0.0:*",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "ssh-agent": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "ssh-copy-id": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "ssh-keygen": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "ssh-tunnel": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "stage-a-specific-file": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-your-own-input",
+    "date": "2026-12-12"
+   }
+  },
+  "stage-all-tracked-files": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   }
+  },
+  "stage-commit-in-one-step": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 5,
+    "tool": "git version 2.43.0",
+    "output": "[main 8c98276] fix: correct login validation\n 2 files changed, 2 insertions(+)\n create mode 100644 staged.txt",
+    "date": "2026-12-12"
+   }
+  },
+  "stage-everything": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 4,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   }
+  },
+  "stage-interactively": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 7,
+    "tool": "git version 2.43.0",
+    "output": "diff --git a/app.js b/app.js\nindex 45f9155..25b03ca 100644\n--- a/app.js\n+++ b/app.js\n@@ -3,3 +3,4 @@ const http = require('http');\n console.log('hello from TermKata');\n // route /\n // route /about\n+// unstaged change\n(1/1) Stage this hunk [y,n,q,a,d,e,?]?",
+    "date": "2026-12-12"
+   }
+  },
+  "stage-multiple-files": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   }
+  },
+  "start-ssh-agent": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "stash-changes": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 9,
+    "tool": "git version 2.43.0",
+    "output": "Saved working directory and index state On main: wip: form validation",
+    "date": "2026-12-12"
+   }
+  },
+  "stash-including-new-files": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 14,
+    "tool": "git version 2.43.0",
+    "output": "Saved working directory and index state On main: wip: including new files",
+    "date": "2026-12-12"
+   }
+  },
+  "stash-single-file": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-your-own-input",
+    "date": "2026-12-12"
+   }
+  },
+  "stat-file": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "stat (GNU coreutils) 9.4",
+    "output": "  File: file.txt\n  Size: 22        \tBlocks: 8          IO Block: 4096   regular file\nDevice: 254,0\tInode: 8651346     Links: 1\nAccess: (0644/-rw-r--r--)  Uid: (    0/    root)   Gid: (    0/    root)\nAccess: 2026-12-12 19:18:25.061022459 +0000\nModify: 2026-12-12 19:18:24.133539197 +0000\nChange: 2026-12-12 19:18:35.851730649 +0000\n Birth: 2026-12-12 19:18:35.851705926 +0000",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "stop-tracking-ignored-file": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-your-own-input",
+    "date": "2026-12-12"
+   }
+  },
+  "strace": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "the tool is not installed on this runner",
+    "date": "2026-12-12"
+   }
+  },
+  "streamlit": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-an-engine-or-gui",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "switch-to-existing-branch": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 4,
+    "tool": "git version 2.43.0",
+    "output": "M\tapp.js\nA\tstaged.txt\n\nAlready on 'main'",
+    "date": "2026-12-12"
+   }
+  },
+  "switch-to-previous-branch": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 4,
+    "tool": "git version 2.43.0",
+    "output": "M\tapp.js\nA\tstaged.txt\n\nSwitched to branch 'hotfix-branch'",
+    "date": "2026-12-12"
+   }
+  },
+  "sync-fork-with-upstream": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 20,
+    "tool": "git version 2.43.0",
+    "output": "Current branch main is up to date.\n\nEverything up-to-date",
+    "date": "2026-12-12"
+   }
+  },
+  "systemctl": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "changes-the-system",
+    "date": "2026-12-12"
+   }
+  },
+  "t-backup": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "t-changerepo": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "t-nano-keys": {
+   "termux": {
+    "tier": "keys",
+    "reason": "not a shell command (keyboard shortcut or editor command)",
+    "date": "2026-12-09"
+   }
+  },
+  "t-proot-list": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "t-pyenv": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "t-reload": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "t-root-repo": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "t-shebang": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "t-sshd": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "t-wakelock": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "tag-a-past-commit": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-your-own-input",
+    "date": "2026-12-12"
+   }
+  },
+  "tail": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "interactive-or-long-running",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "tail-log": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "interactive-or-long-running",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "tar-create": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 5,
+    "tool": "tar (GNU tar) 1.35",
+    "output": "project-folder/\nproject-folder/b.txt\nproject-folder/a.txt",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "tar-extract": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 4,
+    "tool": "tar (GNU tar) 1.35",
+    "output": "folder-name/\nfolder-name/b.txt\nfolder-name/a.txt",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "termux-battery": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "termux-clipboard-get": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-device-or-root",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "termux-clipboard-set": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-device-or-root",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "termux-info": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "termux-open": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-device-or-root",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "termux-share": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "termux-storage": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "terraform-apply": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-cloud-account",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "terraform-plan": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-cloud-account",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "test-github-connection": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   }
+  },
+  "test-port": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "time-cmd": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "the tool is not installed on this runner",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "timeout": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 5,
+    "tool": "timeout (GNU coreutils) 9.4",
+    "output": "script ran",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "tk-doctor": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "tk-dry-run": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "tk-install": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "tk-verify": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "tmux-detach": {
+   "termux": {
+    "tier": "keys",
+    "reason": "not a shell command (keyboard shortcut or editor command)",
+    "date": "2026-12-09"
+   },
+   "linux": {
+    "tier": "keys",
+    "reason": "not a shell command (keyboard shortcut or editor command)",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "keys",
+    "reason": "not a shell command (keyboard shortcut or editor command)",
+    "date": "2026-12-09"
+   }
+  },
+  "tmux-kill": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "interactive-or-long-running",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "tmux-new": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "interactive-or-long-running",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "tmux-split": {
+   "termux": {
+    "tier": "keys",
+    "reason": "not a shell command (keyboard shortcut or editor command)",
+    "date": "2026-12-09"
+   },
+   "linux": {
+    "tier": "keys",
+    "reason": "not a shell command (keyboard shortcut or editor command)",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "keys",
+    "reason": "not a shell command (keyboard shortcut or editor command)",
+    "date": "2026-12-09"
+   }
+  },
+  "top": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "interactive-or-long-running",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "torch-check": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-python-package",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "touch": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "touch (GNU coreutils) 9.4",
+    "output": "",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "traceroute": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "tree": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 63,
+    "tool": "",
+    "output": ".\n├── Main.java\n├── Makefile\n├── README.md\n├── app.js\n├── app.log\n├── backup.tar.gz\n├── backup.zip\n├── big.log\n├── component.jsx\n├── config.json\n├── config.sample\n├── data.csv\n├── data.json\n…",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "ufw": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "changes-the-system",
+    "date": "2026-12-12"
+   }
+  },
+  "uname": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "uname (GNU coreutils) 9.4",
+    "output": "Linux vm 6.18.44-fc-v1607 #1 SMP PREEMPT_DYNAMIC @0 x86_64 x86_64 x86_64 GNU/Linux",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "unity-build": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-an-engine-or-gui",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "unstage-a-file": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-your-own-input",
+    "date": "2026-12-12"
+   }
+  },
+  "unstage-everything": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   }
+  },
+  "unzip-file": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "UnZip 6.00 of 20 April 2009, by Debian. Original by Info-ZIP.",
+    "output": "Archive:  backup.zip\n   creating: zsrc/\n extracting: zsrc/b.txt\n extracting: zsrc/a.txt",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "update-all": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "changes-the-system",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "uptime": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 4,
+    "tool": "uptime from procps-ng 4.0.4",
+    "output": " 19:18:36 up 0 min,  0 user,  load average: 0.15, 0.03, 0.01",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "uv": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "venv": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3330,
+    "tool": "Python 3.12.3",
+    "output": "",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "verify-git-installation": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "git version 2.43.0",
+    "output": "git version 2.43.0",
+    "date": "2026-12-12"
+   }
+  },
+  "verify-repository-integrity": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 5,
+    "tool": "git version 2.43.0",
+    "output": "",
+    "date": "2026-12-12"
+   }
+  },
+  "view-all-your-git-config": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "git version 2.43.0",
+    "output": "user.name=Demo User\nuser.email=demo@example.com\ninit.defaultbranch=main\ncore.repositoryformatversion=0\ncore.filemode=true\ncore.bare=false\ncore.logallrefupdates=true\nuser.name=Demo User\nuser.email=demo@example.com",
+    "date": "2026-12-12"
+   }
+  },
+  "vim-open": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "interactive-or-long-running",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "vim-save": {
+   "termux": {
+    "tier": "keys",
+    "reason": "not a shell command (keyboard shortcut or editor command)",
+    "date": "2026-12-09"
+   },
+   "linux": {
+    "tier": "keys",
+    "reason": "not a shell command (keyboard shortcut or editor command)",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "keys",
+    "reason": "not a shell command (keyboard shortcut or editor command)",
+    "date": "2026-12-09"
+   }
+  },
+  "vim-search": {
+   "termux": {
+    "tier": "keys",
+    "reason": "not a shell command (keyboard shortcut or editor command)",
+    "date": "2026-12-09"
+   },
+   "linux": {
+    "tier": "keys",
+    "reason": "not a shell command (keyboard shortcut or editor command)",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "keys",
+    "reason": "not a shell command (keyboard shortcut or editor command)",
+    "date": "2026-12-09"
+   }
+  },
+  "watch": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "interactive-or-long-running",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "wc": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 4,
+    "tool": "wc (GNU coreutils) 9.4",
+    "output": "3 filename.js\n 1 src/app.js\n 1 src/utils.js\n 2 total",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "wc-count": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "wc (GNU coreutils) 9.4",
+    "output": "  6 app.js\n  3 filename.js\n  3 old-name.js\n 30 server.js\n  3 source.js\n 45 total",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "wget-resume": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-the-network",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "what-files-did-i-change": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 4,
+    "tool": "git version 2.43.0",
+    "output": " M app.js\nA  staged.txt\n?? Main.java\n?? Makefile\n?? backup.tar.gz\n?? backup.zip\n?? component.jsx\n?? config.json\n?? data.csv\n?? data.json\n?? file.iso\n?? file.txt\n?? file1.txt\n?? file2.txt\n…",
+    "date": "2026-12-12"
+   }
+  },
+  "what-just-happened": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 4,
+    "tool": "git version 2.43.0",
+    "output": "72820be Add sample config\n6c081de Add about route\n3c27094 Add home route\n2813fe3 Initial commit",
+    "date": "2026-12-12"
+   }
+  },
+  "which-cmd": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "",
+    "output": "/usr/bin/node",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "which-command": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "",
+    "output": "/usr/bin/node",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "who-changed-this-line-blame": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-your-own-input",
+    "date": "2026-12-12"
+   }
+  },
+  "whoami": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 2,
+    "tool": "whoami (GNU coreutils) 9.4",
+    "output": "root",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "wifi-info": {
+   "linux": {
+    "tier": "syntax",
+    "reason": "needs-a-device-or-root",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "worktree-work-on-2-branches": {
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 7,
+    "tool": "git version 2.43.0",
+    "output": "HEAD is now at 72820be Add sample config\n\nPreparing worktree (checking out 'hotfix/urgent')",
+    "date": "2026-12-12"
+   }
+  },
+  "xargs": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 4,
+    "tool": "find (GNU findutils) 4.9.0",
+    "output": "",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "xcode-build": {
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  },
+  "zip-folder": {
+   "termux": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   },
+   "linux": {
+    "tier": "ran",
+    "exit": 0,
+    "ms": 3,
+    "tool": "",
+    "output": "  adding: project-folder/ (stored 0%)\n  adding: project-folder/b.txt (stored 0%)\n  adding: project-folder/a.txt (stored 0%)",
+    "date": "2026-12-12"
+   },
+   "macos": {
+    "tier": "syntax",
+    "reason": "not run on this platform: only the bash syntax was checked",
+    "date": "2026-12-12"
+   }
+  }
+ },
+ "generatedAt": "2026-12-12",
+ "totalCommands": 510,
+ "summary": {
+  "termux": {
+   "syntax": 302,
+   "keys": 6
+  },
+  "linux": {
+   "syntax": 239,
+   "ran": 228,
+   "keys": 5
+  },
+  "macos": {
+   "syntax": 303,
+   "keys": 5
+  }
+ }
+}

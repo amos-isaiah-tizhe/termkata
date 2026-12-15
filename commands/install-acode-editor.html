@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/install-acode-editor.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Acode cannot see your Termux files\" when using Install Acode Editor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run termux-setup-storage in Termux first, then open folders under ~/storage in Acode."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Cannot save files in the Termux home folder\" when using Install Acode Editor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Android blocks other apps from it. Keep projects in shared storage or use Acode's Termux integration."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +164,16 @@
 <figure class="cmd-block"><figcaption>Termux</figcaption><pre><code># Download Acode from Google Play Store</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Open Google Play Store, search for &#x27;Acode - code editor&#x27;, install it, launch the app, and grant storage permissions when prompted.</p>
+    <h2>What you will see</h2>
+    <p>No terminal output. After installing from the Play Store, Acode opens as a code editor with a file explorer and tabs.</p>
     <h2>When to use it</h2>
     <p>Use when setting up your Android development environment alongside Termux for writing and editing code with a proper GUI editor.</p>
     <h2>Tip</h2><p>💡 Use Acode for editing files and Termux for running commands — this combo gives you a full mobile development workflow.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>Acode cannot see your Termux files</code></dt><dd>Run termux-setup-storage in Termux first, then open folders under ~/storage in Acode.</dd><dt><code>Cannot save files in the Termux home folder</code></dt><dd>Android blocks other apps from it. Keep projects in shared storage or use Acode&#x27;s Termux integration.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../termux-ops.html#cmd-install-acode-editor">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="pkg-update.html">Update &amp; upgrade all packages</a></li><li><a href="setup-storage.html">Grant storage permission</a></li><li><a href="install-toolkit.html">Install the full dev toolkit</a></li><li><a href="create-workspace.html">Create your dev workspace</a></li><li><a href="termux-info.html">Show Termux environment info</a></li><li><a href="list-installed.html">List all installed packages</a></li><li><a href="install-termux.html">Install Termux</a></li><li><a href="install-git-in-termux.html">Install Git in Termux</a></li></ul>
@@ -161,7 +190,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

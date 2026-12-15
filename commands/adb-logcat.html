@@ -82,6 +82,20 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/adb-logcat.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"waiting for device\" when using Read device logs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No device is connected."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +156,16 @@
 <figure class="cmd-block"><figcaption>Termux, Linux, macOS, Windows</figcaption><pre><code>adb logcat -s MyTag:D *:E</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Replace MyTag with your log tag. MyTag:D shows debug and above for that tag, and *:E shows errors from everything else. Clear the log with adb logcat -c.</p>
+    <h2>What you will see</h2>
+    <p>A live stream of log lines, filtered to your tag at debug level plus errors from everything else. Ctrl+C stops it.</p>
     <h2>When to use it</h2>
     <p>Debug crashes.</p>
     <h2>Tip</h2><p>💡 adb logcat -c clears the buffer.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>waiting for device</code></dt><dd>No device is connected.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs the Android or iOS toolchain</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-adb-logcat">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="adb-install-tools.html">Install adb</a></li><li><a href="adb-devices.html">List connected devices</a></li><li><a href="adb-wireless.html">Connect adb over Wi-Fi</a></li><li><a href="adb-install.html">Install an APK</a></li><li><a href="adb-uninstall.html">Uninstall an app</a></li><li><a href="adb-shell.html">Open a device shell</a></li><li><a href="adb-push-pull.html">Copy files to or from a device</a></li><li><a href="adb-screenshot.html">Take a device screenshot</a></li></ul>
@@ -161,7 +182,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

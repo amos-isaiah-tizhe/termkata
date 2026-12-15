@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/gh-pr.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"must first push the current branch\" when using Create a pull request?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Run git push -u origin HEAD first."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"No commits between main and your branch\" when using Create a pull request?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Nothing to compare. Make a commit first."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +164,16 @@
 <figure class="cmd-block"><figcaption>Termux, Linux, macOS, Windows</figcaption><pre><code>gh pr create --fill</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Push your branch first, then run it. --fill uses your commit messages for the title and description. gh pr checkout 123 tests someone&#x27;s PR locally.</p>
+    <h2>What you will see</h2>
+    <p>It prints the pull request address, such as https://github.com/owner/repo/pull/12.</p>
     <h2>When to use it</h2>
     <p>Open a PR from your branch.</p>
     <h2>Tip</h2><p>💡 gh pr checkout 123 tests a PR locally.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>must first push the current branch</code></dt><dd>Run git push -u origin HEAD first.</dd><dt><code>No commits between main and your branch</code></dt><dd>Nothing to compare. Make a commit first.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs a cloud account</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-gh-pr">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="gh-auth.html">Log in to GitHub CLI</a></li><li><a href="gh-clone.html">Clone with gh</a></li><li><a href="aws-whoami.html">Check AWS identity</a></li><li><a href="gcloud-login.html">Log in to Google Cloud</a></li><li><a href="az-login.html">Log in to Azure</a></li><li><a href="terraform-plan.html">Preview infrastructure changes</a></li><li><a href="terraform-apply.html">Apply infrastructure changes</a></li><li><a href="ansible-ping.html">Ping hosts with Ansible</a></li></ul>
@@ -161,7 +190,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>

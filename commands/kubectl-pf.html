@@ -82,6 +82,28 @@
       }
     },
     {
+      "@type": "FAQPage",
+      "@id": "https://termkata.onexportalhq.com/commands/kubectl-pf.html#errors",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I fix \"error: unable to forward port because pod is not running\" when using Port-forward a service?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The service has no running pod. Check kubectl get pods."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix \"Unable to listen on port 8080: address already in use\" when using Port-forward a service?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use another local port, for example 8081:80."
+          }
+        }
+      ]
+    },
+    {
       "@type": "BreadcrumbList",
       "itemListElement": [
         {
@@ -142,9 +164,16 @@
 <figure class="cmd-block"><figcaption>Termux, Linux, macOS, Windows</figcaption><pre><code>kubectl port-forward svc/NAME 8080:80</code></pre><button class="copy" type="button">Copy</button></figure>
     <h2>How to use</h2>
     <p>Replace NAME with the service. Open http://localhost:8080 to reach port 80 of the service. Press Ctrl+C to stop.</p>
+    <h2>What you will see</h2>
+    <p>&quot;Forwarding from 127.0.0.1:8080 -&gt; 80&quot;, then a line for each connection. It keeps running; open http://localhost:8080 and press Ctrl+C to stop.</p>
     <h2>When to use it</h2>
     <p>Reach a cluster app locally.</p>
     <h2>Tip</h2><p>💡 Open http://localhost:8080.</p>
+    <h2>Common errors and fixes</h2>
+    <dl class="tk-errors"><dt><code>error: unable to forward port because pod is not running</code></dt><dd>The service has no running pod. Check kubectl get pods.</dd><dt><code>Unable to listen on port 8080: address already in use</code></dt><dd>Use another local port, for example 8081:80.</dd></dl>
+    <h2>Verification</h2>
+    <ul class="tk-verify"><li><strong>Termux:</strong> Syntax-checked on Termux on 12 Dec 2026, not run</li><li><strong>Linux:</strong> Syntax-checked on Linux on 12 Dec 2026, not run: it needs a Kubernetes cluster</li><li><strong>macOS:</strong> Syntax-checked on macOS on 12 Dec 2026, not run</li><li><strong>Windows:</strong> Not yet checked on Windows</li></ul>
+    <p><a href="../verification.html">How we test commands</a> and what each status means.</p>
     <div class="tk-actions"><a class="tk-btn" href="../dev-essentials.html#cmd-kubectl-pf">Open in the interactive TermKata toolkit</a><a class="tk-btn secondary" href="../install.html">Install TermKata</a></div>
     <h2>Related commands</h2>
     <ul class="tk-related"><li><a href="kubectl-pods.html">List pods</a></li><li><a href="kubectl-logs.html">Pod logs</a></li><li><a href="kubectl-describe.html">Describe a resource</a></li><li><a href="kubectl-apply.html">Apply a manifest</a></li><li><a href="kubectl-exec.html">Shell into a pod</a></li><li><a href="kubectl-ctx.html">Switch cluster context</a></li><li><a href="kubectl-restart.html">Restart a deployment</a></li><li><a href="kubectl-delete.html">Delete a resource</a></li></ul>
@@ -161,7 +190,7 @@
         <a href="../install.html">Install</a>
         <a href="../commands/">All commands</a>
         <a href="https://onexportalhq.com/contact-us/" target="_blank" rel="noopener"><strong>Support</strong></a>
-        <span>TermKata · 511 commands</span>
+        <span>TermKata · 510 commands</span>
       </div>
     </div>
   </footer>
