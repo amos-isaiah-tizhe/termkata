@@ -1,3 +1,6 @@
 # Old address -> new address (works while both hostnames are attached to this Netlify site)
 https://devtoolkit.onexportalhq.com/*  https://termkata.onexportalhq.com/:splat  301!
 http://devtoolkit.onexportalhq.com/*   https://termkata.onexportalhq.com/:splat  301!
+
+# Retired command page -> current HTTPS cloning guide
+/commands/clone-a-repository.html  /commands/clone-a-repo-https.html  301

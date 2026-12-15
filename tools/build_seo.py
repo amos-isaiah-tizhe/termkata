@@ -29,7 +29,7 @@ def groups(m):
         if k in p: g.setdefault(p[k], []).append(PN[k])
     return [(', '.join(v), c) for c, v in g.items()] or [('Any platform', m['code'])]
 def plat_list(m): return [PN[k] for k in PORDER if k in (m.get('platforms') or {})] or ['Any platform']
-def first_sentence(t): return re.split(r'(?<=[.!?])\s', t.strip(), 1)[0]
+def first_sentence(t): return re.split(r'(?<=[.!?])\s', t.strip(), maxsplit=1)[0]
 
 # ------------------------------------------------------------------ verification evidence
 VP = R / 'assets/data/verification.json'
@@ -407,12 +407,15 @@ def patch_pages():
 cmd_pages(); about(); install(); verification_page(); llms(); sitemap(); out.update(patch_pages())
 if '--check' in sys.argv:
     bad = [p for p, c in out.items() if not (R / p).exists() or (R / p).read_text(encoding='utf-8') != c]
-    extra = [str(p.relative_to(R)) for p in (R / 'commands').glob('*.html') if str(p.relative_to(R)) not in out] if (R / 'commands').exists() else []
+    extra = [str(p.relative_to(R)) for p in (R / 'commands').glob('*.html') if p.relative_to(R).as_posix() not in out] if (R / 'commands').exists() else []
     print(f'{len(out)} generated files; stale: {len(bad)}; stray: {len(extra)}')
     for b in (bad + extra)[:10]: print('  ', b)
     sys.exit(1 if bad or extra else 0)
 (R / 'commands').mkdir(exist_ok=True)
-for p, c in out.items(): (R / p).write_text(c, encoding='utf-8')
+for p, c in out.items():
+    destination = R / p
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    destination.write_text(c, encoding='utf-8')
 for p in (R / 'commands').glob('*.html'):
-    if str(p.relative_to(R)) not in out: p.unlink()
+    if p.relative_to(R).as_posix() not in out: p.unlink()
 print(f'wrote {len(out)} files ({TOTAL} command pages + index, about, install, llms.txt, llms-full.txt, sitemap.xml, 4 patched pages)')
